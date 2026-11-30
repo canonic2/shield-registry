@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112} from './build-github-graphql-pack.mjs';
-import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112} from './build-github-graphql-cases.mjs';
+import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,destination0113,searchWidening0113,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112,githubPack0113,githubGuide0113} from './build-github-graphql-pack.mjs';
+import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112,githubCases0113} from './build-github-graphql-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
@@ -15,6 +15,7 @@ releases.push(['0.10.0',destination0100,githubPack0100,githubCases0100]);
 releases.push(['0.11.0',destination0110,githubPack0110,githubCases0110]);
 releases.push(['0.11.1',destination0111,githubPack0111,githubCases0111]);
 releases.push(['0.11.2',destination0112,githubPack0112,githubCases0112]);
+releases.push(['0.11.3',destination0113,githubPack0113,githubCases0113]);
 const releaseCases = new Map(releases.map(([,root,,cases])=>[root.href,cases]));
 // Run every fixture file of a release and combine their case reports.
 const run = (root,extra=[]) => {
@@ -70,6 +71,22 @@ test('GitHub 0.11.2 retains independent cases and reproduces its release compani
   }
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.2/pack.yml').length, 1);
+});
+test('GitHub 0.11.3 changes only the lowercase operator expectations and reproduces its companions', async () => {
+  const previous = githubCases0112();
+  const current = githubCases0113().slice(0, previous.length);
+  const changed = previous.filter((row, index) => row.expected !== current[index].expected).map(row => row.name);
+  assert.deepEqual(changed, ['loose', 'recommended', 'strict'].map(profile => `scoped-search-lowercase-or-${profile}`));
+  assert.deepEqual(current.map(({expected: _, ...row}) => row), previous.map(({expected: _, ...row}) => row));
+  const pack = githubPack0113();
+  const scope = pack.preconditions.find(gate => gate.id === 'cli-scope');
+  assert.ok(scope.requires_any.some(({arguments: args}) => args?.rest?.match?.not?.regex?.startsWith(searchWidening0113)));
+  assert.equal(readFileSync(new URL('README.md', destination0113), 'utf8'), await githubGuide0113());
+  for (const name of ['commands.json', 'LICENSE']) {
+    assert.deepEqual(readFileSync(new URL(name, destination0113)), readFileSync(new URL(name, destination0112)));
+  }
+  const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
+  assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.3/pack.yml').length, 1);
 });
 
 test('Scoped workflow refusals name the invoked command', {skip: !process.env.SHIELD_BINARY}, () => {

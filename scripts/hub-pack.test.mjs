@@ -96,12 +96,14 @@ const unapprovedRunConfig = /^mcp-config-file-(loose|recommended)$/;
 const hubConfirmed = /^(mcp-remove-(discard|forget)-(loose|recommended)|mcp-tool-plugin_workflow_(run|resume)-recommended)$/;
 const unapprovedProbeMarker = /^(cli-mcp|mcp)-catalog-probe-selected-marker-(loose|recommended)$/;
 const unattendedProjectSetup = /^cli-setup-project-unattended-(loose|recommended)$/;
+// 0.1.16 allows starting an agent in a workspace checkout in every profile.
+const agentStartAllowed = /^(cli-agent-start(-file)?|cli-help-with-prompt|mcp-tool-agent_start|mcp-agent-start-(silent|local|local-manual-prompt))-(recommended|strict)$/;
 
 test('Hub retains signed assets and replays the latest and retained fixture sets', {skip:!process.env.SHIELD_BINARY}, async () => {
   const catalog = await checkPublication(new URL('../public', import.meta.url).pathname,
     readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
   const current = new Map(hubCases().cases.map(row => [row.name, row]));
-  for (const version of ['0.1.3', '0.1.5', '0.1.6', '0.1.7', '0.1.10', '0.1.11', '0.1.12', '0.1.13', '0.1.14']) {
+  for (const version of ['0.1.3', '0.1.5', '0.1.6', '0.1.7', '0.1.10', '0.1.11', '0.1.12', '0.1.13', '0.1.14', '0.1.15']) {
     const previous = new URL(`../packs/canonic/hub/${version}/`, import.meta.url);
     const signed = new URL(`../public/packs/canonic/hub/${version}/`, import.meta.url);
     const published = catalog.releases.find(row => row.id === 'canonic/hub' && row.version === version);
@@ -113,19 +115,22 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
     const owner = mkdtempSync(join(tmpdir(), 'hub-retained-'));
     try {
       let changed = 0;
+      let agentStarts = 0;
       for (const file of fixtures) {
         const document = JSON.parse(readFileSync(new URL(file, previous)));
         const cases = document.cases.map(row => {
+          const latest = version === '0.1.15';
           const priorSetup = ['0.1.11', '0.1.12', '0.1.13', '0.1.14'].includes(version);
-          const tighten = priorSetup
+          const tighten = !latest && (priorSetup
             ? unattendedProjectSetup.test(row.name) || version === '0.1.14' && unapprovedProbeMarker.test(row.name)
-            : (version === '0.1.3' && authBypass.test(row.name)) || unapprovedRunConfig.test(row.name);
-          const relax = !priorSetup && version !== '0.1.10' && hubConfirmed.test(row.name);
+            : (version === '0.1.3' && authBypass.test(row.name)) || unapprovedRunConfig.test(row.name));
+          const agentStart = agentStartAllowed.test(row.name);
+          const relax = agentStart || !latest && !priorSetup && version !== '0.1.10' && hubConfirmed.test(row.name);
           if (!tighten && !relax) return row;
           assert.equal(row.expected, tighten ? 'allow' : 'ask', row.name);
           const revised = {...row, expected: tighten ? 'ask' : 'allow'};
           assert.deepEqual(current.get(row.name), revised, row.name);
-          changed += 1;
+          if (agentStart) agentStarts += 1; else changed += 1;
           return revised;
         });
         const path = join(owner, file);
@@ -135,7 +140,8 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
         assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
         assert.equal(report.passed, true);
       }
-      assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 2, '0.1.12': 2, '0.1.13': 2, '0.1.14': 6}[version] ?? 8, version);
+      assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 2, '0.1.12': 2, '0.1.13': 2, '0.1.14': 6, '0.1.15': 0}[version] ?? 8, version);
+      if (version === '0.1.15') assert.equal(agentStarts, 14, 'agent start relaxed in Recommended and Strict');
     } finally { rmSync(owner, {recursive:true, force:true}); }
   }
 });

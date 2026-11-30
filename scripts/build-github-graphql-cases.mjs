@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {usableGithubCases} from './build-github-usable-cases.mjs';
-import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112} from './build-github-graphql-pack.mjs';
+import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113} from './build-github-graphql-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
 export const reviewQuery = `query { repository(owner:"acme", name:"web") { pullRequest(number:12) {
@@ -610,10 +610,32 @@ export function githubCases0112() {
   return cases;
 }
 
+// Observed 2026-11-29: a scoped `gh issue list --search` refused because it
+// contained the word "or". Lowercase operator words are ordinary search terms.
+export const lowercaseOperatorCases = /^scoped-search-lowercase-or-/;
+export function githubCases0113() {
+  const cases = githubCases0112().map(row => lowercaseOperatorCases.test(row.name) ? {...row, expected: 'allow'} : row);
+  const search = (kind, terms) => [kind, 'list', '-R', 'acme/web', '--state', 'all', '--search', terms];
+  const requests = [
+    ['issue-lowercase-or', search('issue', 'Gate explain returned an unexpected or repeated path'), allowed],
+    ['pr-lowercase-and', search('pr', 'invoice and tags'), allowed],
+    ['issue-lowercase-not', ['issue', 'list', '-R', 'acme/web', '-S', 'login not working'], allowed],
+    ['pr-mixed-case-or', search('pr', 'FHA-1524 Or FHA-1527'), allowed],
+    ['issue-uppercase-or-beside-lowercase', search('issue', 'unexpected or repeated OR missing'), denied],
+    ['issue-uppercase-not', ['issue', 'list', '-R', 'acme/web', '-S', 'login NOT working'], denied],
+    ['issue-lowercase-or-qualifier', search('issue', 'bug or repo:other/web'), denied],
+    ['pr-lowercase-or-other-repository', ['pr', 'list', '-R', 'other/web', '--search', 'unexpected or repeated'], denied],
+  ];
+  for (const profile of ['loose', 'recommended', 'strict']) for (const [name, args, scoped] of requests) cases.push(
+    {name: `unscoped-search-words-${name}-${profile}`, profile, argv: ['gh', ...args], expected: 'allow'},
+    {name: `scoped-search-words-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv: ['gh', ...args], expected: scoped[profile]});
+  return cases;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   // Default: the current candidate. A version argument reproduces a published release.
-  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111]};
-  const [output, build] = releases[process.argv[2]] ?? [destination0112, githubCases0112];
+  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112]};
+  const [output, build] = releases[process.argv[2]] ?? [destination0113, githubCases0113];
   // Larger releases continue in cases-2.json, ... at Shield's per-file limit.
   for (const [name, document] of splitCaseFiles({schema_version:1,cases:build()}))
     await writeFile(new URL(name,output),JSON.stringify(document,null,2)+'\n');

@@ -621,6 +621,40 @@ gh pr view https://github.com/acme/web/pull/12 --json title,headRefName,state
 ## View and format a workflow run`);
 }
 
+// 0.11.3: scoped list searches accept lowercase `or`, `and` and `not` as
+// ordinary words. GitHub documents only the uppercase forms as operators.
+export const destination0113 = new URL('../packs/canonic/github/0.11.3/', import.meta.url);
+export const searchWidening0113 = '(?s:.*[:()"].*)|(?s:(?:.*\\s)?)(?:OR|AND|NOT)(?s:(?:\\s.*)?)';
+export function githubPack0113() {
+  const pack = githubPack0112();
+  pack.version = '0.11.3';
+  pack.description += ' Lowercase or, and and not are search words.';
+  const scope = pack.preconditions.find(gate => gate.id === 'cli-scope');
+  const list = scope.requires_any.find(({arguments: args}) => args?.kind === 'sequence' && args.prefix[1] === 'list');
+  const regex = list.arguments.rest.match.not.regex;
+  if (!regex.startsWith(`${searchWidening}|`)) throw Error('GitHub 0.11.2 list search check changed');
+  list.arguments.rest.match.not.regex = searchWidening0113 + regex.slice(searchWidening.length);
+  scope.on_unmet.message = scope.on_unmet.message.replace('no OR/AND/NOT', 'no uppercase OR, AND or NOT');
+  return pack;
+}
+
+export async function githubGuide0113() {
+  return (await githubGuide0112()).replace('Version 0.11.2', 'Version 0.11.3')
+    .replace('## View a pull request by URL', `## Search within a listed repository
+
+With repository scope enabled, \`gh issue list\`, \`gh pr list\` and the other
+list commands take plain search words with \`--search\` or \`-S\`. Lowercase
+\`or\`, \`and\` and \`not\` are ordinary words. Qualifiers such as \`repo:\`,
+parentheses, quotes and the uppercase operators \`OR\`, \`AND\` and \`NOT\` are
+refused, because they could widen the search beyond the listed repository.
+
+\`\`\`sh
+gh issue list -R acme/web --state all --search "unexpected or repeated path"
+\`\`\`
+
+## View a pull request by URL`);
+}
+
 const writePack = async (pack, output) => {
   await mkdir(output, {recursive: true});
   await writeFile(new URL('pack.yml', output), JSON.stringify(pack, null, 2) + '\n');
@@ -648,7 +682,11 @@ export async function buildGithubPack0112() {
   await writePack(githubPack0112(), destination0112);
   await writeFile(new URL('README.md', destination0112), await githubGuide0112());
 }
+export async function buildGithubPack0113() {
+  await writePack(githubPack0113(), destination0113);
+  await writeFile(new URL('README.md', destination0113), await githubGuide0113());
+}
 // Default: the current candidate. A version argument reproduces a published release.
-const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111};
+const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112};
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await (builds[process.argv[2]] ?? buildGithubPack0112)();
+  await (builds[process.argv[2]] ?? buildGithubPack0113)();

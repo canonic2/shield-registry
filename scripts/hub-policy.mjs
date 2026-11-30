@@ -7,14 +7,16 @@
 // Ordinary Hub use is allowed: Hub validates its own arguments and asks its
 // user before confirmed effects. The pack reviews only the forms an agent could
 // use to escape other policy or cause loss: arbitrary commands, starting or
-// prompting other agents, self-confirmed or irreversible deletion, named input
+// prompting running agents, self-confirmed or irreversible deletion, named input
 // files in credential or agent-settings locations, and a task export written
-// outside the writable roots. Strict reviews changes.
+// outside the writable roots. Strict reviews changes. Starting an agent in a
+// workspace checkout is allowed in every profile: it is the core development
+// workflow, and the started agent runs under that checkout's own policy.
 import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.15';
+export const version = '0.1.16';
 export const engine = '>=0.60.0, <1.0.0';
 export const windowsCommand = 'hub.exe';
 
@@ -23,6 +25,7 @@ export const decisions = {
   inspect: profiles('allow'),
   routine: profiles('allow', 'allow', 'ask'),
   execute: profiles('allow', 'ask', 'ask'),
+  agentStart: profiles('allow'),
   // Raw `--` command forms match through risk tokens, which Shield never lets allow.
   shortcut: profiles('ask'),
   destroy: profiles('ask', 'ask', 'deny'),
@@ -167,8 +170,8 @@ export const hub = {
         category: 'inspect', reason: 'Inspect a suggested process secret grant without reading credentials or saving approval.'}]]),
     [['hook-child'], 'confirmation', 'Directly invoke the private command-hook worker with a launch plan on stdin.'],
     [['--'], 'shortcut', 'Run a command on a terminal in the current workspace.'],
-    [['agent', 'start'], 'execute', 'Start an agent in the workspace checkout.', [
-      files(['--prompt-file'], ['--prompt'], grammars.agentStart, 'execute')]],
+    [['agent', 'start'], 'agentStart', 'Start an agent in the workspace checkout.', [
+      files(['--prompt-file'], ['--prompt'], grammars.agentStart, 'agentStart')]],
     [['agent', 'attach'], 'confirmation', 'Take interactive control of an agent terminal or resume MCP output after a private attachment.'],
     [['agent', 'message'], 'execute', 'Send an agent a prompt that starts or steers its work.', [
       files(['--prompt-file'], ['--prompt'], grammars.agentMessage, 'execute')]],
@@ -217,7 +220,8 @@ export const hub = {
       ['routine', 'Run an external workflow after Hub shows its program and arguments and asks the user to confirm.', [
         {id:'legacy-preview', fields:{'/dry_run':{exact:true}}, category:'execute', reason:'Retain the reviewed decision for older workflow preview arguments.'},
       ]]]),
-    ...['process_exec', 'agent_start', 'agent_message']
+    ['agent_start', ['agentStart', 'Start an agent in the workspace checkout.']],
+    ...['process_exec', 'agent_message']
       .map(name => [name, ['execute', 'Run an arbitrary program, external workflow or agent prompt, which other command policy does not see.']]),
   ]),
 };

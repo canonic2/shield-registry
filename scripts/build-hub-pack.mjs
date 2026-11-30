@@ -36,9 +36,19 @@ user to run \`hub mcp auth manager drain\` and reconnect once it stops. Draining
 refuses new connections and finishes in-flight requests. Both \`drain\` and
 \`stop\` use the routine decision.
 
-On macOS, starting a supported local CLI agent in a managed terminal retains
-the agent-start execution decision, including launches with a prompt for the
-operator to enter. Reading bounded output owned by the calling MCP connection is
+Starting an agent in a workspace checkout, through CLI \`agent start\` or MCP
+\`agent_start\`, is allowed in every profile. It is the ordinary way to put an
+agent to work in a workspace, and the started agent runs under the policy of
+that checkout. Pack 0.1.16 allows it in Recommended and Strict, where earlier
+versions asked. A \`--prompt-file\` in a protected location or outside the
+approved read roots still asks in every profile. Sending a prompt to a running
+agent with \`agent message\` keeps the arbitrary-program decision. The
+\`hub -w WORKSPACE -- COMMAND\` terminal command that Hub returns for hosts it
+cannot start keeps the unlisted decision.
+
+On macOS, starting a supported local CLI agent in a managed terminal uses the
+same agent-start decision, including launches with a prompt for the operator
+to enter. Reading bounded output owned by the calling MCP connection is
 inspection, allowed in all profiles. The CLI attachment asks from any working
 directory because it takes keyboard control, including native login and
 approval prompts. The same decision covers \`--resume-capture\`, which makes
@@ -191,7 +201,8 @@ read roots to keep the routine decision. Use absolute paths in MCP calls.
 | \`mcp add\` publishes a workspace route and can authorize service startup | Ask | Ask | Ask |
 | Full unattended \`setup --yes\` can authorize future workspace publication | Ask | Ask | Ask |
 | Unattended \`setup\` or \`mcp setup\` with \`--scope user\` | Ask | Ask | Ask |
-| Arbitrary programs and other agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, CLI plugin workflows and launch, \`agent start\` and \`agent message\` | Allow | Ask | Ask |
+| Starting an agent in a workspace checkout: CLI \`agent start\` and MCP \`agent_start\` | Allow | Allow | Allow |
+| Arbitrary programs and prompts to running agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, CLI plugin workflows and launch, and \`agent message\` | Allow | Ask | Ask |
 | \`plugin_workflow_run\` and \`plugin_workflow_resume\` through Hub's program and argument confirmation | Allow | Allow | Ask |
 | \`agent attach\` and \`agent attach --resume-capture\` | Ask | Ask | Ask |
 | App creation with an explicit \`--claude-bin\` | Allow | Ask | Ask |

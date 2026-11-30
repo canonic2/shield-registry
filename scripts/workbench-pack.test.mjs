@@ -67,7 +67,16 @@ test('Workbench development commands retain their decisions with the published B
   const catalogUrl = new URL('../public/catalog.json', import.meta.url);
   const catalog = JSON.parse(readFileSync(catalogUrl));
   const baseline = catalog.packs.find(entry => entry.id === 'canonic/baseline');
-  assertDecisions(evaluate(casesPath, ['--with-pack', fileURLToPath(new URL(baseline.path, catalogUrl))]), packCases);
+  // Workbench leaves other executables unmatched; from 0.21.3, Baseline's
+  // unclassified-command fallback refuses them in every profile.
+  const composed = {...packCases, cases: packCases.cases.map(testCase =>
+    testCase.name.startsWith('cli-foreign-') ? {...testCase, expected: 'deny'} : testCase)};
+  const owner = mkdtempSync(join(tmpdir(), 'workbench-baseline-'));
+  try {
+    const path = join(owner, 'cases.json');
+    writeFileSync(path, JSON.stringify(composed));
+    assertDecisions(evaluate(path, ['--with-pack', fileURLToPath(new URL(baseline.path, catalogUrl))]), composed);
+  } finally { rmSync(owner, {recursive: true, force: true}); }
 });
 
 test('image inputs, masks and outputs must resolve inside the appropriate approved folders', {skip:!process.env.SHIELD_BINARY}, () => {

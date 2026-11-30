@@ -54,7 +54,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/docker](packs/canonic/docker/0.2.1/README.md) | 0.2.1 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
 | [canonic/gate](packs/canonic/gate/0.2.13/README.md) | 0.2.13 | Repository and worktree workflows, verified remote listings, operation previews, and support for the default per-user Gate installation |
 | [canonic/git](packs/canonic/git/0.12.4/README.md) | 0.12.4 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for log and tree listings and Gate repository rebases |
-| [canonic/github](packs/canonic/github/0.11.2/README.md) | 0.11.2 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries that accept listed pull request URLs |
+| [canonic/github](packs/canonic/github/0.11.3/README.md) | 0.11.3 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries that accept listed pull request URLs and plain search words |
 | [canonic/hub](packs/canonic/hub/0.1.15/README.md) | 0.1.15 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
 | [canonic/node](packs/canonic/node/0.6.3/README.md) | 0.6.3 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
 | [canonic/rust](packs/canonic/rust/0.2.3/README.md) | 0.2.3 | Cargo and Nextest workflows, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
@@ -81,11 +81,13 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/supabase](packs/canonic/supabase/0.1.2/README.md) | 0.1.2 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection |
 | [canonic/terraform](packs/canonic/terraform/0.1.0/README.md) | 0.1.0 | Terraform infrastructure, providers, state, plans and reviewed mutations |
 
-GitHub 0.11.2 allows watching a workflow run by numeric ID and formatting run
+GitHub 0.11.3 allows watching a workflow run by numeric ID and formatting run
 details with `--jq` or `--template`. Expressions that may read environment
 values require review. When repository restrictions are configured, name an
 approved repository with `-R`, or pass `gh pr view`, `diff` or `checks` a
-github.com pull request URL of an approved repository. Verified public-only repository searches are also allowed.
+github.com pull request URL of an approved repository. List searches take plain
+words, including lowercase `or`, `and` and `not`; qualifiers and the uppercase
+operators are refused. Verified public-only repository searches are also allowed.
 Searches without a verified public-only filter ask for approval. With a repository
 list configured, every GraphQL query root must name the same listed repository.
 Nested fields and related-object reads are unrestricted. The pack requires

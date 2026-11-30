@@ -76,9 +76,9 @@ node scripts/build-github-graphql-pack.mjs
 node scripts/build-github-graphql-cases.mjs
 ```
 
-These generate GitHub 0.11.2 with repository-scoped workflow watching, structured
-workflow output formatting, pull request URLs of listed repositories, and public
-repository search permissions. The pack
+These generate GitHub 0.11.3 with repository-scoped workflow watching, structured
+workflow output formatting, pull request URLs of listed repositories, plain
+search words in scoped list searches, and public repository search permissions. The pack
 requires `graphql-subtree-v1` and `variable-list-branches-v1`. Use a compatible
 Shield binary for validation. A version argument reproduces the corresponding
 published version.
@@ -147,12 +147,13 @@ The full suite runs every test file:
 npm test -- --shield /absolute/path/to/shield
 ```
 
-The release helper runs it before signing when the Shield or Hub executable
-differs from the last full run, when a file outside `scripts/` and `packs/`
-changes (such as `schemas/` or `package-lock.json`), when no test covers a
-changed path, or with `--full`. Otherwise it runs only the test files a change
-affects: those that import a changed script, directly or through other
-scripts, and those whose scripts name a changed pack. Changes are counted since
+The release helper runs it before signing when the Shield executable differs
+from the last full run, when a file outside `scripts/` and `packs/` changes
+(such as `schemas/` or `package-lock.json`), when no test covers a changed
+path, or with `--full`. Otherwise it runs only the test files a change affects:
+those that import a changed script, directly or through other scripts, those
+whose scripts name a changed pack and, after a Hub change, those that use the
+Hub executable. Changes are counted since
 `origin/main`, including untracked files. List the selection with:
 
 ```sh

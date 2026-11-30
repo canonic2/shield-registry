@@ -5,6 +5,8 @@ const profiles = ['loose','recommended','strict'];
 const allow = ['allow','allow','allow'];
 const routine = ['allow','allow','ask'];
 const execute = ['allow','ask','ask'];
+// Starting an agent in a workspace checkout is allowed in every profile.
+const agentStart = allow;
 const review = ['ask','ask','ask'];
 const destroy = ['ask','ask','deny'];
 
@@ -94,7 +96,7 @@ export const tools = [
   ['proxy_login',{},review],
   ['proxy_connect',{remote_project:'project-1',workspace:'feature',services:['web']},review],
   ['proxy_disconnect',{connection_id:'connection-1'},review],
-  ['agent_start',{kind:'codex',prompt:'Review Acme'},execute],
+  ['agent_start',{kind:'codex',prompt:'Review Acme'},agentStart],
   ['agent_list',{refresh:true},allow],
   ['agent_show',{agent:'a1'},allow],
   ['agent_message',{agent:'a1',prompt:'Continue'},execute],
@@ -276,9 +278,11 @@ const mcp = [
   ['logs-container','process_logs',{execution:'e1',target:'stack',service:'api',since:'5m',tail:100,stream:'stderr',cursor:'opaque-cursor',limit:1},allow],
   ['logs-saved-tail','process_logs',{operation:id,tail:12,stream:'stderr'},allow],
   ['logs-saved-tail-malformed','process_logs',{operation:id,tail:'recent'},allow],
-  ['agent-start-silent','agent_start',{kind:'claude',host:'unix:///outside/control.sock'},execute],
-  ['agent-start-local','agent_start',{kind:'gemini',prompt:'Review this workspace'},execute],
-  ['agent-start-local-manual-prompt','agent_start',{kind:'amp',prompt:'Review this workspace'},execute],
+  ['agent-start-silent','agent_start',{kind:'claude',host:'unix:///outside/control.sock'},agentStart],
+  ['agent-start-local','agent_start',{kind:'gemini',prompt:'Review this workspace'},agentStart],
+  ['agent-start-local-manual-prompt','agent_start',{kind:'amp',prompt:'Review this workspace'},agentStart],
+  ['agent-start-workspace','agent_start',{kind:'claude',workspace:'issue-1-acme',prompt:'/deliver-change Fix Acme search'},agentStart],
+  ['agent-start-malformed','agent_start',{kind:[],workspace:7,prompt:null},agentStart],
   ['agent-terminal-read-defaults','agent_terminal_read',{execution:id},allow],
   ['agent-terminal-read-missing-execution','agent_terminal_read',{limit:4096},allow],
   ['agent-terminal-read-malformed','agent_terminal_read',{execution:[],cursor:0,limit:8193},allow],
@@ -302,7 +306,7 @@ const cli = [
   ['help-before-words',['hub','--help','agent'],allow],
   ['help-topic-nested',['hub','help','agent','start'],allow],
   // A value, separator or path is not a help request; the command decides.
-  ['help-with-prompt',['hub','agent','start','codex','--prompt','Review Acme','--help'],execute],
+  ['help-with-prompt',['hub','agent','start','codex','--prompt','Review Acme','--help'],agentStart],
   ['help-after-separator',['hub','--','rm','-rf','/outside','--help'],review],
   ['help-exec-child',['hub','process','exec','--','sh','-c','make','--help'],execute],
   ['help-workspace-shell',['hub','-w','feature','--','codex','--help'],execute],
@@ -572,13 +576,15 @@ const cli = [
   ['create-command-json',['hub','workspace','--json','create','feature','--','rm','-rf','/outside'],review],
   ['plugin-launch',['hub','plugin','launch','speckit','--','codex'],execute],
   ['workflow-run',['hub','plugin','workflow','run','speckit','review','--request-id',id],execute],
-  ['agent-start',['hub','agent','start','codex','--prompt','Review Acme'],execute],
+  ['agent-start',['hub','agent','start','codex','--prompt','Review Acme'],agentStart],
+  ['agent-start-workspace-json',['hub','agent','start','claude','-w','issue-1-acme','--prompt-file','notes/issue-1.md','--json'],agentStart],
+  ['agent-start-selected-project',['hub','--project','.','agent','start','claude','--workspace=issue-1-acme','--model','opus'],agentStart],
   ['agent-attach',['hub','agent','attach',id],review],
   ['agent-attach-resume-capture',['hub','agent','attach',id,'--resume-capture'],review],
   ['agent-attach-selected-project',['hub','agent','--project=/outside/acme','attach',id,'--resume-capture'],review],
   ['agent-attach-missing-execution',['hub','agent','attach','--resume-capture'],review],
   ['agent-attach-help',['hub','agent','attach','--help'],allow],
-  ['agent-start-file',['hub','agent','start','codex','--prompt-file','notes/prompt.md'],execute],
+  ['agent-start-file',['hub','agent','start','codex','--prompt-file','notes/prompt.md'],agentStart],
   ['agent-message',['hub','agent','message','a1','--prompt','Continue'],execute],
   // Named files in credential or agent-settings locations, or outside the approved roots.
   ['task-update-env',['hub','task','update','--if-revision','3','--goal-file','.env'],review],
@@ -587,6 +593,8 @@ const cli = [
   ['task-import-agent-settings',['hub','task','import','--if-revision','3','--file','.claude/settings.json'],review],
   ['create-goal-git',['hub','workspace','create','feature','--goal-file','.git/config'],review],
   ['agent-message-shield',['hub','agent','message','a1','--prompt-file','.shield/policy.yml'],review],
+  ['agent-start-env',['hub','agent','start','claude','--prompt-file','.env'],review],
+  ['agent-start-outside',['hub','agent','start','codex','--prompt-file=/outside/prompt.md'],review],
   // A task export written outside the writable roots, or into a protected
   // location, can replace a file there; it asks in every profile.
   ['task-export',['hub','task','export','--output','/outside/task.json','--overwrite'],review],
