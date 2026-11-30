@@ -141,13 +141,25 @@ npm test -- --shield /absolute/path/to/shield scripts/supabase-pack.test.mjs
 npm test -- --shield /absolute/path/to/shield --workbench /absolute/path/to/workbench scripts/workbench-pack.test.mjs
 ```
 
-Before signing, the release helper runs the full suite:
+The full suite runs every test file:
 
 ```sh
 npm test -- --shield /absolute/path/to/shield
 ```
 
-This checks schema admission, reproducibility, inventories, signed retention,
+The release helper runs it before signing when the Shield or Hub executable
+differs from the last full run, when a file outside `scripts/` and `packs/`
+changes (such as `schemas/` or `package-lock.json`), when no test covers a
+changed path, or with `--full`. Otherwise it runs only the test files a change
+affects: those that import a changed script, directly or through other
+scripts, and those whose scripts name a changed pack. Changes are counted since
+`origin/main`, including untracked files. List the selection with:
+
+```sh
+node scripts/test-selection.mjs
+```
+
+The suite checks schema admission, reproducibility, inventories, signed retention,
 policy decisions and composition using the production evaluator. Historical
 incompatible-version skips are acceptable; every pending version must pass its
 own complete fixtures. Historical fixture bytes retain their original engine's
@@ -204,9 +216,12 @@ signing key, Shield executable and live publication without changing files:
 npm run release -- canonic/PACK@VERSION --preflight
 ```
 
-The helper advances the sequence above the local signed catalog, runs the full
-suite, validates every new pack and its complete fixtures through Rust, then
-builds and signs `public/`. Captured temporary bytes bind validation to signing.
+The helper advances the sequence above the local signed catalog and first
+admits every pending pack: its companion files (`README.md`, `LICENSE`, its
+fixtures and, for argument rules, `commands.json`), schema validity and its
+complete fixtures through Rust. A missing file or failed admission stops the
+release before any test runs. It then runs the selected tests and builds and
+signs `public/`. Captured temporary bytes bind validation to signing.
 The private key must match `keys/main.pub`. Before making changes, the release
 command authenticates the deployed catalog, compares catalog/signature bytes
 with local `public/`, and checks each served current pack against its digest.

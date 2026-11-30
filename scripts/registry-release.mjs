@@ -138,6 +138,31 @@ async function validateRelease(shield, bytes, fixtures) {
   } finally { await rm(owner, { recursive: true, force: true }); }
 }
 
+// The files published beside a pack: its fixtures, guide, license and, for
+// argument grammars, the command discovery index.
+function companionNames(pack, fixtureNames) {
+  const discovery = pack.capabilities.includes('argv-options-v1') || pack.capabilities.includes('argument-rules-v1');
+  return [...fixtureNames, 'README.md', 'LICENSE', ...(discovery ? ['commands.json'] : [])];
+}
+
+/** Admit unpublished packs and their companion files before the slower test suite. */
+export async function checkPending(root, shield, paths) {
+  const validate = schemaValidator(document(await regular(root, 'schemas/policy.schema.json')));
+  for (const path of paths) {
+    const bytes = await regular(root, path);
+    const pack = document(bytes);
+    if (pack.license === 'UNLICENSED') throw Error(`${path}: publication license required`);
+    const fixtureNames = await caseFileNames(resolve(root, dirname(path)));
+    const fixtures = await Promise.all(fixtureNames.map(async name => [name, await regular(root, `${dirname(path)}/${name}`)]));
+    for (const name of companionNames(pack, fixtureNames)) {
+      await regular(root, `${dirname(path)}/${name}`).catch(error => { throw Error(`${path}: ${name}: ${error.message}`); });
+    }
+    if (!validate(pack) || fixtures.some(([, cases]) => !validate(document(cases))))
+      throw Error(`${path}: structured schema validation failed`);
+    await validateRelease(shield, bytes, fixtures).catch(error => { throw Error(`${path}: ${error.message}`); });
+  }
+}
+
 export async function build(root, keyPath, shield) {
   if (!keyPath || !shield) throw Error('Build requires a private key path and Shield binary');
   const release = document(await regular(root, 'release.json'));
@@ -182,7 +207,7 @@ export async function build(root, keyPath, shield) {
     }
     entries.push({ id: pack.id, version: pack.version, path, sha256: digest(bytes) });
     artifacts.push([path, bytes]);
-    for (const name of [...fixtureNames, 'README.md', 'LICENSE', ...(pack.capabilities.includes('argv-options-v1') || pack.capabilities.includes('argument-rules-v1') ? ['commands.json'] : [])]) {
+    for (const name of companionNames(pack, fixtureNames)) {
       const relative = `${dirname(path)}/${name}`;
       const content = fixtures.find(([file]) => file === name)?.[1] ?? await regular(root, relative);
       if (retained && !content.equals(await regular(output, relative))) throw Error('Historical release assets changed');

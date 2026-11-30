@@ -1,6 +1,6 @@
-// One-step maintainer release: update release.json, run every test against a
-// real Shield, then sign and verify public/.
-// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH]
+// One-step maintainer release: update release.json, admit the pending packs,
+// run the affected tests against a real Shield, then sign and verify public/.
+// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full]
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { homedir } from 'node:os';
@@ -9,9 +9,10 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import {createPrivateKey, createPublicKey} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import { build, checkPublication, checkReleaseInventory } from './registry-release.mjs';
+import { build, checkPending, checkPublication, checkReleaseInventory } from './registry-release.mjs';
 import {checkLivePublication} from './live-publication.mjs';
 import { runTests } from './test.mjs';
+import { binaryDigest, changedPaths, scriptSources, selectTests } from './test-selection.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 // Remembers file paths only, never key material; ignored by Git.
@@ -43,7 +44,7 @@ async function ask(prompt, given, remembered) {
 async function main(args) {
   const { values, positionals: [reference] } = parseArgs({ args, allowPositionals: true,
     options: { key: { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
-      preflight:{type:'boolean'}, 'check-live':{type:'boolean'} } });
+      preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'} } });
   if (values['check-live']) {
     if (reference || values.preflight) throw Error('--check-live takes no release reference or --preflight');
     const catalog = await checkLivePublication(root);
@@ -51,7 +52,7 @@ async function main(args) {
     return;
   }
   const match = /^(canonic\/[a-z0-9-]+)@(\d+\.\d+\.\d+)$/.exec(reference ?? '');
-  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH]');
+  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full]');
   const path = `packs/${match[1]}/${match[2]}/pack.yml`;
   await access(resolve(root, path)).catch(() => { throw Error(`Missing ${path}; generate the pack first`); });
 
@@ -81,11 +82,28 @@ async function main(args) {
   const pending = next.packs.filter(entry=>!retained.has(entry));
   console.log(`Preflight passed: ${version.stdout.trim()}, live sequence ${published.sequence}, pending ${pending.join(', ') || 'none'}.`);
   if (values.preflight || pending.length === 0) return;
-  await writeFile(settingsPath, JSON.stringify({ key, shield, ...(hub ? {hub} : {}) }, null, 2) + '\n');
+  // Fail on a missing companion file or an unadmitted pack in seconds, not
+  // after the test suite.
+  await checkPending(root, shield, pending);
+  console.log(`Admitted ${pending.length} pending pack${pending.length === 1 ? '' : 's'} and their companion files.`);
+
+  const tested = { shield: await binaryDigest(shield), ...(hub ? { hub: await binaryDigest(hub) } : {}) };
+  const save = full => writeFile(settingsPath, JSON.stringify({ key, shield, ...(hub ? {hub} : {}),
+    ...(full ? { tested } : settings.tested ? { tested: settings.tested } : {}) }, null, 2) + '\n');
+  await save(false);
   await writeFile(resolve(root, 'release.json'), JSON.stringify(next, null, 2) + '\n');
   console.log(`Releasing ${reference} as catalog sequence ${next.sequence}.`);
 
-  if (runTests(shield, undefined, undefined, hub) !== 0) throw Error('Tests failed; nothing was signed');
+  // A different Shield or Hub can change any pack's decisions, so it reruns everything.
+  const sameBinaries = JSON.stringify(settings.tested) === JSON.stringify(tested);
+  const selection = values.full ? { full: true, reason: '--full' }
+    : !sameBinaries ? { full: true, reason: 'the Shield or Hub binary differs from the last full run' }
+    : selectTests(await scriptSources(root), changedPaths(root));
+  if (selection.full) console.log(`Running every test: ${selection.reason}.`);
+  else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
+  const paths = selection.full ? undefined : selection.tests.map(name => `scripts/${name}`);
+  if (paths?.length !== 0 && runTests(shield, paths, undefined, hub) !== 0) throw Error('Tests failed; nothing was signed');
+  if (selection.full) await save(true);
 
   const { catalog } = await build(root, key, shield);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());
