@@ -104,6 +104,19 @@ export async function currentToolCases(name) {
     cli.push(
       ['remote-set-url-local-review',localSetUrl,allow],
       ['remote-set-url-local-confirm',[...localSetUrl,'--confirm=digest'],destroy],
+      // Help for groups, commands and unlisted subcommands prints help and exits.
+      ['help-group',['gate','worktree','--help'],allow],
+      ['help-group-short',['gate','remote','-h'],allow],
+      ['help-command',['gate','push','--help'],allow],
+      ['help-json',['gate','--json','branch','remove','--help'],allow],
+      ['help-unlisted',['gate','future-command','--help'],allow],
+      ['help-unlisted-subcommand',['gate','session','future','-h'],allow],
+      ['help-topic',['gate','help','worktree','add'],allow],
+      // A value or separator is not a help request; the command decides.
+      ['help-project-outside',['gate','--project','/outside/other','status','--help'],review],
+      // `-m --help` commits with the message "--help"; ordinary commits are Allow.
+      ['help-commit-message',['gate','commit','-m','--help'],allow],
+      ['help-force-push',['gate','push','origin','main','--force-with-lease','0123abcd','--help'],destroy],
       ['worktree-status-runtime',['gate','--json','worktree','status','--runtime'],allow],
       ['worktree-status-runtime-outside',['gate','worktree','status','--runtime','--project=/outside/other'],review],
       ['docs-list',['gate','docs','list','--cursor','opaque','--limit','2','--json'],allow],

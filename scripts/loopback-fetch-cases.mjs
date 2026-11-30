@@ -57,3 +57,22 @@ export function loopbackProxyBypassCases() {
     ['proxy-bypass-output-outside', `curl -q -s --noproxy 127.0.0.1 -o ../outside ${local}`, ['deny', 'deny', 'deny']],
   ]);
 }
+
+export function loopbackIpv6Cases() {
+  const read = ['allow', 'allow', 'ask'];
+  const review = ['ask', 'ask', 'ask'];
+  const ipv6 = "'http://[::1]:3579/health'";
+  return casesFor([
+    ['dev-asset', 'curl -s http://127.0.0.1:3579/assets/preview.js', read],
+    ['ipv6-get', `curl -s ${ipv6}`, read],
+    ['ipv6-head', `curl -I ${ipv6}`, read],
+    ['ipv6-wget', `wget --no-hsts --no-netrc --max-redirect=0 -q -O - ${ipv6}`, read],
+    ['ipv6-redirect', `curl -L ${ipv6}`, review],
+    ['ipv6-request-body', `curl -X GET -d hello ${ipv6}`, review],
+    ['ipv6-credentials', `curl -u guest:guest ${ipv6}`, review],
+    ['ipv6-proxy', `curl --proxy http://proxy.example.com ${ipv6}`, review],
+    ['ipv6-glob', "curl 'http://[::1]:3579/assets/[1-2].js'", review],
+    ['ipv6-other-host', "curl 'http://[2001:db8::1]:3579/health'", review],
+    ['ipv6-output-outside', `curl -o ../outside ${ipv6}`, ['deny', 'deny', 'deny']],
+  ]);
+}

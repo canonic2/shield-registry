@@ -18,7 +18,10 @@ const cli = [
   ['run-help', d('run', '--help'), allow],
   ['exec-help-short', d('exec', '-h'), allow],
   ['volume-rm-help', d('volume', 'rm', '--help'), allow],
+  ['version-default', d('version'), allow],
   ['version-command', d('version', '--format', 'json'), allow],
+  ['version-host-override', d('version', '--host=tcp://example.com:2375'), review],
+  ['version-missing-format', d('version', '--format'), review],
   ['info', d('info'), allow],
   ['ps', d('ps', '-a', '--filter', 'status=exited', '--format', '{{.Names}}'), allow],
   ['container-ls', d('container', 'ls', '--all', '--no-trunc'), allow],
@@ -281,6 +284,8 @@ const cli = [
 const ctx = (...args) => d('--context', 'desktop-linux', ...args);
 const contexts = {docker_contexts: ['desktop-linux', 'colima']};
 const bound = [
+  ['version', ctx('version', '--format', '{{.Server.Os}}'), allow],
+  ['version-then-host', ctx('version', '--host=tcp://example.com:2375'), review],
   ['ps', ctx('ps', '-a', '--filter', 'name=hub_acme', '--format', '{{.Names}}\\t{{.Status}}'), allow],
   ['logs', ctx('logs', '--tail', '60', 'hub_acme-backend-auth-1'), allow],
   ['inspect', ctx('inspect', '--format', '{{json .State.Health}}', 'hub_acme-backend-auth-1'), allow],
@@ -338,6 +343,25 @@ const unbound = [
 ];
 
 const trusted = {...contexts, docker_trusted_exec_contexts: ['desktop-linux']};
+const versionHost = {codex_host_docker_version: 'enabled'};
+const versionQueries = [
+  ['plain', 'docker version', allow],
+  ['format', "docker version --format '{{.Server.Os}}'", allow],
+  ['format-equals', 'docker version --format="{{.Server.Os}}"', allow],
+  ['format-short', "docker version -f '{{.Server.Os}}'", allow],
+  ['format-short-equals', "docker version -f='{{.Server.Os}}'", allow],
+  ['format-short-attached', "docker version -f'{{.Server.Os}}'", allow],
+  ['other-template', "docker version --format '{{json .Server}}'", allow],
+  ['absolute', "/usr/local/bin/docker version --format '{{.Server.Os}}'", allow],
+  ['unquoted-posix', 'docker version --format {{.Server.Os}}', review, 'posix'],
+  ['host-leading', "docker --host tcp://example.com:2375 version --format '{{.Server.Os}}'", review],
+  ['host-trailing', "docker version --format '{{.Server.Os}}' -Htcp://example.com:2375", review],
+  ['context-trailing', 'docker version --format=json --context other', review],
+  ['config-trailing', 'docker version --format=json --config /outside/docker', review],
+  ['tls-trailing', 'docker version --format=json --tlskey /outside/key.pem', review],
+  ['extra-operand', 'docker version --format=json -- other', review],
+  ['lookalike', '/outside/bin/docker version --format=json', review],
+];
 const trustedExec = 'docker --context desktop-linux exec acme-db';
 const postgres = 'psql -U postgres -At -c "select count(*) from acme.items"';
 const nested = [
@@ -376,6 +400,9 @@ export function dockerCases() {
       cases.push({name:`context-${label}-${profile}`,profile,variables:contexts,argv,expected:expected[index]});
     for (const [label,argv,expected] of unbound)
       cases.push({name:`context-unset-${label}-${profile}`,profile,argv,expected:expected[index]});
+    for (const [label,source,expected,dialect = 'bash'] of versionQueries)
+      cases.push({name:`version-host-${label}-${profile}`,profile,variables:versionHost,
+        input:{kind:'shell',dialect,dialect_version:null,source,original_input:{}},expected:expected[index]});
     for (const [label,source,variables,expected] of nested)
       cases.push({name:`shell-${label}-${profile}`,profile,variables,
         input:{kind:'shell',dialect:'bash',dialect_version:null,source,original_input:{}},expected:expected[index]});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
+import {readFileSync, mkdtempSync, realpathSync, writeFileSync, rmSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -177,6 +177,41 @@ test('Gate default CLI install keeps remote listing and push decisions', {skip:!
     assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
     assert.equal(report.passed, true);
     assert.equal(report.cases.length, cases.length);
+  } finally {
+    rmSync(directory, {recursive:true, force:true});
+  }
+});
+
+test('Gate help is allowed outside the approved project while other commands still ask', {skip:!process.env.SHIELD_BINARY}, () => {
+  const directory = mkdtempSync(join(tmpdir(), 'gate-help-outside-'));
+  try {
+    const cwd = realpathSync(directory);
+    const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
+    const installed = join(homedir(), '.local', 'bin', 'gate');
+    const forms = [
+      ['group', ['gate','worktree','--help'], 'allow'],
+      ['command', ['gate','push','--help'], 'allow'],
+      ['writing-command', ['gate','commit','-h'], 'allow'],
+      ['unlisted', ['gate','future-command','--help'], 'allow'],
+      ['json', ['gate','--json','worktree','add','--help'], 'allow'],
+      ['installed', [installed,'remote','--help'], 'allow'],
+      ['topic', ['gate','help','push'], 'allow'],
+      ['status', ['gate','status'], 'ask'],
+      ['commit-message', ['gate','commit','-m','--help'], 'ask'],
+    ];
+    const cases = ['loose','recommended','strict'].flatMap(profile => forms.map(([label, argv, expected]) => ({
+      name:`${label}-${profile}`, profile, expected,
+      input:{kind:'shell', dialect:'bash', original_input:{}, source:`cd ${quote(cwd)} && ${argv.map(quote).join(' ')}`},
+    })));
+    const fixture = join(directory, 'cases.json');
+    writeFileSync(fixture, JSON.stringify({schema_version:1, cases}));
+    const pack = new URL('pack.yml', currentDirectory('gate')).pathname;
+    const result = spawnSync(process.env.SHIELD_BINARY,
+      ['__internal','test-pack','--pack',pack,'--cases',fixture,'--details'], {encoding:'utf8', timeout:120000});
+    const report = JSON.parse(result.stdout || '{}');
+    assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
+    for (const row of report.cases)
+      assert.equal(row.evaluation.analysis_coverage.operations.at(-1).cwd, cwd, row.name);
   } finally {
     rmSync(directory, {recursive:true, force:true});
   }

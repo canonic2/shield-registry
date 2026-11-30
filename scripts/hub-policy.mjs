@@ -1,4 +1,4 @@
-// Reviewed Hub CLI and MCP surface of Hub 0.61.1: src/interface/cli.rs, the
+// Reviewed Hub CLI and MCP surface of Hub 0.66.0: src/interface/cli.rs, the
 // task, agent, plugin and integration argument types, and the tools of
 // src/interface/mcp/catalog.rs (`hub mcp serve --check`). Hub succeeds Box;
 // canonic/box keeps covering the box executable.
@@ -10,11 +10,13 @@
 // prompting other agents, self-confirmed or irreversible deletion, named input
 // files in credential or agent-settings locations, and a task export written
 // outside the writable roots. Strict reviews changes.
-import {toolPack} from './tool-pack.mjs';
+import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
+import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.14';
-export const engine = '>=0.20.0, <1.0.0';
+export const version = '0.1.15';
+export const engine = '>=0.60.0, <1.0.0';
+export const windowsCommand = 'hub.exe';
 
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
 export const decisions = {
@@ -221,7 +223,13 @@ export const hub = {
 };
 
 export function hubPack() {
-  const pack = toolPack(hub);
+  const pack = addHelpRules(toolPack(hub), {one_of: executableForms(hub.name)}, hub.leading.flags);
+  for (const rule of pack.rules) {
+    const executable = rule.conditions.executable;
+    if (executable?.one_of?.includes(hub.name)) {
+      rule.conditions.executable = {one_of: [...executable.one_of, `~/${hub.homeInstall}/${hub.name}`, windowsCommand]};
+    }
+  }
   addPreviewTools(pack, 'hub');
   addPersonalConfigurationReview(pack);
   const app = pack.rules.find(rule => rule.id === 'mcp-app-create');
@@ -276,12 +284,26 @@ export function hubPack() {
     if (grammar?.leading) grammar.leading.values = [...new Set([...grammar.leading.values, ...globals])];
   }
   const fields = pack.mcp_integrations.hub.fields;
+  fields['/command'].text.regex = homeInstallPattern(hub.name, hub.homeInstall,
+    [...executableForms(hub.name), windowsCommand]);
   delete fields['/args/0'];
   delete fields['/args/1'];
   fields['/args'] = {exact: ['mcp', 'serve']};
-  pack.preconditions = [...recipePathChecks(pack), ...['mcp-catalog', 'mcp-catalog-import'].map(id => catalogPathCheck(pack, id))];
+  pack.preconditions = [
+    ...recipePathChecks(pack),
+    ...['mcp-catalog', 'mcp-catalog-import'].map(id => catalogPathCheck(pack, id)),
+    ...catalogProbePathChecks(pack),
+  ];
   separateCatalogInspection(pack);
   separateSecretApproval(pack);
+  // Shield's compiled precondition filter compares literal executable names
+  // before tilde expansion. Keep this broader path pattern on checks only.
+  const pathCheckExecutable = {regex: String.raw`^(?:hub|hub\.exe|/(?:usr/(?:local/)?bin|opt/homebrew/bin|(?:[^/]+/)*\.local/bin)/hub)$`};
+  for (const check of pack.preconditions) {
+    if (check.conditions.domain === 'argv') {
+      check.conditions = {...check.conditions, executable: pathCheckExecutable};
+    }
+  }
   return pack;
 }
 
@@ -332,6 +354,13 @@ function addPersonalConfigurationReview(pack) {
         ...(unattended ? {require_all: ['--scope', '--yes'], forbid: ['--dry-run']} : {require_all: ['--scope', '--from']})}},
       decision: decisions.confirmation,
       reason: 'Review an unattended write to this user’s personal Hub or agent configuration.'});
+    if (id === 'setup') {
+      pack.rules.push({id: 'setup-approved-workspaces',
+        conditions: {domain: 'argv', executable, arguments: {kind: 'options', leading, prefix, flags, values,
+          operands: true, unknown_options: 'skip', require_all: ['--yes'], forbid: ['--dry-run', '--remove', '--server']}},
+        decision: decisions.confirmation,
+        reason: 'Full unattended setup can authorize agent integrations and hooks in future managed workspaces.'});
+    }
   }
 }
 
@@ -349,6 +378,30 @@ function catalogPathCheck(pack, id) {
     ],
     on_unmet: {decision: 'ask', message: 'Select a catalog in approved read roots and a project in approved write roots.'},
     reason: 'Read the named catalog and record its reviewed input in the selected project.'};
+}
+
+function catalogProbePathChecks(pack) {
+  const {executable, arguments: {leading, values: prefix}} =
+    pack.rules.find(rule => rule.id === 'mcp-catalog-probe').conditions;
+  const path = approvedPath('read');
+  const grammar = {kind: 'options', leading, prefix, flags: ['--json'],
+    values: [...globals, '--project', '--scope'], operands: true, unknown_options: 'skip'};
+  const reason = 'Read the selected project or configuration marker before Hub presents its catalog discovery review.';
+  const on_unmet = {decision: 'ask', message: 'Select a project and agent configuration marker inside approved read roots, away from protected paths.'};
+  return [
+    {
+      id: 'cli-mcp-catalog-probe-paths',
+      conditions: {domain: 'argv', executable, arguments: {...grammar, require_any: ['--agent-config', '--project']}},
+      requires_any: [{argument_paths: {grammar, options: {'--agent-config': {path}, '--project': {path}}}}],
+      on_unmet, reason,
+    },
+    ...['project', 'agent_config'].map(field => ({
+      id: `mcp-catalog-probe-${field.replace('_', '-')}`,
+      conditions: {domain: 'mcp', server: 'hub', tool: 'mcp_catalog_probe', fields: {[`/${field}`]: nonemptyText}},
+      requires_any: [{field_paths: {[`/${field}`]: {absolute: true, path}}}],
+      on_unmet, reason,
+    })),
+  ];
 }
 
 // An explicit recipe is read from the host. CLI paths resolve from

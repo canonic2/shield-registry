@@ -127,6 +127,43 @@ export const shieldRequestApproval = {
   group: {request_ids: ['hook-request-acme-1', 'hook-request-acme-2']},
 };
 
+function commandCheck(arguments_, expected) {
+  return {input: {kind: 'argv', executable: 'acme', arguments: arguments_, original_input: {}},
+    context: {cwd: '/project'}, expected};
+}
+
+export const shieldRecurringProposal = {
+  change: {kind: 'rule_add', rule: {id: 'acme-verify', decision: 'allow', conditions: {
+    domain: 'argv', executable: 'acme', cwd: {within: {root: 'project'}},
+    arguments: {kind: 'options', prefix: ['verify'], flags: ['--verbose', '--quiet'], values: [], operands: false},
+  }}},
+  command_checks: [commandCheck(['verify'], 'allow'), commandCheck(['verify', '--verbose'], 'allow'),
+    commandCheck(['verify', '--write'], 'ask')],
+};
+
+export function shieldRecurringProposalCases() {
+  const registered = binding(stdio('shield'));
+  const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));
+  const remote = binding({type: 'http', url: 'https://shield.example/mcp'});
+  return ['loose', 'recommended', 'strict'].flatMap(profile => [
+    mcpCase('recurring-proposal', profile, 'policy_propose', shieldRecurringProposal, 'allow', registered),
+    mcpCase('recurring-proposal-legacy', profile, 'policy_propose', shieldRecurringProposal, 'allow', legacy),
+    mcpCase('recurring-proposal-remote', profile, 'policy_propose', shieldRecurringProposal, 'ask', remote),
+    // Shield's proposal schema rejects this before preparing any change.
+    mcpCase('recurring-proposal-malformed', profile, 'policy_propose',
+      {...shieldRecurringProposal, command_checks: []}, 'allow', registered),
+  ]);
+}
+
+// `shield help <command words>` prints help like `--help`.
+export function shieldHelpTopicCases() {
+  return ['loose', 'recommended', 'strict'].flatMap(profile => [
+    ['help-topic', ['shield', 'help', 'pack'], 'allow'],
+    ['help-topic-nested', ['shield', 'help', 'rule', 'add'], 'allow'],
+    ['help-topic-installed', ['/Users/acme/.local/bin/shield', 'help', 'pack'], 'allow'],
+  ].map(([name, argv, expected]) => ({name: `shield-${name}-${profile}`, profile, argv, expected})));
+}
+
 export function shieldApprovalArgumentCases() {
   const registered = binding(stdio('shield'));
   const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));

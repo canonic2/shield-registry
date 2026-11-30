@@ -12,7 +12,7 @@ import {schema} from './policy-schema.mjs';
 import {checkPublication, digest} from './registry-release.mjs';
 
 // Independent source inventory: catalog.rs and its mobile, browser, build,
-// project, diagnostic and bundled-documentation schema owners, Testrun 0.20.0.
+// project, diagnostic and bundled-documentation schema owners, Testrun 0.21.0.
 const current = [
   'target_list','doctor','developer_mode_reveal','developer_support_install','connect','act','observe','status','disconnect',
   'control_status','control_acquire','control_release','app_install','app_uninstall','app_list','clipboard_read',
@@ -106,12 +106,23 @@ test('installed Testrun agrees with the reviewed current catalog when available'
   assert.equal(preview.properties.dryRun,undefined);
 
   const browserStatus = tools.find(tool=>tool.name==='browser_status').inputSchema;
-  const sharedStatus = tools.find(tool=>tool.name==='status').inputSchema.anyOf
-    .find(schema=>schema.properties.includeDetails);
-  for (const {properties} of [browserStatus,sharedStatus]) {
+  const statusVariants = tools.find(tool=>tool.name==='status').inputSchema.anyOf;
+  const sharedBrowserStatus = statusVariants.find(schema=>schema.properties.includeDetails);
+  for (const {properties} of [browserStatus,sharedBrowserStatus]) {
     assert.equal(properties.includeDetails.type,'boolean');
     assert.equal(properties.includeDetails.default,false);
     assert.equal(properties.waitMs.maximum,30000);
+  }
+  for (const {properties} of [browserStatus,...statusVariants]) {
+    assert.deepEqual(properties.history,{type:'boolean',default:false});
+    assert.ok(properties.cursor && properties.limit);
+  }
+  assert.equal(browserStatus.properties.activeOnly.type,'boolean');
+  assert.equal(browserStatus.properties.activeOnly.default,false);
+  for (const name of ['browser_list','browser_doctor','diagnostics_capabilities']) {
+    const tool = tools.find(tool=>tool.name===name);
+    assert.equal(tool.annotations.readOnlyHint,true,name);
+    assert.deepEqual(tool.inputSchema.properties.includeDetails,{type:'boolean',default:false},name);
   }
   const diagnostics = tools.find(tool=>tool.name==='diagnostics_start').inputSchema;
   const ios = diagnostics.properties.source.oneOf.find(schema=>schema.properties.kind.const==='ios');
@@ -189,7 +200,7 @@ test('published Testrun permissions cover 0.18.0 read, fixture and cleanup forms
     } finally {rmSync(owner,{recursive:true,force:true});}
   });
 
-test('Status and Perfetto options preserve published and candidate decisions across profiles', {skip:!process.env.SHIELD_BINARY}, async () => {
+test('Status, discovery and Perfetto options preserve published and candidate decisions across profiles', {skip:!process.env.SHIELD_BINARY}, async () => {
   const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
     readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
   const published = catalog.releases.find(row=>row.id==='canonic/testrun' && row.version==='0.2.16');
@@ -199,7 +210,14 @@ test('Status and Perfetto options preserve published and candidate decisions acr
   try {
     const file = join(owner,'cases.json');
     const targetId = 'browser:22222222-2222-4222-8222-222222222222';
-    const options = [['compact',{limit:1}],['details',{includeDetails:true}],['wait',{waitMs:500}]];
+    const mobileTarget = 'simulator:22222222-2222-4222-8222-222222222222';
+    const discovery = [
+      ['browser_list',['browser','list'],{}],
+      ['browser_doctor',['browser','doctor','--engine','chrome'],{engine:'chrome'}],
+      ['diagnostics_capabilities',['diagnostics','capabilities'],{}],
+    ];
+    const options = [['compact',{limit:1}],['details',{includeDetails:true}],['wait',{waitMs:500}],
+      ['history',{history:true,cursor:'opaque',limit:20}]];
     const investigationId = 'diag-11111111111111111111111111111111';
     const perfetto = {kind:'native_trace',backend:'perfetto',mode:'capture',targetId:'android:ACME',
       appId:'com.example.acme',allowSystemTrace:true,perfettoBufferKib:3840,
@@ -213,6 +231,30 @@ test('Status and Perfetto options preserve published and candidate decisions acr
         name:`cli-${command.join('-')}-details-${profile}`,profile,
         argv:['testrun',...command,'--target',targetId,'--include-details','--wait-ms','500'],expected:'allow',
       })),
+      {name:`mobile-status-history-${profile}`,profile,mcp:binding,
+        input:{kind:'mcp',server:'testrun',tool:'status',
+          arguments:{targetId:mobileTarget,history:true,cursor:'opaque',limit:20},original_input:{}},expected:'allow'},
+      {name:`cli-mobile-status-history-${profile}`,profile,
+        argv:['testrun','status','--target',mobileTarget,'--history','--cursor','opaque','--limit','20'],expected:'allow'},
+      {name:`mobile-status-receipt-${profile}`,profile,mcp:binding,
+        input:{kind:'mcp',server:'testrun',tool:'status',
+          arguments:{targetId:mobileTarget,actionId:'acme-retained-action'},original_input:{}},expected:'allow'},
+      {name:`cli-mobile-status-receipt-${profile}`,profile,
+        argv:['testrun','status','--target',mobileTarget,'--action-id','acme-retained-action'],expected:'allow'},
+      ...discovery.flatMap(([tool,command,fields])=>[
+        {name:`${tool}-details-${profile}`,profile,mcp:binding,
+          input:{kind:'mcp',server:'testrun',tool,arguments:{...fields,includeDetails:true},original_input:{}},expected:'allow'},
+        {name:`cli-${tool}-details-${profile}`,profile,
+          argv:['testrun',...command,'--include-details'],expected:'allow'},
+      ]),
+      ...[['browser','status'],['status']].map(command=>({
+        name:`cli-${command.join('-')}-history-${profile}`,profile,
+        argv:['testrun',...command,'--target',targetId,'--history','--cursor','opaque','--limit','20'],expected:'allow',
+      })),
+      {name:`browser-status-active-only-${profile}`,profile,mcp:binding,
+        input:{kind:'mcp',server:'testrun',tool:'browser_status',arguments:{activeOnly:true,limit:20},original_input:{}},expected:'allow'},
+      {name:`cli-browser-status-active-only-${profile}`,profile,
+        argv:['testrun','browser','status','--active-only','--limit','20'],expected:'allow'},
       ...[[undefined,'allow','allow'],[join(process.cwd(),'bin/trace-processor'),'allow','ask'],
         ['/outside/trace-processor','ask','ask']]
         .flatMap(([toolPath,mcpDecision,cliDecision],index)=>{

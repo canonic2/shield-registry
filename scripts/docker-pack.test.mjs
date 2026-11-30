@@ -36,6 +36,19 @@ test('Docker risk scans never allow', () => {
     assert.ok(Object.values(rule.decision).every(decision => decision !== 'allow'), rule.id);
 });
 
+test('Docker offers one opt-in Codex prefix for version queries', () => {
+  const pack = dockerPack();
+  assert.equal(pack.variables.codex_host_docker_version.default, undefined);
+  const rules = pack.rules.filter(rule => rule.agents?.codex);
+  assert.deepEqual(rules.map(rule => rule.id), ['version-codex-host']);
+  const [rule] = rules;
+  assert.deepEqual(rule.when, [{var: 'codex_host_docker_version', equals: 'enabled'}]);
+  assert.deepEqual(rule.agents.codex.prefixes, [[[
+    'docker', '/usr/bin/docker', '/usr/local/bin/docker', '/opt/homebrew/bin/docker',
+    '/Applications/Docker.app/Contents/Resources/bin/docker',
+  ], 'version']]);
+});
+
 // Source-only CI has no Shield binary. The release builder independently
 // requires production admission and every fixture before it can sign.
 test('production Shield reproduces every independent Docker decision', {skip: !process.env.SHIELD_BINARY}, async t => {

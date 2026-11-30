@@ -1,4 +1,4 @@
-// Independent expected decisions for canonic/hub, reviewed against Hub 0.60.0.
+// Independent expected decisions for canonic/hub, reviewed against Hub 0.66.0.
 // Keep these explicit rather than importing the policy's inventory or deriving
 // expectations from its decisions.
 const profiles = ['loose','recommended','strict'];
@@ -161,6 +161,8 @@ const mcp = [
   ['checked-compose-stop-missing-execution','process_stop',{workspace:'feature',check_replacement:true},routine],
   ['checked-compose-stop-outside-config','process_stop',{execution:id,check_replacement:true,config:'/outside/hub.yml'},review],
   ['compose-stop-recovery','process_stop',{project:'/acme',execution:id},routine],
+  ['process-list-running','process_list',{workspace:'feature',running:true,cursor:'opaque-cursor',limit:1},allow],
+  ['process-list-running-malformed','process_list',{running:'yes',limit:0},allow],
   ['secret-provider-plugin','plugin_show',{plugin:'1password'},allow],
   ['secret-provider-plugin-keychain','plugin_show',{plugin:'keychain'},allow],
   ['secret-provider-plugin-vault','plugin_show',{plugin:'vault'},allow],
@@ -220,7 +222,12 @@ const mcp = [
   ['catalog-show-malformed-page','mcp_catalog_show',{server:'acme',cursor:7,limit:0},allow],
   ['catalog-probe-missing-server','mcp_catalog_probe',{},routine],
   ['catalog-probe-personal','mcp_catalog_probe',{server:'acme',scope:'user'},routine],
-  ['catalog-probe-selected-marker','mcp_catalog_probe',{server:'acme',project:'/acme',agent_config:'/acme/.config/hub/config.yml'},routine],
+  ['catalog-probe-outside-project','mcp_catalog_probe',{server:'acme',project:'/outside/other'},review],
+  ['catalog-probe-selected-marker','mcp_catalog_probe',{server:'acme',project:'/acme',agent_config:'/acme/.config/hub/config.yml'},review],
+  ['catalog-probe-outside-marker','mcp_catalog_probe',{server:'acme',project:'/outside/other',agent_config:'/outside/other/.hub/config.yml'},review],
+  ['catalog-probe-protected-marker','mcp_catalog_probe',{server:'acme',agent_config:'/acme/.codex/config.yml'},review],
+  ['catalog-probe-relative-marker','mcp_catalog_probe',{server:'acme',agent_config:'.hub/config.yml'},review],
+  ['catalog-probe-malformed-marker','mcp_catalog_probe',{server:'acme',agent_config:[]},routine],
   ['setup-preview','setup',{dry_run:true},routine],
   ['create-path','workspace_create',{name:'feature',path:'/outside/acme-feature',provider:'gate',repo_from:{a:'HEAD'}},routine],
   ['create-cached-source','workspace_create',{name:'optimization',from:'HEAD',source:'feature',copy_source:'main',no_fetch:true},routine],
@@ -285,6 +292,21 @@ const cli = [
   ['version',['hub','--version'],allow],
   ['help',['hub','help','workspace'],allow],
   ['command-help',['hub','process','exec','--help'],allow],
+  // Help for command groups and unlisted subcommands prints help and exits.
+  ['group-help',['hub','agent','--help'],allow],
+  ['group-help-short',['hub','task','step','-h'],allow],
+  ['group-help-json',['hub','--json','proxy','endpoint','--help'],allow],
+  ['nested-group-help',['hub','mcp','auth','manager','--help'],allow],
+  ['unlisted-help',['hub','future','command','--help'],allow],
+  ['unlisted-help-under-review',['hub','proxy','future','-h'],allow],
+  ['help-before-words',['hub','--help','agent'],allow],
+  ['help-topic-nested',['hub','help','agent','start'],allow],
+  // A value, separator or path is not a help request; the command decides.
+  ['help-with-prompt',['hub','agent','start','codex','--prompt','Review Acme','--help'],execute],
+  ['help-after-separator',['hub','--','rm','-rf','/outside','--help'],review],
+  ['help-exec-child',['hub','process','exec','--','sh','-c','make','--help'],execute],
+  ['help-workspace-shell',['hub','-w','feature','--','codex','--help'],execute],
+  ['help-export-outside',['hub','task','export','--output','/outside/task.json','--help'],review],
   ['status',['hub','--json','status'],allow],
   ['doctor',['hub','doctor'],allow],
   ['doctor-compose-replacement',['hub','doctor','--execution',id],routine],
@@ -298,7 +320,12 @@ const cli = [
   ['workspace-list',['hub','workspace','list','--removed','--label','acme'],allow],
   ['workspace-show',['hub','workspace','--json','show','--workspace','acme#feature'],allow],
   ['process-list',['hub','process','list','-w','feature','--cursor','opaque-cursor','--limit','1'],allow],
+  ['process-list-running',['hub','process','list','--running','-w','feature','--limit','1'],allow],
   ['operation-list',['hub','operation','list','--workspace=feature','--limit=10'],allow],
+  ['operation-cleanup-diagnostics',['hub','operation','show',id],allow],
+  ['operation-cleanup-diagnostics-json',['hub','--json','operation','show',id],allow],
+  ['windows-operation-cleanup-diagnostics',['hub.exe','operation','show',id],allow],
+  ['windows-forget-execution-confirm',['hub.exe','process','forget',id,'--confirm=reviewed-digest'],review],
   ['manager-blocker-list',['hub','--json','manager','blocker','list','--limit','100'],allow],
   ['plugin-binding-list',['hub','plugin','binding','list','--workspace','feature','--cursor','opaque-cursor'],allow],
   ['process-list-malformed',['hub','process','list','--limit','0','--cursor'],allow],
@@ -383,7 +410,11 @@ const cli = [
   ['onboarding-setup-preview',['hub','--project','/outside/acme','setup','--dry-run','--json'],routine],
   ['setup',['hub','setup','--agent','claude','--agent','codex','--repair-hooks'],routine],
   ['setup-preview',['hub','setup','--dry-run','--json'],routine],
-  ['setup-project-unattended',['hub','setup','--agent','codex','--yes','--details','--json'],routine],
+  ['setup-project-unattended',['hub','setup','--agent','codex','--yes','--details','--json'],review],
+  ['windows-setup-project-unattended',['hub.exe','--project','/outside/acme','setup','--scope=project','--yes'],review],
+  ['setup-project-scoped-unattended',['hub','setup','--server=acme','--yes'],routine],
+  ['setup-project-unattended-preview',['hub','setup','--yes','--dry-run'],routine],
+  ['setup-project-unattended-token-as-value',['hub','setup','--agent=--yes'],routine],
   ['setup-personal-unattended',['hub','setup','--scope=user','--yes','--agent=codex','--json'],review],
   ['setup-personal-preview',['hub','setup','--scope','user','--agent','codex','--dry-run','--details'],routine],
   ['setup-personal-preview-unattended',['hub','setup','--scope','user','--yes','--dry-run'],routine],
@@ -409,7 +440,11 @@ const cli = [
   ['mcp-catalog-legacy-server-named-show',['hub','mcp','catalog','show','--from','notes/tools.json'],routine],
   ['mcp-catalog-probe',['hub','mcp','catalog','probe','acme'],routine],
   ['mcp-catalog-probe-personal',['hub','mcp','catalog','--scope','user','probe','acme'],routine],
-  ['mcp-catalog-probe-selected-marker',['hub','--project','/acme','--agent-config','/acme/.config/hub/config.yml','mcp','catalog','probe','acme'],routine],
+  ['mcp-catalog-probe-outside-project',['hub','mcp','catalog','probe','acme','--project=/outside/other'],review],
+  ['mcp-catalog-probe-selected-marker',['hub','--project','/acme','--agent-config','/acme/.config/hub/config.yml','mcp','catalog','probe','acme'],review],
+  ['mcp-catalog-probe-relative-marker',['hub','mcp','catalog','probe','acme','--agent-config=.hub/config.yml'],routine],
+  ['mcp-catalog-probe-outside-marker',['hub','--project','/outside/other','--agent-config=/outside/other/.hub/config.yml','mcp','catalog','probe','acme'],review],
+  ['mcp-catalog-probe-protected-marker',['hub','mcp','catalog','probe','acme','--agent-config','.codex/config.yml'],review],
   ['mcp-catalog-import',['hub','mcp','catalog','import','acme','--from','notes/tools.json'],routine],
   ['mcp-catalog-import-scoped-project',['hub','mcp','catalog','--scope=project','import','acme','--from','notes/tools.json'],routine],
   ['mcp-catalog-import-sensitive',['hub','mcp','catalog','import','acme','--from=.codex/config.toml'],review],
@@ -570,7 +605,7 @@ export function hubCases() {
     for (const [label,argv,expected] of cli) cases.push({name:`cli-${label}-${profile}`,profile,argv,expected:expected[index]});
     for (const [label,tool,arguments_,expected] of mcp) cases.push({name:`mcp-${label}-${profile}`,profile,mcp:binding(),
       input:{kind:'mcp',server:'hub',tool,arguments:arguments_,original_input:{}},expected:expected[index]});
-    for (const command of ['hub','/usr/local/bin/hub','/opt/homebrew/bin/hub','/Users/acme/.local/bin/hub','/home/acme/.local/bin/hub'])
+    for (const command of ['hub','hub.exe','/usr/local/bin/hub','/opt/homebrew/bin/hub','/Users/acme/.local/bin/hub','/home/acme/.local/bin/hub'])
       cases.push({name:`transport-${command.replaceAll('/','-')}-${profile}`,profile,
         mcp:binding({type:'stdio',command,args:['mcp','serve'],env:{}}),
         input:{kind:'mcp',server:'hub',tool:'task_show',arguments:{},original_input:{}},expected:'allow'});

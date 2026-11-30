@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {baselineShieldCommands, baselineShieldPack, baselineShieldReleaseCases, destination, guide, previous} from './build-baseline-shield.mjs';
-import {shieldCodexApplyArguments, shieldRequestApproval, shieldRestoreToolCase, shieldToolCases} from './baseline-shield-cases.mjs';
+import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldToolCases} from './baseline-shield-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
@@ -102,6 +102,17 @@ test('Baseline classifies the installed Shield MCP catalog, including first-run 
     const parsed = /^shield (\d+)\.(\d+)\.\d+\b/.exec(version.stdout);
     assert.ok(parsed, version.stdout);
     const hasRestore = Number(parsed[1]) > 0 || Number(parsed[2]) >= 56;
+    if (Number(parsed[1]) > 0 || Number(parsed[2]) >= 63) {
+      const proposal = tools.get('policy_propose');
+      const validate = schemaValidator(proposal.inputSchema);
+      const {command_checks} = shieldRecurringProposal;
+      assert.equal(validate(shieldRecurringProposal), true, JSON.stringify(validate.errors));
+      for (const checks of [[], [command_checks[0], command_checks[1]],
+        Array.from({length: 34}, (_, index) => command_checks[index % command_checks.length]),
+        [{...command_checks[0], expected: 'invalid'}, ...command_checks.slice(1)]]) {
+        assert.equal(validate({...shieldRecurringProposal, command_checks: checks}), false, JSON.stringify(checks));
+      }
+    }
     if (Number(parsed[1]) > 0 || Number(parsed[2]) >= 61) {
       const {single, group} = shieldRequestApproval;
       for (const agent of ['claude', 'codex']) {

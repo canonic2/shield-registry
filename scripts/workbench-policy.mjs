@@ -1,15 +1,84 @@
-// Reviewed Workbench 0.24 MCP surface. Check caller-named image paths before
-// allowing the verified server to use them.
-export const version = '0.3.0';
+// Reviewed Workbench 0.25 CLI and MCP surfaces.
+export const version = '0.4.0';
 export const shieldEngine = '>=0.55.0, <1.0.0';
 export const imageFileTools = ['image_inspect','image_edit'];
 const allow = {loose: 'allow', recommended: 'allow', strict: 'allow'};
 const present = {not: {exact: null}};
+const home = '[A-Za-z0-9_][A-Za-z0-9_. -]*';
+const unixHome = `/(?:Users|home)/${home}`;
+const windowsHome = String.raw`[A-Za-z]:[\\/]Users[\\/]${home}`;
+const extension = String.raw`canonic\.canonic-workbench-[0-9]+\.[0-9]+\.[0-9]+`;
+const unixTarget = '(?:darwin|linux)-(?:arm64|x64)';
+const windowsTarget = 'win32-(?:arm64|x64)';
+const launcher = `^(?:${[
+  String.raw`workbench(?:\.(?:cmd|exe))?`,
+  '/(?:usr/bin|usr/local/bin|opt/homebrew/bin)/workbench',
+  String.raw`${unixHome}/\.local/bin/workbench`,
+  String.raw`${unixHome}/\.vscode/extensions/${extension}(?:-${unixTarget})?/server/bin/${unixTarget}/workbench`,
+  String.raw`${windowsHome}[\\/]\.local[\\/]bin[\\/]workbench\.cmd`,
+  String.raw`${windowsHome}[\\/]\.vscode[\\/]extensions[\\/]${extension}(?:-${windowsTarget})?[\\/]server[\\/]bin[\\/]${windowsTarget}[\\/]workbench\.exe`,
+].join('|')})$`;
+
+// These declarations identify arguments that consume a value. Workbench owns
+// command validation. Unlisted formatting switches do not need permission rules.
+export const cliValues = [
+  '--project', '--config', '--out', '--capture-storage', '--product', '--binary', '--browser-runtime',
+  '--log-limit', '--export-retention-ms', '--export-max-archive-bytes', '--view-stale-ms', '--idle-grace-ms',
+  '--build-version', '--space', '--scenario', '--artboard', '--iteration', '--lens', '--size', '--width',
+  '--height', '--page', '--handle', '--color-scheme', '--timeout', '--cursor', '--limit', '--path',
+  '--clip', '--device-scale-factor', '--levels', '--after', '--root', '--depth', '--checks', '--sizes',
+  '--selector', '--role', '--name', '--properties', '--a', '--b', '--steps', '--densities', '--outputs',
+  '--agent', '--scope', '--ports', '--space-dir', '--space-key',
+];
+const pathWithin = root => ({path: {within: {root}}});
+
+function cliCheck(id, prefix, message, {paths, requireAnyFlag = [], ...options}) {
+  const grammar = {kind: 'options', prefix, flags: ['--check', ...requireAnyFlag], values: cliValues,
+    operands: true, unknown_options: 'skip', ...options, ...(requireAnyFlag.length ? {require_any: requireAnyFlag} : {})};
+  const requirements = paths ? {argument_paths: {grammar, ...paths}} : {arguments: grammar};
+  return {id: `cli-${id}`, conditions: {domain: 'argv', executable: {regex: launcher},
+    arguments: prefix.length ? {kind: 'prefix', values: prefix} : {kind: 'any'}},
+    requires_any: [requirements], on_unmet: {decision: 'ask', message}};
+}
+
+function cliChecks() {
+  const read = pathWithin('read');
+  const write = pathWithin('write');
+  const readPaths = 'Keep command inputs inside Shield-approved read folders.';
+  const writePaths = 'Keep project writes inside Shield-approved write folders.';
+  const imageDocumentSelectors = {
+    '--steps': {not: {regex: String.raw`(?s)(?:@.*|.*(?:"mask"\s*:|\\u).*)`}},
+    '--outputs': {not: {prefix: '@'}},
+  };
+  return [
+    cliCheck('explicit-paths', [], 'Keep command inputs and outputs inside the corresponding Shield-approved folders.', {
+      paths: {options: {'--project': read, '--config': read, '--out': write, '--capture-storage': write}},
+    }),
+    cliCheck('runtime-overrides', [], 'Review overrides to the Workbench product, executable or manager build identity.', {
+      forbid: ['--product', '--binary', '--browser-runtime', '--build-version'],
+    }),
+    cliCheck('init-paths', ['init'], writePaths, {paths: {options: {'--project': write, '--config': write}}}),
+    cliCheck('build-paths', ['build'], writePaths, {paths: {options: {'--project': write}}}),
+    cliCheck('start-folders', ['start'], writePaths, {paths: {operands: write}}),
+    cliCheck('spaces-folders', ['spaces'], readPaths, {paths: {operands: read}}),
+    cliCheck('resolve-folder', ['config', 'resolve'], readPaths, {paths: {operands: read}}),
+    cliCheck('image-file', ['image', {one_of: ['inspect', 'edit']}], readPaths, {paths: {operands: read}}),
+    cliCheck('image-documents', ['image', 'edit'], 'Review image recipe files and inline mask paths, or use image_edit over MCP for path checks.', {
+      values: cliValues.map(name => imageDocumentSelectors[name] ? {name, match: imageDocumentSelectors[name]} : name),
+    }),
+    cliCheck('agent-setup', ['mcp', 'setup'], 'Review Workbench changes to agent registrations, hooks and tool permissions.', {
+      requireAnyFlag: ['--dry-run', '--help', '-h'],
+    }),
+    cliCheck('internal-input', [{one_of: ['host', 'index']}], 'Review internal Workbench commands whose requests arrive over standard input.', {
+      requireAnyFlag: ['--help', '-h'],
+    }),
+  ];
+}
 
 function imagePath(pointer, root, each) {
-  const path = {absolute: true, path: {within: {root}}, ...(each ? {each} : {})};
+  const selection = {absolute: true, ...pathWithin(root), ...(each ? {each} : {})};
   return {
-    requirements: {field_paths: {[pointer]: path}},
+    requirements: {field_paths: {[pointer]: selection}},
     on_unmet: {decision: 'ask', message: `Use an absolute image path inside a Shield-approved ${root} folder.`},
   };
 }
@@ -40,23 +109,28 @@ export const tools = {
 
 export function workbenchPack() {
   const names = Object.keys(tools);
+  const serveArgs = ['mcp', 'serve'];
   return {
     schema_version: 1, kind: 'pack', id: 'canonic/workbench', version,
-    description: 'Allow Workbench MCP on a verified connection, with Shield-approved locations for image inputs and saved outputs.',
+    description: 'Allow routine Workbench CLI commands and verified MCP tools, with review for unchecked host paths, runtime overrides and agent registration changes.',
     license: 'MIT', maintainers: ['Canonic'], engines: {shield: shieldEngine},
-    capabilities: ['access-paths-v1','fallback-rules-v1','field-negation-v1','field-path-arrays-v1','field-paths-v1','location-v1',
-      'mcp-integrations-v1','negated-selectors-v1','regex-v1','requirements-v1','structured-rules-v1'],
+    capabilities: ['access-paths-v1','argument-paths-v1','argument-rules-v1','fallback-rules-v1','field-negation-v1',
+      'field-path-arrays-v1','field-paths-v1','location-v1','mcp-integrations-v1','negated-selectors-v1','regex-v1',
+      'preconditions-v1','requirements-v1','structured-rules-v1','unknown-options-v1'],
     mcp_integrations: {
       workbench: {
         transport: 'stdio',
         fields: {
-          '/command': {text: {regex: '^(?:workbench(?:\\.cmd)?|/usr/bin/workbench|/usr/local/bin/workbench|/opt/homebrew/bin/workbench|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_. -]*/\\.local/bin/workbench|[A-Za-z]:[\\\\/]Users[\\\\/][A-Za-z0-9_][A-Za-z0-9_. -]*[\\\\/]\\.local[\\\\/]bin[\\\\/]workbench\\.cmd)$'}},
-          '/args': {exact: ['mcp','serve']},
+          '/command': {text: {regex: launcher}},
+          '/args': {exact: serveArgs},
         },
-        defaults: {type: 'stdio', command: 'workbench', args: ['mcp','serve'], env: {}},
+        defaults: {type: 'stdio', command: 'workbench', args: serveArgs, env: {}},
       },
     },
+    preconditions: cliChecks(),
     rules: [
+      {id: 'cli-workbench', conditions: {domain: 'argv', executable: {regex: launcher}, arguments: {kind: 'any'}},
+        decision: allow, reason: 'Allow routine Workbench development commands.'},
       ...Object.entries(tools).map(([tool, reason]) => ({
         id: `mcp-${tool}`, conditions: {domain: 'mcp', server: 'workbench', tool},
         decision: allow, reason,

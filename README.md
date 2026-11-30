@@ -49,17 +49,17 @@ pending candidates. Older artifacts remain available for pinned installations.
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
 | [canonic/aws](packs/canonic/aws/0.2.0/README.md) | 0.2.0 | AWS CLI and MCP operations, optional profile and region restrictions |
-| [canonic/baseline](packs/canonic/baseline/0.21.2/README.md) | 0.21.2 | Everyday shell commands, approved file paths, macOS interface address lookup, and Shield CLI metadata and MCP inspection and recovery |
+| [canonic/baseline](packs/canonic/baseline/0.21.3/README.md) | 0.21.3 | Everyday shell commands, approved file paths, IPv4 and IPv6 loopback fetches, and Shield CLI and MCP workflows |
 | [canonic/box](packs/canonic/box/0.2.8/README.md) | 0.2.8 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal |
-| [canonic/docker](packs/canonic/docker/0.2.0/README.md) | 0.2.0 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
-| [canonic/gate](packs/canonic/gate/0.2.12/README.md) | 0.2.12 | Repository and worktree workflows, verified remote listings, operation previews, and support for the default per-user Gate installation |
-| [canonic/git](packs/canonic/git/0.12.3/README.md) | 0.12.3 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for log and tree listings |
-| [canonic/github](packs/canonic/github/0.11.1/README.md) | 0.11.1 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries |
-| [canonic/hub](packs/canonic/hub/0.1.14/README.md) | 0.1.14 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
-| [canonic/node](packs/canonic/node/0.6.2/README.md) | 0.6.2 | JavaScript ecosystem, package managers, monorepos, browser QA, and separate opt-ins for trusted Node tests and Codex host access |
-| [canonic/rust](packs/canonic/rust/0.2.2/README.md) | 0.2.2 | Cargo and Nextest workflows, dependency maintenance, explicit argument paths and reviewed local executable lists |
-| [canonic/testrun](packs/canonic/testrun/0.2.16/README.md) | 0.2.16 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
-| [canonic/workbench](packs/canonic/workbench/0.3.0/README.md) | 0.3.0 | Verified Workbench MCP connections with approved-path checks for image inputs, masks and outputs |
+| [canonic/docker](packs/canonic/docker/0.2.1/README.md) | 0.2.1 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
+| [canonic/gate](packs/canonic/gate/0.2.13/README.md) | 0.2.13 | Repository and worktree workflows, verified remote listings, operation previews, and support for the default per-user Gate installation |
+| [canonic/git](packs/canonic/git/0.12.4/README.md) | 0.12.4 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for log and tree listings and Gate repository rebases |
+| [canonic/github](packs/canonic/github/0.11.2/README.md) | 0.11.2 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries that accept listed pull request URLs |
+| [canonic/hub](packs/canonic/hub/0.1.15/README.md) | 0.1.15 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
+| [canonic/node](packs/canonic/node/0.6.3/README.md) | 0.6.3 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
+| [canonic/rust](packs/canonic/rust/0.2.3/README.md) | 0.2.3 | Cargo and Nextest workflows, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
+| [canonic/testrun](packs/canonic/testrun/0.2.18/README.md) | 0.2.18 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
+| [canonic/workbench](packs/canonic/workbench/0.4.0/README.md) | 0.4.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files |
 | [canonic/1password](packs/canonic/1password/0.1.0/README.md) | 0.1.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing and mutations |
 | [canonic/android](packs/canonic/android/0.1.0/README.md) | 0.1.0 | Android devices, emulators, SDK tooling, signing and application packages |
 | [canonic/ansible](packs/canonic/ansible/0.1.0/README.md) | 0.1.0 | Nine Ansible CLIs, with reviewed configuration, plugins, remote execution, Galaxy and Vault |
@@ -81,48 +81,48 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/supabase](packs/canonic/supabase/0.1.2/README.md) | 0.1.2 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection |
 | [canonic/terraform](packs/canonic/terraform/0.1.0/README.md) | 0.1.0 | Terraform infrastructure, providers, state, plans and reviewed mutations |
 
-GitHub 0.11.1 allows watching a workflow run by numeric ID and formatting run
+GitHub 0.11.2 allows watching a workflow run by numeric ID and formatting run
 details with `--jq` or `--template`. Expressions that may read environment
 values require review. When repository restrictions are configured, name an
-approved repository. Verified public-only repository searches are also allowed.
+approved repository with `-R`, or pass `gh pr view`, `diff` or `checks` a
+github.com pull request URL of an approved repository. Verified public-only repository searches are also allowed.
 Searches without a verified public-only filter ask for approval. With a repository
 list configured, every GraphQL query root must name the same listed repository.
 Nested fields and related-object reads are unrestricted. The pack requires
 Shield `>=0.47.0, <1.0.0` with
 `graphql-v1`, `graphql-mutations-v1`, `graphql-subtree-v1`, `variable-prefixes-v1`
-and `variable-list-branches-v1`. Baseline 0.21.2 allows macOS `ipconfig getifaddr`
-for one literal interface name. Shield 0.62.0 supports checked `find -exec wc`
-on Unix and checked container grep when the Docker pack allows the context.
-On matching Shield MCP connections,
-agents can filter `rule_list` by pack and restore exact locked artifacts with
-`pack_restore`. The ecosystem packs
-declare their engine minimums and exact capability requirements in their guides.
-Rust 0.2.2 supports reviewed local executable lists and routine Cargo and Nextest
-commands in approved projects in Loose and Recommended.
+and `variable-list-branches-v1`. Baseline 0.21.3 covers checked IPv6 loopback
+fetches and the `command_checks` field on matching Shield MCP connections.
+Shield 0.63.0 supports IPv6 shell fetches. Rust 0.2.3 allows routine Nextest
+filters, reporting flags and bounded Rust backtrace settings in approved projects
+in Loose and Recommended.
 Git 0.12.3 accepts explicit `--git-dir` and `--work-tree` paths for `git log`
 and `git ls-tree` in Loose and Recommended when the selectors and working
 directory resolve inside the project. Strict reviews explicit repository
-selection.
-Gate 0.2.12 applies the same CLI rules to the default `~/.local/bin/gate`
+selection. Git 0.12.4 publishes a Codex prefix for
+`git -C .gate/repos/public rebase --onto` from a Gate project root.
+Gate 0.2.13 applies the same CLI rules to the default `~/.local/bin/gate`
 installation and covers verified remote listings with `gate remote list -r`.
 Fetch and push previews require review in Recommended and Strict. Patch,
 commit message and CLI pathspec files must be in approved read roots.
-Docker 0.2.0 adds opt-in trust for direct `docker exec` on selected daemons in
-Loose and Recommended with Shield 0.58.0. Strict still asks. Explicit
+Docker 0.2.1 keeps opt-in trust for direct `docker exec` on selected daemons in
+Loose and Recommended and requires Shield 0.63.1, which recognizes its digest. Strict still asks. Explicit
 restrictions on the command and child commands Shield can inspect still apply.
-Hub 0.1.14 reviews `hub mcp add` in every profile, including when `--project`
-selects a project from another working directory.
+Hub 0.1.15 is reviewed against Hub 0.66.0. It allows built-in help everywhere,
+covers `hub.exe` on Windows, and asks for full unattended `setup --yes`, which
+can authorize future workspace publication.
 Supabase 0.1.2 allows default `migration new` when Shield verifies the write
 destination inside the checkout. A reviewed local Docker database binding allows
 bare `test db` when Shield verifies both database routes and the checkout test
 tree. Opt-in SQL requires a matching Shield connection ID and project-scoped
 hosted read-only URL.
-Testrun 0.2.16 checks browser screenshot output paths against approved write
-roots and multipart files against approved read roots. Workbench 0.3.0 checks image inputs and masks against
-approved read roots and output paths against approved write roots. Both require
-`field-path-arrays-v1`.
-Node 0.6.2 offers separate settings to trust project `node --test` calls and
-grant Codex host access in Loose and Recommended. Strict asks.
+Testrun 0.2.18 checks browser screenshot output paths against approved write
+roots and multipart files against approved read roots. Workbench 0.4.0 covers
+the CLI and checks caller-named inputs and outputs. Changes to Workbench agent
+registrations, hooks and tool permissions require review. Both packs use
+`field-path-arrays-v1` for image or multipart inputs.
+Node 0.6.3 allows offline, script-free previews of the current npm package with
+a cache inside the project in Loose and Recommended. Strict asks.
 Each pack declares its exact required capabilities. Clients refuse packs whose
 required capabilities they lack.
 

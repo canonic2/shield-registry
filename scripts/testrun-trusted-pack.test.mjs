@@ -33,19 +33,26 @@ test('Testrun allows every operation and gates only host files on approved roots
     assert.ok(selections.length,rule.id);
     for(const selection of selections) assert.ok(['read','write'].includes(selection.path.within.root),rule.id);
   }
-  const previous=JSON.parse(readFileSync(new URL('pack.yml',currentDirectory('testrun','0.2.16'))));
-  const comparable=rule=>{
-    if(!/^(?:(?:local|home)-)?cli-json-host-path$/.test(rule.id)) return rule;
-    const retained=structuredClone(rule);
-    const deviceSet=retained.conditions.arguments.any_of.pop();
-    assert.match(deviceSet.regex,/deviceSet/);
-    return retained;
-  };
+  // 0.2.18 adds only the Windows per-user install to the home executable and
+  // MCP command forms; every other 0.2.17 rule and integration field is kept.
+  const previous=JSON.parse(readFileSync(new URL('pack.yml',currentDirectory('testrun','0.2.17'))));
+  const withoutExecutable=rule=>({...rule,conditions:{...rule.conditions,executable:undefined}});
+  assert.deepEqual(pack.rules.map(rule=>rule.id),previous.rules.map(rule=>rule.id));
   for(const rule of previous.rules) {
     const current=pack.rules.find(candidate=>candidate.id===rule.id);
-    assert.deepEqual(comparable(current),rule,rule.id);
+    if(rule.id.startsWith('home-')) assert.deepEqual(withoutExecutable(current),withoutExecutable(rule),rule.id);
+    else assert.deepEqual(current,rule,rule.id);
   }
-  assert.deepEqual(pack.mcp_integrations.testrun,previous.mcp_integrations.testrun);
+  const withoutCommand=integration=>({...integration,fields:{...integration.fields,'/command':undefined}});
+  assert.deepEqual(withoutCommand(pack.mcp_integrations.testrun),withoutCommand(previous.mcp_integrations.testrun));
+  const command=new RegExp(pack.mcp_integrations.testrun.fields['/command'].text.regex.replace('(?i:','(?:'),'i');
+  const home=new RegExp(pack.rules.find(rule=>rule.id==='home-cli-testrun').conditions.executable.regex.replace('(?i:','(?:'),'i');
+  for(const accepted of ['testrun','testrun.exe','/Users/acme/.local/bin/testrun',String.raw`C:\Users\acme\.local\bin\testrun.exe`,
+    'd:/users/Acme User/.local/bin/TESTRUN.EXE']) assert.ok(command.test(accepted),accepted);
+  for(const refused of [String.raw`C:\Other\testrun.exe`,String.raw`C:\Users\..\.local\bin\testrun.exe`,
+    String.raw`C:\Users\acme\Downloads\testrun.exe`,String.raw`C:\Users\acme\extra\.local\bin\testrun.exe`,
+    String.raw`\\server\Users\acme\.local\bin\testrun.exe`,String.raw`C:\Users\acme\.local\bin\testrun.exe.cmd`])
+    assert.ok(!command.test(refused) && !home.test(refused),refused);
   assert.equal(readFileSync(new URL('README.md',currentDirectory('testrun')),'utf8'),
     `# Testrun permissions ${pack.version}\n\nRequires Shield \`${pack.engines.shield}\`.\n\n${trustedTestrunGuide()}`);
 });
@@ -86,10 +93,10 @@ test('browser screenshot output permits an absolute path in the approved write r
     assert.equal(passed(evaluate(cases)).cases.length,cases.length);
   });
 
-test('Testrun retains authenticated 0.2.11 through 0.2.16 policy and companion bytes',async()=>{
+test('Testrun retains authenticated 0.2.11 through 0.2.17 policy and companion bytes',async()=>{
   const catalog=await checkPublication(new URL('../public',import.meta.url).pathname,
     readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
-  for(const version of ['0.2.11','0.2.12','0.2.13','0.2.14','0.2.15','0.2.16']) {
+  for(const version of ['0.2.11','0.2.12','0.2.13','0.2.14','0.2.15','0.2.16','0.2.17']) {
     const directory=currentDirectory('testrun',version);
     const published=catalog.releases.find(row=>row.id==='canonic/testrun' && row.version===version);
     assert.ok(published);
@@ -299,6 +306,10 @@ test('universal Testrun permission still requires the reviewed MCP connection',{
   for(const transport of [
     {type:'stdio',command:'/tmp/forged/testrun',args:['mcp','serve'],env:{}},
     {type:'stdio',command:String.raw`C:\Other\testrun.exe`,args:['mcp','serve'],env:{}},
+    // Only one user folder directly under Users, then .local\bin, is the per-user install.
+    {type:'stdio',command:String.raw`C:\Users\acme\Downloads\testrun.exe`,args:['mcp','serve'],env:{}},
+    {type:'stdio',command:String.raw`C:\Users\..\.local\bin\testrun.exe`,args:['mcp','serve'],env:{}},
+    {type:'stdio',command:String.raw`C:\Users\acme\.local\bin\testrun.exe`,args:['mcp','serve','--check'],env:{}},
     {type:'stdio',command:'testrun-other',args:['mcp','serve'],env:{}},
     {type:'stdio',command:'sh',args:['-c','testrun mcp serve'],env:{}},
     {type:'stdio',command:'testrun',args:['mcp','serve','--check'],env:{}},

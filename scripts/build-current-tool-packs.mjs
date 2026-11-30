@@ -9,9 +9,10 @@ import {testrun} from './testrun-policy.mjs';
 import {currentToolCases} from './current-tool-cases.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
+import {addHelpRules,helpGrammar,helpGuide,helpTopicGrammar} from './help-rules.mjs';
 import {testrunHomeInstallPack,trustedTestrunPack,trustedTestrunGuide} from './testrun-trusted-policy.mjs';
 
-export const currentToolVersions = {box:'0.2.8', gate:'0.2.12', testrun:'0.2.17'};
+export const currentToolVersions = {box:'0.2.8', gate:'0.2.13', testrun:'0.2.18'};
 export const currentDirectory = (name, version = currentToolVersions[name]) =>
   new URL(`../packs/canonic/${name}/${version}/`, import.meta.url);
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
@@ -468,8 +469,10 @@ function projectBoundary(pack) {
   const argv = pack.rules.filter(rule => rule.conditions.domain === 'argv');
   const status = pack.rules.find(rule => rule.id === 'status');
   const executable = structuredClone(status.conditions.executable);
+  // Built-in help reaches no folder, so it passes the folder gates from anywhere.
+  const help = [{arguments:helpGrammar(gate.leading.flags)}, {arguments:helpTopicGrammar(gate.leading.flags)}];
   const gates = [{id:'gate-folder', reason, conditions:{domain:'argv', executable, arguments:{kind:'any'}},
-    requires_any:[{cwd:{within:{root:'read'}}}], on_unmet:{decision:'ask', message}}];
+    requires_any:[{cwd:{within:{root:'read'}}}, ...structuredClone(help)], on_unmet:{decision:'ask', message}}];
   // Commands that change files keep needing a writable folder.
   const writing = new Map();
   for (const rule of argv) if (rule.conditions.cwd?.within?.root === 'write' && rule.conditions.arguments.kind === 'prefix')
@@ -478,7 +481,7 @@ function projectBoundary(pack) {
     const conditions = structuredClone(rule.conditions);
     delete conditions.cwd;
     gates.push({id:`${rule.id}-write-folder`, reason, conditions,
-      requires_any:[{cwd:{within:{root:'write'}}}], on_unmet:{decision:'ask', message}});
+      requires_any:[{cwd:{within:{root:'write'}}}, ...structuredClone(help)], on_unmet:{decision:'ask', message}});
   }
   const grammar = structuredClone(status.requirements.argument_paths.grammar);
   const project = [{argument_paths:{grammar, options:{'--project':structuredClone(status.requirements.argument_paths.options['--project'])}}}];
@@ -756,6 +759,7 @@ export async function currentToolPack(name) {
   addPreviewTools(pack, name);
   if (name === 'gate') {
     pack.engines.shield = '>=0.60.0, <1.0.0';
+    addHelpRules(pack, pack.rules.find(rule => rule.id === 'status').conditions.executable, gate.leading.flags);
     // Treat the default install as the same executable across decisions and path checks.
     for (const rule of [...pack.rules, ...pack.preconditions]) {
       const executable = rule.conditions.executable;
@@ -813,6 +817,7 @@ ${name === 'gate' ? gatePushDestinationGuide() : ''}
 ${name === 'gate' ? gateRemoteGuide() : ''}
 ${name === 'gate' ? gateConfirmationGuide() : ''}
 ${name === 'gate' ? gateParityGuide() : ''}
+${name === 'gate' ? helpGuide('gate', 'worktree') : ''}
 Regenerate with \`node scripts/build-current-tool-packs.mjs ${name}\` and validate
 with \`npm test -- --shield /absolute/path/to/shield scripts/current-tool-packs.test.mjs\`.
 `);

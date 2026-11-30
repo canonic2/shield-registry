@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {linkSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {linkSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
@@ -129,15 +129,15 @@ test('Supabase migration creation checks the resolved checkout destination', {sk
     check([['existing-output-symlink', command, 'ask']]);
   }
 
-  rmSync(migrations);
+  unlinkSync(migrations);
   symlinkSync(outside, migrations, 'junction');
   check([['outside-directory-link', command, 'ask']]);
-  rmSync(migrations);
+  unlinkSync(migrations);
   renameSync(supabase, join(outside, 'supabase'));
   symlinkSync(join(outside, 'supabase'), supabase, 'junction');
   check([['outside-supabase-link', command, 'ask']]);
 
-  rmSync(supabase);
+  unlinkSync(supabase);
   mkdirSync(supabase);
   writeFileSync(join(supabase, 'config.jsonc'), '{ "project_id": "acme" }');
   check([['jsonc-project-configuration', command, 'allow']]);

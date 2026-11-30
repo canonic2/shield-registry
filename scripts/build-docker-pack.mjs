@@ -12,8 +12,9 @@ export function guide() {
 
 Reviewed against Docker 29.9.2 with Buildx and Compose v2: the \`docker\` and
 standalone \`docker-compose\` executables. Requires Shield \`${engine}\` with
-\`argument-paths-v1\` and \`docker-context-exec-trust-v1\`. Shield 0.58.0 adds
-the latter capability.
+\`argument-paths-v1\`, \`agent-outputs-v1\` and \`docker-context-exec-trust-v1\`.
+The minimum Shield version recognizes this pack's digest for container
+execution trust.
 
 Containers are the sandbox. Running, building and managing local containers,
 images, networks and volumes is allowed. The pack reviews the forms that break
@@ -90,6 +91,23 @@ contexts whose daemon you would let agents use. Without the setting, every
 \`DOCKER_HOST\`, \`DOCKER_CONTEXT\` and \`DOCKER_CONFIG\` in the environment, and
 the current \`docker context use\` selection, are host responsibilities;
 changing the context through the pack asks.
+
+## Docker version in Codex
+
+Codex's sandbox can prevent \`docker version\` from reaching the Docker daemon.
+To let Codex inspect the daemon you have configured, enable this setting for
+the project:
+
+\`\`\`sh
+shield pack configure canonic/docker --set codex_host_docker_version=enabled
+\`\`\`
+
+Restart Codex after confirming the change. The prefix covers \`docker version\`
+with any supported output format, including
+\`docker version --format '{{.Server.Os}}'\`. Keep Go templates quoted so the shell
+passes them as literal arguments. Shield reviews extra arguments that select a
+different daemon, TLS files or Docker client configuration. The grant trusts
+the daemon selected by your Docker environment and current configuration.
 
 ## Trust commands on a selected daemon
 

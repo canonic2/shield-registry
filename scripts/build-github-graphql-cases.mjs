@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {usableGithubCases} from './build-github-usable-cases.mjs';
-import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111} from './build-github-graphql-pack.mjs';
+import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112} from './build-github-graphql-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
 export const reviewQuery = `query { repository(owner:"acme", name:"web") { pullRequest(number:12) {
@@ -577,10 +577,43 @@ export function githubCases0111() {
   return cases;
 }
 
+// Observed 2026-11-29: a scoped `gh pr view <PR URL>` refused for a missing -R,
+// though gh takes the repository from the URL. Expected rows per [unscoped, scoped].
+export function githubCases0112() {
+  const cases = githubCases0111();
+  const pull = (repository, number = 12) => `https://github.com/${repository}/pull/${number}`;
+  const requests = [
+    ['pr-view', ['pr', 'view', pull('acme/web'), '--json', 'title,headRefName,baseRefName,state,body'], read, read],
+    ['pr-view-second-repository', ['pr', 'view', pull('example/web-fork')], read, read],
+    ['pr-view-comments-jq', ['pr', 'view', pull('acme/web'), '--comments', '--json', 'title', '--jq', '.title'], read, read],
+    ['pr-view-with-repository', ['pr', 'view', pull('acme/web'), '-R', 'acme/web'], read, read],
+    ['pr-diff', ['pr', 'diff', pull('acme/web'), '--name-only'], read, read],
+    ['pr-checks', ['pr', 'checks', pull('acme/web'), '--required'], read, read],
+    // Issue URLs still take -R; gh would fall back to the local checkout otherwise.
+    ['issue-view', ['issue', 'view', 'https://github.com/acme/web/issues/7', '--comments'], read, denied],
+    ['pr-view-environment-filter', ['pr', 'view', pull('acme/web'), '--json', 'title', '--jq', '{value:env}'], asked, asked],
+    ['pr-view-other-repository', ['pr', 'view', pull('outside/web')], read, denied],
+    ['pr-view-sibling-repository', ['pr', 'view', pull('acme/web-other')], read, denied],
+    ['pr-view-mixed-owner-and-name', ['pr', 'view', pull('acme/web-fork')], read, denied],
+    ['pr-view-other-host', ['pr', 'view', 'https://github.example.com/acme/web/pull/12'], read, denied],
+    ['pr-view-plain-http', ['pr', 'view', 'http://github.com/acme/web/pull/12'], read, denied],
+    ['pr-view-issue-url', ['pr', 'view', 'https://github.com/acme/web/issues/12'], read, denied],
+    ['pr-view-two-urls', ['pr', 'view', pull('acme/web'), pull('outside/web')], read, denied],
+    ['pr-view-other-repository-option', ['pr', 'view', pull('acme/web'), '-R', 'outside/web'], read, denied],
+    ['pr-view-web', ['pr', 'view', pull('acme/web'), '--web'], read, denied],
+    // Changes still name the repository with -R.
+    ['issue-comment', ['issue', 'comment', 'https://github.com/acme/web/issues/7', '--body', 'Thanks'], asked, denied],
+  ];
+  for (const profile of ['loose', 'recommended', 'strict']) for (const [name, args, unscoped, scoped] of requests) cases.push(
+    {name: `unscoped-target-url-${name}-${profile}`, profile, argv: ['gh', ...args], expected: unscoped[profile]},
+    {name: `scoped-target-url-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv: ['gh', ...args], expected: scoped[profile]});
+  return cases;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   // Default: the current candidate. A version argument reproduces a published release.
-  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110]};
-  const [output, build] = releases[process.argv[2]] ?? [destination0111, githubCases0111];
+  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111]};
+  const [output, build] = releases[process.argv[2]] ?? [destination0112, githubCases0112];
   // Larger releases continue in cases-2.json, ... at Shield's per-file limit.
   for (const [name, document] of splitCaseFiles({schema_version:1,cases:build()}))
     await writeFile(new URL(name,output),JSON.stringify(document,null,2)+'\n');

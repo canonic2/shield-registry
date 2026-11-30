@@ -566,6 +566,61 @@ gh run view 123 --repo acme/web --json headSha,jobs --jq '{headSha,jobs:[.jobs[]
 ## Watch a workflow run`);
 }
 
+// 0.11.2: with the repository setting, a pull request URL of a listed repository
+// on github.com selects its target, as gh resolves it, so -R is not required.
+// URLs of other repositories or hosts still refuse.
+export const destination0112 = new URL('../packs/canonic/github/0.11.2/', import.meta.url);
+const viewSelectors = [{one_of: ['issue', 'pr']}, {one_of: ['view', 'diff', 'checks']}];
+// gh reads the target from the URL's owner and name; the literal separators keep
+// acme/web-other and other hosts outside acme/web.
+const targetUrl = kind => ({prefix: ['https://github.com/', {var: 'repository'}, `/${kind}/`]});
+export function githubPack0112() {
+  const pack = githubPack0111();
+  pack.version = '0.11.2';
+  pack.description += ' Pull request URLs of listed repositories select their target.';
+  const scope = pack.preconditions.find(gate => gate.id === 'cli-scope');
+  const position = prefix => scope.requires_any.findIndex(({arguments: args}) => sameWords(args?.prefix, prefix));
+  const view = scope.requires_any[position([{one_of: ['issue', 'pr']}, 'view'])];
+  const diff = scope.requires_any[position(['pr', {one_of: ['diff', 'checks']}])];
+  const {leading} = view.arguments;
+  // One general alternative admits view, diff and checks; a dedicated gate keeps
+  // their grammars and adds the URL forms, leaving cli-scope within 16.
+  const selected = {kind: 'prefix', leading, values: viewSelectors};
+  scope.requires_any = scope.requires_any.filter(item => item !== view && item !== diff);
+  scope.requires_any.splice(position([{one_of: ['run', 'workflow']}, 'list']), 0, {arguments: selected});
+  // Shield repeats a joined prefix once per listed repository, so each gate
+  // carries one URL form: gh resolves only /pull/N URLs for these commands.
+  const url = {arguments: {kind: 'options', prefix: ['pr', {one_of: ['view', 'diff', 'checks']}], leading,
+    flags: ['--comments', '--name-only', '--patch', '--required'],
+    values: ['--json', '-q', '--jq', '-t', '--template', ...leading.values],
+    operands: {match: targetUrl('pull'), min: 1, max: 1}}};
+  pack.preconditions.push({id: 'cli-view-scope', when: scope.when, conditions: {...scope.conditions, arguments: selected},
+    requires_any: [view, diff, {arguments: {kind: 'sequence', prefix: viewSelectors, rest: tokens(otherTarget)}}, url],
+    on_unmet: {decision: 'deny', message: `For gh pr view, diff and checks and gh issue view, name ${listed} with -R or --repo and select a number or branch. A pull request may instead be a https://github.com/OWNER/REPO/pull/N URL of a listed repository. Check the options and operands.`}});
+  const required = pack.preconditions.find(gate => gate.id === 'cli-repository-required');
+  required.requires_any.push(structuredClone(url));
+  required.on_unmet.message = `Add -R naming ${listed}, or pass a pull request URL of a listed repository: without either, gh chooses the repository from the local checkout. Then retry.`;
+  scope.on_unmet.message = scope.on_unmet.message.replace('Selectors are a PR number or branch name: URLs, OWNER/REPO#N',
+    'Selectors are a PR number, branch name or github.com URL of a listed repository: other URLs, OWNER/REPO#N');
+  return pack;
+}
+
+export async function githubGuide0112() {
+  return (await githubGuide0111()).replace('Version 0.11.1', 'Version 0.11.2')
+    .replace('## View and format a workflow run', `## View a pull request by URL
+
+With repository scope enabled, \`gh pr view\`, \`gh pr diff\` and \`gh pr checks\`
+accept a \`https://github.com/OWNER/REPO/pull/N\` URL of a listed repository in
+place of \`-R\`. gh reads the target from the URL. URLs of other repositories,
+hosts or kinds are refused; issues still take a number with \`-R\`.
+
+\`\`\`sh
+gh pr view https://github.com/acme/web/pull/12 --json title,headRefName,state
+\`\`\`
+
+## View and format a workflow run`);
+}
+
 const writePack = async (pack, output) => {
   await mkdir(output, {recursive: true});
   await writeFile(new URL('pack.yml', output), JSON.stringify(pack, null, 2) + '\n');
@@ -589,7 +644,11 @@ export async function buildGithubPack0111() {
   await writePack(githubPack0111(), destination0111);
   await writeFile(new URL('README.md', destination0111), await githubGuide0111());
 }
+export async function buildGithubPack0112() {
+  await writePack(githubPack0112(), destination0112);
+  await writeFile(new URL('README.md', destination0112), await githubGuide0112());
+}
 // Default: the current candidate. A version argument reproduces a published release.
-const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110};
+const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111};
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await (builds[process.argv[2]] ?? buildGithubPack0111)();
+  await (builds[process.argv[2]] ?? buildGithubPack0112)();

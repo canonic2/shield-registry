@@ -108,6 +108,9 @@ function homeInstallCases() {
   for(const [host,executable] of [
     ['macos','/Users/acme/.local/bin/testrun'],
     ['linux','/home/acme/.local/bin/testrun'],
+    // `cargo xtask install` on Windows: %HOME%\.local\bin\testrun.exe.
+    ['windows',String.raw`C:\Users\acme\.local\bin\testrun.exe`],
+    ['windows-forward-slashes','d:/users/Acme User/.local/bin/TESTRUN.EXE'],
   ]) for(const profile of ['loose','recommended','strict']) {
     for(const [label,args,expected] of [
       ['setup-yes',['mcp','setup','--scope','user','--agent','codex','--yes'],'allow'],

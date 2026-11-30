@@ -30,17 +30,20 @@ Current source builders are grouped by capability rather than a release diary:
 | Baseline 0.21.0 | `scripts/build-baseline-sed-expressions.mjs` extends 0.20.0 with literal `sed -e` expressions and checks Shield's pack-filtered MCP inspection. Regenerate with `node scripts/build-baseline-sed-expressions.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/baseline-sed-expressions.test.mjs scripts/baseline-shield.test.mjs` using Shield 0.57.0 or later. |
 | Baseline 0.21.1 | `scripts/build-baseline-reader-guidance.mjs` updates fallback guidance for `cat`, `head`, `tail` and `wc`. Regenerate with `node scripts/build-baseline-reader-guidance.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/baseline-reader-guidance.test.mjs scripts/baseline-shield.test.mjs`. Use Shield 0.60.0 or later to also check loopback curl proxy bypass and the current Codex approval schema. |
 | Baseline 0.21.2 | `scripts/build-baseline-interface-address.mjs` adds the macOS `ipconfig getifaddr` query. Independent expectations are in `scripts/baseline-interface-address-cases.mjs`. Regenerate with `node scripts/build-baseline-interface-address.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/baseline-interface-address.test.mjs`. Use Shield 0.62.0 or later to verify container grep and, on Unix, checked `find -exec` with the exact pack. |
+| Baseline 0.21.3 | `scripts/build-baseline-loopback.mjs` adds IPv6 loopback and current Shield MCP fixtures, and applies `scripts/baseline-effect-policy.mjs` to check reader paths and reserve approval for identifiable effects. Independent expectations include `scripts/baseline-effect-cases.mjs`. Regenerate with `node scripts/build-baseline-loopback.mjs 0.21.3` and validate with `npm test -- --shield /absolute/path/to/shield scripts/baseline-loopback-ipv6.test.mjs scripts/baseline-shield.test.mjs`. |
 | Git | `node scripts/build-git-allow-by-default.mjs 0.12.3` extends the project-scoped repository selectors from `git log` to `git ls-tree`. Independent decisions are in `scripts/git-repository-path-cases.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield scripts/git-repository-paths.test.mjs`. |
+| Git Gate rebase | `node scripts/build-git-allow-by-default.mjs 0.12.4` adds the Codex prefix for `git -C .gate/repos/public rebase --onto`. Independent decisions are in `scripts/git-gate-rebase-cases.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield scripts/git-gate-rebase.test.mjs`. |
 | Node | `scripts/build-node-ecosystem.mjs` extends frozen 0.5.1 into one JavaScript ecosystem pack. Policy and independent expectations are in `scripts/node-ecosystem-policy.mjs` and `scripts/node-ecosystem-cases.mjs`; Playwright/browser QA uses `scripts/node-playwright-policy.mjs` and `scripts/node-playwright-cases.mjs`. Validate the affected batch with `npm test -- --shield /absolute/path/to/shield scripts/node-playwright.test.mjs` and the combined candidate with `scripts/node-ecosystem.test.mjs`. Historical builders remain dependencies of their own releases. |
 | Node host tests | `scripts/build-node-host-tests.mjs` extends 0.6.0 with the reviewed `host_node_tests` setting and Codex prefix. Regenerate with `node scripts/build-node-host-tests.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/node-host-tests.test.mjs` using Shield with `project-node-tests-v1`. |
 | Node project tests | `scripts/build-node-project-tests.mjs` extends 0.6.1 with separate project test execution and Codex host settings. Regenerate with `node scripts/build-node-project-tests.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/node-project-tests.test.mjs` using Shield with `trust-execution-v1`. |
-| Rust | `scripts/build-rust-development.mjs` extends frozen 0.2.1 with routine Cargo and Nextest syntax and local executable path lists. Expected decisions live in `scripts/rust-development-cases.mjs`. Regenerate with `node scripts/build-rust-development.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/rust-development.test.mjs`. Installed Claude/Codex executable discovery acceptance lives in Shield's `adapters/sdk-tests/rust-executable-native.test.mjs`. |
+| Node package previews | `scripts/build-node-pack-preview.mjs` extends 0.6.2 with offline, script-free npm package previews. Independent decisions live in `scripts/node-pack-preview-cases.mjs`. Regenerate with `node scripts/build-node-pack-preview.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/node-pack-preview.test.mjs`. |
+| Rust | `scripts/build-rust-nextest.mjs` extends the signed Rust baseline with shared Nextest run grammars and bounded backtrace settings. Expected decisions live in `scripts/rust-nextest-cases.mjs`. Regenerate with `node scripts/build-rust-nextest.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/rust-nextest.test.mjs`. Use a Shield build with `risk-token-exceptions-v1`. Installed Claude/Codex executable discovery acceptance lives in Shield's `adapters/sdk-tests/rust-executable-native.test.mjs`. |
 | AWS | `scripts/build-reviewed-profiles.mjs` and `scripts/build-reviewed-profile-cases.mjs` |
 | Box, Gate, Testrun | `scripts/build-current-tool-packs.mjs` and `scripts/current-tool-cases.mjs` extend frozen sources; the builder accepts a tool selection. Testrun's allow-by-default policy is in `scripts/testrun-trusted-policy.mjs`, its host-file checks in `scripts/testrun-host-paths.mjs` and its independent fixtures in `scripts/testrun-trusted-cases.mjs`. |
 | Hub | `scripts/hub-policy.mjs` and independent `scripts/hub-cases.mjs`; regenerate with `node scripts/build-hub-pack.mjs`; select a source build in focused tests with `--hub /absolute/path/to/hub` |
 | GitHub | `scripts/build-github-graphql-pack.mjs` and `scripts/build-github-graphql-cases.mjs` |
 | Workbench | `scripts/workbench-policy.mjs` and independent `scripts/workbench-cases.mjs`; regenerate with `node scripts/build-workbench-pack.mjs`. Image path checks require Shield 0.55.0 with `field-path-arrays-v1`. Validate with `npm test -- --shield /absolute/path/to/shield --workbench /absolute/path/to/workbench scripts/workbench-pack.test.mjs`. |
-| Docker | `scripts/docker-policy.mjs` and independent `scripts/docker-cases.mjs`; regenerate with `node scripts/build-docker-pack.mjs` |
+| Docker | `scripts/docker-policy.mjs` and independent `scripts/docker-cases.mjs`. Regenerate with `node scripts/build-docker-pack.mjs` and validate with `npm test -- --shield /absolute/path/to/shield scripts/docker-pack.test.mjs`. |
 | Java / JVM, Maven and Gradle | `scripts/java-policy.mjs` and independent `scripts/java-cases.mjs`; regenerate with `node scripts/build-java-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield scripts/java-pack.test.mjs`. |
 | Bun | `scripts/bun-policy.mjs` and independent `scripts/bun-cases.mjs`; regenerate with `node scripts/build-bun-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield scripts/bun-pack.test.mjs`. |
 | SQLite | `scripts/sqlite-policy.mjs` and independent `scripts/sqlite-cases.mjs`; regenerate with `node scripts/build-sqlite-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield scripts/sqlite-pack.test.mjs`. |
@@ -73,11 +76,18 @@ node scripts/build-github-graphql-pack.mjs
 node scripts/build-github-graphql-cases.mjs
 ```
 
-These generate GitHub 0.11.1 with repository-scoped workflow watching, structured
-workflow output formatting, and public repository search permissions. The pack
+These generate GitHub 0.11.2 with repository-scoped workflow watching, structured
+workflow output formatting, pull request URLs of listed repositories, and public
+repository search permissions. The pack
 requires `graphql-subtree-v1` and `variable-list-branches-v1`. Use a compatible
 Shield binary for validation. A version argument reproduces the corresponding
 published version.
+
+Shield recognizes reviewed Docker artifacts by digest for container reads and
+trusted exec. To preserve those features in a Docker successor, add its
+generated `pack.yml` digest to Shield's `src/policy/docker.rs`, set the pack's
+minimum client version accordingly, and validate with a build that includes
+the digest.
 
 Expected decisions are independent of policy constructors. Do not copy evaluator
 output into fixtures. Compare the tool's actual CLI/MCP interfaces, side effects,

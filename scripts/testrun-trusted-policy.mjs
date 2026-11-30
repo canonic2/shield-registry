@@ -44,12 +44,17 @@ export function trustedTestrunPack(previous) {
   };
 }
 
-/** Add the standard per-user install to the fixed CLI and MCP launch forms. */
+// `cargo xtask install` on Windows writes %HOME%\.local\bin\testrun.exe, the
+// counterpart of the Unix per-user install: one user folder under Users, either
+// separator, any drive and case. Other absolute Windows paths stay unmatched.
+const windowsHomeInstall=String.raw`(?i:[a-z]:[\\/]users[\\/][a-z0-9_][a-z0-9_. -]*[\\/]\.local[\\/]bin[\\/]testrun\.exe)`;
+
+/** Add the standard per-user installs to the fixed CLI and MCP launch forms. */
 export function testrunHomeInstallPack(pack) {
   const integration=pack.mcp_integrations.testrun;
   const forms=integration.fields['/command'].text.one_of;
-  integration.fields['/command'].text={regex:`^(?:${homeInstallPattern('testrun','.local/bin',forms)})$`};
-  const home={regex:`^${homeInstallPattern('testrun','.local/bin')}$`};
+  integration.fields['/command'].text={regex:`^(?:${homeInstallPattern('testrun','.local/bin',forms)}|${windowsHomeInstall})$`};
+  const home={regex:`^(?:${homeInstallPattern('testrun','.local/bin')}|${windowsHomeInstall})$`};
   const cliRules=pack.rules.filter(rule=>rule.conditions.domain==='argv' && rule.conditions.executable.one_of);
   pack.rules.push(...cliRules.map(rule=>({...rule,id:`home-${rule.id}`,
     conditions:{...rule.conditions,executable:home}})));
@@ -125,15 +130,17 @@ MCP permission applies to the verified \`testrun mcp serve\` stdio integration,
 including a renamed server explicitly bound to that integration. The launch
 arguments are exactly \`mcp serve\`. On macOS and Linux, the standard
 \`~/.local/bin/testrun\` installation also matches by its absolute path under
-\`/Users\` or \`/home\`. The same host-file rules apply when the CLI is invoked
-by that path. On Windows, use \`testrun.exe\` on
-PATH as the stdio command. A wrapper, HTTP endpoint, extra launch arguments,
-or an absolute Windows command falls outside this integration.
+\`/Users\` or \`/home\`. On Windows, \`testrun.exe\` on PATH and the standard
+per-user installation \`C:\\Users\\<user>\\.local\\bin\\testrun.exe\` match, on
+any drive, with either path separator and in any letter case. The same
+host-file rules apply when the CLI is invoked by those paths. A wrapper, HTTP
+endpoint, extra launch arguments or any other absolute command falls outside
+this integration.
 
-The CLI also recognizes \`testrun.exe\` on PATH. To invoke it by its absolute
-Windows path, review a machine-local \`windows_executable\` binding with
-\`shield pack configure canonic/testrun\`. That path gets the same host-file
-checks as the bare command.
+To invoke the CLI from another absolute Windows path, review a machine-local
+\`windows_executable\` binding with \`shield pack configure canonic/testrun\`.
+That path gets the same host-file checks as the bare command. The binding does
+not extend the MCP integration.
 
 ## Coverage and compatibility
 

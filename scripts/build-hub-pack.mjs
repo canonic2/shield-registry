@@ -1,22 +1,27 @@
 import {mkdir, writeFile, copyFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {version, engine, hubPack} from './hub-policy.mjs';
+import {version, engine, hubPack, windowsCommand} from './hub-policy.mjs';
 import {hubCases} from './hub-cases.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
+import {helpGuide} from './help-rules.mjs';
 
 export const directory = new URL(`../packs/canonic/hub/${version}/`, import.meta.url);
 
 export function guide() {
   return `# Hub permissions ${version}
 
-Reviewed against the Hub 0.61.1 CLI and MCP catalog. The
+Reviewed against the Hub 0.66.0 CLI and MCP catalog. The
 \`canonic/box\` pack covers the \`box\` executable.
 
 Requires Shield \`${engine}\` with \`argument-paths-v1\`, \`field-paths-v1\`
 and \`preconditions-v1\`.
 
-Task summaries use the inspection decision. They read committed task content
+The default macOS and Linux CLI installation at \`~/.local/bin/hub\` uses the
+same rules and path checks as \`hub\` on PATH. On Windows, the same rules
+apply to \`hub.exe\` on PATH.
+
+${helpGuide('hub', 'agent')}Task summaries use the inspection decision. They read committed task content
 and can ask the existing local manager for live runtime state.
 
 The workspace MCP headers helper uses the routine decision and can start the
@@ -51,8 +56,12 @@ connector revocation, logout and connection-owned connector start/stop are revie
 through MCP in all profiles. The login tool returns a terminal handoff for the user.
 
 Project setup creates missing Hub configuration, registers this directory and
-publishes agent integrations in one call. CLI and MCP project setup keep
-their routine decisions, including unattended CLI setup with \`--yes\`.
+publishes agent integrations in one call. A full project setup review also
+authorizes publication of the same configuration in future managed checkouts.
+Full unattended CLI setup with \`--yes\` asks in all profiles. Interactive CLI
+and MCP setup keep their routine decisions and present Hub's own review.
+The earlier project unattended fixture allowed this form in Loose and
+Recommended. Pack 0.1.15 asks because approval now extends to future checkouts.
 Repeat \`--server\` to publish selected server definitions. The MCP \`setup\`
 tool accepts \`servers\` or lets the host user choose with \`select_servers\`.
 The separately named MCP setup preview stays inspection. An unattended
@@ -81,6 +90,12 @@ retrieving credentials.
 \`--confirm DIGEST\` it releases leases and references after the operator handles
 the listed leftovers. The MCP \`process_forget\` tool uses Hub's confirmation
 form. Hub keeps the receipts for audit.
+
+Hub 0.66.0 reports the cleanup error, active worker or attempt, and scheduled
+retry through \`operation show\` and \`operation_show\`. Both are allowed in all
+profiles. If Hub refuses a release because cleanup is active, inspect the
+operation named in the error before retrying. Confirmed CLI release still asks
+in every profile.
 
 Pack 0.1.11 scoped the three CLI review rules to approved working directories.
 From elsewhere, selecting a project with \`--project\` could fall through to
@@ -147,10 +162,16 @@ The same review applies to shells that load secrets and secret file sync,
 including when \`--project\` selects a workspace from another directory.
 Plugin inspection reports provider capabilities without reading credentials.
 
-Catalog probes can start a configured local stdio server or contact a configured
-HTTP endpoint. Hub asks the host user to review discovery before it launches a
-server or records a catalog. The same approval requirement applies when the
-caller selects personal configuration or a project marker.
+Catalog probes can start a configured stdio server, contact an anonymous
+Streamable HTTP endpoint or discover tools through a workspace route. Hub asks
+the host user to confirm discovery and shows whether the catalog will be
+recorded privately or saved in the workspace's shared configuration.
+
+Hub reads configuration before that review. Shield checks explicitly selected
+projects and agent configuration markers against approved read roots and
+protected paths. In 0.1.15, unapproved selections also ask in Loose and
+Recommended. Use the default project configuration or choose paths in approved
+read roots to keep the routine decision. Use absolute paths in MCP calls.
 
 | Operation | Loose | Recommended | Strict |
 | --- | --- | --- | --- |
@@ -166,7 +187,9 @@ caller selects personal configuration or a project marker.
 | A catalog import with \`--scope user\` or an input or project outside approved roots | Ask | Ask | Ask |
 | Offline catalog inspection with \`mcp catalog show\` or \`mcp_catalog_show\` | Allow | Allow | Allow |
 | Discovery and recording with \`mcp catalog probe\` or \`mcp_catalog_probe\` after Hub confirms with the host user | Allow | Allow | Ask |
+| Catalog probe with an explicitly selected project or configuration marker outside approved read roots or in a protected path | Ask | Ask | Ask |
 | \`mcp add\` publishes a workspace route and can authorize service startup | Ask | Ask | Ask |
+| Full unattended \`setup --yes\` can authorize future workspace publication | Ask | Ask | Ask |
 | Unattended \`setup\` or \`mcp setup\` with \`--scope user\` | Ask | Ask | Ask |
 | Arbitrary programs and other agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, CLI plugin workflows and launch, \`agent start\` and \`agent message\` | Allow | Ask | Ask |
 | \`plugin_workflow_run\` and \`plugin_workflow_resume\` through Hub's program and argument confirmation | Allow | Allow | Ask |
@@ -238,8 +261,10 @@ now ask before applying it. Omit \`--yes\` for Hub’s terminal review or use
 
 Configured \`process run\` covers named Compose steps, including \`exec_direct\`,
 borrowed services, and service settings for readiness and delegated Docker
-listeners. Hub 0.56.0 also accepts explicit Compose configuration for host
-binds, elevated container effects and shared resources. An explicit
+listeners. Hub 0.65.0 also supports project name prefixes, tmpfs mounts and
+read-only root filesystems in the configured Compose model. Hub 0.56.0
+accepts explicit Compose configuration for host binds, elevated container
+effects and shared resources. An explicit
 \`--config\` or MCP \`config\` for \`process run\` must name a file within approved
 read roots and outside protected paths. Use an absolute path for MCP.
 The earlier \`mcp-config-file\` fixture allowed an outside run configuration
@@ -272,7 +297,9 @@ authorized consumers. Configured process runs keep their routine decision.
 \`process list\`, \`operation list\`, \`manager blocker list\` and
 \`plugin binding list\` (and their MCP names \`process_list\`, \`operation_list\`,
 \`manager_blocker_list\` and \`plugin_binding_list\`) inspect retained state
-without starting work. They are allowed in all profiles. Saved logs accept
+without starting work. They are allowed in all profiles.
+\`process list --running\` and \`process_list.running\` limit inspection to work
+supervised by the current manager. Saved logs accept
 \`tail\`, and MCP \`process_logs\` also returns each page as text. Waiting
 \`operation_show\` remains inspection. A detached
 \`process_run\` with \`wait_ms\` keeps the configured-target decision. Current
@@ -305,9 +332,9 @@ were identified.
 ## Connection
 
 Server matching accepts exactly the stdio \`hub mcp serve\` launch, as \`hub\` on
-PATH, a standard Unix install path or \`~/.local/bin/hub\`. Extra arguments,
-wrappers and HTTP do not match. Executable identity and PATH remain host
-responsibilities.
+PATH, a standard Unix install path or \`~/.local/bin/hub\`. Use \`hub.exe\` on
+PATH for Windows stdio. Extra arguments, wrappers and HTTP do not match.
+Executable identity and PATH remain host responsibilities.
 
 Generate with \`node scripts/build-hub-pack.mjs\`. Validate with
 \`npm test -- --shield /absolute/path/to/shield --hub /absolute/path/to/hub scripts/hub-pack.test.mjs\`.
@@ -320,8 +347,8 @@ export async function buildHubPack() {
   await writeFile(new URL('pack.yml', directory), JSON.stringify(pack, null, 2) + '\n');
   for (const [file, cases] of splitCaseFiles(hubCases()))
     await writeFile(new URL(file, directory), JSON.stringify(cases, null, 2) + '\n');
-  const inventory = {schema_version: 1, commands: [{name: 'hub', rule_ids: pack.rules
-    .filter(rule => rule.conditions.domain === 'argv').map(rule => rule.id)}]};
+  const rule_ids = pack.rules.filter(rule => rule.conditions.domain === 'argv').map(rule => rule.id);
+  const inventory = {schema_version: 1, commands: ['hub', windowsCommand].map(name => ({name, rule_ids}))};
   await writeFile(new URL('commands.json', directory), JSON.stringify(inventory, null, 2) + '\n');
   await writeFile(new URL('README.md', directory), guide());
   await copyFile(new URL('../LICENSE', import.meta.url), new URL('LICENSE', directory));

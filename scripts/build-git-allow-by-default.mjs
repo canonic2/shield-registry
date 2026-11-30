@@ -19,12 +19,14 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gitOutputCases} from './git-output-cases.mjs';
 import {gitRepositoryPathCases, gitTreeRepositoryPathCases} from './git-repository-path-cases.mjs';
+import {gitGateRebaseCases} from './git-gate-rebase-cases.mjs';
 
 export const revision = ['0.10.0', '0.11.0'];
 export const outputRevision = '0.12.0';
 export const editorRevision = '0.12.1';
 export const repositoryPathRevision = '0.12.2';
 export const treeRepositoryPathRevision = '0.12.3';
+export const gateRebaseRevision = '0.12.4';
 const split = value => value.split(' ');
 const everyday = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const always = {loose: 'ask', recommended: 'ask', strict: 'ask'};
@@ -446,6 +448,44 @@ export function gitTreeRepositoryPathFixtureCases() {
   return [...gitRepositoryPathFixtureCases(), ...gitTreeRepositoryPathCases()];
 }
 
+export async function gitGateRebasePack() {
+  const pack = await gitTreeRepositoryPathPack();
+  pack.version = gateRebaseRevision;
+  pack.capabilities.push('agent-outputs-v1');
+  pack.capabilities.sort();
+  const prefix = ['-C', '.gate/repos/public', 'rebase', '--onto'];
+  const projectRoot = {root: 'project'};
+  pack.rules.push({
+    id: 'gate-public-rebase-onto', decision: everyday,
+    reason: 'Rebase onto a local revision in the public repository of a Gate checkout.',
+    conditions: {...git, arguments: {kind: 'prefix', values: prefix}},
+    requirements: {
+      cwd: {exact: projectRoot},
+      arguments: {kind: 'sequence', prefix, rest: {
+        kind: 'each', match: {regex: '[^-\\x00-\\x20\\x7f][^\\x00-\\x20\\x7f]*'}, min: 1, max: 3,
+      }},
+      argument_paths: {
+        grammar: {kind: 'options', prefix: ['rebase'],
+          leading: {flags: [], values: ['-C']},
+          flags: [], values: ['--onto'], operands: true},
+        options: {'-C': {path: {
+          within: projectRoot,
+          exclude: ['.shield', '.config/shield', '.codex', '.claude', '.aws', '.ssh', '.env']
+            .map(path => ({root: 'project', path})),
+        }}},
+      },
+    },
+    on_unmet: {decision: 'ask',
+      message: 'Use the project root, an in-project Gate repository and positional revisions after --onto.'},
+    agents: {codex: {prefixes: [['git', ...prefix]]}},
+  });
+  return pack;
+}
+
+export function gitGateRebaseFixtureCases() {
+  return [...gitTreeRepositoryPathFixtureCases(), ...gitGateRebaseCases()];
+}
+
 const outputReadme = `# Git permissions ${outputRevision}
 
 Requires Shield \`>=0.20.0, <1.0.0\`.
@@ -532,6 +572,20 @@ Generate with \`node scripts/build-git-allow-by-default.mjs ${treeRepositoryPath
 Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-repository-paths.test.mjs\`.
 `;
 
+const gateRebaseReadme = `# Git permissions ${gateRebaseRevision}
+
+Requires Shield \`>=0.58.0, <1.0.0\`.
+
+From a Gate project root, Loose and Recommended publish a Codex prefix for
+\`git -C .gate/repos/public rebase --onto\`. Shield requires the directory to
+resolve inside the project and the command to supply a new base and any explicit
+upstream and branch as positional revisions. Extra options and Strict require
+review. Other Git commands follow [${treeRepositoryPathRevision}](../${treeRepositoryPathRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${gateRebaseRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-gate-rebase.test.mjs\`.
+`;
+
 const builds = {
   [revision[1]]: {pack: gitAllowByDefaultPack, cases: gitAllowByDefaultCases, previous: revision[0], readme},
   [outputRevision]: {pack: gitScopedOutputPack, cases: gitOutputCases, previous: revision[1], readme: outputReadme},
@@ -540,6 +594,8 @@ const builds = {
     previous: editorRevision, readme: repositoryPathReadme},
   [treeRepositoryPathRevision]: {pack: gitTreeRepositoryPathPack, cases: gitTreeRepositoryPathFixtureCases,
     previous: repositoryPathRevision, readme: treeRepositoryPathReadme},
+  [gateRebaseRevision]: {pack: gitGateRebasePack, cases: gitGateRebaseFixtureCases,
+    previous: treeRepositoryPathRevision, readme: gateRebaseReadme},
 };
 
 export async function buildGitAllowByDefault(version = revision[1]) {

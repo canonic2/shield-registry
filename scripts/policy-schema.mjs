@@ -160,7 +160,9 @@ const defs = {
       object({ kind: { const: 'none' } }), object({ kind: { const: 'any' } }),
       object({ kind: { const: 'each' }, match: ref('textSelector'), ...counts }, ['kind', 'match']),
     ]) }),
-    object({ kind: { const: 'risk_tokens' }, prefix: array(ref('textSelector')), any_of: array(ref('textSelector'), 1) }),
+    object({ kind: { const: 'risk_tokens' }, prefix: array(ref('textSelector')), any_of: array(ref('textSelector'), 1),
+      except_options: array({allOf: [ref('arguments'), at(['kind'], {const: 'options'}), {not: at(['unknown_options'], {const: 'skip'})}]}, 1, false, 8),
+    }, ['kind', 'prefix', 'any_of']),
     object({ kind: { const: 'options' }, prefix: array(ref('textSelector')), ...grammar,
       leading: object(leadingGrammar, ['flags', 'values']), operands: one([{ type: 'boolean' }, object({ match: ref('textSelector'), ...counts }, ['match'])]),
       parse: enumeration(['intermixed', 'stop_at_operand']), unknown_options: enumeration(['refuse', 'skip']), require_all: array(optionName, 0, true),
@@ -212,6 +214,7 @@ caps.push('directory-options-v1');
 caps.push('unknown-options-v1', 'option-abbreviations-v1', 'negated-selectors-v1');
 caps.push('interleaved-leading-v1');
 caps.push('field-negation-v1');
+caps.push('risk-token-exceptions-v1');
 caps.push('graphql-mutations-v1');
 caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
@@ -366,6 +369,7 @@ feature['access-paths-v1'].anyOf.push(...argumentPathSelections.flatMap(path => 
 ]));
 feature['interleaved-leading-v1'] = eitherPredicate(['arguments', 'leading', 'interleaved'], {const: true});
 feature['unknown-options-v1'] =eitherPredicate(['arguments'], {allOf: [at(['kind'], {const: 'options'}), at(['unknown_options'], {const: 'skip'})]});
+feature['risk-token-exceptions-v1'] = eitherPredicate(['arguments', 'except_options']);
 feature['option-abbreviations-v1'] = any([
   eitherPredicate(['arguments', 'long_abbreviations'], {const: true}),
   eitherPredicate(['arguments', 'leading', 'long_abbreviations'], {const: true}),
@@ -377,6 +381,7 @@ for (const operator of ['glob', 'regex', 'not']) {
   feature[operator === 'not' ? 'negated-selectors-v1' : `${operator}-v1`] = any([
     ...textPaths.map(path => eitherPredicate(path, shape)),
     ...argumentText.map(path => ({ allOf: [at(['conditions', 'domain'], { const: 'argv' }), eitherPredicate(['arguments', ...path], shape)] })),
+    ...argumentText.map(path => eitherPredicate(['arguments', 'except_options', '*', ...path], shape)),
     ...argumentText.map(path => eitherPredicate(['argument_paths', 'grammar', ...path], shape)),
   ]);
 }

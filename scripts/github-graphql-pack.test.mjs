@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111} from './build-github-graphql-pack.mjs';
-import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111} from './build-github-graphql-cases.mjs';
+import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112} from './build-github-graphql-pack.mjs';
+import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112} from './build-github-graphql-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
@@ -14,6 +14,7 @@ releases.push(['0.8.0',destination080,githubPack080,githubCases080],['0.8.1',des
 releases.push(['0.10.0',destination0100,githubPack0100,githubCases0100]);
 releases.push(['0.11.0',destination0110,githubPack0110,githubCases0110]);
 releases.push(['0.11.1',destination0111,githubPack0111,githubCases0111]);
+releases.push(['0.11.2',destination0112,githubPack0112,githubCases0112]);
 const releaseCases = new Map(releases.map(([,root,,cases])=>[root.href,cases]));
 // Run every fixture file of a release and combine their case reports.
 const run = (root,extra=[]) => {
@@ -59,6 +60,16 @@ test('GitHub 0.11.1 retains independent cases and reproduces its release compani
   }
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.1/pack.yml').length, 1);
+});
+test('GitHub 0.11.2 retains independent cases and reproduces its release companions', async () => {
+  const previous = githubCases0111();
+  assert.deepEqual(githubCases0112().slice(0, previous.length), previous);
+  assert.equal(readFileSync(new URL('README.md', destination0112), 'utf8'), await githubGuide0112());
+  for (const name of ['commands.json', 'LICENSE']) {
+    assert.deepEqual(readFileSync(new URL(name, destination0112)), readFileSync(new URL(name, destination0111)));
+  }
+  const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
+  assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.2/pack.yml').length, 1);
 });
 
 test('Scoped workflow refusals name the invoked command', {skip: !process.env.SHIELD_BINARY}, () => {

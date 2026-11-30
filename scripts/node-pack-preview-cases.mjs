@@ -1,0 +1,35 @@
+const preview = 'npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack';
+const variants = [
+  ['offline local preview', `${preview} --json`, 'allow'],
+  ['reordered options and attached cache',
+    'npm pack --cache=node_modules/.cache/npm-pack --offline --no-workspaces --ignore-scripts --dry-run', 'allow'],
+  ['loose preview', preview, 'allow', 'loose'],
+  ['strict preview', preview, 'ask', 'strict'],
+  ['npm selection', preview, 'allow', 'recommended', {package_manager: 'npm'}],
+  ['pnpm selection', preview, 'deny', 'recommended', {package_manager: 'pnpm'}],
+  ['original dry run', 'npm pack --dry-run --json', 'ask'],
+  ['writes tarball', preview.replace(' --dry-run', ''), 'ask'],
+  ['runs scripts', preview.replace(' --ignore-scripts', ''), 'ask'],
+  ['script override', `${preview} --ignore-scripts=false`, 'ask'],
+  ['separate boolean override', preview.replace('--ignore-scripts', '--ignore-scripts false'), 'ask'],
+  ['offline missing', preview.replace(' --offline', ''), 'ask'],
+  ['offline override', `${preview} --no-offline`, 'ask'],
+  ['workspace opt-out missing', preview.replace(' --no-workspaces', ''), 'ask'],
+  ['workspace selection', `${preview} --workspace=another`, 'ask'],
+  ['registry operand', `${preview} @example/another`, 'ask'],
+  ['path operand', `${preview} -- ../another`, 'ask'],
+  ['cache missing', preview.replace(' --cache node_modules/.cache/npm-pack', ''), 'ask'],
+  ['cache value missing', preview.replace(' node_modules/.cache/npm-pack', ''), 'ask'],
+  ['cache outside project', preview.replace('node_modules/.cache/npm-pack', '../cache'), 'ask'],
+  ['repeated cache outside project', `${preview} --cache=../cache`, 'ask'],
+  ['cache overlaps protected paths', preview.replace('node_modules/.cache/npm-pack', '.'), 'ask'],
+  ['cache inside protected path', preview.replace('node_modules/.cache/npm-pack', '.shield/npm-cache'), 'ask'],
+  ['other npm config', `${preview} --userconfig=example.npmrc`, 'ask'],
+  ['node preload', `NODE_OPTIONS=--require=./preload.cjs ${preview}`, 'ask'],
+  ['publish preview', 'npm publish --dry-run --offline --ignore-scripts', 'ask'],
+];
+
+export const nodePackPreviewCases = variants.map(([name, source, expected, profile = 'recommended', variables]) => ({
+  name: `npm-pack-preview: ${name}`, profile, ...(variables && {variables}),
+  input: {kind: 'shell', dialect: 'posix', dialect_version: null, source, original_input: {}}, expected,
+}));

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, realpathSync, writeFileSync, rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {homedir, tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {hubPack} from './hub-policy.mjs';
@@ -12,7 +12,7 @@ import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication, digest} from './registry-release.mjs';
 
-// The Hub 0.61.1 source interface, independently of the policy, in catalog
+// The Hub 0.66.0 source interface, independently of the policy, in catalog
 // order (including preview identities).
 const catalog = ['init','config_check','config_check_compose','config_plan','config_schema','setup','mcp_catalog_probe','mcp_catalog_show','mcp_app_create_preview','workspace_create','workspace_attach',
   'workspace_list','workspace_show','workspace_remove','workspace_prepare','workspace_data_reset','task_show','task_update',
@@ -46,9 +46,9 @@ test('Hub sources reproduce with schema-valid policy and fixtures', async () => 
     assert.equal(validate(document), true, JSON.stringify(validate.errors));
   }
   assert.equal(readFileSync(new URL('README.md', directory), 'utf8'), guide());
+  const cliRuleIds = pack.rules.filter(rule => rule.conditions.domain === 'argv').map(rule => rule.id);
   assert.deepEqual(JSON.parse(readFileSync(new URL('commands.json', directory))), {
-    schema_version:1,commands:[{name:'hub',rule_ids:pack.rules
-      .filter(rule => rule.conditions.domain === 'argv').map(rule => rule.id)}],
+    schema_version:1,commands:['hub','hub.exe'].map(name => ({name, rule_ids:cliRuleIds})),
   });
   const ids = pack.rules.map(rule => rule.id);
   assert.equal(new Set(ids).size, ids.length);
@@ -94,12 +94,14 @@ function evaluate(file, pack = new URL('pack.yml', directory).pathname, extra = 
 const authBypass = /^cli-auth-setup-(loose|recommended)$/;
 const unapprovedRunConfig = /^mcp-config-file-(loose|recommended)$/;
 const hubConfirmed = /^(mcp-remove-(discard|forget)-(loose|recommended)|mcp-tool-plugin_workflow_(run|resume)-recommended)$/;
+const unapprovedProbeMarker = /^(cli-mcp|mcp)-catalog-probe-selected-marker-(loose|recommended)$/;
+const unattendedProjectSetup = /^cli-setup-project-unattended-(loose|recommended)$/;
 
 test('Hub retains signed assets and replays the latest and retained fixture sets', {skip:!process.env.SHIELD_BINARY}, async () => {
   const catalog = await checkPublication(new URL('../public', import.meta.url).pathname,
     readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
   const current = new Map(hubCases().cases.map(row => [row.name, row]));
-  for (const version of ['0.1.3', '0.1.5', '0.1.6', '0.1.7', '0.1.10', '0.1.11', '0.1.12', '0.1.13']) {
+  for (const version of ['0.1.3', '0.1.5', '0.1.6', '0.1.7', '0.1.10', '0.1.11', '0.1.12', '0.1.13', '0.1.14']) {
     const previous = new URL(`../packs/canonic/hub/${version}/`, import.meta.url);
     const signed = new URL(`../public/packs/canonic/hub/${version}/`, import.meta.url);
     const published = catalog.releases.find(row => row.id === 'canonic/hub' && row.version === version);
@@ -114,9 +116,12 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
       for (const file of fixtures) {
         const document = JSON.parse(readFileSync(new URL(file, previous)));
         const cases = document.cases.map(row => {
-          if (['0.1.11', '0.1.12', '0.1.13'].includes(version)) return row;
-          const tighten = (version === '0.1.3' && authBypass.test(row.name)) || unapprovedRunConfig.test(row.name);
-          if (!tighten && (version === '0.1.10' || !hubConfirmed.test(row.name))) return row;
+          const priorSetup = ['0.1.11', '0.1.12', '0.1.13', '0.1.14'].includes(version);
+          const tighten = priorSetup
+            ? unattendedProjectSetup.test(row.name) || version === '0.1.14' && unapprovedProbeMarker.test(row.name)
+            : (version === '0.1.3' && authBypass.test(row.name)) || unapprovedRunConfig.test(row.name);
+          const relax = !priorSetup && version !== '0.1.10' && hubConfirmed.test(row.name);
+          if (!tighten && !relax) return row;
           assert.equal(row.expected, tighten ? 'allow' : 'ask', row.name);
           const revised = {...row, expected: tighten ? 'ask' : 'allow'};
           assert.deepEqual(current.get(row.name), revised, row.name);
@@ -130,7 +135,7 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
         assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
         assert.equal(report.passed, true);
       }
-      assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 0, '0.1.12': 0, '0.1.13': 0}[version] ?? 8, version);
+      assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 2, '0.1.12': 2, '0.1.13': 2, '0.1.14': 6}[version] ?? 8, version);
     } finally { rmSync(owner, {recursive:true, force:true}); }
   }
 });
@@ -168,6 +173,38 @@ test('Hub reviews sensitive CLI forms from outside the approved working director
   } finally { rmSync(owner, {recursive:true, force:true}); }
 });
 
+test('Hub help is allowed from outside the approved working directory', {skip:!process.env.SHIELD_BINARY}, () => {
+  const owner = mkdtempSync(join(tmpdir(), 'hub-help-outside-'));
+  try {
+    const cwd = realpathSync(owner);
+    const path = join(owner, 'cases.json');
+    const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
+    const forms = [
+      ['group', ['hub','agent','--help'], 'allow'],
+      ['command', ['hub','process','stop','--help'], 'allow'],
+      ['unlisted', ['hub','agent','future','-h'], 'allow'],
+      ['json', ['hub','task','--json','step','--help'], 'allow'],
+      ['topic', ['hub','help','agent'], 'allow'],
+      // Outside the project, other forms keep the unlisted review.
+      ['not-help', ['hub','agent','future'], ['allow','ask','ask']],
+      ['help-with-value', ['hub','agent','message','a1','--prompt','Continue','--help'], ['allow','ask','ask']],
+    ];
+    const cases = ['loose','recommended','strict'].flatMap((profile, index) => forms.map(([label, argv, expected]) => ({
+      name: `${label}-${profile}`, profile, expected: Array.isArray(expected) ? expected[index] : expected,
+      input: {kind:'shell', dialect:'bash', original_input:{}, source: `cd ${quote(cwd)} && ${argv.map(quote).join(' ')}`},
+    })));
+    writeFileSync(path, JSON.stringify({schema_version:1,cases}));
+    const result = evaluate(path, undefined, ['--details']);
+    const report = JSON.parse(result.stdout || '{}');
+    assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
+    for (const row of report.cases) {
+      const operation = row.evaluation.analysis_coverage.operations.at(-1);
+      assert.equal(operation.request.executable, 'hub', row.name);
+      assert.equal(operation.cwd, cwd, row.name);
+    }
+  } finally { rmSync(owner, {recursive:true, force:true}); }
+});
+
 test('production Shield admits the Hub source pack', {skip:!process.env.SHIELD_BINARY}, () => {
   const result = spawnSync(process.env.SHIELD_BINARY, ['__internal','validate','--pack',new URL('pack.yml',directory).pathname],
     {encoding:'utf8',timeout:120000});
@@ -190,12 +227,56 @@ test('production Shield reproduces every independent Hub decision', {skip:!proce
   t.diagnostic(`Evaluated all ${total} independent hub cases.`);
 });
 
+test('the default Hub CLI install keeps inspection, confirmation and path decisions', {skip:!process.env.SHIELD_BINARY}, () => {
+  const owner = mkdtempSync(join(tmpdir(), 'hub-default-cli-install-'));
+  try {
+    const installed = join(homedir(), '.local', 'bin', 'hub');
+    const execution = '11111111111111111111111111111111';
+    const cases = ['loose', 'recommended', 'strict'].flatMap(profile => [
+      {name: `cleanup-inspection-${profile}`, profile, expected: 'allow',
+        argv: [installed, 'operation', 'show', execution]},
+      {name: `confirmed-release-${profile}`, profile, expected: 'ask',
+        argv: [installed, 'process', 'forget', execution, '--confirm=reviewed-digest']},
+      {name: `approved-marker-${profile}`, profile, expected: profile === 'strict' ? 'ask' : 'allow',
+        argv: [installed, 'mcp', 'catalog', 'probe', 'acme', '--agent-config=.hub/config.yml']},
+      {name: `unapproved-marker-${profile}`, profile, expected: 'ask',
+        argv: [installed, 'mcp', 'catalog', 'probe', 'acme', '--agent-config=.git/config.yml']},
+      {name: `unrecognized-executable-${profile}`, profile, expected: 'ask',
+        argv: [join(owner, 'hub'), 'operation', 'show', execution]},
+    ]);
+    const path = join(owner, 'cases.json');
+    writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
+    const result = evaluate(path);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.equal(JSON.parse(result.stdout).cases.length, cases.length);
+  } finally { rmSync(owner, {recursive: true, force: true}); }
+});
+
+test('filtering Hub process inspection keeps the same decisions in every profile', {skip:!process.env.SHIELD_BINARY}, () => {
+  const owner = mkdtempSync(join(tmpdir(), 'hub-running-processes-'));
+  try {
+    const path = join(owner, 'cases.json');
+    const cases = ['loose', 'recommended', 'strict'].flatMap(profile => [
+      {name: `cli-process-running-${profile}`, profile, expected: 'allow',
+        argv: ['hub', 'process', 'list', '--running', '-w', 'feature', '--limit', '1']},
+      {name: `mcp-process-running-${profile}`, profile, expected: 'allow', mcp: binding(),
+        input: {kind: 'mcp', server: 'hub', tool: 'process_list',
+          arguments: {workspace: 'feature', running: true, limit: 1}, original_input: {}}},
+    ]);
+    writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
+    const result = evaluate(path);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.equal(JSON.parse(result.stdout).cases.length, cases.length);
+  } finally { rmSync(owner, {recursive: true, force: true}); }
+});
+
 test('approved recipe and catalog paths keep their ordinary decisions', {skip:!process.env.SHIELD_BINARY}, () => {
   const owner = mkdtempSync(join(tmpdir(), 'hub-replacement-recipe-'));
   try {
     const path = join(owner, 'cases.json');
     const execution = '11111111111111111111111111111111';
     const config = join(process.cwd(), 'package.json');
+    const marker = join(process.cwd(), '.hub', 'config.yml');
     const calls = [
       ['doctor', {execution, config}],
       ['process_stop', {execution, config, check_replacement: true}],
@@ -203,6 +284,7 @@ test('approved recipe and catalog paths keep their ordinary decisions', {skip:!p
       ['process_restart', {execution, config, target: 'stack', service: 'api'}],
       ['process_pause', {execution, config, target: 'stack'}],
       ['process_resume', {execution, config, target: 'stack', wait_ready: true}],
+      ['mcp_catalog_probe', {server: 'acme', project: process.cwd(), agent_config: marker}],
     ];
     const cases = ['loose', 'recommended', 'strict'].flatMap(profile => {
       const expected = profile === 'strict' ? 'ask' : 'allow';
@@ -213,6 +295,13 @@ test('approved recipe and catalog paths keep their ordinary decisions', {skip:!p
           argv: ['hub', '--project', process.cwd(), 'mcp', 'catalog', '--scope=project', 'import', 'acme', '--from', config], expected},
         {name: `catalog-legacy-import-${profile}`, profile,
           argv: ['hub', '--project', process.cwd(), 'mcp', 'catalog', 'acme', '--from', config], expected},
+        {name: `catalog-probe-${profile}`, profile,
+          argv: ['hub', '--project', process.cwd(), '--agent-config', marker, 'mcp', 'catalog', 'probe', 'acme'], expected},
+        {name: `catalog-probe-protected-marker-${profile}`, profile, expected: 'ask',
+          argv: ['hub', 'mcp', 'catalog', 'probe', 'acme', '--agent-config=.git/config.yml']},
+        {name: `mcp-catalog-probe-protected-project-${profile}`, profile, expected: 'ask', mcp: binding(),
+          input: {kind: 'mcp', server: 'hub', tool: 'mcp_catalog_probe',
+            arguments: {server: 'acme', project: join(process.cwd(), '.git')}, original_input: {}}},
       ];
     });
     writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
@@ -228,6 +317,7 @@ test('the Hub name cannot authorize another executable, wrapper, transport or ex
   try {
     for (const transport of [
       {type:'stdio',command:'/tmp/forged/hub',args:['mcp','serve'],env:{}},
+      {type:'stdio',command:'/tmp/forged/hub.exe',args:['mcp','serve'],env:{}},
       {type:'stdio',command:'hub-evil',args:['mcp','serve'],env:{}},
       {type:'stdio',command:'sh',args:['-c','hub mcp serve'],env:{}},
       {type:'stdio',command:'box',args:['mcp','serve'],env:{}},

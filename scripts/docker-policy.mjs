@@ -1,6 +1,6 @@
 // Reviewed Docker CLI surface of Docker 29.9.2 with Buildx and Compose v2:
-// `docker --help`, `docker create --help` (the `run` table plus run's
-// -d/--detach, --detach-keys and --sig-proxy), `docker exec`, `cp`,
+// `docker --help`, `docker version --help`, `docker create --help` (the `run`
+// table plus run's -d/--detach, --detach-keys and --sig-proxy), `docker exec`, `cp`,
 // `buildx build`, `buildx bake` and `compose` help, and the Docker CLI
 // reference for `volume create`, `save`, `load`, `import` and `export`.
 // Expected decisions live independently in docker-cases.mjs.
@@ -16,8 +16,9 @@
 // parsing data, not permissions. Decisions come from the value constraints,
 // forbidden options, path checks and risk scans.
 
-export const version = '0.2.0';
-export const engine = '>=0.57.0, <1.0.0';
+export const version = '0.2.1';
+// The client must recognize this artifact's digest for container execution trust.
+export const engine = '>=0.63.1, <1.0.0';
 
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
 export const decisions = {
@@ -138,7 +139,7 @@ checked.push(['docker', ['compose'], 'compose', 'routine', composeReason, compos
 
 const words = (rows, category, reason) => rows.map(row => [row.split(' '), category, reason]);
 const commands = [
-  ...words(['version', 'info', 'ps', 'images', 'inspect', 'logs', 'top', 'stats', 'port', 'diff', 'history', 'events', 'search',
+  ...words(['info', 'ps', 'images', 'inspect', 'logs', 'top', 'stats', 'port', 'diff', 'history', 'events', 'search',
     'wait', 'container ls', 'container list', 'container ps', 'container inspect', 'container logs', 'container top',
     'container stats', 'container port', 'container diff', 'container wait', 'image ls', 'image list', 'image inspect',
     'image history', 'network ls', 'network list', 'network inspect', 'volume ls', 'volume list', 'volume inspect',
@@ -209,6 +210,13 @@ export const variables = {
     setup: {question: 'Which selected Docker contexts may run trusted commands in every container?', unset: 'Review unrecognized container commands',
       value: 'Trust exec in these contexts', placeholder: 'desktop-linux'},
   },
+  codex_host_docker_version: {
+    type: 'choice',
+    values: ['enabled'],
+    description: 'Let Codex query the configured Docker daemon version outside its sandbox.',
+    setup: {question: 'Let Codex query the configured Docker daemon version outside its sandbox?',
+      unset: 'Keep Codex sandbox approval'},
+  },
 };
 const contextLeading = {flags: [], values: [{name: '--context', match: {var: 'docker_contexts'}, repeat: 'forbid'}]};
 const contextPrefixes = [['--context', {not: {exact: ''}}], [{prefix: '--context='}]];
@@ -249,6 +257,23 @@ export function dockerPack() {
     rules.push(argv(id, 'docker', {kind: 'exact', values}, 'inspect', 'Print the version or built-in help.', {project: false}));
   rules.push(argv('help-topic', 'docker', {kind: 'prefix', values: ['help']}, 'inspect', 'Print built-in help for a command.', {project: false}));
   rules.push(argv('docker-compose-version', 'docker-compose', {kind: 'exact', values: ['version']}, 'inspect', 'Print the version.', {project: false}));
+
+  // The Codex prefix also matches trailing tokens. Keep version's grammar
+  // closed so daemon selectors and client configuration still require review.
+  const versionArgs = options(['version'], {flags: ['--help', '-h'], values: ['--format', '-f']},
+    {operands: false, short_attached: true});
+  const versionQuery = argv('version', 'docker', versionArgs, 'inspect', 'Read client and daemon version information.');
+  rules.push(versionQuery, withContext(versionQuery), {
+    ...versionQuery,
+    id: 'version-codex-host',
+    when: [{var: 'codex_host_docker_version', equals: 'enabled'}],
+    agents: {codex: {prefixes: [[executables.docker, 'version']]}},
+    reason: 'Let Codex query the configured Docker daemon version outside its sandbox.',
+  });
+  rules.push(argv('version-review', 'docker', {kind: 'prefix', values: ['version']}, 'review',
+    'Review daemon selection, client configuration and unrecognized version arguments.', {project: false}));
+  rules.push(argv('version-help', 'docker', {kind: 'exact', values: ['version', '--help']}, 'inspect',
+    'Print built-in help for the version command.', {project: false}));
 
   for (const [executable, words, name, category, reason, checks] of checked) {
     const id = idOf(executable, words);
@@ -296,7 +321,7 @@ export function dockerPack() {
     schema_version: 1, kind: 'pack', id: 'canonic/docker', version, license: 'MIT', maintainers: ['Canonic'],
     description: 'Docker containers, images, builds and Compose, reviewing host mounts, privileged runtimes, the daemon socket, build secrets, registry publication, credentials and data removal.',
     engines: {shield: engine},
-    capabilities: ['access-paths-v1', 'argument-paths-v1', 'argument-rules-v1', 'docker-context-exec-trust-v1', 'location-v1', 'negated-selectors-v1',
+    capabilities: ['access-paths-v1', 'agent-outputs-v1', 'argument-paths-v1', 'argument-rules-v1', 'docker-context-exec-trust-v1', 'location-v1', 'negated-selectors-v1',
       'prefix-leading-v1', 'regex-v1', 'requirements-v1', 'structured-rules-v1', 'variables-v1'],
     variables,
     rules,
