@@ -94,11 +94,11 @@ async function main(args) {
   await writeFile(resolve(root, 'release.json'), JSON.stringify(next, null, 2) + '\n');
   console.log(`Releasing ${reference} as catalog sequence ${next.sequence}.`);
 
-  // A different Shield or Hub can change any pack's decisions, so it reruns everything.
-  const sameBinaries = JSON.stringify(settings.tested) === JSON.stringify(tested);
+  // A different Shield can change any pack's decisions, so it reruns everything;
+  // a different Hub reruns the tests that use it.
   const selection = values.full ? { full: true, reason: '--full' }
-    : !sameBinaries ? { full: true, reason: 'the Shield or Hub binary differs from the last full run' }
-    : selectTests(await scriptSources(root), changedPaths(root));
+    : settings.tested?.shield !== tested.shield ? { full: true, reason: 'the Shield binary differs from the last full run' }
+    : selectTests(await scriptSources(root), changedPaths(root), settings.tested?.hub !== tested.hub ? ['HUB_BINARY'] : []);
   if (selection.full) console.log(`Running every test: ${selection.reason}.`);
   else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
   const paths = selection.full ? undefined : selection.tests.map(name => `scripts/${name}`);

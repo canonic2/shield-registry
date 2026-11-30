@@ -42,6 +42,12 @@ test('release-only changes select no tests', () => {
     {full: false, tests: []});
 });
 
+test('a changed executable selects the tests that read its variable', () => {
+  const withHub = new Map([...sources, ['hub.test.mjs', "const hub = process.env.HUB_BINARY;\n"]]);
+  assert.deepEqual(selectTests(withHub, ['release.json'], ['HUB_BINARY']), {full: false, tests: ['hub.test.mjs']});
+  assert.deepEqual(selectTests(withHub, ['release.json']), {full: false, tests: []});
+});
+
 test('pending packs fail on a missing companion file before Shield runs', async t => {
   const root = await mkdtemp(join(tmpdir(), 'shield-pending-'));
   t.after(() => rm(root, {recursive: true, force: true}));

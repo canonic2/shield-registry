@@ -14,14 +14,16 @@ const releaseOnly = /^(?:release\.json|README\.md|docs\/|public\/)/;
 /**
  * Select test files for the changed paths.
  * `sources` maps each scripts/ file name to its text; `changed` lists
- * repository-relative paths. Returns {full, reason} or {full: false, tests}.
+ * repository-relative paths; `variables` names environment variables whose
+ * executable changed, such as HUB_BINARY, so the tests that read them rerun.
+ * Returns {full, reason} or {full: false, tests}.
  */
-export function selectTests(sources, changed) {
+export function selectTests(sources, changed, variables = []) {
   const tests = [...sources.keys()].filter(name => name.endsWith('.test.mjs')).sort();
   const shared = changed.find(path => !releaseOnly.test(path) && !/^(?:scripts|packs)\//.test(path));
   if (shared) return {full: true, reason: `${shared} changed`};
   const closures = new Map(tests.map(test => [test, closure(sources, test)]));
-  const selected = new Set();
+  const selected = new Set(tests.filter(test => variables.some(name => (sources.get(test) ?? '').includes(name))));
   for (const path of changed) {
     const script = /^scripts\/([^/]+\.mjs)$/.exec(path)?.[1];
     const pack = /^packs\/canonic\/([^/]+)\//.exec(path)?.[1];
