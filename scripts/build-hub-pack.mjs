@@ -11,7 +11,8 @@ export const directory = new URL(`../packs/canonic/hub/${version}/`, import.meta
 export function guide() {
   return `# Hub permissions ${version}
 
-Reviewed against the Hub 0.66.0 CLI and MCP catalog. The
+Reviewed against the Hub 0.66.0 CLI and MCP catalog, with agent reports
+from Hub 0.68.0. The
 \`canonic/box\` pack covers the \`box\` executable.
 
 Requires Shield \`${engine}\` with \`argument-paths-v1\`, \`field-paths-v1\`
@@ -45,6 +46,13 @@ approved read roots still asks in every profile. Sending a prompt to a running
 agent with \`agent message\` keeps the arbitrary-program decision. The
 \`hub -w WORKSPACE -- COMMAND\` terminal command that Hub returns for hosts it
 cannot start keeps the unlisted decision.
+
+A workspace agent posts progress, a question, a blocker or completion with CLI
+\`agent report KIND TEXT\` or MCP \`agent_report\`. The report is added to the
+task's messages and notifies the connection that started the agent. It runs
+nothing and grants no approval, so it uses the routine decision of other task
+edits. Pack 0.1.17 adds it; earlier versions asked about the unknown tool in
+Recommended and Strict.
 
 On macOS, starting a supported local CLI agent in a managed terminal uses the
 same agent-start decision, including launches with a prompt for the operator
@@ -187,7 +195,7 @@ read roots to keep the routine decision. Use absolute paths in MCP calls.
 | --- | --- | --- | --- |
 | Inspection: status, workspaces, the task, agents, processes, operations, manager blockers, plugin bindings, logs, URLs, configuration, plugin state, documentation | Allow | Allow | Allow |
 | Separately named read-only \`*_preview\` tools, which cannot apply or execute effects | Allow | Allow | Allow |
-| Routine operations: task edits, workspaces, configured \`process run\`, process stop, execution-specific \`doctor\`, setup, plugins, manager, agent stop, MCP logins and apps | Allow | Allow | Ask |
+| Routine operations: task edits, workspaces, configured \`process run\`, process stop, execution-specific \`doctor\`, setup, plugins, manager, agent stop and reports, MCP logins and apps | Allow | Allow | Ask |
 | \`process restart\` and \`process_restart\` for a process service or a Compose member referenced by a live execution | Allow | Allow | Ask |
 | Lenient Compose configuration checks, private run output, or CLI \`process forget --confirm\` | Ask | Ask | Ask |
 | CLI \`process forget EXECUTION\` preview from an approved working directory | Allow | Allow | Allow |

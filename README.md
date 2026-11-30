@@ -55,9 +55,9 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/gate](packs/canonic/gate/0.2.13/README.md) | 0.2.13 | Repository and worktree workflows, verified remote listings, operation previews, and support for the default per-user Gate installation |
 | [canonic/git](packs/canonic/git/0.12.4/README.md) | 0.12.4 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for log and tree listings and Gate repository rebases |
 | [canonic/github](packs/canonic/github/0.11.3/README.md) | 0.11.3 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries that accept listed pull request URLs and plain search words |
-| [canonic/hub](packs/canonic/hub/0.1.15/README.md) | 0.1.15 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
+| [canonic/hub](packs/canonic/hub/0.1.17/README.md) | 0.1.17 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
 | [canonic/node](packs/canonic/node/0.6.3/README.md) | 0.6.3 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
-| [canonic/rust](packs/canonic/rust/0.2.3/README.md) | 0.2.3 | Cargo and Nextest workflows, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
+| [canonic/rust](packs/canonic/rust/0.2.4/README.md) | 0.2.4 | Cargo and Nextest workflows, Cargo's global options after the subcommand, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
 | [canonic/testrun](packs/canonic/testrun/0.2.18/README.md) | 0.2.18 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
 | [canonic/workbench](packs/canonic/workbench/0.4.0/README.md) | 0.4.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files |
 | [canonic/1password](packs/canonic/1password/0.1.0/README.md) | 0.1.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing and mutations |
@@ -110,9 +110,11 @@ commit message and CLI pathspec files must be in approved read roots.
 Docker 0.2.1 keeps opt-in trust for direct `docker exec` on selected daemons in
 Loose and Recommended and requires Shield 0.63.1, which recognizes its digest. Strict still asks. Explicit
 restrictions on the command and child commands Shield can inspect still apply.
-Hub 0.1.15 is reviewed against Hub 0.66.0. It allows built-in help everywhere,
-covers `hub.exe` on Windows, and asks for full unattended `setup --yes`, which
-can authorize future workspace publication.
+Hub 0.1.17 is reviewed against Hub 0.66.0, with agent reports from Hub 0.68.0.
+It allows starting agents in workspace checkouts in every profile and treats
+`agent report` and `agent_report` as routine task edits. It allows built-in
+help everywhere, covers `hub.exe` on Windows, and asks for full unattended
+`setup --yes`, which can authorize future workspace publication.
 Supabase 0.1.2 allows default `migration new` when Shield verifies the write
 destination inside the checkout. A reviewed local Docker database binding allows
 bare `test db` when Shield verifies both database routes and the checkout test

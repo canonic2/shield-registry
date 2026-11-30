@@ -100,6 +100,7 @@ export const tools = [
   ['agent_list',{refresh:true},allow],
   ['agent_show',{agent:'a1'},allow],
   ['agent_message',{agent:'a1',prompt:'Continue'},execute],
+  ['agent_report',{kind:'progress',text:'Indexed Acme search'},routine],
   ['agent_stop',{agent:'a1'},routine],
   ['agent_terminal_read',{execution:id,cursor:'opaque',limit:4096},allow],
   ['plugin_list',{},allow],
@@ -286,6 +287,10 @@ const mcp = [
   ['agent-terminal-read-defaults','agent_terminal_read',{execution:id},allow],
   ['agent-terminal-read-missing-execution','agent_terminal_read',{limit:4096},allow],
   ['agent-terminal-read-malformed','agent_terminal_read',{execution:[],cursor:0,limit:8193},allow],
+  // Reports write the task's messages and notify the starting connection; they grant nothing.
+  ['agent-report-question','agent_report',{workspace:'feature',kind:'question',text:'Which Acme API?'},routine],
+  ['agent-report-missing-text','agent_report',{kind:'done'},routine],
+  ['agent-report-malformed','agent_report',{kind:'approved',text:7},routine],
   // Unknown names may be newer operations; Box names are unknown to Hub.
   ...['future_tool','proxy_future','process_shell','plugin_launch','workspace_cleanup','recover','conversation_message','box_docs_read','mcp_app_create','mcp_catalog']
     .map(tool => [`unknown-${tool}`,tool,{},execute]),
@@ -527,6 +532,9 @@ const cli = [
   ['resume-config-protected',['hub','process','resume','--execution','e1','--target','stack','--wait-ready','--config=.git/config'],review],
   ['gateway-enable',['hub','process','gateway','enable','--port','4780'],routine],
   ['agent-stop',['hub','agent','stop','a1'],routine],
+  ['agent-report',['hub','agent','report','question','Which Acme API?','-w','feature'],routine],
+  ['agent-report-json',['hub','--json','agent','report','done','Indexed Acme search'],routine],
+  ['agent-report-malformed',['hub','agent','report','approved'],routine],
   ['operation-cancel',['hub','operation','cancel','o1','--reason','reviewed'],routine],
   ['manager-drain',['hub','manager','drain'],routine],
   ['plugin-enable',['hub','plugin','enable','speckit','--local'],routine],

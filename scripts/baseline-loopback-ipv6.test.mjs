@@ -94,3 +94,33 @@ test('Baseline preserves checked reader forms and composes with the Docker pack'
     const baseline = fileURLToPath(new URL('pack.yml', ipv6Destination));
     assertDecisions(['--pack', docker, '--with-pack', baseline, '--cases', path], cases.length, cwd);
   });
+
+// Baseline 0.21.3 refuses commands no rule classifies. That refusal stands in
+// for the unmatched outcome, so Shield still applies its own models: declared
+// directory options such as `git -C`, and `cd` into a checked folder.
+test('Shield models directory options and cd after the Baseline catch-all',
+  {skip: !process.env.SHIELD_BINARY}, t => {
+    const cwd = mkdtempSync(join(tmpdir(), 'shield-baseline-unmatched-'));
+    t.after(() => rmSync(cwd, {recursive: true, force: true}));
+    mkdirSync(join(cwd, 'src'));
+    writeFileSync(join(cwd, 'src', 'first.txt'), 'first\n');
+
+    const all = decision => [decision, decision, decision];
+    const commands = [
+      ['git-directory-status', 'git -C . status --short', all('allow')],
+      ['git-directory-log', 'git -C src log --oneline -3', all('allow')],
+      // Git's data-loss rule (`baseline-2`) asks, and Strict refuses.
+      ['git-directory-reset-hard', 'git -C . reset --hard HEAD', ['ask', 'ask', 'deny']],
+      ['cd-then-read', 'cd src && cat first.txt', all('allow')],
+      ['cd-then-unclassified', 'cd src && acme-inspect', all('deny')],
+      ['unclassified', 'acme-inspect --all', all('deny')],
+    ];
+    const cases = ['loose', 'recommended', 'strict'].flatMap((profile, index) =>
+      commands.map(([name, source, decisions]) => ({name: `${name}-${profile}`, profile,
+        expected: decisions[index], input: {kind: 'shell', source, dialect: 'bash', original_input: {}}})));
+    const path = join(cwd, 'cases.json');
+    writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
+    const git = fileURLToPath(new URL('../public/packs/canonic/git/0.12.4/pack.yml', import.meta.url));
+    const baseline = fileURLToPath(new URL('pack.yml', ipv6Destination));
+    assertDecisions(['--pack', git, '--with-pack', baseline, '--cases', path], cases.length, cwd);
+  });

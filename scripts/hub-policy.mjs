@@ -16,7 +16,7 @@ import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.16';
+export const version = '0.1.17';
 export const engine = '>=0.60.0, <1.0.0';
 export const windowsCommand = 'hub.exe';
 
@@ -111,7 +111,7 @@ export const hub = {
       {id: 'execution', any: ['--execution'], values: ['--execution'], category: 'routine', reason: composeAssessment}]],
     ...words(['init', 'setup', 'mcp setup', 'mcp auth logout', 'mcp auth headers',
       'mcp auth manager stop', 'mcp auth manager drain', 'manager stop', 'manager drain', 'operation cancel',
-      'workspace prepare', 'process restart', 'process pause', 'process resume', 'process stop', 'process gateway enable', 'process gateway disable', 'agent stop',
+      'workspace prepare', 'process restart', 'process pause', 'process resume', 'process stop', 'process gateway enable', 'process gateway disable', 'agent stop', 'agent report',
       'task step remove', 'task check add', 'task check update', 'task check remove', 'task note add', 'task note update',
       'task note remove', 'plugin enable', 'plugin disable', 'plugin reset', 'plugin binding add', 'plugin binding remove',
       'plugin workflow reconcile', 'plugin workflow abandon', 'plugin check'],
@@ -204,7 +204,7 @@ export const hub = {
     ...['init', 'setup', 'workspace_create', 'workspace_attach', 'workspace_prepare', 'workspace_data_reset',
       'task_update', 'task_import', 'task_step_add', 'task_step_update', 'task_step_remove', 'task_check_add',
       'task_check_update', 'task_check_remove', 'task_note_add', 'task_note_update', 'task_note_remove',
-      'process_restart', 'process_pause', 'process_resume', 'process_stop', 'process_gateway_enable', 'process_gateway_disable', 'agent_stop', 'plugin_enable', 'plugin_disable',
+      'process_restart', 'process_pause', 'process_resume', 'process_stop', 'process_gateway_enable', 'process_gateway_disable', 'agent_stop', 'agent_report', 'plugin_enable', 'plugin_disable',
       'plugin_reset', 'plugin_binding_add', 'plugin_binding_remove', 'plugin_workflow_reconcile', 'plugin_workflow_abandon',
       'plugin_check', 'manager_stop', 'manager_drain', 'operation_cancel']
       .map(name => [name, ['routine', 'Change Hub configuration, tasks, processes or plugins; Hub asks the host user before confirmed effects.']]),
