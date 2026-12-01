@@ -9,6 +9,7 @@ import {ipv6Companions, ipv6Destination, ipv6Guide, ipv6Previous, loopbackIpv6Re
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
 import {schemaValidator} from './schema-validation.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 
 const read = (name, root = ipv6Destination) => readFileSync(new URL(name, root));
 const json = (name, root) => JSON.parse(read(name, root));
@@ -53,10 +54,10 @@ test('Baseline candidate is reproducible and retains signed artifacts', async ()
 });
 
 test('Production Shield admits Baseline and checks all decision fixtures',
-  {skip: !process.env.SHIELD_BINARY}, () => {
+  {skip: !process.env.SHIELD_BINARY}, t => {
     const pack = fileURLToPath(new URL('pack.yml', ipv6Destination));
     for (const name of fixtureNames) {
-      const cases = fileURLToPath(new URL(name, ipv6Destination));
+      const cases = baselinePreviewCasesPath(t, new URL(name, ipv6Destination));
       assertDecisions(['--pack', pack, '--cases', cases], json(name).cases.length);
     }
   });

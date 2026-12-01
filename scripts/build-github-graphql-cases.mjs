@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {usableGithubCases} from './build-github-usable-cases.mjs';
-import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113} from './build-github-graphql-pack.mjs';
+import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113, destination0114} from './build-github-graphql-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
 export const reviewQuery = `query { repository(owner:"acme", name:"web") { pullRequest(number:12) {
@@ -632,10 +632,60 @@ export function githubCases0113() {
   return cases;
 }
 
+// Observed 2026-11-29 and 2026-11-30: search text containing env asked as an
+// output expression, a scoped list with a --jq expression and gh label list
+// refused, and gh release view refused with the repository named by -R.
+// The bare endpoint of a listed repository reads it, like its sub-resources.
+export const repositoryRoot0114 = /^scoped-(rest-repository-root|two-rest-root)-/;
+export function githubCases0114() {
+  const cases = githubCases0113().map(item => repositoryRoot0114.test(item.name) ? {...item, expected: 'allow'} : item);
+  const repo = ['-R', 'acme/web'];
+  const requests = [
+    // Plain words are search text, not output expressions.
+    ['search-env', ['issue', 'list', ...repo, '--state', 'all', '--search', 'Shield env launcher environment assignment'], allowed, allowed],
+    ['search-import', ['pr', 'list', ...repo, '--search', 'import cycle'], allowed, allowed],
+    ['search-equals-words', ['issue', 'list', ...repo, '--search=checkout copy path'], allowed, allowed],
+    ['view-include-title', ['issue', 'view', '7', '--json', 'title'], allowed, null],
+    // Expressions remain local output options unless they read the environment.
+    // Listed grammars name no expression options, so Strict reviews these reads.
+    ['list-jq-pipeline', ['issue', 'list', ...repo, '--state', 'open', '--limit', '100', '--json', 'number,labels',
+      '--jq', '.[] | "\\(.number)\\t\\([.labels[].name] | join(", "))"'], read, read],
+    ['list-template', ['pr', 'list', ...repo, '--json', 'number', '--template', '{{range .}}{{.number}}{{end}}'], read, read],
+    ['list-jq-env', ['issue', 'list', ...repo, '--json', 'number', '--jq', 'env.HOME'], asked, asked],
+    ['list-jq-env-variable', ['issue', 'list', ...repo, '--json', 'number', '--jq', '$ENV'], asked, asked],
+    ['list-jq-env-cluster', ['issue', 'list', ...repo, '--json', 'number', '-qenv.HOME'], asked, asked],
+    ['list-search-qualifier-jq', ['issue', 'list', ...repo, '--search', 'repo:other/web bug', '--jq', '.[].number'], read, denied],
+    // Labels and releases of a listed repository.
+    ['label-list', ['label', 'list', ...repo, '--limit', '100'], read, read],
+    ['label-list-jq', ['label', 'list', ...repo, '--json', 'name', '--jq', '.[].name'], read, read],
+    ['label-list-other-repository', ['label', 'list', '-R', 'other/web'], read, denied],
+    ['label-list-without-repository', ['label', 'list'], read, denied],
+    ['label-create', ['label', 'create', 'triage', ...repo], null, denied],
+    ['release-view', ['release', 'view', 'acme/v1.2.0', ...repo, '--json', 'tagName,isDraft,publishedAt,targetCommitish'], read, read],
+    ['release-view-other-repository', ['release', 'view', 'v1.2.0', '-R', 'other/web'], read, denied],
+    ['release-view-without-repository', ['release', 'view', 'v1.2.0'], read, denied],
+    // The bare repository endpoint must name a listed repository exactly.
+    ['api-repository', ['api', 'repos/acme/web'], asked, allowed],
+    ['api-repository-fork-jq', ['api', 'repos/example/web-fork', '--jq', '.owner.type'], asked, allowed],
+    ['api-repository-other', ['api', 'repos/other/web'], asked, denied],
+    ['api-repository-longer-name', ['api', 'repos/acme/webhooks'], asked, denied],
+    ['api-repository-delete', ['api', 'repos/acme/web', '-X', 'DELETE'], asked, asked],
+    ['api-repository-options-first', ['api', '--paginate', 'repos/acme/web'], asked, allowed],
+    // A word shaped like a listed endpoint does not admit another repository's path.
+    ['api-repository-as-value', ['api', 'repos/other/web/issues', '--jq', 'repos/acme/web'], asked, denied],
+  ];
+  for (const profile of ['loose', 'recommended', 'strict']) for (const [name, args, unscoped, scoped] of requests) {
+    // Without the setting, label changes keep the unlisted-command decision.
+    if (unscoped) cases.push({name: `unscoped-read-values-${name}-${profile}`, profile, argv: ['gh', ...args], expected: unscoped[profile]});
+    if (scoped) cases.push({name: `scoped-read-values-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv: ['gh', ...args], expected: scoped[profile]});
+  }
+  return cases;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   // Default: the current candidate. A version argument reproduces a published release.
-  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112]};
-  const [output, build] = releases[process.argv[2]] ?? [destination0113, githubCases0113];
+  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112], '0.11.3':[destination0113,githubCases0113]};
+  const [output, build] = releases[process.argv[2]] ?? [destination0114, githubCases0114];
   // Larger releases continue in cases-2.json, ... at Shield's per-file limit.
   for (const [name, document] of splitCaseFiles({schema_version:1,cases:build()}))
     await writeFile(new URL(name,output),JSON.stringify(document,null,2)+'\n');

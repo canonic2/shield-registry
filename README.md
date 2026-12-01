@@ -49,15 +49,15 @@ pending candidates. Older artifacts remain available for pinned installations.
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
 | [canonic/aws](packs/canonic/aws/0.2.0/README.md) | 0.2.0 | AWS CLI and MCP operations, optional profile and region restrictions |
-| [canonic/baseline](packs/canonic/baseline/0.21.3/README.md) | 0.21.3 | Everyday shell commands, approved file paths, IPv4 and IPv6 loopback fetches, and Shield CLI and MCP workflows |
+| [canonic/baseline](packs/canonic/baseline/0.21.4/README.md) | 0.21.4 | Everyday shell commands, approved file paths, tar archives, listing timestamps, IPv4 and IPv6 loopback fetches, and Shield CLI and MCP workflows |
 | [canonic/box](packs/canonic/box/0.2.8/README.md) | 0.2.8 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal |
 | [canonic/docker](packs/canonic/docker/0.2.1/README.md) | 0.2.1 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
-| [canonic/gate](packs/canonic/gate/0.2.13/README.md) | 0.2.13 | Repository and worktree workflows, verified remote listings, operation previews, and support for the default per-user Gate installation |
-| [canonic/git](packs/canonic/git/0.12.4/README.md) | 0.12.4 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for log and tree listings and Gate repository rebases |
-| [canonic/github](packs/canonic/github/0.11.3/README.md) | 0.11.3 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, and optional repository boundaries that accept listed pull request URLs and plain search words |
+| [canonic/gate](packs/canonic/gate/0.2.14/README.md) | 0.2.14 | Repository and worktree workflows, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, and support for the default per-user Gate installation |
+| [canonic/git](packs/canonic/git/0.12.5/README.md) | 0.12.5 | Everyday local commands, network reads and rebase, with project-scoped repository selectors for every command, Gate repository rebases and archives written to approved files |
+| [canonic/github](packs/canonic/github/0.11.4/README.md) | 0.11.4 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, output expressions checked as option values, and optional repository boundaries that accept listed pull request URLs, labels, releases, repository endpoints and plain search words |
 | [canonic/hub](packs/canonic/hub/0.1.17/README.md) | 0.1.17 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews and reviewed MCP publication |
 | [canonic/node](packs/canonic/node/0.6.3/README.md) | 0.6.3 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
-| [canonic/rust](packs/canonic/rust/0.2.4/README.md) | 0.2.4 | Cargo and Nextest workflows, Cargo's global options after the subcommand, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
+| [canonic/rust](packs/canonic/rust/0.2.5/README.md) | 0.2.5 | Cargo and Nextest workflows, Cargo's global options after the subcommand, registry metadata reads, review reasons that name their effect, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
 | [canonic/testrun](packs/canonic/testrun/0.2.18/README.md) | 0.2.18 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
 | [canonic/workbench](packs/canonic/workbench/0.4.0/README.md) | 0.4.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files |
 | [canonic/1password](packs/canonic/1password/0.1.0/README.md) | 0.1.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing and mutations |
@@ -90,10 +90,13 @@ words, including lowercase `or`, `and` and `not`; qualifiers and the uppercase
 operators are refused. Verified public-only repository searches are also allowed.
 Searches without a verified public-only filter ask for approval. With a repository
 list configured, every GraphQL query root must name the same listed repository.
-Nested fields and related-object reads are unrestricted. The pack requires
-Shield `>=0.47.0, <1.0.0` with
-`graphql-v1`, `graphql-mutations-v1`, `graphql-subtree-v1`, `variable-prefixes-v1`
-and `variable-list-branches-v1`. Baseline 0.21.3 covers checked IPv6 loopback
+Nested fields and related-object reads are unrestricted. `gh api repos/OWNER/REPO`
+reads a listed repository itself. GitHub 0.11.4 requires Shield `>=0.66.0, <1.0.0`
+with `graphql-v1`, `graphql-mutations-v1`, `graphql-subtree-v1`, `variable-prefixes-v1`,
+`variable-exact-parts-v1` and `variable-list-branches-v1`. Baseline 0.21.4 creates
+and lists tar archives of approved paths and asks before extraction. It allows
+`ls -T` and `ls -D FORMAT` and `grep` options after the pattern, and requires
+Shield 0.66.0. It covers checked IPv6 loopback
 fetches and the `command_checks` field on matching Shield MCP connections.
 Shield 0.63.0 supports IPv6 shell fetches. Rust 0.2.3 allows routine Nextest
 filters, reporting flags and bounded Rust backtrace settings in approved projects
@@ -103,10 +106,18 @@ and `git ls-tree` in Loose and Recommended when the selectors and working
 directory resolve inside the project. Strict reviews explicit repository
 selection. Git 0.12.4 publishes a Codex prefix for
 `git -C .gate/repos/public rebase --onto` from a Gate project root.
+Git 0.12.5 decides any command with `--git-dir` naming a repository inside
+the working folder, and `--work-tree` naming that folder, as the plain command.
+It requires Shield 0.66.1.
 Gate 0.2.13 applies the same CLI rules to the default `~/.local/bin/gate`
 installation and covers verified remote listings with `gate remote list -r`.
-Fetch and push previews require review in Recommended and Strict. Patch,
-commit message and CLI pathspec files must be in approved read roots.
+Patch, commit message and CLI pathspec files must be in approved read roots.
+Gate 0.2.14 carries the one approval for Gate MCP calls, which no longer ask
+themselves: push, discard, forced branch removal, worktree and session
+removal, remote changes, rename, sync, migrate apply, entry switches and
+setup that writes agent approvals ask, matching the CLI forms that skip
+Gate's own prompt. Every `*_preview` tool is Allow, and adding a remote no
+longer asks outside Strict.
 Docker 0.2.1 keeps opt-in trust for direct `docker exec` on selected daemons in
 Loose and Recommended and requires Shield 0.63.1, which recognizes its digest. Strict still asks. Explicit
 restrictions on the command and child commands Shield can inspect still apply.

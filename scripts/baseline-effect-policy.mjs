@@ -118,6 +118,99 @@ function blockReaderEffects(rules) {
     decision: 'ask', reason: 'Sort can overwrite the specified output file.'});
 }
 
+// tar options that run a program, contact a host, follow links out of the
+// checked trees, read an unchecked file list or write or delete other files.
+// GNU `-H FORMAT` is bsdtar's link-following `-H`, so both spellings stay out.
+// A forbidden option is still declared with its arity so the rest parses.
+const tarEffectValues = ['-I', '--use-compress-program', '--to-command', '--checkpoint-action', '--rsh-command',
+  '--rmt-command', '-F', '--info-script', '--new-volume-script', '-g', '--listed-incremental', '--index-file',
+  '--volno-file', '-T', '--files-from', '-X', '--exclude-from', '-C', '--directory'];
+const tarEffectFlags = ['--remove-files', '-M', '--multi-volume', '-P', '--absolute-names', '-h', '-L', '-H',
+  '--dereference'];
+const tarModes = ['-c', '--create', '-t', '--list', '-x', '--extract', '--get', '-r', '--append', '-u', '--update',
+  '-A', '--catenate', '--concatenate', '--delete', '-d', '--diff', '--compare'];
+
+// Digest tools read the named files, or standard input, and print a digest.
+// Output and algorithm options need no listing; only those taking a value are
+// declared so their values are not read as files. A check list names files the
+// arguments do not, so --check is refused.
+const digestTools = ['sha1sum', 'sha224sum', 'sha256sum', 'sha384sum', 'sha512sum', 'md5sum', 'b2sum', 'cksum', 'md5'];
+function addDigestReaders(rules) {
+  const path = rules.get('read-cat').requirements.targets.all;
+  const grammar = {kind: 'options', prefix: [], flags: ['-c', '--check'],
+    values: ['-a', '--algorithm', '-l', '--length', '-s'], operands: true, unknown_options: 'skip', forbid: ['-c', '--check']};
+  rules.set('read-digest', {id: 'read-digest', decision: 'allow', reason: 'Print digests of explicit approved files or standard input.',
+    conditions: {domain: 'argv', executable: executables(digestTools), arguments: grammar,
+      argument_paths: {grammar, operands: {path, kind: 'file'}}}});
+}
+
+// BSD `ls -T` prints full timestamps and `-D FORMAT` formats them. Shield 0.66
+// models `-D FORMAT` only when FORMAT names no existing path, since GNU `ls -D`
+// takes no value and would list that path instead.
+function allowListingTimestamps(rules) {
+  const listing = rules.get('read-ls').requirements.arguments;
+  if (!listing.flags.includes('-T')) listing.flags.splice(listing.flags.indexOf('-t') + 1, 0, '-T');
+  if (!listing.values.includes('-D')) listing.values.push('-D');
+}
+
+// Baseline 0.21.4: archives, digest readers and listing timestamps.
+export function applyEffects0214(pack) {
+  applyArchivePolicy(pack);
+  const rules = new Map(pack.rules.map(rule => [rule.id, rule]));
+  addDigestReaders(rules);
+  allowListingTimestamps(rules);
+  pack.rules = [...rules.values()];
+  pack.engines.shield = '>=0.66.0, <1.0.0';
+  return pack;
+}
+
+// Archive creation reads each member tree and writes the archive; a listing
+// reads the archive. Extraction writes members into the working folder.
+export function applyArchivePolicy(pack) {
+  const rules = new Map(pack.rules.map(rule => [rule.id, rule]));
+  const readPath = rules.get('read-cat').requirements.targets.all;
+  const writePath = rules.get('write-tee').requirements.targets.all;
+  // GNU tar reads `host:path` as a remote archive reached through rsh.
+  const archive = {name: '-f', match: {regex: '^[^:]+$'}};
+  const tar = executables(['tar', 'gtar', 'bsdtar']);
+  const grammar = mode => ({
+    kind: 'options', prefix: [], unknown_options: 'skip',
+    flags: ['-v', '-z', '-j', '-J', '-a', '-p', '-k', '-m', '-O', '-S', '-W', ...tarModes, ...tarEffectFlags],
+    values: [archive, '-b', '-s', '--format', '--exclude', '--transform', '--strip-components', '--mtime',
+      '--owner', '--group', '--mode', '--options', '-V', '--label', '--blocking-factor', ...tarEffectValues],
+    // A bsdtar `@ARCHIVE` operand is checked as the archive it reads.
+    operands: true,
+    require_any: mode, require_all: ['-f'],
+    forbid: [...tarEffectValues, ...tarEffectFlags, ...tarModes.filter(name => !mode.includes(name))],
+  });
+  const create = grammar(['-c', '--create']);
+  rules.set('archive-tar-create', {
+    id: 'archive-tar-create', decision: 'allow',
+    reason: 'Archive approved readable files and folders into an approved writable archive.',
+    conditions: {domain: 'argv', executable: tar, arguments: create,
+      argument_paths: {grammar: create, operands: {path: readPath, recursive: true}, options: {'-f': {path: writePath}}}},
+  });
+  const list = grammar(['-t', '--list']);
+  rules.set('archive-tar-list', {
+    id: 'archive-tar-list', decision: 'allow', reason: 'List the members of an approved readable archive.',
+    conditions: {domain: 'argv', executable: tar, arguments: list,
+      argument_paths: {grammar: list, options: {'-f': {path: readPath, kind: 'file'}}}},
+  });
+  // Extraction review names file replacement, not program execution.
+  rules.set('block-tar-program', {
+    id: 'block-tar-program', decision: deny,
+    conditions: {domain: 'argv', executable: tar, arguments: risk('-I', '--use-compress-program', '--to-command',
+      '--checkpoint-action', '--rsh-command', '--rmt-command', '-F', '--info-script', '--new-volume-script',
+      {regex: '-I.+|--(?:use-compress-program|to-command|checkpoint-action|rsh-command|rmt-command|info-script|new-volume-script)=.*'})},
+    guidance: {message: 'Use tar’s built-in compression and plain extraction. Options that run another program need a scoped project rule.'},
+  });
+  reviewEffects(rules, 'archive-tar-extract', tar,
+    risk('--extract', '--get', {regex: '-[A-Za-z]*x[A-Za-z]*'}),
+    'Extracts archive members into the working folder or the -C folder and can replace existing files.');
+  pack.rules = [...rules.values()];
+  return pack;
+}
+
 export function applyEffectPolicy(pack) {
   const rules = new Map(pack.rules.map(rule => [rule.id, rule]));
   checkReaderOperands(rules);

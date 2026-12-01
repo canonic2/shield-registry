@@ -8,7 +8,6 @@ const routine = ['allow','allow','ask'];
 const change = ['allow','ask','ask'];
 const review = ['ask','ask','ask'];
 const destroy = ['ask','ask','deny'];
-const confirmedChange = ['allow','allow','deny'];
 
 export async function currentToolCases(name) {
   const previous = new URL(`../packs/canonic/${name}/0.2.1/cases.json`,import.meta.url);
@@ -38,11 +37,21 @@ export async function currentToolCases(name) {
       'mcp-unknown-loose':'allow','mcp-unknown-recommended':'allow',
       'switch-project-amend-loose':'allow','routine-8-loose':'allow'};
     for (const row of cases.cases) if (row.name in relaxed) row.expected = relaxed[row.name];
+    // Gate 0.35.0's MCP tools complete calls without asking. Shield
+    // carries the one approval: push and sync ask outside Loose, session
+    // deletion asks and Strict denies it, and worktree removal asks outside Loose.
+    const oneApproval = {'mcp-push-recommended':'ask','mcp-push-strict':'ask',
+      'mcp-sync-recommended':'ask','mcp-sync-strict':'ask',
+      'routine-15-loose':'ask','routine-15-recommended':'ask',
+      'routine-13-recommended':'ask','routine-13-strict':'ask',
+      // Forced branch deletion asks outside Strict, which denies it.
+      'routine-1-loose':'ask','routine-1-recommended':'ask'};
+    for (const row of cases.cases) if (row.name in oneApproval) row.expected = oneApproval[row.name];
   }
   const cli = [];
   const mcp = [];
   if (name === 'gate') {
-    for (const [tool, args] of [
+    for (const [tool, args, expected = allow] of [
       ['diff',{repo:'acme',staged:true,paths:['src']}],
       ['check',{repo:'acme',history:'HEAD'}],
       ['explain',{paths:['src']}],
@@ -53,13 +62,15 @@ export async function currentToolCases(name) {
       ['session_status',{repo:'acme'}],
       ['worktree_list',{}],
       ['worktree_status',{}],
-      ['session_start',{repo:'acme'}],
-      ['session_stop',{repo:'acme'}],
-      ['session_resume',{session:'acme'}],
+      ['session_start',{repo:'acme'},change],
+      ['session_stop',{repo:'acme'},change],
+      ['session_resume',{session:'acme'},change],
       ['session_promote',{session:'acme',branch:'feature'}],
     ]) {
-      mcp.push([`catalog-${tool}`,tool,args,allow]);
-      mcp.push([`catalog-${tool}-malformed`,tool,{repo:42,session:null,paths:'invalid'},allow]);
+      // Entry switches ask for the one approval even when Gate will refuse
+      // the call for a missing external_files_closed statement.
+      mcp.push([`catalog-${tool}`,tool,args,expected]);
+      mcp.push([`catalog-${tool}-malformed`,tool,{repo:42,session:null,paths:'invalid'},expected]);
     }
     for (const [verb, operands] of [
       ['set-url',['origin','https://example.com/acme-new.git']],
@@ -85,8 +96,8 @@ export async function currentToolCases(name) {
       ['remote_remove',{repo:'acme',name:'origin'}],
     ]) {
       mcp.push(
-        [tool,tool,args,confirmedChange],
-        [`${tool}-invalid`,tool,{repo:42,name:null,dry_run:true},confirmedChange],
+        [tool,tool,args,destroy],
+        [`${tool}-invalid`,tool,{repo:42,name:null,dry_run:true},destroy],
         [`${tool}-outside`,tool,{...args,project:'/outside/other'},destroy],
         [`${tool}-preview`,`${tool}_preview`,args,allow],
         [`${tool}-preview-invalid`,`${tool}_preview`,{name:42,confirm:'untrusted'},allow],
@@ -98,7 +109,7 @@ export async function currentToolCases(name) {
     const localSetUrl = ['gate','remote','set-url','-r','acme','origin',localUrl];
     const localRemote = {repo:'acme',name:'origin',url:localUrl};
     mcp.push(
-      ['remote-set-url-local','remote_set_url',localRemote,confirmedChange],
+      ['remote-set-url-local','remote_set_url',localRemote,destroy],
       ['remote-set-url-local-preview','remote_set_url_preview',localRemote,allow],
     );
     cli.push(
@@ -197,7 +208,7 @@ export async function currentToolCases(name) {
       ['unknown-project-outside',['gate','--project','/outside/other','future-command'],review],
       ['unknown-project-protected',['gate','future-command','--project','.ssh'],review],
       ['amend',['gate','commit','-r','acme','--amend','-m','fix'],change],
-      ['worktree-remove-confirm',['gate','worktree','remove','.gate/worktrees/feature','--confirm','digest'],routine],
+      ['worktree-remove-confirm',['gate','worktree','remove','.gate/worktrees/feature','--confirm','digest'],change],
       // Harmful forms keep their review.
       ['stage-ignored',['gate','add','-r','acme','--force','build'],change],
       ['push',['gate','push','-r','acme','origin','main'],change],
@@ -212,7 +223,8 @@ export async function currentToolCases(name) {
       ['push-destination-lease-equals',['gate','push','--force-with-lease=0123456789abcdef0123456789abcdef01234567','--destination=main','origin','review'],destroy],
       ['push-destination-lease-outside',['gate','--project','/outside/other','push','origin','review','--destination','main','--force-with-lease=0123456789abcdef0123456789abcdef01234567'],destroy],
       ['branch-force',['gate','branch','remove','-r','acme','old','--force'],destroy],
-      ['remote-add',['gate','remote','add','-r','acme','origin','https://example.com/acme.git'],change],
+      // A new binding changes no existing remote; pushing to it asks.
+      ['remote-add',['gate','remote','add','-r','acme','origin','https://example.com/acme.git'],routine],
       ['sync-apply',['gate','sync'],change],
       // --config names the policy file Gate reads, before or after the command.
       // Gate refuses a file it has not accepted until `gate sync` accepts it.
@@ -257,8 +269,8 @@ export async function currentToolCases(name) {
       ['retained-commit-preview-file-inside','commit_preview',{repo:'acme',file:'message.txt'},allow],
       ['commit-file-outside','commit',{file:'/outside/message'},review],
       ['commit-file-malformed','commit',{file:42},review],
-      ['fetch-preview','fetch_preview',{repo:'acme',remote:'origin'},change],
-      ['push-preview','push_preview',{repo:'acme',remote:'origin'},change],
+      ['fetch-preview','fetch_preview',{repo:'acme',remote:'origin'},allow],
+      ['push-preview','push_preview',{repo:'acme',remote:'origin'},allow],
       ['portable-stage-outside','add',{repo:'acme',paths:['packages/acme'],project:'/outside/other'},review],
       ['docs-list','docs_list',{offset:0,limit:10},allow],
       ['docs-list-cursor','docs_list',{cursor:'opaque',limit:2},allow],
@@ -280,27 +292,28 @@ export async function currentToolCases(name) {
       ['unknown-field','status',{repo:'acme',future_field:true},allow],
       ['amend','commit',{repo:'acme',message:'fix',amend:true},change],
       ['stage-ignored','add',{repo:'acme',paths:['build'],force:true},change],
-      ['push-destination','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main'},allow],
-      ['push-destination-malformed','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:42},allow],
+      ['push-destination','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main'},change],
+      ['push-destination-malformed','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:42},change],
       ['push-destination-outside','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main',project:'/outside/other'},review],
-      ['push-destination-lease','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main',force_with_lease:'0123456789abcdef0123456789abcdef01234567'},['allow','allow','deny']],
+      ['push-destination-lease','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main',force_with_lease:'0123456789abcdef0123456789abcdef01234567'},destroy],
       ['push-destination-lease-outside','push',{repo:'acme',remote:'origin',branch:'review',destination_branch:'main',force_with_lease:'0123456789abcdef0123456789abcdef01234567',project:'/outside/other'},destroy],
-      ['remote-add','remote_add',{repo:'acme',name:'origin',url:'https://example.com/acme.git'},change],
-      ['rename','rename',{repo:'acme',new_id:'private'},routine],
+      ['remote-add','remote_add',{repo:'acme',name:'origin',url:'https://example.com/acme.git'},routine],
+      ['one-remote-add-fetch','remote_add',{repo:'acme',name:'origin',url:'https://example.com/acme.git',fetch:true},routine],
+      ['rename','rename',{repo:'acme',new_id:'private'},change],
       ['rename-project-outside','rename',{repo:'acme',new_id:'private',project:'/outside/other'},review],
-      ['discard','discard',{repo:'acme',all:true},confirmedChange],
-      ['discard-paths','discard',{repo:'acme',paths:['src/main.rs']},confirmedChange],
-      ['discard-untracked','discard',{repo:'acme',all:true,untracked:true},confirmedChange],
-      ['discard-resume','discard',{resume:'acme'},confirmedChange],
-      ['discard-abandon','discard',{resume:'acme',abandon:true},confirmedChange],
+      ['discard','discard',{repo:'acme',all:true},destroy],
+      ['discard-paths','discard',{repo:'acme',paths:['src/main.rs']},destroy],
+      ['discard-untracked','discard',{repo:'acme',all:true,untracked:true},destroy],
+      ['discard-resume','discard',{resume:'acme'},destroy],
+      ['discard-abandon','discard',{resume:'acme',abandon:true},destroy],
       ['discard-outside','discard',{repo:'acme',all:true,project:'/outside/other'},destroy],
       ['discard-invalid-project','discard',{repo:'acme',all:true,project:42},destroy],
-      ['discard-invalid-selection','discard',{repo:'acme',all:true,paths:['src']},confirmedChange],
+      ['discard-invalid-selection','discard',{repo:'acme',all:true,paths:['src']},destroy],
       ['discard-preview','discard',{repo:'acme',all:true,untracked:true,dry_run:true},allow],
       ['discard-preview-outside','discard',{repo:'acme',all:true,dry_run:true,project:'/outside/other'},destroy],
       ['discard-preview-details','discard_preview',{repo:'acme',all:true,details:true},allow],
       ['discard-preview-details-outside','discard_preview',{repo:'acme',all:true,details:true,project:'/outside/other'},review],
-      ['worktree-discard','worktree_remove',{path:'.gate/worktrees/feature',discard_changes:true},confirmedChange],
+      ['worktree-discard','worktree_remove',{path:'.gate/worktrees/feature',discard_changes:true},destroy],
       ['worktree-discard-outside','worktree_remove',{path:'/outside/feature',discard_changes:true},destroy],
       ['worktree-discard-protected','worktree_remove',{path:'.git/worktrees/feature',discard_changes:true},destroy],
       ['worktree-discard-branch','worktree_remove',{path:'.gate/worktrees/feature',discard_changes:true,remove_branch:true},destroy],
@@ -321,7 +334,7 @@ export async function currentToolCases(name) {
       ['worktree-add-escape','worktree_add',{path:'.gate/worktrees/../../../feature',branch:'feature'},review],
       ['worktree-add-outside','worktree_add',{path:'/outside/.gate/worktrees/feature',branch:'feature'},review],
       ['worktree-add-protected','worktree_add',{path:'.shield/.gate/worktrees/feature',branch:'feature'},review],
-      ['worktree-remove','worktree_remove',{path:'.gate/worktrees/feature'},allow],
+      ['worktree-remove','worktree_remove',{path:'.gate/worktrees/feature'},change],
       ...['tasks','workspaces'].flatMap(container => [
         [`retained-${container}-worktree-add`,'worktree_add',{path:`.gate/${container}/feature`,branch:'feature'},allow],
         [`retained-${container}-worktree-add-escape`,'worktree_add',{path:`.gate/${container}/../../../feature`,branch:'feature'},review],
@@ -333,11 +346,11 @@ export async function currentToolCases(name) {
       ['config-outside','status',{config:'/outside/gate.yml'},allow],
       ['config-outside-stage','add',{repo:'acme',paths:['packages/acme'],config:'/outside/gate.yml'},allow],
       ['config-outside-worktree-add','worktree_add',{path:'.gate/worktrees/feature',branch:'feature',config:'/outside/gate.yml'},allow],
-      // Gate's MCP sync confirms acceptance with the host itself.
-      ['config-outside-sync','sync',{config:'/outside/gate.yml'},allow],
+      // Every applying sync asks, so the person sees the reviewed policy.
+      ['config-outside-sync','sync',{config:'/outside/gate.yml'},change],
       ['unknown-project-outside','future_tool',{project:'/outside/other'},review],
       ['unknown-project-relative','future_tool',{project:'acme'},review],
-      ['config-outside-discard','discard',{repo:'acme',all:true,config:'/outside/gate.yml'},confirmedChange],
+      ['config-outside-discard','discard',{repo:'acme',all:true,config:'/outside/gate.yml'},destroy],
       ['config-outside-discard-preview','discard',{repo:'acme',all:true,dry_run:true,config:'/outside/gate.yml'},allow],
       ['config-outside-retained','worktree_repair',{path:'.gate/worktrees/feature',config:'/outside/gate.yml'},allow],
       ['config-null','status',{config:null},allow],
@@ -348,12 +361,14 @@ export async function currentToolCases(name) {
     // argument permissions rather than treating dry_run as a new allowance.
     for (const [tool, args, expected] of [
       ['discard',{repo:'acme',all:true},allow],
-      ['rename',{repo:'acme',new_id:'private'},change],
+      ['rename',{repo:'acme',new_id:'private'},allow],
       ['sync',{},allow],
       ['migrate',{repos:['acme=repos/acme/.git']},allow],
       ['branch_remove',{repo:'acme',branches:['feature']},allow],
       ['session_remove',{session:'acme'},['allow','allow','deny']],
-      ['worktree_remove',{path:'.gate/worktrees/feature'},allow],
+      // The removal's destination check ranks with a dry run, so the
+      // removal's Ask applies; worktree_remove_preview stays Allow.
+      ['worktree_remove',{path:'.gate/worktrees/feature'},change],
     ]) {
       mcp.push([`retained-${tool}-dry-run`,tool,{...args,dry_run:true},expected]);
       mcp.push([`${tool}-preview-missing`,`${tool}_preview`,{},allow]);
@@ -361,10 +376,153 @@ export async function currentToolCases(name) {
       mcp.push([`${tool}-readonly-preview-outside`,`${tool}_preview`,{...args,project:'/outside/other'},review]);
     }
     mcp.push(
-      ['retained-branch-force-dry-run','branch_remove',{repo:'acme',branches:['feature'],force:true,dry_run:true},['allow','allow','deny']],
+      // A forced dry run also matches the forced deletion's Ask at equal rank.
+      ['retained-branch-force-dry-run','branch_remove',{repo:'acme',branches:['feature'],force:true,dry_run:true},destroy],
       ['retained-worktree-discard-dry-run','worktree_remove',{path:'.gate/worktrees/feature',discard_changes:true,dry_run:true},destroy],
       ['branch-force-readonly-preview','branch_remove_preview',{repo:'acme',branches:['feature'],force:true},allow],
       ['worktree-discard-readonly-preview','worktree_remove_preview',{path:'.gate/worktrees/feature',discard_changes:true},allow],
+    );
+    // One approval per operation. Gate's MCP server completes every call
+    // without asking, so Shield asks once for calls that publish, lose data, change a bound
+    // remote, switch an entry, accept policy or write agent approvals. The
+    // CLI asks in its own terminal unless a statement or digest skips that
+    // prompt, so the CLI forms that skip it ask here, and plain forms do not.
+    const sha = '0123456789abcdef0123456789abcdef01234567';
+    const digest = 'd'.repeat(64);
+    mcp.push(
+      ['one-push','push',{repo:'acme',remote:'origin',branch:'main'},change],
+      ['one-push-upstream','push',{},change],
+      ['one-push-set-upstream','push',{repo:'acme',remote:'origin',branch:'main',set_upstream:true},change],
+      ['one-push-lease','push',{repo:'acme',remote:'origin',branch:'main',force_with_lease:sha},destroy],
+      ['one-push-lease-malformed','push',{repo:'acme',remote:'origin',branch:'main',force_with_lease:42},change],
+      ['one-discard-untracked-paths','discard',{all_repos:true,paths:['tmp'],untracked:true},destroy],
+      ['one-branch-remove','branch_remove',{repo:'acme',branches:['old']},allow],
+      ['one-branch-remove-all-repos','branch_remove',{all_repos:true,branches:['old']},allow],
+      ['one-branch-remove-force','branch_remove',{repo:'acme',branches:['old'],force:true},destroy],
+      ['one-branch-remove-force-false','branch_remove',{repo:'acme',branches:['old'],force:false},allow],
+      // Gate rejects a non-boolean force before deleting anything.
+      ['one-branch-remove-force-malformed','branch_remove',{repo:'acme',branches:['old'],force:'true'},allow],
+      ['one-worktree-remove-branch-kept','worktree_remove',{path:'.gate/worktrees/feature',remove_branch:false},change],
+      ['one-session-remove','session_remove',{session:'s1'},destroy],
+      ['one-session-remove-malformed','session_remove',{session:42},destroy],
+      ['one-rename-malformed','rename',{repo:42},change],
+      ['one-sync','sync',{},change],
+      ['one-sync-digest','sync',{digest},change],
+      ['one-sync-digest-malformed','sync',{digest:42},change],
+      ['one-migrate-plan','migrate',{repos:['acme=repos/acme/.git']},allow],
+      ['one-migrate-apply','migrate',{apply:true},change],
+      ['one-migrate-recover','migrate',{recover:true},change],
+      // Gate rejects non-boolean apply before adopting anything.
+      ['one-migrate-apply-malformed','migrate',{apply:'true'},allow],
+      ['one-session-start','session_start',{repo:'acme',external_files_closed:true},change],
+      ['one-session-start-open','session_start',{repo:'acme',external_files_closed:false},change],
+      ['one-session-start-malformed','session_start',{repo:'acme',external_files_closed:'true'},change],
+      ['one-session-stop','session_stop',{repo:'acme',external_files_closed:true},change],
+      ['one-session-resume','session_resume',{session:'s1',external_files_closed:true},change],
+      ['one-session-resume-missing','session_resume',{external_files_closed:true},change],
+      ['one-session-promote','session_promote',{session:'s1',branch:'feature'},allow],
+      ['one-recover','recover',{},allow],
+      ['one-recover-restore-without-session','recover',{restore_original:true},allow],
+      ['one-recover-session','recover',{session:'s1',external_files_closed:true},change],
+      ['one-recover-session-unstated','recover',{session:'s1'},change],
+      ['one-recover-session-restore','recover',{session:'s1',restore_original:true,external_files_closed:true},change],
+      ['one-recover-session-malformed','recover',{session:42,external_files_closed:true},change],
+      // Setup approves tools in the agent's own settings unless Hub or Box
+      // reviews the definition or no agent is configured.
+      ['one-setup-no-agents','setup',{no_agents:true},allow],
+      ['one-setup-no-agents-branch','setup',{no_agents:true,initial_branch:'main'},allow],
+      ['one-setup-hub','setup',{agents:['hub']},allow],
+      ['one-setup-box','setup',{agents:['box']},allow],
+      ['one-setup-hub-user','setup',{agents:['hub'],scope:'user'},allow],
+      ['one-setup-hub-reset','setup',{agents:['hub'],reset_tool_permissions:true},allow],
+      ['one-setup-default','setup',{},review],
+      ['one-setup-claude','setup',{agents:['claude']},review],
+      ['one-setup-codex-claude','setup',{agents:['codex','claude']},review],
+      ['one-setup-hub-and-claude','setup',{agents:['hub','claude']},review],
+      ['one-setup-hub-and-box','setup',{agents:['hub','box']},review],
+      ['one-setup-hub-twice','setup',{agents:['hub','hub']},review],
+      ['one-setup-reset','setup',{reset_tool_permissions:true},review],
+      ['one-setup-reset-codex','setup',{agents:['codex'],reset_tool_permissions:true},review],
+      ['one-setup-user','setup',{scope:'user'},review],
+      ['one-setup-user-codex','setup',{scope:'user',agents:['codex']},review],
+      ['one-setup-remove','setup',{remove:true,agents:['codex']},review],
+      ['one-setup-tool-permissions','setup',{tool_permissions:true},review],
+      ['one-setup-no-agents-false','setup',{no_agents:false},review],
+      ['one-setup-no-agents-malformed','setup',{no_agents:'true'},review],
+      ['one-setup-agents-malformed','setup',{agents:'hub'},review],
+      ['one-setup-retained-dry-run','setup',{agents:['codex'],dry_run:true},allow],
+      ['one-unknown-tool','gate_future_operation',{repo:'acme'},routine],
+      ['one-unknown-tool-malformed','gate_future_operation',{repo:42,force:'yes'},routine],
+    );
+    // Every preview is Allow, with its applying tool's arguments. Older Gate
+    // 0.33.0 can delete a branch during a worktree removal dry run, so
+    // remove_branch keeps its review (worktree-remove-preview-branch above).
+    for (const [tool, args] of [
+      ['add_preview',{repo:'acme',paths:['src'],force:true}],
+      ['apply_preview',{repo:'acme',patch_text:'example patch',check:true}],
+      ['commit_preview',{repo:'acme',message:'fix',amend:true,no_edit:true}],
+      ['fetch_preview',{repo:'acme',remote:'origin',prune:true}],
+      ['push_preview',{repo:'acme',remote:'origin',branch:'main',force_with_lease:sha}],
+      ['setup_preview',{agents:['claude'],reset_tool_permissions:true,scope:'user'}],
+      ['discard_preview',{repo:'acme',all:true,untracked:true,details:true}],
+      ['rename_preview',{repo:'acme',new_id:'private'}],
+      ['remote_set_url_preview',{repo:'acme',name:'origin',url:'https://example.com/acme-new.git'}],
+      ['remote_rename_preview',{repo:'acme',name:'origin',new_name:'upstream'}],
+      ['remote_remove_preview',{repo:'acme',name:'origin'}],
+      ['sync_preview',{}],
+      ['migrate_preview',{apply:true}],
+      ['branch_remove_preview',{repo:'acme',branches:['old'],force:true}],
+      ['session_remove_preview',{session:'s1'}],
+      ['worktree_remove_preview',{path:'.gate/worktrees/feature',discard_changes:true,details:true}],
+    ]) {
+      mcp.push([`one-preview-${tool}`,tool,args,allow]);
+      mcp.push([`one-preview-${tool}-malformed`,tool,{repo:42,paths:'src',session:null},allow]);
+    }
+    cli.push(
+      ['one-push-upstream',['gate','push'],change],
+      ['one-branch-remove',['gate','branch','remove','-r','acme','old'],allow],
+      ['one-branch-remove-force-confirm',['gate','branch','remove','-r','acme','old','--force','--confirm','digest'],destroy],
+      ['one-session-remove-plan',['gate','session','remove','s1'],allow],
+      ['one-session-remove-preview',['gate','session','remove','s1','--dry-run'],allow],
+      ['one-session-remove-confirm',['gate','session','remove','s1','--confirm',digest],destroy],
+      ['one-sync-preview',['gate','sync','--dry-run'],allow],
+      ['one-sync-yes',['gate','sync','--yes'],change],
+      ['one-sync-confirm',['gate','sync','--confirm',digest],change],
+      ['one-migrate-plan',['gate','migrate'],allow],
+      ['one-migrate-apply',['gate','migrate','--apply'],change],
+      ['one-migrate-recover',['gate','migrate','--recover'],change],
+      // Without the statement, Gate asks in its terminal and refuses without one.
+      ['one-session-start',['gate','session','start','-r','acme'],allow],
+      ['one-session-start-files-closed',['gate','session','start','-r','acme','--external-files-closed'],change],
+      ['one-session-start-files-closed-json',['gate','--json','session','start','--external-files-closed'],change],
+      ['one-session-stop',['gate','session','stop','-r','acme'],allow],
+      ['one-session-stop-files-closed',['gate','session','stop','-r','acme','--external-files-closed'],change],
+      ['one-session-resume',['gate','session','resume','s1'],allow],
+      ['one-session-resume-files-closed',['gate','session','resume','s1','--external-files-closed'],change],
+      ['one-session-promote',['gate','session','promote','s1','feature'],allow],
+      ['one-recover',['gate','recover'],allow],
+      ['one-recover-session',['gate','recover','--session','s1'],allow],
+      ['one-recover-session-files-closed',['gate','recover','--session','s1','--external-files-closed'],change],
+      ['one-recover-session-restore-files-closed',['gate','recover','--session=s1','--restore-original','--external-files-closed'],change],
+      ['one-setup-no-agents',['gate','setup','--no-agents'],allow],
+      ['one-setup-hub',['gate','setup','--agent','hub'],allow],
+      ['one-setup-box',['gate','setup','--agent','box'],allow],
+      ['one-setup-hub-json',['gate','--json','setup','--agent','hub'],allow],
+      ['one-setup-hub-user',['gate','setup','--scope','user','--agent','hub'],allow],
+      ['one-setup-default',['gate','setup'],review],
+      ['one-setup-claude',['gate','setup','--agent','claude'],review],
+      ['one-setup-hub-and-claude',['gate','setup','--agent','hub','--agent','claude'],review],
+      ['one-setup-hub-and-box',['gate','setup','--agent','hub','--agent','box'],review],
+      ['one-setup-reset',['gate','setup','--reset-tool-permissions'],review],
+      ['one-setup-reset-codex',['gate','setup','--agent','codex','--reset-tool-permissions'],review],
+      ['one-setup-user',['gate','setup','--scope','user','--agent','qwen'],review],
+      ['one-setup-remove',['gate','setup','--remove','--agent','codex'],review],
+      ['one-setup-tool-permissions',['gate','setup','--tool-permissions'],review],
+      // Gate rejects a missing agent value before setup; the unlisted fallback applies.
+      ['one-setup-agent-missing',['gate','setup','--agent'],routine],
+      ['one-setup-preview',['gate','setup','--agent','claude','--dry-run'],allow],
+      ['one-setup-help',['gate','setup','--help'],allow],
+      ['one-unknown-command',['gate','future-operation','--force'],routine],
     );
   }
   if (name === 'box') {

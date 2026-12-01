@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {destination, guide, interfaceAddressRelease, previous} from './build-baseline-interface-address.mjs';
 import {schema} from './policy-schema.mjs';
 import {schemaValidator} from './schema-validation.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
 const json = (name, root) => JSON.parse(read(name, root));
@@ -41,9 +42,9 @@ test('Baseline interface address candidate adds one rule and retains earlier rul
 });
 
 test('Production Shield evaluates both Baseline interface address fixture files',
-  {skip: !process.env.SHIELD_BINARY}, () => {
+  {skip: !process.env.SHIELD_BINARY}, t => {
     for (const name of ['cases.json', 'cases-2.json']) {
-      const path = fileURLToPath(new URL(name, destination));
+      const path = baselinePreviewCasesPath(t, new URL(name, destination));
       assertDecisions(['--pack', packPath, '--cases', path], json(name).cases.length);
     }
   });

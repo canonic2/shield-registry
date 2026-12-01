@@ -280,6 +280,32 @@ test('Optional option matches and conditional presence resolve in pack grammars 
   assert.equal(validate({...fixture, cases: [{...fixture.cases[0], variables: {profile: null}}]}), false);
 });
 
+test('Selector directory options take one directory value', () => {
+  const value = pack();
+  value.capabilities.push('directory-options-v1');
+  value.directory_options = [{executable: 'acme', option: '--store', paths: 'selector'}];
+  accepted(value);
+  accepted({...value, directory_options: [{...value.directory_options[0], value: 'directory', repeat: 'refuse'}]});
+  rejected({...value, directory_options: [{...value.directory_options[0], repeat: 'last'}]});
+  rejected({...value, directory_options: [{...value.directory_options[0], value: 'file', files: ['acme.json']}]});
+});
+
+test('Joined exact parts need a variable and their capability', () => {
+  const value = pack();
+  value.capabilities.push('variables-v1', 'variable-exact-parts-v1');
+  value.variables = {repository: {type: 'string', description: 'Acme repository'}};
+  value.rules[0].conditions.arguments = {kind: 'prefix', values: ['api', {exact: ['repos/', {var: 'repository'}]}]};
+  accepted(value);
+  rejected({...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions,
+    arguments: {kind: 'prefix', values: ['api', {exact: ['repos/', 'acme']}]}}}]});
+  const custom = {schema_version: 1, kind: 'custom', capabilities: value.capabilities.filter(cap => !cap.startsWith('variable')),
+    rules: [{...value.rules[0], decision: 'ask'}]};
+  rejected(custom);
+  if (process.env.SHIELD_BINARY) {
+    assert.equal(core({...value, capabilities: value.capabilities.filter(cap => cap !== 'variable-exact-parts-v1')}), 2);
+  }
+});
+
 test('Pack identity choices resolve for file and shell domains as well as executables', () => {
   const file = pack({domain: 'file', action: {var: 'action'}}, ['structured-rules-v1', 'location-v1', 'variables-v1']);
   file.variables = {action: {type: 'choice', description: 'Acme file action', values: ['read', 'write']}};

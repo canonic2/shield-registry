@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {shieldVersion} from './baseline-preview.mjs';
+import {baselinePreviewCasesPath, shieldVersion} from './baseline-preview.mjs';
 import {shieldApprovalArgumentCases, shieldDocsPagingCases} from './baseline-shield-cases.mjs';
 import {baselineReaderGuidancePack, companions, destination, guide, previous} from './build-baseline-reader-guidance.mjs';
 import {loopbackProxyBypassCases} from './loopback-fetch-cases.mjs';
@@ -59,9 +59,9 @@ function decisions(file, options = [], cwd) {
 }
 
 test('Production Shield checks the complete Baseline reader-guidance candidate',
-  {skip: !process.env.SHIELD_BINARY}, () => {
+  {skip: !process.env.SHIELD_BINARY}, t => {
     for (const name of ['cases.json', 'cases-2.json']) {
-      const cases = decisions(fileURLToPath(new URL(name, destination)));
+      const cases = decisions(baselinePreviewCasesPath(t, new URL(name, destination)));
       assert.equal(cases.length, JSON.parse(read(name)).cases.length);
     }
   });

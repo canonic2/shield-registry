@@ -4,7 +4,7 @@ import {readFileSync, mkdtempSync, realpathSync, writeFileSync, rmSync} from 'no
 import {homedir, tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {currentToolVersions,currentDirectory,currentToolPack,gateRelaxed,widenGrammar} from './build-current-tool-packs.mjs';
+import {currentToolVersions,currentDirectory,currentToolPack,gateRelaxed,applyGateOneApproval,widenGrammar} from './build-current-tool-packs.mjs';
 import {currentToolCases} from './current-tool-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
@@ -102,18 +102,58 @@ test('Gate MCP checks project, worktree and input file paths', {skip:!process.en
         ['commit-preview-file','commit_preview',{repo:'acme',file:join(project,'message.txt')},['allow','allow','allow']],
         ['commit-preview-protected-file','commit_preview',{repo:'acme',file:join(project,'.ssh','message.txt')},['ask','ask','ask']],
         ['discard-preview','discard',{repo:'acme',all:true,dry_run:true,config:inside},['allow','allow','allow']],
-        ['discard','discard',{repo:'acme',all:true,config:inside},['allow','allow','deny']],
-        ['discard-explicit-project','discard',{repo:'acme',all:true,project:process.cwd()},['allow','allow','deny']],
+        ['discard','discard',{repo:'acme',all:true,config:inside},['ask','ask','deny']],
+        ['discard-explicit-project','discard',{repo:'acme',all:true,project:process.cwd()},['ask','ask','deny']],
         ['discard-legacy-preview-explicit-project','discard',{repo:'acme',all:true,dry_run:true,project:process.cwd()},['allow','allow','allow']],
         ['discard-protected-project','discard',{repo:'acme',all:true,project:join(process.cwd(),'.ssh')},['ask','ask','deny']],
-        ['rename-project','rename',{repo:'acme',new_id:'private',project},['allow','allow','ask']],
-        ['rename-legacy-project-preview','rename',{repo:'acme',new_id:'private',project,dry_run:true},['ask','ask','ask']],
-        ['remote-set-url-project','remote_set_url',{repo:'acme',name:'origin',url:'https://example.com/acme.git',project},['allow','allow','deny']],
-        ['remove-dirty-project','worktree_remove',{project,path,discard_changes:true},['allow','allow','deny']],
+        ['rename-project','rename',{repo:'acme',new_id:'private',project},['allow','ask','ask']],
+        ['rename-legacy-project-preview','rename',{repo:'acme',new_id:'private',project,dry_run:true},['allow','allow','allow']],
+        ['rename-legacy-project-preview-protected','rename',{repo:'acme',new_id:'private',project:join(project,'.ssh'),dry_run:true},['ask','ask','ask']],
+        ['remote-set-url-project','remote_set_url',{repo:'acme',name:'origin',url:'https://example.com/acme.git',project},['ask','ask','deny']],
+        ['remove-dirty-project','worktree_remove',{project,path,discard_changes:true},['ask','ask','deny']],
         ['remove-dirty-project-outside-path','worktree_remove',{project,path:'/outside/feature',discard_changes:true},['ask','ask','deny']],
         ['remove-branch-project','worktree_remove',{project,path,remove_branch:true},['ask','ask','ask']],
         ['remove-preview-project','worktree_remove_preview',{project,path},['allow','allow','allow']],
         ['protected','status',{config:protectedFile},['allow','allow','allow']],
+        // One approval per operation with an explicit approved project: each
+        // -project variant keeps its tool's decision.
+        ['push-project','push',{repo:'acme',remote:'origin',branch:'main',project},['allow','ask','ask']],
+        ['push-lease-project','push',{repo:'acme',remote:'origin',branch:'main',project,force_with_lease:'0123456789abcdef0123456789abcdef01234567'},['ask','ask','deny']],
+        ['branch-remove-project','branch_remove',{repo:'acme',branches:['old'],project},['allow','allow','allow']],
+        ['branch-remove-force-project','branch_remove',{repo:'acme',branches:['old'],force:true,project},['ask','ask','deny']],
+        ['remove-project','worktree_remove',{project,path},['allow','ask','ask']],
+        ['session-remove-project','session_remove',{session:'s1',project},['ask','ask','deny']],
+        ['remote-rename-project','remote_rename',{repo:'acme',name:'origin',new_name:'upstream',project},['ask','ask','deny']],
+        ['remote-remove-project','remote_remove',{repo:'acme',name:'origin',project},['ask','ask','deny']],
+        ['sync-project','sync',{project},['allow','ask','ask']],
+        ['sync-digest-project','sync',{project,digest:'d'.repeat(64)},['allow','ask','ask']],
+        ['migrate-apply-project','migrate',{apply:true,project},['allow','ask','ask']],
+        ['migrate-plan-project','migrate',{project},['allow','allow','allow']],
+        ...['session_start','session_stop'].map(tool =>
+          [`${tool}-project`,tool,{repo:'acme',external_files_closed:true,project},['allow','ask','ask']]),
+        ['session-resume-project','session_resume',{session:'s1',external_files_closed:true,project},['allow','ask','ask']],
+        ['session-promote-project','session_promote',{session:'s1',branch:'feature',project},['allow','allow','allow']],
+        ['recover-session-project','recover',{session:'s1',external_files_closed:true,project},['allow','ask','ask']],
+        ['recover-project','recover',{project},['allow','allow','allow']],
+        ['setup-no-agents-project','setup',{no_agents:true,project},['allow','allow','allow']],
+        ['setup-hub-project','setup',{agents:['hub'],project},['allow','allow','allow']],
+        ['setup-box-project','setup',{agents:['box'],project},['allow','allow','allow']],
+        ['setup-claude-project','setup',{agents:['claude'],project},['ask','ask','ask']],
+        ['setup-default-project','setup',{project},['ask','ask','ask']],
+        ['commit-project','commit',{repo:'acme',message:'fix',project},['allow','allow','allow']],
+        ['fetch-project','fetch',{repo:'acme',remote:'origin',project},['allow','allow','allow']],
+        ...[
+          ['remote_list',{repo:'acme'}], ['add_preview',{repo:'acme',paths:['src']}],
+          ['apply_preview',{repo:'acme',patch_text:'example patch'}], ['commit_preview',{repo:'acme',message:'fix'}],
+          ['fetch_preview',{repo:'acme',remote:'origin'}], ['push_preview',{repo:'acme',remote:'origin',branch:'main'}],
+          ['sync_preview',{}], ['rename_preview',{repo:'acme',new_id:'private'}],
+          ['session_remove_preview',{session:'s1'}], ['branch_remove_preview',{repo:'acme',branches:['old'],force:true}],
+          ['setup_preview',{agents:['claude']}], ['discard_preview',{repo:'acme',all:true}],
+        ].map(([tool,args]) => [`${tool}-project`,tool,{...args,project},['allow','allow','allow']]),
+        // Retained pre-0.27 dry runs with a project tie with the project
+        // variant's Ask; their *_preview tools stay Allow.
+        ['sync-legacy-project-preview','sync',{project,dry_run:true},['allow','ask','ask']],
+        ['session-remove-legacy-project-preview','session_remove',{session:'s1',project,dry_run:true},['ask','ask','deny']],
       ]) rows.push({name:`${label}-${profile}`,profile,mcp:binding,
         input:{kind:'mcp',server:'gate',tool,arguments:arguments_,original_input:{}},expected:expected[index]});
     }
@@ -842,6 +882,8 @@ for (const name of Object.keys(currentToolVersions)) {
         const expected=structuredClone(old);
         Object.assign(expected.decision,gateRelaxed[old.id]?.decision);
         if (gateRelaxed[old.id]?.reason) expected.reason=gateRelaxed[old.id].reason;
+        // Shield carries the single approval Gate's MCP tools no longer ask for.
+        applyGateOneApproval(expected);
         if (expected.conditions.executable?.one_of?.includes('gate')) {
           expected.conditions.executable.one_of.push('~/.local/bin/gate');
         }

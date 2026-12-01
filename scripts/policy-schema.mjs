@@ -220,7 +220,11 @@ caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
+// A selector, such as `git --git-dir`, is dropped while each value names an
+// existing folder inside the working folder; it takes one directory value.
 defs.directoryOption = {
+  allOf: [{if: at(['paths'], {const: 'selector'}), then: {
+    properties: {value: {const: 'directory'}, repeat: {const: 'refuse'}}}}],
   ...object({
     executable: one([text(1, 4096), object({one_of: array(text(1, 4096), 1, true, 256)})]),
     option: {...text(2, 128), pattern: '^-[^=\\s]+$', not: {const: '--'}},
@@ -229,7 +233,7 @@ defs.directoryOption = {
     value: enumeration(['directory', 'file']),
     files: array({...text(1, 255), pattern: '^[^/\\\\\\u0000]+$', not: {enum: ['.', '..']}}, 1, true, 16),
     repeat: enumeration(['refuse', 'last', 'chain']),
-    paths: enumeration(['follow', 'unchanged']),
+    paths: enumeration(['follow', 'unchanged', 'selector']),
   }, ['executable', 'option', 'paths']),
   if: {properties: {value: {const: 'file'}}, required: ['value']},
   then: {required: ['files']},
@@ -274,9 +278,11 @@ for (const name of dynamicDefs) defs[packName(name)] = withVariables(defs[name])
 for (const name of ['textSelector', 'identitySelector', 'pathReference']) {
   defs[packName(name)].oneOf.push(ref('variableReference'));
 }
-// variable-prefixes-v1: literal text and variable parts joined into one literal prefix.
-defs[packName('textSelector')].oneOf.push(object({prefix: {...array(one([text(0), ref('variableReference')]), 1, false, 16),
-  contains: ref('variableReference')}}));
+// variable-prefixes-v1 and variable-exact-parts-v1: literal text and variable parts
+// joined into one literal prefix or exact value. Without a variable part, Rust
+// keeps an exact array as a typed literal.
+for (const key of ['prefix', 'exact']) defs[packName('textSelector')].oneOf.push(object({[key]: {
+  ...array(one([text(0), ref('variableReference')]), 1, false, 16), contains: ref('variableReference')}}));
 // Optional variable matches and conditional presence items are limited to options.
 const packOptions = defs.packArguments.oneOf.find(branch => branch.properties.kind.const === 'options');
 for (const phase of [packOptions.properties, packOptions.properties.leading.properties]) {
@@ -434,7 +440,7 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1'] : caps;
+  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1'] : caps;
   const base = { schema_version: { const: 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },
     rules: array(ref(pack ? 'packRule' : 'customRule'), 0, false, 500000),

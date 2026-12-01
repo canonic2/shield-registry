@@ -12,7 +12,7 @@ import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules,helpGrammar,helpGuide,helpTopicGrammar} from './help-rules.mjs';
 import {testrunHomeInstallPack,trustedTestrunPack,trustedTestrunGuide} from './testrun-trusted-policy.mjs';
 
-export const currentToolVersions = {box:'0.2.8', gate:'0.2.13', testrun:'0.2.18'};
+export const currentToolVersions = {box:'0.2.8', gate:'0.2.14', testrun:'0.2.18'};
 export const currentDirectory = (name, version = currentToolVersions[name]) =>
   new URL(`../packs/canonic/${name}/${version}/`, import.meta.url);
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
@@ -213,15 +213,24 @@ function updateGate(pack) {
       [['remote',verb],'inspect','Review a change to a bound remote.',[
         {id:'confirm', any:['--confirm'], values:['--confirm','--config','--repo'],
           flags:['--dry-run'], category:'destroy', reason:effect}]])),
+    // Interactive entry switches ask in the terminal. The statement that no
+    // unsaved documents are open skips that prompt, so Shield asks instead,
+    // as for the MCP tools that carry `external_files_closed`.
+    ...['start','stop','resume'].map(verb => [['session',verb],'routine','Switch a repository entry.',[
+      {id:'files-closed', any:['--external-files-closed'], flags:['--external-files-closed'],
+        category:'change', reason:filesClosedReason}]]),
+    [['recover'],'routine','Resolve an interrupted operation.',[
+      {id:'session-files-closed', any:['--external-files-closed'], values:['--session'],
+        flags:['--external-files-closed','--restore-original'], category:'change', reason:filesClosedReason}]],
   ], {
     remote_list:['inspect','List approved remote bindings without contacting them.'],
     add_preview:['inspect','Inspect owned staging without publishing the index.'],
     apply_preview:['inspect','Inspect a patch or check applicability without staging it.'],
     commit_preview:['inspect','Inspect the proposed commit without running hooks.'],
-    fetch_preview:['change','Contact an approved remote and preview tracking changes.'],
-    push_preview:['change','Contact an approved remote and preview publication.'],
-    rename:['change','Rename a repository ID after exact host confirmation.'],
-    discard:['destroy','Discard selected staged and working changes after confirmation.',[
+    fetch_preview:['inspect','Contact an approved remote and preview tracking changes without changing refs.'],
+    push_preview:['inspect','Contact an approved remote and preview publication without publishing.'],
+    rename:['change','Rename a repository ID across every checkout and retained session.'],
+    discard:['destroy','Discard selected staged and working changes; untracked files only when opted in.',[
       {id:'dry-run', fields:{'/dry_run':{exact:true}}, category:'inspect', reason:'Inspect selected changes without discarding them.'}]],
     ...Object.fromEntries(gateRemoteChanges.map(([,tool,effect]) => [tool,['destroy',effect]])),
   });
@@ -247,32 +256,33 @@ function updateGate(pack) {
   separatePreview(pack,'discard');
   const template = pack.rules.find(rule => rule.id === 'mcp-status-project');
   const remoteTools = gateRemoteChanges.map(([,tool]) => tool);
-  const confirmedChange = profiles('allow', 'allow', 'deny');
-  for (const [name, decision, outside] of [
-    ['rename', routine, review],
-    ...remoteTools.map(tool => [tool, confirmedChange, destroy]),
-  ]) {
+  pack.rules.find(rule => rule.id === 'mcp-rename').decision = change;
+  // An explicit rename project needs writable scope. A precondition checks it,
+  // so a retained dry run with a project keeps the Allow of other dry runs.
+  pack.rules = pack.rules.filter(rule => rule.id !== 'mcp-rename-project');
+  for (const [name, decision, outside] of remoteTools.map(tool => [tool, destroy, destroy])) {
     const base = pack.rules.find(rule => rule.id === `mcp-${name}`);
     base.decision = decision;
     const rule = pack.rules.find(rule => rule.id === `mcp-${name}-project`);
-    rule.decision = decision;
+    rule.decision = structuredClone(decision);
     rule.requirements = structuredClone(template.requirements);
     rule.requirements.field_paths['/project'].path.within.root = 'write';
     rule.on_unmet = {decision:outside, message:'Review explicit project paths outside approved roots.'};
   }
   const discard = pack.rules.find(rule => rule.id === 'mcp-discard');
-  discard.decision = confirmedChange;
-  discard.reason = 'Gate obtains user confirmation of the exact discard plan before applying it.';
+  discard.decision = destroy;
+  discard.reason = 'Discard restores tracked and staged files, and deletes untracked files when opted in.';
   pack.rules = pack.rules.filter(rule => rule.id !== 'mcp-discard-project');
   const discardProject = structuredClone(template.requirements);
   discardProject.field_paths['/project'].path.within.root = 'write';
-  mcpRule(pack,'mcp-rename-dry-run','rename',change,{'/dry_run':{exact:true}});
-  mcpRule(pack,'mcp-rename-project-dry-run','rename',review,{
+  // Retained rename dry runs change nothing, like rename_preview.
+  mcpRule(pack,'mcp-rename-dry-run','rename',allow,{'/dry_run':{exact:true}});
+  mcpRule(pack,'mcp-rename-project-dry-run','rename',allow,{
     '/dry_run':{exact:true}, '/project':{not:{exact:null}},
   });
   const discardChanges = {'/discard_changes':{exact:true}};
   const removeBranch = {'/remove_branch':{exact:true}};
-  mcpRule(pack,'mcp-worktree_remove-discard','worktree_remove',confirmedChange,discardChanges);
+  mcpRule(pack,'mcp-worktree_remove-discard','worktree_remove',destroy,discardChanges);
   mcpRule(pack,'mcp-worktree_remove-discard-dry-run','worktree_remove',destroy,{
     ...discardChanges, '/dry_run':{exact:true},
   });
@@ -317,12 +327,18 @@ function updateGate(pack) {
   // and worktree_repair permissions, for older installed Gate versions until
   // their documented retirement windows have elapsed.
   declarePolicyFile(pack);
+  requireOneApproval(pack);
   allowEverydayGate(pack);
+  setupApprovalGate(pack);
   pack.preconditions.push({id:'mcp-discard-project-write',
     conditions:{domain:'mcp',server:'gate',tool:'discard',fields:{'/project':{not:{exact:null}}}},
     requires_any:[discardProject],
     on_unmet:{decision:destroy,message:'Select a project inside approved writable roots.'},
-    reason:'An explicit discard project needs writable scope.'});
+    reason:'An explicit discard project needs writable scope.'}, {id:'mcp-rename-project-write',
+    conditions:{domain:'mcp',server:'gate',tool:'rename',fields:{'/project':{not:{exact:null}}}},
+    requires_any:[structuredClone(discardProject)],
+    on_unmet:{decision:review,message:'Review explicit project paths outside approved roots.'},
+    reason:'An explicit rename project needs writable scope.'});
   gateRemovalPathChecks(pack);
   gateInputFileChecks(pack);
   pack.description = 'Gate repository workflows allowed by default inside the project, with explicit remote, data-loss, ownership and policy-acceptance boundaries.';
@@ -435,12 +451,105 @@ export function widenGrammar(grammar) {
 export const gateRelaxed = {
   'commit-amend': {decision:{loose:'allow'}},
   'mcp-commit-amend': {decision:{loose:'allow'}},
-  'worktree-remove-confirm': {decision:{recommended:'allow'}},
   'unlisted': {decision:{loose:'allow', recommended:'allow'},
     reason:'Unlisted Gate commands and options inside the approved project are everyday use; Strict reviews them.'},
   'mcp-unlisted': {decision:{loose:'allow', recommended:'allow'},
     reason:'Unknown Gate MCP tools are everyday use; Strict reviews them.'},
 };
+// Gate's MCP server completes every call without asking, so Shield carries
+// the one approval for each operation
+// that publishes, loses data, changes a bound remote, switches an entry or
+// accepts policy. Each decision matches the CLI form that skips Gate's own
+// terminal prompt. Retained `dry_run: true` forms, absent since Gate 0.27.0,
+// get their own Allow, which outranks a tool-wide Ask. A field selector cannot
+// exclude an absent field, so a retained dry run that also names `force` or
+// `project`, or a worktree removal whose destination check ranks equally,
+// ties with that Ask, and the Ask applies.
+const filesClosedReason = 'Switch the repository entry on the statement that no unsaved documents are open through it.';
+const dryRun = {'/dry_run':{exact:true}};
+const publish = 'Publish a branch to a bound remote.';
+const switchEntry = 'Switch the repository entry to another checkout.';
+const removeWorktree = 'Delete a Gate worktree folder; Gate refuses to lose uncommitted files without discard_changes.';
+const acceptPolicy = 'Apply gate.yml to repositories, hooks and excludes, accepting the changed policy sync_preview reviewed.';
+export const gateOneApproval = {
+  'mcp-push': {decision:change, reason:publish}, 'mcp-push-project': {decision:change},
+  'mcp-push-force-with-lease': {decision:destroy, reason:'Replace the destination branch with rewritten history.'},
+  'mcp-branch_remove': {reason:'Delete branches whose commits another branch, tag or bound remote keeps.'},
+  'mcp-branch_remove-force': {decision:destroy, reason:'Delete branches whose commits nothing else keeps.'},
+  ...Object.fromEntries(['start','stop','resume'].flatMap(verb => [
+    [`mcp-session_${verb}`, {decision:change, reason:switchEntry}], [`mcp-session_${verb}-project`, {decision:change}]])),
+  'mcp-session_remove': {decision:destroy, reason:'Delete a stopped session and its files, including work found only there.'},
+  'mcp-session_remove-project': {decision:destroy},
+  'mcp-worktree_remove': {decision:change, reason:removeWorktree},
+  'mcp-worktree_remove-project': {decision:change},
+  'mcp-sync': {decision:change, reason:acceptPolicy}, 'mcp-sync-project': {decision:change},
+  'mcp-sync-dry-run': {reason:'Inspect the policy review without applying it.'},
+  'mcp-migrate': {reason:'Plan adoption of ordinary .git directories without changing them.'},
+  'mcp-migrate-apply': {decision:change, reason:'Adopt the planned repositories into Gate.'},
+  'mcp-migrate-recover': {decision:change, reason:'Restore repository metadata after an interrupted migration.'},
+  // Binding a new remote name changes no existing binding; publishing to it
+  // asks at push. Strict keeps its wider review.
+  ...Object.fromEntries(['remote-add','mcp-remote_add','mcp-remote_add-project'].map(id => [id, {decision:routine}])),
+};
+export function applyGateOneApproval(rule) {
+  const update = gateOneApproval[rule.id];
+  if (update?.decision) rule.decision = structuredClone(update.decision);
+  if (update?.reason) rule.reason = update.reason;
+  return rule;
+}
+// Agent setup that a publisher reviews: Hub or Box alone, or no agents.
+export const gateSetupAllowed = [{'/no_agents':{exact:true}}, {'/agents':{exact:['hub']}}, {'/agents':{exact:['box']}}];
+const setupAskMessage = 'Gate setup writes tool approvals straight into agent settings, which no agent reviews. Use agents ["hub"] or ["box"] to let hub setup or box setup review the definition, or setup_preview to inspect.';
+function requireOneApproval(pack) {
+  for (const rule of pack.rules) applyGateOneApproval(rule);
+  const at = id => {
+    const index = pack.rules.findIndex(rule => rule.id === id);
+    if (index < 0) throw new Error(`Missing Gate rule ${id}`);
+    return index + 1;
+  };
+  const insert = (after, ...rules) => pack.rules.splice(at(after), 0, ...rules);
+  const rule = (id, tool, decision, fields, reason) => ({id,
+    conditions:{domain:'mcp', server:'gate', tool, fields}, decision:structuredClone(decision), reason});
+  // Retained dry runs keep their earlier decisions; Strict still denies the
+  // session-deletion form.
+  insert('mcp-session_remove-project', rule('mcp-session_remove-dry-run', 'session_remove',
+    profiles('allow','allow','deny'), dryRun, 'Inspect session deletion without deleting.'));
+  insert('mcp-recover-project', rule('mcp-recover-session', 'recover', change, {'/session':{not:{exact:null}}},
+    'Recovering a session switches the repository entry.'));
+  for (const id of ['remote_list','add_preview','apply_preview','commit_preview','fetch_preview','push_preview']) {
+    for (const preview of pack.rules.filter(rule => [`mcp-${id}`, `mcp-${id}-project`].includes(rule.id)))
+      preview.decision = structuredClone(allow);
+  }
+  const setup = pack.rules.find(rule => rule.id === 'mcp-project-setup');
+  setup.reason = setupAskMessage;
+  insert('mcp-project-setup',
+    ...gateSetupAllowed.map((fields, index) => rule(`mcp-project-setup-${['no-agents','hub','box'][index]}`,
+      'setup', allow, fields, index ? 'hub setup or box setup reviews the definition before publishing it.'
+        : 'Set up repositories from the existing policy without writing agent approvals.')),
+    rule('mcp-project-setup-dry-run', 'setup', allow, dryRun, 'Inspect the setup plan without changes.'));
+}
+// The CLI equivalent of the MCP setup exemptions. A precondition decides
+// before ranking, so it can ask for every other applying form without a
+// competing rule for repeated or mixed `--agent` values.
+function setupApprovalGate(pack) {
+  const setup = pack.rules.find(rule => rule.id === 'setup');
+  setup.decision = structuredClone(allow);
+  setup.reason = 'Set up repositories, or publish through Hub or Box, whose setup reviews the definition.';
+  const conditions = structuredClone(setup.conditions);
+  const grammar = conditions.arguments;
+  grammar.flags = [...new Set([...grammar.flags, '--help', '-h'])];
+  grammar.forbid = [...grammar.forbid, '--help', '-h'];
+  const {forbid: _, ...accepted} = structuredClone(grammar);
+  const publisher = structuredClone(accepted);
+  publisher.values = publisher.values.map(name => name === '--agent'
+    ? {name, match:{one_of:['hub','box']}, repeat:'forbid'} : name);
+  pack.preconditions.push({id:'setup-agent-approvals',
+    reason:'Hub and Box review their definitions; other agents receive approvals no agent reviews.',
+    conditions, requires_any:[
+      {arguments:{...accepted, require_any:['--no-agents']}},
+      {arguments:{...publisher, require_any:['--agent']}},
+    ], on_unmet:{decision:'ask', message:'gate setup writes tool approvals straight into agent settings, which no agent reviews. Use --agent hub or --agent box to let hub setup or box setup review the definition, or --dry-run to inspect.'}});
+}
 function allowEverydayGate(pack) {
   for (const [id, {decision, reason}] of Object.entries(gateRelaxed)) {
     const rule = pack.rules.find(rule => rule.id === id);
@@ -460,6 +569,8 @@ function allowEverydayGate(pack) {
 // the listed rules check for themselves is gated once, before ranking, for
 // every request. A failed gate replaces the pack's rules, so each Deny branch
 // gets its own gate that keeps that Deny.
+const projectOutsideMessage = 'The selected project is outside the approved roots or is not an absolute path. A Gate worktree beside the main checkout is its own Shield project: run the agent session from that worktree, add the folder as a reviewed access path, or approve this call.';
+const projectProtectedMessage = 'The selected project is inside a protected folder (.git, .shield, .aws, .ssh, .codex or .claude). Select the repository root or a worktree under .gate/worktrees.';
 function projectBoundary(pack) {
   const message = 'Run Gate inside the approved project, and select a project inside the approved roots and outside protected folders.';
   const reason = 'Gate inside the approved project keeps the ordinary operation decision.';
@@ -500,9 +611,16 @@ function projectBoundary(pack) {
   // Documentation tools read only bundled guides and take no project.
   const docs = pack.rules.find(rule => rule.id === 'mcp-unlisted').conditions.tool.not.one_of
     .filter(tool => tool.includes('docs_'));
-  gates.push({id:'mcp-project', reason,
-    conditions:{domain:'mcp', server:'gate', tool:{not:{one_of:docs}}, fields:structuredClone(present)},
-    requires_any:mcpProject, on_unmet:{decision:'ask', message}});
+  const mcpConditions = {domain:'mcp', server:'gate', tool:{not:{one_of:docs}}, fields:structuredClone(present)};
+  // Each unmet condition gets its own message: a project outside the approved
+  // roots, usually a worktree beside the main checkout, or a protected folder.
+  const {exclude: _protected, ...roots} = projectPath.path;
+  gates.push({id:'mcp-project', reason, conditions:mcpConditions,
+    requires_any:[{field_paths:{'/project':{...structuredClone(projectPath), path:structuredClone(roots)}}}],
+    on_unmet:{decision:'ask', message:projectOutsideMessage}});
+  gates.push({id:'mcp-project-protected', reason, conditions:structuredClone(mcpConditions),
+    requires_any:[...structuredClone(mcpProject), {field_paths:{'/project':{path:{outside:structuredClone(roots.within)}}}}],
+    on_unmet:{decision:'ask', message:projectProtectedMessage}});
   for (const rule of pack.rules.filter(rule => rule.conditions.domain === 'mcp' && denies(rule)))
     gates.push({id:`${rule.id}-project-boundary`, reason,
       conditions:{...structuredClone(rule.conditions), fields:{...rule.conditions.fields, ...present}},
@@ -800,9 +918,7 @@ export async function buildCurrentToolPacks(names = Object.keys(currentToolVersi
 Requires Shield \`${pack.engines.shield}\`.
 
 Use the separately named \`*_preview\` tools to inspect a proposed operation.
-Local previews are Allow in every profile within approved roots. Network
-previews and retained branch-cleanup forms have separate decisions described
-below. Approved-root and stdio connection boundaries apply. Unknown tool names
+${name === 'gate' ? 'Every preview, including fetch and push previews, is Allow in every profile\nwithin approved roots, except the retained worktree branch-cleanup preview\ndescribed below.' : 'Local previews are Allow in every profile within approved roots. Network\npreviews and retained branch-cleanup forms have separate decisions described\nbelow.'} Approved-root and stdio connection boundaries apply. Unknown tool names
 keep their fallback.
 
 ${name === 'gate' ? 'Bundled CLI `docs list|search|read` and MCP `docs_list|docs_search|docs_read`\nare Allow in every profile with opaque `cursor` and `limit`. Gate validates\nqueries, page names and paging arguments without acquiring host-file access.\nThe former MCP `offset` and `start_line` forms retain their permissions and\nindependent fixtures. Their first verified absence is this 2026-11-15 source\ncheckout (0.26.1); Gate has no published feature release starting retirement.\nRemoval remains deferred until three subsequent published feature releases.\n' : ''}
@@ -829,16 +945,23 @@ function gateCurrentGuide() {
 \`sync\`, \`migrate\`, \`branch_remove\`, \`session_remove\` and \`worktree_remove\`
 is first verified absent in 0.27.0 on 2026-11-15. Use each tool’s
 \`*_preview\` identity instead. The retained argument forms keep their decisions
-except where the worktree branch-cleanup rule requires approval. Strict still
-denies the retained forms for forced branch deletion, session deletion and
-removal with discarded changes. Independent fixtures cover every retained form
-across profiles. Gate has no published feature release starting this window.
+except as described under [Older Gate versions](#older-gate-versions). Strict
+still denies the retained forms for forced branch deletion, session deletion
+and removal with discarded changes. Independent fixtures cover every retained
+form across profiles. Gate has no published feature release starting this window.
 Retirement requires three subsequent published feature releases.
 
-\`gate setup\` and the MCP \`setup\` tool use Ask in each profile because they
-can initialize repositories or publish agent registrations. The CLI dry run
-and \`setup_preview\` are Allow within approved roots. Explicit policy files
-in these previews are checked against approved read paths.
+\`gate setup\` and the MCP \`setup\` tool ask in every profile when they write
+tool approvals into an agent's own settings, which no agent reviews: calls
+without \`agents\`, with a native agent such as \`claude\` or \`codex\`, with
+\`scope: "user"\`, \`remove\`, \`reset_tool_permissions\` or the CLI's
+\`--tool-permissions\`. Setup with \`no_agents: true\` (\`--no-agents\`) or with
+\`agents\` exactly \`["hub"]\` or \`["box"]\` (one \`--agent hub\` or \`--agent box\`)
+is Allow: it writes no approvals, or \`hub setup\`/\`box setup\` reviews the
+definition before publishing it. Mixed or repeated agents ask. The CLI dry run,
+the retained MCP \`dry_run: true\` form and \`setup_preview\` are Allow within
+approved roots. Explicit policy files in these previews are checked against
+approved read paths.
 
 The CLI \`worktree status --runtime\` reports readiness and repository entry
 bindings. It keeps the same read-only decisions and project boundary as
@@ -852,6 +975,13 @@ MCP \`status\` accepts \`details\` and \`paths\` to select report rows within th
 worktree. CLI discard and worktree removal previews accept \`--details\`.
 Their MCP previews accept \`details: true\`. Detail flags keep the operation's
 review and path checks.
+
+An MCP \`project\` outside the approved roots asks, and the prompt says why: a
+Gate worktree beside the main checkout, such as a Hub workspace, is its own
+Shield project. Run the agent session from that worktree, add the folder as a
+reviewed access path, or approve the call. A \`project\` inside \`.git\`,
+\`.shield\`, \`.aws\`, \`.ssh\`, \`.codex\` or \`.claude\` asks with its own
+message. Worktrees under \`.gate/worktrees\` keep the ordinary decision.
 `;
 }
 
@@ -859,9 +989,9 @@ function gateParityGuide() {
   return `Reviewed against Gate 0.35.0. Gate lists verified bindings through
 \`remote\`, \`remote list\`, and MCP \`remote_list\`. Use \`remote get-url\` to
 read a bound URL.
-Remote listing and index, patch and commit previews are Allow in every
-profile within approved roots. Fetch and push previews may contact
-an approved destination and ask in Recommended and Strict. File inputs for
+Remote listing and every \`*_preview\` tool, including fetch and push
+previews that contact an approved destination without changing refs, are
+Allow in every profile within approved roots. File inputs for
 patches, commit messages and CLI pathspec lists require an approved read root
 and must stay outside protected paths. The CLI accepts \`-\` to read these inputs
 from standard input. Gate 0.35.0 requires absolute file paths in MCP calls. Use
@@ -878,12 +1008,11 @@ function gatePushDestinationGuide() {
   return `Reviewed 2026-11-16 against Gate 0.28.0 source and installed CLI: \`push --destination\`
 and MCP \`destination_branch\` select a remote branch name, with no host-path
 effect. Existing prefix matching and unknown-option skipping cover both CLI
-value forms without an option allowance. Ordinary CLI publication remains
-Allow/Ask/Ask in Loose/Recommended/Strict; leased rewrites remain Ask/Ask/Deny.
-MCP publication remains Allow in all profiles because Gate confirms it;
-leased MCP rewrites remain Allow/Allow/Deny. Independent fixtures cover both
-interfaces, exact lease forms, malformed selection and outside-project guards.
-No policy decision or historical source changes for destination selection.
+value forms without an option allowance. CLI and MCP publication is
+Allow/Ask/Ask in Loose/Recommended/Strict; leased rewrites are Ask/Ask/Deny.
+Independent fixtures cover both interfaces, exact lease forms, malformed
+selection and outside-project guards. Destination selection changes no
+decision.
 
 `;
 }
@@ -897,9 +1026,9 @@ decisions. For older Shield engines, use the [0.2.11 pack](../0.2.11/README.md).
 Gate 0.33.0 exposes \`remote set-url\`, \`remote rename\`, and
 \`remote remove\` (alias \`rm\`). CLI reviews and the three dedicated MCP
 preview tools are Allow in all profiles inside approved project roots.
-The applying MCP tools are Allow in Loose and Recommended within approved
-writable roots, with Gate confirming the exact change. CLI \`--confirm\` keeps
-Ask in those profiles. Strict denies applying through either interface.
+The applying MCP tools and CLI \`--confirm\` ask in Loose and Recommended
+within approved writable roots. Strict denies applying through either
+interface.
 These commands only edit local repository metadata.
 \`remote set-url\` records the destination for subsequent Git transport.
 Reviewing or applying the URL change leaves the destination untouched.
@@ -908,30 +1037,86 @@ Reviewing or applying the URL change leaves the destination untouched.
 }
 
 function gateConfirmationGuide() {
-  return `The applying MCP tool \`discard\` is Allow in Loose and Recommended inside
-the approved project. Gate obtains the user's confirmation of the exact plan
-before it restores files or deletes opted-in untracked files. This lets a
-Shield-managed host resolve the generic tool approval without a second prompt.
-Strict denies applying discard. An explicit project outside approved writable
-roots still requires review in Loose and Recommended and is denied in Strict.
-CLI discard remains Ask/Ask/Deny. \`discard_preview\` and the retained legacy
-\`dry_run: true\` form keep their existing decisions.
+  return `## One approval per operation
 
-Repository \`rename\` uses Gate's confirmation in Loose and Recommended,
-including with an explicit approved project. Strict keeps the additional host
-review for this cross-worktree operation.
+Reviewed against Gate 0.35.0: Gate's MCP tools complete every call without
+asking, so Shield asks once for operations that publish,
+lose data, change a bound remote, switch a repository entry, accept policy or
+write agent approvals. The CLI asks in its terminal unless a statement or
+digest skips that prompt, so the CLI forms that skip it ask here and the plain
+forms do not. Each operation asks the same way over both interfaces.
 
-Dirty \`worktree_remove\` without branch cleanup uses Gate's confirmation in
-Loose and Recommended when the destination is within approved writable roots.
-Strict denies dirty removal. Clean CLI removal previews and MCP previews check
-approved read roots. CLI removal with confirmation checks approved write roots.
+| Operation | MCP | CLI | Loose / Recommended / Strict |
+| --- | --- | --- | --- |
+| Publish | \`push\` | \`push\` | Allow / Ask / Ask |
+| Leased rewrite | \`push\` with \`force_with_lease\` | \`push --force-with-lease\` | Ask / Ask / Deny |
+| Discard changes | \`discard\` | \`discard\` | Ask / Ask / Deny |
+| Delete unkept branches | \`branch_remove\` with \`force: true\` | \`branch remove --force\` | Ask / Ask / Deny |
+| Remove a worktree | \`worktree_remove\` | \`worktree remove --confirm\` | Allow / Ask / Ask |
+| Remove a dirty worktree | \`worktree_remove\` with \`discard_changes\` | \`worktree remove --discard-changes\` | Ask / Ask / Deny |
+| Remove worktree branches | \`worktree_remove\` with \`remove_branch\` | \`worktree remove --remove-branch\` | Ask / Ask / Ask |
+| Delete a session | \`session_remove\` | \`session remove --confirm\` | Ask / Ask / Deny |
+| Change a bound remote | \`remote_set_url\`, \`remote_rename\`, \`remote_remove\` | \`remote set-url\|rename\|remove\|rm --confirm\` | Ask / Ask / Deny |
+| Rename a repository | \`rename\` | \`rename --confirm\` | Allow / Ask / Ask |
+| Accept policy | every \`sync\`, with or without \`digest\` | \`sync\` without \`--dry-run\` | Allow / Ask / Ask |
+| Adopt or restore metadata | \`migrate\` with \`apply\` or \`recover\` | \`migrate --apply\|--recover\` | Allow / Ask / Ask |
+| Switch an entry | \`session_start\`, \`session_stop\`, \`session_resume\`, \`recover\` with \`session\` | the same with \`--external-files-closed\` | Allow / Ask / Ask |
+| Write agent approvals | \`setup\` except as below | \`setup\` except as below | Ask / Ask / Ask |
+| Setup reviewed elsewhere | \`setup\` with \`no_agents: true\`, or \`agents\` exactly \`["hub"]\` or \`["box"]\` | \`setup --no-agents\`, or one \`--agent hub\` or \`--agent box\` | Allow |
+
+An entry switch asks whatever \`external_files_closed\` says: Gate refuses the
+call without \`true\`, and with it the call switches without another prompt.
+Interactive CLI switches without \`--external-files-closed\`, plain
+\`recover --session\`, \`session remove\` and \`worktree remove\` plans, and
+\`remote\` changes without \`--confirm\` stay Allow because Gate itself asks or
+only reviews.
+
+Every \`*_preview\` tool is Allow in every profile, including fetch and push
+previews and explicit approved projects. Reads, \`docs_*\`, \`add\`, \`apply\`,
+\`commit\`, \`fetch\`, \`switch\`, \`attach\`, \`branch_remove\` without \`force\`,
+\`worktree_add\`, \`session_promote\`, \`init\`, plain \`recover\` and \`migrate\`
+planning keep their decisions; their reviewed option forms, such as
+\`add --force\` and \`commit --amend\`, still ask outside Loose. \`remote_add\`
+and \`gate remote add\` bind a new name without changing an existing binding,
+so they are now Allow / Allow / Ask (was Allow / Ask / Ask); pushing to the new
+remote asks. Unknown
+tools keep the Allow / Allow / Ask fallback. Each \`-project\` rule takes its
+tool's decision; the approved-root, protected-folder and writable-root checks
+are unchanged.
+
+Gate's own checks still apply to every approved call: explicit discard
+selection, \`discard_changes\` before losing uncommitted files, \`force\` before
+deleting unkept branches, exact leases, \`external_files_closed\` for entry
+switches, the \`sync_preview\` digest for a changed \`gate.yml\`, and refusal when
+a plan changes between Gate's preview and application.
+
+### Older Gate versions
+
+This pack also matches installed Gate 0.35.0 and earlier, whose MCP tools asked
+through the host's confirmation form for these operations. With those versions
+an Ask above adds a second prompt until Gate is updated. No tool names or
+arguments were removed, so no coverage is retired; the new \`digest\` and
+\`external_files_closed\` arguments need no permission entries.
+
+Retained MCP \`dry_run: true\` forms, first verified absent in 0.27.0, keep
+their decisions where they can: \`rename\` with \`dry_run\` is now Allow in
+every profile, with or without an approved project. A field rule cannot
+exclude an absent field, so a retained dry run that also matches an Ask of
+equal rank takes that Ask: \`branch_remove\` with \`force\` (Ask / Ask / Deny,
+was Allow / Allow / Deny), \`worktree_remove\` (its destination check; Allow /
+Ask / Ask, was Allow), and \`sync\`, \`session_remove\` or \`worktree_remove\` with
+an explicit \`project\`. Use the matching \`*_preview\` tool instead; it is Allow.
 
 Gate 0.33.0 can delete branches when a completed removal is replayed with
-\`--remove-branch\`, even for a dry run. The CLI now asks in all profiles for
-branch cleanup. With \`--discard-changes\`, Strict denies it. MCP retains its
-existing review or denial for \`remove_branch: true\` inside approved roots.
-Gate 0.34.0 confirms branch cleanup regardless of whether removal has completed.
-For inspection on older versions, omit the branch-cleanup option.
+\`--remove-branch\`, even for a dry run, and remains within the retirement
+window. \`worktree_remove_preview\` with \`remove_branch: true\` therefore keeps
+Ask in every profile, the one preview that asks; omit \`remove_branch\` to
+inspect a removal. Gate 0.34.0 confirms branch cleanup itself, and on the
+reviewed branch the preview is read-only. The CLI asks in all profiles for
+branch cleanup and Strict denies it with \`--discard-changes\`.
+
+Explicit MCP \`project\` paths for \`discard\` and \`rename\` must be inside approved
+writable roots; otherwise \`discard\` asks (Strict denies) and \`rename\` asks.
 `;
 }
 

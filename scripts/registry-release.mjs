@@ -130,7 +130,8 @@ async function validateRelease(shield, bytes, fixtures) {
       commands.push(['__internal', 'test-pack', '--pack', resolve(owner, 'pack.json'), '--cases', resolve(owner, name)]);
     }
     for (const args of commands) {
-      const result = spawnSync(shield, args, { encoding: 'utf8', timeout: 120_000 });
+      // Fixtures name paths in the registry checkout, wherever the release starts.
+      const result = spawnSync(shield, args, { cwd: resolve(import.meta.dirname, '..'), encoding: 'utf8', timeout: 120_000 });
       if (result.error || result.status !== 0) throw Error('Shield validation failed');
       const value = JSON.parse(result.stdout);
       if (!(value.valid === true || value.passed === true)) throw Error('Shield validation did not pass');

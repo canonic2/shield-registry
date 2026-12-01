@@ -8,6 +8,7 @@ import {baselineSedExpressionsCases, baselineSedExpressionsCommands, baselineSed
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
 import {schemaValidator} from './schema-validation.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
 
@@ -43,7 +44,7 @@ for (const [file, example, rule] of [
   ['cases-2.json', 'shield-mcp-rule-list-by-pack-recommended', 'shield-mcp-inspection'],
 ]) test(`Production Shield checks Baseline decisions in ${file}`, {skip: !process.env.SHIELD_BINARY}, t => {
     const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--details', '--pack',
-      fileURLToPath(new URL('pack.yml', destination)), '--cases', fileURLToPath(new URL(file, destination))],
+      fileURLToPath(new URL('pack.yml', destination)), '--cases', baselinePreviewCasesPath(t, new URL(file, destination))],
     {encoding: 'utf8', timeout: 120000, maxBuffer: 24 * 1024 * 1024});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');

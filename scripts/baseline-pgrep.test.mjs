@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {baselinePgrepCases, baselinePgrepCommands, baselinePgrepPack, destination, guide, previous} from './build-baseline-pgrep.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
@@ -45,7 +46,7 @@ test('Baseline pgrep sources reproduce the candidate and preserve the signed pre
 test('Production Shield verifies Baseline decisions, locked pack recovery and the PID-only hint',
   {skip: !process.env.SHIELD_BINARY}, t => {
     const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--details', '--pack',
-      fileURLToPath(new URL('pack.yml', destination)), '--cases', fileURLToPath(new URL('cases.json', destination))],
+      fileURLToPath(new URL('pack.yml', destination)), '--cases', baselinePreviewCasesPath(t, new URL('cases.json', destination))],
     {encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');

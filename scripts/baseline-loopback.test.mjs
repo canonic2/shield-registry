@@ -6,6 +6,7 @@ import {previous, destination, ruleId, capability, loopbackPack, loopbackCommand
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {shieldFor} from './pack-formats.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
 
@@ -23,10 +24,10 @@ test('Baseline loopback source reproduces while preserving earlier rules and cas
   assert.deepEqual(read('cases.json').cases.slice(0, earlier.length), earlier);
 });
 
-test('Baseline loopback fixtures pass production Shield admission and decisions', {skip: !process.env.SHIELD_BINARY}, () => {
+test('Baseline loopback fixtures pass production Shield admission and decisions', {skip: !process.env.SHIELD_BINARY}, t => {
   assert.ok(shieldFor(read('pack.yml')), 'Shield must support the pending pack');
   const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', new URL('pack.yml', destination).pathname,
-    '--cases', new URL('cases.json', destination).pathname], {encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
+    '--cases', baselinePreviewCasesPath(t, new URL('cases.json', destination))], {encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
   const report = JSON.parse(result.stdout || '{}');
   assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(c => !c.passed) ?? report) + result.stderr);
   assert.equal(report.passed, true);

@@ -4,6 +4,7 @@
 // entries. These fixture projects contain no protected hidden descendants.
 // Shield 0.36 checks the working directory a recursive grep without a path walks.
 // Shield 0.40 verifies stable missing ripgrep paths through existing ancestors.
+// Shield 0.66 models a late grep option value that names no existing path.
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -44,6 +45,11 @@ const ripgrepForms = new Map([
 const grepForms = new Map([
   ['grep-recursive-without-path', ['grep', '-r', 'Acme']],
 ]);
+// Shield 0.66 reads a late grep option's value as that option's value when it
+// names no existing path, so either reading searches only the named folder.
+const lateGrepValueForms = new Map([
+  ['grep-recursive-trailing-value', ['grep', '-r', 'Acme', 'docs', '--include', '*.md']],
+]);
 const missingRipgrepForms = new Map([
   ['rg-missing', ['rg', 'Shield', 'missing-folder']],
 ]);
@@ -56,6 +62,12 @@ export function baselinePreviewCases(cases, version = shieldVersion()) {
     if (missing) {
       assert.deepEqual(fixture.argv, missing, 'A changed historical fixture needs explicit review');
       assert.ok(['deny', 'allow'].includes(fixture.expected), 'A changed historical decision needs explicit review');
+      return {...fixture, expected: 'allow'};
+    }
+    const lateValue = minor >= 66 && lateGrepValueForms.get(name);
+    if (lateValue) {
+      assert.deepEqual(fixture.argv, lateValue, 'A changed historical fixture needs explicit review');
+      assert.ok(['ask', 'deny', 'allow'].includes(fixture.expected), 'A changed historical decision needs explicit review');
       return {...fixture, expected: 'allow'};
     }
     const grep = minor >= 36 && grepForms.get(name);

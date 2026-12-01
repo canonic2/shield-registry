@@ -10,6 +10,7 @@ import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApprova
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
 
@@ -60,7 +61,7 @@ test('Baseline Shield sources reproduce the pending release and retain the publi
 test('Production Shield admits the complete Baseline and decides CLI and MCP boundaries in all profiles',
   {skip: !process.env.SHIELD_BINARY}, t => {
     const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack',
-      fileURLToPath(new URL('pack.yml', destination)), '--cases', fileURLToPath(new URL('cases.json', destination))],
+      fileURLToPath(new URL('pack.yml', destination)), '--cases', baselinePreviewCasesPath(t, new URL('cases.json', destination))],
     {encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');

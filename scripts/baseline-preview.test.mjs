@@ -42,6 +42,20 @@ test('Shield 0.36 grep expectations change only the reviewed recursive search wi
   assert.throws(() => baselinePreviewCases([altered], '0.36.0'), /explicit review/);
 });
 
+test('Shield 0.66 grep expectations change only the reviewed late option value', () => {
+  const cases = JSON.parse(readFileSync(new URL('../packs/canonic/baseline/0.21.3/cases.json', import.meta.url))).cases;
+  const before = structuredClone(cases);
+  const current = baselinePreviewCases(cases, '0.66.0');
+  const changed = current.filter((fixture, index) => fixture.expected !== cases[index].expected);
+  assert.deepEqual(changed.map(fixture => [fixture.name, fixture.argv, fixture.expected]),
+    [['grep-recursive-trailing-value-recommended', ['grep', '-r', 'Acme', 'docs', '--include', '*.md'], 'allow']]);
+  assert.deepEqual(cases, before);
+  assert.deepEqual(baselinePreviewCases(cases, '0.65.0').map(fixture => fixture.expected),
+    baselinePreviewCases(cases, '0.40.0').map(fixture => fixture.expected));
+  const altered = {...changed[0], argv: ['grep', '-r', 'Acme', 'docs', '--include', 'README.md']};
+  assert.throws(() => baselinePreviewCases([altered], '0.66.0'), /explicit review/);
+});
+
 test('Current Baseline preview expectations preserve every historical case except the nine reviewed sed forms', () => {
   const before = structuredClone(historical);
   const current = baselinePreviewCases(historical, '0.10.0');

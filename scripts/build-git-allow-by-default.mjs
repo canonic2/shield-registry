@@ -20,6 +20,7 @@ import {pathToFileURL} from 'node:url';
 import {gitOutputCases} from './git-output-cases.mjs';
 import {gitRepositoryPathCases, gitTreeRepositoryPathCases} from './git-repository-path-cases.mjs';
 import {gitGateRebaseCases} from './git-gate-rebase-cases.mjs';
+import {archiveOutputChanged, gitArchiveOutputCases} from './git-archive-output-cases.mjs';
 
 export const revision = ['0.10.0', '0.11.0'];
 export const outputRevision = '0.12.0';
@@ -27,6 +28,7 @@ export const editorRevision = '0.12.1';
 export const repositoryPathRevision = '0.12.2';
 export const treeRepositoryPathRevision = '0.12.3';
 export const gateRebaseRevision = '0.12.4';
+export const archiveOutputRevision = '0.12.5';
 const split = value => value.split(' ');
 const everyday = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const always = {loose: 'ask', recommended: 'ask', strict: 'ask'};
@@ -486,6 +488,58 @@ export function gitGateRebaseFixtureCases() {
   return [...gitTreeRepositoryPathFixtureCases(), ...gitGateRebaseCases()];
 }
 
+// 0.12.5: `git archive -o FILE` writes committed content to FILE. An approved
+// writable destination outside repository and Shield metadata takes the
+// everyday decision; anything the grammar cannot place keeps the review.
+const archiveRemote = ['--remote', '--exec', '--add-file'];
+export async function gitArchiveOutputPack() {
+  const pack = await gitGateRebasePack();
+  pack.version = archiveOutputRevision;
+  const grammar = {
+    kind: 'options', prefix: ['archive'], leading: {flags: ['--no-pager', '-P'], values: []},
+    flags: ['-l', '--list', '-v', '--verbose', '--worktree-attributes'],
+    values: ['-o', '--output', '--format', '--prefix', '--add-virtual-file', '--mtime', ...archiveRemote],
+    operands: true, unknown_options: 'skip', require_any: ['-o', '--output'], forbid: archiveRemote,
+  };
+  const path = {within: {root: 'write'},
+    exclude: ['.git', '.gate', '.shield', '.config/shield'].map(name => ({root: 'write', path: name}))};
+  // A review rule always outranks a checked allowance, so output forms move to
+  // preconditions, as `--output` did in 0.12.0: `archive` keeps its everyday
+  // decision once every destination is placed in the write roots.
+  pack.rules = pack.rules.filter(entry => entry.id !== 'archive-output');
+  // Preconditions do not follow shared invocation routing, so repeat the gate
+  // for every leading form the invocation group declares.
+  const forms = pack.invocations.git.segments.reduce(
+    (prefixes, segment) => prefixes.flatMap(prefix => segment.map(part => [...prefix, ...part])), [[]]);
+  pack.preconditions.push(...forms.map((prefix, index) => ({
+    id: `archive-output-scope-${index}`,
+    conditions: {...git, arguments: {kind: 'risk_tokens', prefix: [...prefix, 'archive'],
+      any_of: ['-o', {prefix: '--output'}]}},
+    requires_any: [{argument_paths: {grammar, options: {'-o': {path}, '--output': {path}}}}],
+    on_unmet: {decision: 'ask',
+      message: 'Write the archive inside the project or a temporary folder, outside .git and Shield state, or ask for approval.'},
+  })));
+  // `--git-dir` selects the repository while the working folder and the paths
+  // resolved from it stay the same. Shield 0.66 drops it only when its value is
+  // an existing folder inside the working folder whose repository data stays
+  // there; `--work-tree` drops only when it names the working folder itself.
+  pack.directory_options.push(
+    {executable: 'git', option: '--git-dir', paths: 'selector'},
+    {executable: 'git', option: '--work-tree', paths: 'unchanged'});
+  // 0.66.1 keeps `git -C DIR --git-dir=…` deciding through the repository-path rules.
+  pack.engines.shield = '>=0.66.1, <1.0.0';
+  return pack;
+}
+
+export function gitArchiveOutputFixtureCases() {
+  const cases = gitGateRebaseFixtureCases().map(item => {
+    const base = item.name.slice(0, -(item.profile.length + 1));
+    const decisions = archiveOutputChanged.get(base);
+    return decisions ? {...item, expected: decisions[['loose', 'recommended', 'strict'].indexOf(item.profile)]} : item;
+  });
+  return [...cases, ...gitArchiveOutputCases()];
+}
+
 const outputReadme = `# Git permissions ${outputRevision}
 
 Requires Shield \`>=0.20.0, <1.0.0\`.
@@ -586,6 +640,45 @@ Generate with \`node scripts/build-git-allow-by-default.mjs ${gateRebaseRevision
 Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-gate-rebase.test.mjs\`.
 `;
 
+const archiveOutputReadme = `# Git permissions ${archiveOutputRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+A leading \`--git-dir=DIR\` takes the decision of the same command without it,
+in the same working folder, when \`DIR\` is an existing folder inside the
+working folder whose repository data stays inside that folder. For example,
+\`git --git-dir=meta/acme/.git --work-tree=. archive -o acme.tar HEAD\`
+is decided as \`git archive -o acme.tar HEAD\`. \`--work-tree\` is
+dropped only when it names the working folder itself, because Git resolves
+paths from the work tree. Any other selector, such as a Git file pointing
+elsewhere, a link or \`commondir\` leading out of the folder, a missing folder,
+Shield state, a repeated selector or a selector before \`-C\`, keeps the
+command as written. After a leading \`-C DIR\`, the selectors stay as written
+and resolve from \`DIR\`. Explicit \`git log\` and \`git ls-tree\` repository-path rules from
+${repositoryPathRevision} and ${treeRepositoryPathRevision} keep their decisions.
+
+Loose and Recommended allow \`git archive -o FILE\` and \`--output=FILE\` when
+\`FILE\` is in an approved writable location outside \`.git\`, \`.gate\` and
+Shield state. Native Claude Code and Codex hooks include the system temporary
+folders, so \`git archive --format=tar.gz -o /tmp/acme.tar.gz HEAD\` is allowed
+there. Strict asks. A destination outside those locations, \`--add-file\`,
+\`--remote\`, \`--exec\` or a form the path check cannot parse asks in every
+profile. Archives written to standard output keep their earlier decision.
+\`git -C DIR archive -o FILE\` resolves a relative \`FILE\` from \`DIR\`.
+
+The earlier \`scoped-output-archive\` fixture asked for an archive written into
+the project. It is now routine output, like \`git log --output\`. Earlier
+repository-path fixtures that select the working folder's own repository, such
+as \`git --git-dir=.git log --output=review.log\`, \`git --work-tree=. status\`
+and \`git --git-dir=.git --work-tree=. reset --hard\`, now take the plain
+command's decision, including Strict's Deny for \`reset --hard\`.
+
+Other commands follow [${gateRebaseRevision}](../${gateRebaseRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${archiveOutputRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-archive-output.test.mjs\`.
+`;
+
 const builds = {
   [revision[1]]: {pack: gitAllowByDefaultPack, cases: gitAllowByDefaultCases, previous: revision[0], readme},
   [outputRevision]: {pack: gitScopedOutputPack, cases: gitOutputCases, previous: revision[1], readme: outputReadme},
@@ -596,6 +689,8 @@ const builds = {
     previous: repositoryPathRevision, readme: treeRepositoryPathReadme},
   [gateRebaseRevision]: {pack: gitGateRebasePack, cases: gitGateRebaseFixtureCases,
     previous: treeRepositoryPathRevision, readme: gateRebaseReadme},
+  [archiveOutputRevision]: {pack: gitArchiveOutputPack, cases: gitArchiveOutputFixtureCases,
+    previous: gateRebaseRevision, readme: archiveOutputReadme},
 };
 
 export async function buildGitAllowByDefault(version = revision[1]) {

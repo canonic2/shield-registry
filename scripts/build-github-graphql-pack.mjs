@@ -655,6 +655,106 @@ gh issue list -R acme/web --state all --search "unexpected or repeated path"
 ## View a pull request by URL`);
 }
 
+// 0.11.4: output expressions are checked as option values, not every token, so
+// search text and titles containing env, include or import read normally.
+// Scoped list reads accept --jq and --template, gh label list joins the scoped
+// reads, and gh release view reads a release of a listed repository.
+export const destination0114 = new URL('../packs/canonic/github/0.11.4/', import.meta.url);
+const expressionOptions = ['-q', '--jq', '-t', '--template'];
+const reads0114 = [{one_of: ['issue', 'pr', 'run', 'workflow', 'release', 'repo', 'label']}, {one_of: ['list', 'view', 'diff', 'checks']}];
+export function githubPack0114() {
+  // Earlier builders share module-level grammars; edit a private copy.
+  const pack = structuredClone(githubPack0113());
+  pack.version = '0.11.4';
+  pack.description += ' Output expressions are checked as option values.';
+  const executable = pack.rules.find(rule => rule.id === 'issue-pr-view').conditions.executable;
+  pack.rules = pack.rules.filter(rule => rule.id !== 'read-output-expression');
+  pack.rules.find(rule => rule.id === 'read-options').conditions.arguments.values = structuredClone(reads0114);
+  // The expression options' values decide; other arguments are the read rules'.
+  pack.preconditions.push({id: 'cli-output-expression',
+    conditions: {domain: 'argv', executable, arguments: {kind: 'risk_tokens', prefix: structuredClone(reads0114),
+      // A short cluster such as -wq.url carries its expression after the
+      // letters; only one naming an environment word needs the check.
+      any_of: [...expressionOptions, {prefix: '--jq='}, {prefix: '--template='}, outputExpressions[1]]}},
+    // Skipping covers whole unknown options, not letters inside a cluster, so
+    // the read commands' short options are declared with their arity.
+    requires_any: [{arguments: {kind: 'options', prefix: structuredClone(reads0114), flags: ['-w', '-c', '-d', '-v'],
+      values: [...expressionOptions.map(name => ({name, match: quietExpression})),
+        '-R', '-L', '-l', '-s', '-A', '-a', '-B', '-H', '-S', '-j'],
+      operands: true, unknown_options: 'skip', short_attached: true, short_clusters: true}}],
+    on_unmet: {decision: 'ask', message: 'The --jq or --template expression can read environment values through env, $ENV, include or import. Remove them to read without review.'}});
+  const scope = pack.preconditions.find(gate => gate.id === 'cli-scope');
+  const alternative = prefix => scope.requires_any.find(({arguments: args}) => args?.kind === 'options' && sameWords(args.prefix, prefix));
+  const lists = [[{one_of: ['issue', 'pr']}, 'list'], [{one_of: ['run', 'workflow']}, 'list'], ['release', 'list']].map(alternative);
+  // Shield checks expressions in cli-output-expression; here they are output options.
+  for (const {arguments: args} of lists) args.values.push(...expressionOptions);
+  const issues = lists[0].arguments;
+  const search = name => structuredClone(issues.values.find(value => value.name === name));
+  scope.requires_any.splice(scope.requires_any.indexOf(lists[2]) + 1, 0, {arguments: {kind: 'options', prefix: ['label', 'list'],
+    leading: structuredClone(issues.leading), flags: [],
+    values: ['--json', '--limit', '-L', '--sort', '--order', search('--search'), search('-S'), ...expressionOptions,
+      search('-R'), search('--repo')],
+    operands: false, require_any: ['-R', '--repo']}});
+  if (scope.requires_any.length > 16) throw Error('cli-scope exceeds 16 alternatives');
+  const view = scope.requires_any.findIndex(({arguments: args}) => args?.kind === 'prefix' && sameWords(args.values, viewSelectors));
+  scope.requires_any[view] = structuredClone(scope.requires_any[view]);
+  scope.requires_any[view].arguments.values[0] = {one_of: ['issue', 'pr', 'release']};
+  const required = pack.preconditions.find(gate => gate.id === 'cli-repository-required');
+  required.conditions.arguments.prefix[0] = {one_of: ['issue', 'pr', 'run', 'workflow', 'release', 'label']};
+  scope.on_unmet.message = 'With the repository setting, gh issue, pr, run, release and label commands need -R naming a listed repository. Selectors are a number, branch or github.com URL of a listed repository; other URLs, OWNER/REPO#N and owner:branch name other targets. list --search/-S takes plain words as one value, such as --search "checkout copy path", without qualifiers like repo:, uppercase OR, AND or NOT, parentheses or quotes. Other commands take listed options only.';
+  if (scope.on_unmet.message.length > 512) throw Error('cli-scope message exceeds 512 characters');
+  allowRepositoryEndpoint(pack);
+  return pack;
+}
+
+// `gh api repos/OWNER/REPO` reads the listed repository itself. Its REST branch
+// repeats per listed repository, so a second branch would pass Shield's 16
+// alternatives; the bare endpoint gets its own gate instead. The gates'
+// conditions are complements: a request with any word shaped like a bare
+// endpoint meets the new gate, which requires that endpoint as its one
+// operand, and every other `gh api` request, including one with no
+// arguments, keeps cli-api-scope.
+const repositoryEndpoint = {regex: '^repos/[^/]+/[^/]+$'};
+function allowRepositoryEndpoint(pack) {
+  const api = pack.preconditions.find(gate => gate.id === 'cli-api-scope');
+  const rest = api.requires_any.find(({arguments: args}) => args?.kind === 'options');
+  const conditions = api.conditions;
+  api.conditions = {...conditions, arguments: {kind: 'sequence', prefix: ['api'],
+    rest: {kind: 'each', match: {not: repositoryEndpoint}, min: 0}}};
+  pack.preconditions.splice(pack.preconditions.indexOf(api) + 1, 0, {
+    id: 'cli-api-repository', when: structuredClone(api.when),
+    conditions: {...conditions, arguments: {kind: 'risk_tokens', prefix: ['api'], any_of: [repositoryEndpoint]}},
+    requires_any: [{arguments: {...structuredClone(rest.arguments),
+      operands: {...rest.arguments.operands, match: {exact: ['repos/', {var: 'repository'}]}}}}],
+    on_unmet: {decision: 'deny', message: 'With the repository setting, gh api repos/OWNER/REPO must name a repository listed in the project\'s GitHub repository setting.'}});
+  pack.capabilities.push('variable-exact-parts-v1');
+  pack.engines.shield = '>=0.66.0, <1.0.0';
+}
+
+export async function githubGuide0114() {
+  return (await githubGuide0113()).replace('Version 0.11.3', 'Version 0.11.4')
+    .replace('## Search within a listed repository', `## Format read output
+
+\`--jq\` and \`--template\` are output options on every read, including scoped
+list reads. Shield checks only their values: an expression that reads
+environment values through \`env\`, \`$ENV\`, \`include\` or \`import\` asks in
+every profile. Search text, titles and other arguments containing those words
+read normally.
+
+\`\`\`sh
+gh issue list -R acme/web --state open --json number,labels --jq '.[] | "\\(.number)\\t\\([.labels[].name] | join(", "))"'
+\`\`\`
+
+With repository scope enabled, \`gh label list -R acme/web\` and
+\`gh release view TAG -R acme/web\` read labels and releases of a listed
+repository, and \`gh api repos/acme/web\` reads the repository itself like
+any \`repos/acme/web/...\` endpoint. The bare endpoint must name a listed
+repository exactly; this needs Shield 0.66.0 or later. \`gh release download\`
+keeps its earlier decision.
+
+## Search within a listed repository`);
+}
+
 const writePack = async (pack, output) => {
   await mkdir(output, {recursive: true});
   await writeFile(new URL('pack.yml', output), JSON.stringify(pack, null, 2) + '\n');
@@ -686,7 +786,11 @@ export async function buildGithubPack0113() {
   await writePack(githubPack0113(), destination0113);
   await writeFile(new URL('README.md', destination0113), await githubGuide0113());
 }
+export async function buildGithubPack0114() {
+  await writePack(githubPack0114(), destination0114);
+  await writeFile(new URL('README.md', destination0114), await githubGuide0114());
+}
 // Default: the current candidate. A version argument reproduces a published release.
-const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112};
+const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112, '0.11.3': buildGithubPack0113};
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await (builds[process.argv[2]] ?? buildGithubPack0113)();
+  await (builds[process.argv[2]] ?? buildGithubPack0114)();
