@@ -1,6 +1,7 @@
 // Expected outcomes are reviewed independently from the policy constructors.
 import {readFile} from 'node:fs/promises';
 import {applyTrustedTestrunExpectations} from './testrun-trusted-cases.mjs';
+import {applyGateVersionControlExpectations, gateVersionControlCases} from './gate-version-control-cases.mjs';
 
 const profiles = ['loose','recommended','strict'];
 const allow = ['allow','allow','allow'];
@@ -1199,6 +1200,11 @@ export async function currentToolCases(name) {
   if (name === 'gate') mcp[mcp.length-1][1] = 'worktree_remove_preview';
   if (name === 'testrun') mcp.push(['preview-outside-root','project_init_preview',{root:'/outside/other'},review],
     ['preview-missing-root','project_init_preview',{},review]);
+  if (name === 'gate') {
+    const added = gateVersionControlCases();
+    cli.push(...added.cli);
+    mcp.push(...added.mcp);
+  }
   const binding = {[name]:{transport:{type:'defaults',pack:`canonic/${name}`,integration:name},
     agents:{codex:name},packs:{[`canonic/${name}`]:name}}};
   for (const [index,profile] of profiles.entries()) {
@@ -1207,5 +1213,6 @@ export async function currentToolCases(name) {
       input:{kind:'mcp',server:name,tool,arguments:arguments_,original_input:{}},expected:expected[index]});
   }
   if (name === 'testrun') applyTrustedTestrunExpectations(cases);
+  if (name === 'gate') applyGateVersionControlExpectations(cases);
   return cases;
 }

@@ -12,7 +12,9 @@ import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules,helpGrammar,helpGuide,helpTopicGrammar} from './help-rules.mjs';
 import {testrunHomeInstallPack,trustedTestrunPack,trustedTestrunGuide} from './testrun-trusted-policy.mjs';
 
-export const currentToolVersions = {box:'0.2.8', gate:'0.2.14', testrun:'0.2.18'};
+import {protectedBranch, protectedRefspec} from './build-git-allow-by-default.mjs';
+
+export const currentToolVersions = {box:'0.2.8', gate:'0.2.15', testrun:'0.2.18'};
 export const currentDirectory = (name, version = currentToolVersions[name]) =>
   new URL(`../packs/canonic/${name}/${version}/`, import.meta.url);
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
@@ -328,6 +330,7 @@ function updateGate(pack) {
   // their documented retirement windows have elapsed.
   declarePolicyFile(pack);
   requireOneApproval(pack);
+  allowEverydayVersionControl(pack);
   allowEverydayGate(pack);
   setupApprovalGate(pack);
   pack.preconditions.push({id:'mcp-discard-project-write',
@@ -497,6 +500,66 @@ export function applyGateOneApproval(rule) {
   if (update?.reason) rule.reason = update.reason;
   return rule;
 }
+// Gate 0.2.15: an agent cannot work without version control, so the everyday
+// work Gate wraps around Git runs without a prompt, as it does in the Git
+// pack: amending the last commit, publishing a branch, a leased rewrite of a
+// named branch other than main or master, switching a repository entry,
+// removing a clean worktree, accepting a gate.yml sync_preview reviewed and
+// renaming a repository ID. Strict still reviews them. Discarding work,
+// deleting branches, sessions or remote bindings, forced branch removal,
+// leased rewrites of main, master or HEAD and agent-approval setup keep their
+// decisions.
+export const gateVersionControlIds = [
+  'push', 'mcp-push', 'mcp-push-project', 'commit-amend', 'mcp-commit-amend',
+  ...['start','stop','resume'].flatMap(verb => [`mcp-session_${verb}`, `mcp-session_${verb}-project`,
+    `session-${verb}-files-closed`]),
+  'mcp-recover-session', 'recover-session-files-closed',
+  'mcp-worktree_remove', 'mcp-worktree_remove-project',
+  'mcp-sync', 'mcp-sync-project', 'sync-apply', 'mcp-rename', 'rename-confirm',
+  // The branch precondition below keeps main, master and HEAD under review.
+  'push-force-with-lease', 'mcp-push-force-with-lease',
+];
+function allowEverydayVersionControl(pack) {
+  for (const id of gateVersionControlIds) {
+    const rule = pack.rules.find(candidate => candidate.id === id);
+    if (!rule) throw new Error(`Missing Gate rule ${id}`);
+    rule.decision = structuredClone(routine);
+  }
+  leasedPushBranch(pack);
+}
+// A leased rewrite keeps its everyday decision only when it names a branch
+// other than main or master: an explicit source branch, and a destination
+// that names neither. Each lease rule requires that, so every other leased
+// push keeps the Ask, and Strict's Deny, of earlier releases. A field
+// predicate cannot select an absent field, so a destination naming main or
+// master gets its own higher-ranked rule. Gate reads a non-text destination
+// as absent, which keeps the named branch.
+const leaseMessage = 'A leased push rewrites a remote branch: name a branch other than main or master, or approve this call.';
+function leasedPushBranch(pack) {
+  const notProtected = {not:{regex:protectedRefspec}};
+  const unmet = () => ({decision:structuredClone(destroy), message:leaseMessage});
+  const mcp = pack.rules.find(rule => rule.id === 'mcp-push-force-with-lease');
+  mcp.reason = 'Replace a branch other than main or master with rewritten history, after checking the lease.';
+  mcp.requirements = {fields:{'/branch':{text:notProtected}}};
+  mcp.on_unmet = unmet();
+  pack.rules.splice(pack.rules.indexOf(mcp) + 1, 0, {id:'mcp-push-force-with-lease-destination',
+    conditions:{...structuredClone(mcp.conditions), fields:{...mcp.conditions.fields,
+      '/destination_branch':{text:{regex:protectedBranch}}}},
+    decision:structuredClone(destroy), reason:'Replace main or master with rewritten history.'});
+  const cli = pack.rules.find(rule => rule.id === 'push-force-with-lease');
+  cli.reason = mcp.reason;
+  const grammar = structuredClone(cli.conditions.arguments);
+  // Shield skips unknown options only beside unchecked operands, so an
+  // undeclared option leaves the leased push under review.
+  delete grammar.require_any;
+  delete grammar.unknown_options;
+  grammar.flags = [...new Set([...grammar.flags, '-u', '--set-upstream', '-n', '--dry-run'])];
+  grammar.values = [...new Set([...grammar.values, '--repo']),
+    {name:'--destination', match:{not:{regex:protectedBranch}}}];
+  grammar.operands = {match:notProtected, min:2, max:2};
+  cli.requirements = {...cli.requirements, arguments:grammar};
+  cli.on_unmet = unmet();
+}
 // Agent setup that a publisher reviews: Hub or Box alone, or no agents.
 export const gateSetupAllowed = [{'/no_agents':{exact:true}}, {'/agents':{exact:['hub']}}, {'/agents':{exact:['box']}}];
 const setupAskMessage = 'Gate setup writes tool approvals straight into agent settings, which no agent reviews. Use agents ["hub"] or ["box"] to let hub setup or box setup review the definition, or setup_preview to inspect.';
@@ -574,9 +637,13 @@ const projectProtectedMessage = 'The selected project is inside a protected fold
 function projectBoundary(pack) {
   const message = 'Run Gate inside the approved project, and select a project inside the approved roots and outside protected folders.';
   const reason = 'Gate inside the approved project keeps the ordinary operation decision.';
-  const kept = decision => Object.fromEntries(Object.entries(decision)
+  // A rule denies through its decision or, like a leased rewrite of main, its
+  // unmet requirement; the gate keeps whichever Deny the rule can reach.
+  const denying = rule => [rule.decision, rule.on_unmet?.decision]
+    .find(decision => typeof decision === 'object' && Object.values(decision).includes('deny'));
+  const kept = rule => Object.fromEntries(Object.entries(denying(rule))
     .map(([profile, value]) => [profile, value === 'deny' ? 'deny' : 'ask']));
-  const denies = rule => Object.values(rule.decision).includes('deny');
+  const denies = rule => Boolean(denying(rule));
   const argv = pack.rules.filter(rule => rule.conditions.domain === 'argv');
   const status = pack.rules.find(rule => rule.id === 'status');
   const executable = structuredClone(status.conditions.executable);
@@ -603,7 +670,7 @@ function projectBoundary(pack) {
     const conditions = structuredClone(rule.conditions);
     conditions.arguments.require_all = [...(conditions.arguments.require_all ?? []), '--project'];
     gates.push({id:`${rule.id}-project-boundary`, reason, conditions,
-      requires_any:structuredClone(project), on_unmet:{decision:kept(rule.decision), message}});
+      requires_any:structuredClone(project), on_unmet:{decision:kept(rule), message}});
   }
   const projectPath = pack.rules.find(rule => rule.id === 'mcp-status-project').requirements.field_paths['/project'];
   const mcpProject = [{field_paths:{'/project':structuredClone(projectPath)}}];
@@ -624,7 +691,7 @@ function projectBoundary(pack) {
   for (const rule of pack.rules.filter(rule => rule.conditions.domain === 'mcp' && denies(rule)))
     gates.push({id:`${rule.id}-project-boundary`, reason,
       conditions:{...structuredClone(rule.conditions), fields:{...rule.conditions.fields, ...present}},
-      requires_any:structuredClone(mcpProject), on_unmet:{decision:kept(rule.decision), message}});
+      requires_any:structuredClone(mcpProject), on_unmet:{decision:kept(rule), message}});
   pack.preconditions = gates;
   pack.capabilities = [...new Set([...pack.capabilities, 'field-negation-v1', 'preconditions-v1'])];
 }
@@ -1008,11 +1075,14 @@ function gatePushDestinationGuide() {
   return `Reviewed 2026-11-16 against Gate 0.28.0 source and installed CLI: \`push --destination\`
 and MCP \`destination_branch\` select a remote branch name, with no host-path
 effect. Existing prefix matching and unknown-option skipping cover both CLI
-value forms without an option allowance. CLI and MCP publication is
-Allow/Ask/Ask in Loose/Recommended/Strict; leased rewrites are Ask/Ask/Deny.
-Independent fixtures cover both interfaces, exact lease forms, malformed
-selection and outside-project guards. Destination selection changes no
-decision.
+value forms of a plain push without an option allowance. A leased CLI push
+has its operands and destination checked, so an option the check does not
+declare asks, and Strict refuses it. CLI and MCP publication is
+Allow/Allow/Ask in Loose/Recommended/Strict. A leased rewrite is Allow/Allow/Ask
+when it names a branch and a destination other than \`main\` or \`master\`, and
+Ask/Ask/Deny otherwise. Independent fixtures cover both interfaces, exact lease
+forms, malformed selection and outside-project guards. A destination changes
+only the leased-rewrite decision.
 
 `;
 }
@@ -1037,49 +1107,54 @@ Reviewing or applying the URL change leaves the destination untouched.
 }
 
 function gateConfirmationGuide() {
-  return `## One approval per operation
+  return `## Everyday version control and one approval per operation
 
 Reviewed against Gate 0.35.0: Gate's MCP tools complete every call without
-asking, so Shield asks once for operations that publish,
-lose data, change a bound remote, switch a repository entry, accept policy or
-write agent approvals. The CLI asks in its terminal unless a statement or
-digest skips that prompt, so the CLI forms that skip it ask here and the plain
-forms do not. Each operation asks the same way over both interfaces.
+asking, so Shield decides each operation once. An agent cannot work without
+version control, so the everyday operations Gate wraps around Git are Allow in
+Loose and Recommended, as the same Git operations are in the Git pack. Strict
+reviews them. Operations that lose data, change a bound remote, rewrite
+\`main\` or \`master\` or write agent approvals ask. The CLI asks in its terminal
+unless a statement or digest skips that prompt, so the CLI forms that skip it
+take the decisions below and the plain forms are Allow. Each operation is
+decided the same way over both interfaces.
 
 | Operation | MCP | CLI | Loose / Recommended / Strict |
 | --- | --- | --- | --- |
-| Publish | \`push\` | \`push\` | Allow / Ask / Ask |
-| Leased rewrite | \`push\` with \`force_with_lease\` | \`push --force-with-lease\` | Ask / Ask / Deny |
+| Amend the last commit | \`commit\` with \`amend: true\` | \`commit --amend\` | Allow / Allow / Ask |
+| Publish | \`push\` | \`push\` | Allow / Allow / Ask |
+| Leased rewrite of a named branch | \`push\` with \`force_with_lease\` and a \`branch\` and any \`destination_branch\` other than \`main\` or \`master\` | \`push REMOTE BRANCH --force-with-lease OID\`, with any \`--destination\` other than \`main\` or \`master\` | Allow / Allow / Ask |
+| Leased rewrite of main, master or the current branch | \`push\` with \`force_with_lease\` and \`branch\` or \`destination_branch\` naming \`main\` or \`master\`, \`branch\` \`HEAD\`, or no \`branch\` | the same on the CLI, or without both operands | Ask / Ask / Deny |
 | Discard changes | \`discard\` | \`discard\` | Ask / Ask / Deny |
 | Delete unkept branches | \`branch_remove\` with \`force: true\` | \`branch remove --force\` | Ask / Ask / Deny |
-| Remove a worktree | \`worktree_remove\` | \`worktree remove --confirm\` | Allow / Ask / Ask |
+| Remove a worktree | \`worktree_remove\` | \`worktree remove --confirm\` | Allow / Allow / Ask |
 | Remove a dirty worktree | \`worktree_remove\` with \`discard_changes\` | \`worktree remove --discard-changes\` | Ask / Ask / Deny |
 | Remove worktree branches | \`worktree_remove\` with \`remove_branch\` | \`worktree remove --remove-branch\` | Ask / Ask / Ask |
 | Delete a session | \`session_remove\` | \`session remove --confirm\` | Ask / Ask / Deny |
 | Change a bound remote | \`remote_set_url\`, \`remote_rename\`, \`remote_remove\` | \`remote set-url\|rename\|remove\|rm --confirm\` | Ask / Ask / Deny |
-| Rename a repository | \`rename\` | \`rename --confirm\` | Allow / Ask / Ask |
-| Accept policy | every \`sync\`, with or without \`digest\` | \`sync\` without \`--dry-run\` | Allow / Ask / Ask |
+| Rename a repository | \`rename\` | \`rename --confirm\` | Allow / Allow / Ask |
+| Accept policy | every \`sync\`, with or without \`digest\` | \`sync\` without \`--dry-run\` | Allow / Allow / Ask |
 | Adopt or restore metadata | \`migrate\` with \`apply\` or \`recover\` | \`migrate --apply\|--recover\` | Allow / Ask / Ask |
-| Switch an entry | \`session_start\`, \`session_stop\`, \`session_resume\`, \`recover\` with \`session\` | the same with \`--external-files-closed\` | Allow / Ask / Ask |
+| Switch an entry | \`session_start\`, \`session_stop\`, \`session_resume\`, \`recover\` with \`session\` | the same with \`--external-files-closed\` | Allow / Allow / Ask |
 | Write agent approvals | \`setup\` except as below | \`setup\` except as below | Ask / Ask / Ask |
 | Setup reviewed elsewhere | \`setup\` with \`no_agents: true\`, or \`agents\` exactly \`["hub"]\` or \`["box"]\` | \`setup --no-agents\`, or one \`--agent hub\` or \`--agent box\` | Allow |
 
-An entry switch asks whatever \`external_files_closed\` says: Gate refuses the
-call without \`true\`, and with it the call switches without another prompt.
-Interactive CLI switches without \`--external-files-closed\`, plain
-\`recover --session\`, \`session remove\` and \`worktree remove\` plans, and
-\`remote\` changes without \`--confirm\` stay Allow because Gate itself asks or
+\`main\` and \`master\` also match as \`heads/main\`, \`refs/heads/main\` and in a
+\`SOURCE:main\` branch. A leased rewrite with a project outside the approved
+roots asks, and Strict refuses it. An entry switch is decided the same whatever
+\`external_files_closed\` says: Gate refuses the call without \`true\`, and with
+it the call switches. Interactive CLI switches without \`--external-files-closed\`,
+plain \`recover --session\`, \`session remove\` and \`worktree remove\` plans, and
+\`remote\` changes without \`--confirm\` are Allow because Gate itself asks or
 only reviews.
 
 Every \`*_preview\` tool is Allow in every profile, including fetch and push
 previews and explicit approved projects. Reads, \`docs_*\`, \`add\`, \`apply\`,
 \`commit\`, \`fetch\`, \`switch\`, \`attach\`, \`branch_remove\` without \`force\`,
 \`worktree_add\`, \`session_promote\`, \`init\`, plain \`recover\` and \`migrate\`
-planning keep their decisions; their reviewed option forms, such as
-\`add --force\` and \`commit --amend\`, still ask outside Loose. \`remote_add\`
-and \`gate remote add\` bind a new name without changing an existing binding,
-so they are now Allow / Allow / Ask (was Allow / Ask / Ask); pushing to the new
-remote asks. Unknown
+planning keep their decisions; \`add --force\`, which can stage ignored secrets,
+still asks outside Loose. \`remote_add\` and \`gate remote add\` bind a new name
+without changing an existing binding and are Allow / Allow / Ask. Unknown
 tools keep the Allow / Allow / Ask fallback. Each \`-project\` rule takes its
 tool's decision; the approved-root, protected-folder and writable-root checks
 are unchanged.

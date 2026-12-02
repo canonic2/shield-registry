@@ -21,6 +21,7 @@ import {gitOutputCases} from './git-output-cases.mjs';
 import {gitRepositoryPathCases, gitTreeRepositoryPathCases} from './git-repository-path-cases.mjs';
 import {gitGateRebaseCases} from './git-gate-rebase-cases.mjs';
 import {archiveOutputChanged, gitArchiveOutputCases} from './git-archive-output-cases.mjs';
+import {gitVersionControlCases, versionControlChanged} from './git-version-control-cases.mjs';
 
 export const revision = ['0.10.0', '0.11.0'];
 export const outputRevision = '0.12.0';
@@ -29,6 +30,7 @@ export const repositoryPathRevision = '0.12.2';
 export const treeRepositoryPathRevision = '0.12.3';
 export const gateRebaseRevision = '0.12.4';
 export const archiveOutputRevision = '0.12.5';
+export const versionControlRevision = '0.13.0';
 const split = value => value.split(' ');
 const everyday = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const always = {loose: 'ask', recommended: 'ask', strict: 'ask'};
@@ -540,6 +542,128 @@ export function gitArchiveOutputFixtureCases() {
   return [...cases, ...gitArchiveOutputCases()];
 }
 
+// 0.13.0: an agent cannot work without version control. Amending the last
+// commit replaces a commit the reflog keeps, a plain push only fast-forwards
+// a remote branch, and a leased push of a named branch other than main or
+// master rewrites only that branch, so all three are everyday work; Strict
+// reviews them. The Gate pack decides the same operations the same way.
+// Shared with the Gate pack: a destination naming main or master, or a source
+// that names no branch (HEAD, @), keeps the leased rewrite under review.
+// Git resolves `heads/main` under refs/ as well.
+export const protectedBranch = '(?:(?:refs/)?heads/)?(?:main|master)';
+export const protectedRefspec = `\\+?(?:[^:]*:)?(?:${protectedBranch}|HEAD|@)`;
+// Git accepts any unambiguous prefix of a long option, so each push check
+// matches the abbreviations too. `--force-` prefixes are leased forms the lease
+// grammar does not declare, so an abbreviated lease stays under review.
+const abbreviated = (name, from) => ({regex: `${name.slice(0, from)}${[...name.slice(from)]
+  .reduceRight((rest, letter) => `(?:${letter.replace('-', '\\-')}${rest})?`, '')}(?:=.*)?`});
+const leaseTokens = [...option('--force-with-lease'), ...option('--force-if-includes'),
+  {regex: '--force-[a-z-]*(?:=.*)?'}];
+const forcedAbbreviations = [abbreviated('--force', 5), abbreviated('--delete', 4),
+  abbreviated('--mirror', 4), abbreviated('--prune', 5)];
+const programAbbreviations = [abbreviated('--receive-pack', 6), abbreviated('--upload-pack', 5),
+  abbreviated('--exec', 5)];
+export async function gitVersionControlPack() {
+  const pack = await gitArchiveOutputPack();
+  pack.version = versionControlRevision;
+  pack.capabilities = [...new Set([...pack.capabilities, 'negated-selectors-v1'])].sort();
+  const rule = id => pack.rules.find(entry => entry.id === id);
+  // A token scan can only review, so `commit --amend` loses its scan and
+  // takes the everyday decision of other commit options.
+  pack.rules = pack.rules.filter(entry => entry.id !== 'review-commit-amend');
+  // Publishing leaves the administration set for its own everyday rule.
+  delete pack.command_sets['baseline-1'].push;
+  pack.command_sets.publish = {push: 'pub-push'};
+  const at = pack.rules.findIndex(entry => entry.id === 'network-read');
+  pack.rules.splice(at + 1, 0, {id: 'publish', conditions: {...git, arguments: {kind: 'any'}},
+    reason: 'Publish commits to a remote; forced, deleting and leased rewrites of main or master are reviewed separately.',
+    decision: {...everyday}, invocation: 'git', command_set: 'publish'});
+  const forced = rule('forced-or-deleting-push');
+  const leases = new Set(leaseTokens.map(token => JSON.stringify(token)));
+  forced.conditions.arguments.any_of = [...forced.conditions.arguments.any_of
+    .filter(token => !leases.has(JSON.stringify(token))), ...forcedAbbreviations];
+  forced.reason = 'Review forced, deleting and mirroring pushes; Strict refuses them.';
+  rule('remote-program').conditions.arguments.any_of.push(...programAbbreviations);
+  // A leased push keeps its everyday decision only when every operand names a
+  // remote or a branch other than main or master. Preconditions do not follow
+  // shared invocation routing, so the gate repeats for every leading form.
+  const grammar = {
+    kind: 'options', prefix: ['push'],
+    leading: {flags: ['--no-pager', '-P'], values: [{name: '-c', match: {one_of: noopEditors}}]},
+    flags: ['-u', '--set-upstream', '-v', '--verbose', '-q', '--quiet', '-n', '--dry-run', '--porcelain',
+      '--atomic', '--no-atomic', '--follow-tags', '--progress', '--force-if-includes', '--no-force-if-includes',
+      '--no-verify', '--verify', '--all', '--branches', '--mirror', '--tags', '--prune'],
+    values: ['-o', '--push-option', '--repo', '--recurse-submodules'],
+    // `--signed` takes only an attached value, so a following word is a refspec.
+    optional_values: ['--force-with-lease', '--signed'],
+    // Shield skips unknown options only beside unchecked operands, so an
+    // undeclared option leaves the leased push under review.
+    operands: {match: {not: {regex: protectedRefspec}}, min: 2},
+    // These push refs no operand names: every branch, every ref or every tag.
+    forbid: ['--all', '--branches', '--mirror', '--tags'],
+  };
+  const forms = pack.invocations.git.segments.reduce(
+    (prefixes, segment) => prefixes.flatMap(prefix => segment.map(part => [...prefix, ...part])), [[]]);
+  pack.preconditions.push(...forms.map((prefix, index) => ({
+    id: `leased-push-branch-${index}`,
+    conditions: {...git, arguments: {kind: 'risk_tokens', prefix: [...prefix, 'push'], any_of: leaseTokens}},
+    requires_any: [{arguments: grammar}],
+    on_unmet: {decision: {...dataLoss},
+      message: 'A leased push rewrites a remote branch: name the remote and a branch other than main or master, or ask for approval.'},
+  })));
+  return pack;
+}
+
+export function gitVersionControlFixtureCases() {
+  const cases = gitArchiveOutputFixtureCases().map(item => {
+    const base = item.name.slice(0, -(item.profile.length + 1));
+    const decisions = versionControlChanged.get(base);
+    return decisions ? {...item, expected: decisions[['loose', 'recommended', 'strict'].indexOf(item.profile)]} : item;
+  });
+  return [...cases, ...gitVersionControlCases()];
+}
+
+const versionControlReadme = `# Git permissions ${versionControlRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+An agent cannot work without version control, so Loose and Recommended allow
+the everyday Git work that changes history or a remote:
+
+- \`git commit --amend\`, which replaces the last commit; the reflog keeps the
+  original.
+- \`git push\`, including to \`main\`. A plain push only fast-forwards the
+  remote branch.
+- \`git push --force-with-lease\` when every operand names the remote or a
+  branch other than \`main\` or \`master\`, as in
+  \`git push --force-with-lease origin feature-x\` or
+  \`git push --force-with-lease origin HEAD:feature-x\`. \`--force-if-includes\`
+  and \`-u\` may accompany it.
+
+Strict asks for all three. The Gate pack decides the same operations the same
+way.
+
+A leased push asks in Loose and Recommended, and Strict refuses it, when it
+rewrites \`main\` or \`master\` (also as \`heads/main\`, \`refs/heads/main\` or a
+\`SOURCE:main\` refspec), names no branch (\`HEAD\`, \`@\`, or only the remote),
+uses \`--all\`, \`--branches\`, \`--mirror\` or \`--tags\`, or has an option the
+check does not know, including an abbreviated \`--force-…\`. \`--force\`, \`-f\`,
+\`+refspec\`, \`--delete\`, \`:branch\`, \`--mirror\` and \`--prune\` keep their own
+review, as do \`--receive-pack\`, \`--upload-pack\` and \`--exec\`, each also in the
+abbreviations Git accepts, such as \`--del\` or \`--rece\`. \`commit --no-verify\`
+and \`-n\` still ask.
+
+The check reads the command, not Git's configuration: a remote whose
+\`remote.<name>.push\` setting maps a branch onto \`main\` is not visible to it.
+Changing that setting is itself reviewed only where Git's configuration rules
+review it.
+
+Other commands follow [${archiveOutputRevision}](../${archiveOutputRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${versionControlRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-version-control.test.mjs\`.
+`;
+
 const outputReadme = `# Git permissions ${outputRevision}
 
 Requires Shield \`>=0.20.0, <1.0.0\`.
@@ -691,6 +815,8 @@ const builds = {
     previous: treeRepositoryPathRevision, readme: gateRebaseReadme},
   [archiveOutputRevision]: {pack: gitArchiveOutputPack, cases: gitArchiveOutputFixtureCases,
     previous: gateRebaseRevision, readme: archiveOutputReadme},
+  [versionControlRevision]: {pack: gitVersionControlPack, cases: gitVersionControlFixtureCases,
+    previous: archiveOutputRevision, readme: versionControlReadme},
 };
 
 export async function buildGitAllowByDefault(version = revision[1]) {

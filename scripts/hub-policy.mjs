@@ -16,7 +16,7 @@ import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.17';
+export const version = '0.1.18';
 export const engine = '>=0.60.0, <1.0.0';
 export const windowsCommand = 'hub.exe';
 
@@ -54,7 +54,8 @@ const mutation = {flags: ['--dry-run'], values: [...workspace, '--if-revision', 
 const initial = ['--goal', '--description', '--priority', '--labels', '--check', '--goal-file', '--description-file'];
 const appValues = [...globals, '--claude-bin', '--server-key', '--agent', '--app-id', '--client-id', '--name', '--preset'];
 const appFlags = ['--app-only', '--no-browser', '--details'];
-const catalogValues = [...globals, '--project', '--from', '--scope'];
+const catalogSelection = [...globals, '--project', '--scope', '--agent'];
+const catalogValues = [...catalogSelection, '--from'];
 const approvedPath = root => ({within: {root}, exclude: ['.shield', '.git', '.aws', '.ssh', '.env', '.mcp.json', '.codex', '.claude']
   .map(path => ({root: 'project', path}))});
 // Complete option sets, so a file check parses every spelling of the command.
@@ -389,7 +390,7 @@ function catalogProbePathChecks(pack) {
     pack.rules.find(rule => rule.id === 'mcp-catalog-probe').conditions;
   const path = approvedPath('read');
   const grammar = {kind: 'options', leading, prefix, flags: ['--json'],
-    values: [...globals, '--project', '--scope'], operands: true, unknown_options: 'skip'};
+    values: catalogSelection, operands: true, unknown_options: 'skip'};
   const reason = 'Read the selected project or configuration marker before Hub presents its catalog discovery review.';
   const on_unmet = {decision: 'ask', message: 'Select a project and agent configuration marker inside approved read roots, away from protected paths.'};
   return [

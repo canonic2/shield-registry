@@ -191,6 +191,12 @@ protected paths. In 0.1.15, unapproved selections also ask in Loose and
 Recommended. Use the default project configuration or choose paths in approved
 read roots to keep the routine decision. Use absolute paths in MCP calls.
 
+Hub 0.69.0 accepts an agent selector for catalogs of agent-specific stdio
+launches. CLI catalog show, probe and import preserve their existing decisions
+with \`--agent\`. Hub validates the agent ID. Probe path checks and import path
+and personal-scope checks also apply to agent-specific captures. The MCP
+\`agent\` argument keeps the existing show and probe decisions.
+
 | Operation | Loose | Recommended | Strict |
 | --- | --- | --- | --- |
 | Inspection: status, workspaces, the task, agents, processes, operations, manager blockers, plugin bindings, logs, URLs, configuration, plugin state, documentation | Allow | Allow | Allow |
