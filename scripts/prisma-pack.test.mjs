@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {commands, prismaPack} from './prisma-policy.mjs';
+import {commands, discoveryCommands, prismaPack} from './prisma-policy.mjs';
 import {prismaCases} from './prisma-cases.mjs';
 import {directory, guide} from './build-prisma-pack.mjs';
 import {schemaValidator} from './schema-validation.mjs';
@@ -26,7 +26,7 @@ test('Prisma artifacts reproduce with schema-valid policy and discovery metadata
   assert.deepEqual(inventory.commands.flatMap(row => row.rule_ids).sort(), [...ids].sort());
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === `packs/${pack.id}/${pack.version}/pack.yml`).length, 1);
-  assert.deepEqual(manifest.commands[pack.id], commands);
+  assert.deepEqual(manifest.commands[pack.id], discoveryCommands);
 });
 
 test('Shield evaluates every independent Prisma decision', {skip: !process.env.SHIELD_BINARY}, t => {

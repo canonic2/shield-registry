@@ -6,6 +6,9 @@ const review = {loose: 'ask', recommended: 'ask', strict: 'deny'};
 const destructive = {loose: 'ask', recommended: 'deny', strict: 'deny'};
 const packageSelector = {regex: '(?:prisma|prisma7|@prisma/prisma7)(?:@[A-Za-z0-9][A-Za-z0-9._~^+*-]*)?'};
 export const commands = ['prisma', 'prisma7', 'npx', 'npm', 'pnpm', 'yarn', 'bunx', 'bun'];
+// Catalog hints match an Ask's executable basename alone, so package runners
+// would advertise this pack for every `pnpm exec` or `npx` command.
+export const discoveryCommands = ['prisma', 'prisma7'];
 const routes = [
   ['prisma', []], ['prisma7', []], ['npx', [packageSelector]],
   ['npm', ['exec', packageSelector]], ['npm', ['exec', '--', packageSelector]],
