@@ -1,6 +1,8 @@
 // One-step maintainer release: update release.json, admit the pending packs,
 // run the affected tests against a real Shield, then sign and verify public/.
-// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full]
+// With --publish it also commits, pushes and confirms the deployment.
+// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full] [--publish]
+//        npm run release -- --publish   (finish a signed release)
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { homedir } from 'node:os';
@@ -11,8 +13,9 @@ import {createPrivateKey, createPublicKey} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import { build, checkPending, checkPublication, checkReleaseInventory } from './registry-release.mjs';
 import {checkLivePublication} from './live-publication.mjs';
+import {publish} from './publish.mjs';
 import { runTests } from './test.mjs';
-import { binaryDigest, changedPaths, scriptSources, selectTests } from './test-selection.mjs';
+import { changedPaths, scriptSources, selectTests } from './test-selection.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 // Remembers file paths only, never key material; ignored by Git.
@@ -26,6 +29,23 @@ export function planRelease(release, publishedSequence, path) {
   const catalog_version=release.catalog_version??2;
   checkReleaseInventory(packs, catalog_version);
   return { ...release, catalog_version, sequence: publishedSequence + 1, packs };
+}
+
+/**
+ * Why every test must run, or null when the affected tests are enough. Tested
+ * executables are recorded by reported version: a new Shield can change any
+ * pack's decisions, while rebuilding the same version does not.
+ */
+export function fullRunReason(previous = {}, current, full = false) {
+  if (full) return '--full';
+  if (previous.shield !== current.shield) return `Shield changed from ${previous.shield ?? 'no full run'} to ${current.shield}`;
+  return null;
+}
+
+function reportedVersion(executable, name) {
+  const result = spawnSync(executable, ['--version'], {encoding:'utf8',timeout:10000});
+  if (result.error || result.status !== 0) throw Error(`${name} executable unavailable: ${result.error?.message ?? result.stderr}`);
+  return result.stdout.trim();
 }
 
 async function ask(prompt, given, remembered) {
@@ -44,15 +64,21 @@ async function ask(prompt, given, remembered) {
 async function main(args) {
   const { values, positionals: [reference] } = parseArgs({ args, allowPositionals: true,
     options: { key: { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
-      preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'} } });
+      preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'}, publish:{type:'boolean'} } });
   if (values['check-live']) {
     if (reference || values.preflight) throw Error('--check-live takes no release reference or --preflight');
     const catalog = await checkLivePublication(root);
     console.log(`Verified live catalog sequence ${catalog.sequence} and all ${catalog.packs.length} current pack digests.`);
     return;
   }
+  if (!reference && values.publish && !values.preflight) {
+    // Finish a signed release: its commit, push or deployment.
+    await checkPublication(resolve(root,'public'),(await readFile(resolve(root,'keys/main.pub'),'utf8')).trim());
+    await publish(root);
+    return;
+  }
   const match = /^(canonic\/[a-z0-9-]+)@(\d+\.\d+\.\d+)$/.exec(reference ?? '');
-  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full]');
+  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full] [--publish]');
   const path = `packs/${match[1]}/${match[2]}/pack.yml`;
   await access(resolve(root, path)).catch(() => { throw Error(`Missing ${path}; generate the pack first`); });
 
@@ -67,37 +93,32 @@ async function main(args) {
   if (privateKey.asymmetricKeyType !== 'ed25519'
     || publicKey !== (await readFile(resolve(root,'keys/main.pub'),'utf8')).trim())
     throw Error('Private key does not match the reviewed Ed25519 public root');
-  const version = spawnSync(shield,['--version'],{encoding:'utf8',timeout:10000});
-  if (version.error || version.status !== 0) throw Error(`Shield executable unavailable: ${version.error?.message ?? version.stderr}`);
-  if (hub) {
-    const hubVersion = spawnSync(hub, ['--version'], {encoding:'utf8',timeout:10000});
-    if (hubVersion.error || hubVersion.status !== 0)
-      throw Error(`Hub executable unavailable: ${hubVersion.error?.message ?? hubVersion.stderr}`);
-  }
-  const published = await checkLivePublication(root);
+  const tested = { shield: reportedVersion(shield, 'Shield'), ...(hub ? { hub: reportedVersion(hub, 'Hub') } : {}) };
+  const published = await checkLivePublication(root).catch(error => {
+    throw Error(`${error.message}. To finish a signed release, run npm run release -- --publish`);
+  });
   const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
   const next = planRelease(release, published.sequence, path);
   const local = await checkPublication(resolve(root,'public'),publicKey);
   const retained = new Set((local.releases??local.packs).map(entry=>entry.path));
   const pending = next.packs.filter(entry=>!retained.has(entry));
-  console.log(`Preflight passed: ${version.stdout.trim()}, live sequence ${published.sequence}, pending ${pending.join(', ') || 'none'}.`);
+  console.log(`Preflight passed: ${tested.shield}, live sequence ${published.sequence}, pending ${pending.join(', ') || 'none'}.`);
   if (values.preflight || pending.length === 0) return;
   // Fail on a missing companion file or an unadmitted pack in seconds, not
   // after the test suite.
   await checkPending(root, shield, pending);
   console.log(`Admitted ${pending.length} pending pack${pending.length === 1 ? '' : 's'} and their companion files.`);
 
-  const tested = { shield: await binaryDigest(shield), ...(hub ? { hub: await binaryDigest(hub) } : {}) };
   const save = full => writeFile(settingsPath, JSON.stringify({ key, shield, ...(hub ? {hub} : {}),
     ...(full ? { tested } : settings.tested ? { tested: settings.tested } : {}) }, null, 2) + '\n');
   await save(false);
   await writeFile(resolve(root, 'release.json'), JSON.stringify(next, null, 2) + '\n');
   console.log(`Releasing ${reference} as catalog sequence ${next.sequence}.`);
 
-  // A different Shield can change any pack's decisions, so it reruns everything;
-  // a different Hub reruns the tests that use it.
-  const selection = values.full ? { full: true, reason: '--full' }
-    : settings.tested?.shield !== tested.shield ? { full: true, reason: 'the Shield binary differs from the last full run' }
+  // A different Shield version reruns everything; a different Hub version
+  // reruns the tests that use it.
+  const reason = fullRunReason(settings.tested, tested, values.full);
+  const selection = reason ? { full: true, reason }
     : selectTests(await scriptSources(root), changedPaths(root), settings.tested?.hub !== tested.hub ? ['HUB_BINARY'] : []);
   if (selection.full) console.log(`Running every test: ${selection.reason}.`);
   else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
@@ -108,7 +129,9 @@ async function main(args) {
   const { catalog } = await build(root, key, shield);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());
   const entry = (verified.releases??catalog.packs).find(pack => pack.path === path);
-  console.log(`Signed ${reference} (sha256 ${entry.sha256}) in public/. Review and commit the source and public/ together.`);
+  console.log(`Signed ${reference} (sha256 ${entry.sha256}) in public/.`);
+  if (values.publish) await publish(root);
+  else console.log('Review and commit the source and public/ together, or rerun with --publish.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

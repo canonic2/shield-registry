@@ -154,13 +154,16 @@ The full suite runs every test file:
 npm test -- --shield /absolute/path/to/shield
 ```
 
-The release helper runs it before signing when the Shield executable differs
+The release helper runs it before signing when the Shield version differs
 from the last full run, when a file outside `scripts/` and `packs/` changes
 (such as `schemas/` or `package-lock.json`), when no test covers a changed
 path, or with `--full`. Otherwise it runs only the test files a change affects:
 those that import a changed script, directly or through other scripts, those
-whose scripts name a changed pack and, after a Hub change, those that use the
-Hub executable. Changes are counted since
+whose scripts name a changed pack and, after a Hub version change, those that
+use the Hub executable. Executables are compared by the version they report, so
+release with an installed Shield release, such as `~/.local/bin/shield`, rather
+than a development build whose behavior can change without a new version.
+Changes are counted since
 `origin/main`, including untracked files. List the selection with:
 
 ```sh
@@ -241,13 +244,30 @@ Verify the signed output:
 node scripts/registry-release.mjs check public
 ```
 
-Review and commit source and generated output together. Push to `main` only with
-publication authorization. The **Validate and publish registry** workflow checks
-signatures and digests, then deploys Pages. Confirm the workflow for the exact
-commit and compare live catalog/signature bytes and new pack digests before
-reporting publication. No custom GitHub signing secrets are required.
+With publication authorization, add `--publish` to the release command to
+finish in the same call:
 
-After Pages succeeds, verify the deployment through the registry's own runtime:
+```sh
+npm run release -- canonic/PACK@VERSION --publish
+```
+
+After signing, it commits every path changed since `origin/main`, the set the
+release tested, with a message naming each new pack version. It refuses paths
+outside the release's files (`packs/`, `public/`, `scripts/`, `schemas/`,
+`docs/`, `release.json`, `README.md` and the npm manifests) before committing
+anything. It then pushes local `main` without force after confirming
+`origin/main` is its ancestor, waits for the **Validate and publish registry**
+run for that exact commit, and verifies the live registry, allowing for Pages
+propagation. No custom GitHub signing secrets are required.
+
+To finish an interrupted publication, run it without a reference. It commits
+any remaining signed release files, pushes and confirms the deployment:
+
+```sh
+npm run release -- --publish
+```
+
+To check the deployment on its own:
 
 ```sh
 npm run release -- --check-live

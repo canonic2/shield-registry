@@ -1,6 +1,5 @@
 // Choose the release test files a change can affect. Pure selection lives in
-// selectTests; changedPaths and binaryDigest read the checkout and executables.
-import {createHash} from 'node:crypto';
+// selectTests; changedPaths reads the checkout.
 import {spawnSync} from 'node:child_process';
 import {readFile, readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -70,10 +69,6 @@ export function changedPaths(root, base = 'origin/main') {
   };
   return [...new Set([...git(['diff', '-z', '--name-only', base]),
     ...git(['ls-files', '-z', '--others', '--exclude-standard'])])].sort();
-}
-
-export async function binaryDigest(path) {
-  return createHash('sha256').update(await readFile(path)).digest('hex');
 }
 
 // Usage: node scripts/test-selection.mjs [BASE]
