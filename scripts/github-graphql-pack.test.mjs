@@ -9,6 +9,8 @@ import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,git
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
+import {destination0116, githubPack0116, githubGuide0116} from './build-github-graphql-pack.mjs';
+import {githubCases0116} from './build-github-graphql-cases.mjs';
 
 const releases = [['0.4.0',destination,graphqlGithubPack,graphqlGithubCases],['0.5.0',currentDestination,currentGithubPack,currentGithubCases],['0.6.0',nextDestination,nextGithubPack,nextGithubCases],['0.7.0',destination070,githubPack070,githubCases070],['0.7.1',destination071,githubPack071,githubCases071]];
 const files = cases => splitCaseFiles({schema_version:1,cases:cases()});
@@ -20,6 +22,7 @@ releases.push(['0.11.2',destination0112,githubPack0112,githubCases0112]);
 releases.push(['0.11.3',destination0113,githubPack0113,githubCases0113]);
 releases.push(['0.11.4',destination0114,githubPack0114,githubCases0114]);
 releases.push(['0.11.5',destination0115,githubPack0115,githubCases0115]);
+releases.push(['0.11.6',destination0116,githubPack0116,githubCases0116]);
 const releaseCases = new Map(releases.map(([,root,,cases])=>[root.href,cases]));
 // Run every fixture file of a release and combine their case reports.
 const run = (root,extra=[]) => {
@@ -126,6 +129,20 @@ test('GitHub 0.11.5 keeps earlier expectations and adds release downloads', asyn
   assert.deepEqual(inventory.commands[0].rule_ids.filter(id => !added.includes(id)), before.commands[0].rule_ids);
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.5/pack.yml').length, 1);
+});
+
+test('GitHub 0.11.6 adds only scoped issue batch label edits', async () => {
+  const previous = githubPack0115();
+  const {version, rules, ...pack} = githubPack0116();
+  assert.equal(version, '0.11.6');
+  assert.deepEqual({...pack, version: previous.version, rules: rules.slice(0, -1)}, previous);
+  assert.equal(rules.at(-1).id, 'issue-batch-label-edit');
+  assert.deepEqual(githubCases0116().slice(0, githubCases0115().length), githubCases0115());
+  assert.equal(readFileSync(new URL('README.md', destination0116), 'utf8'), await githubGuide0116());
+  const inventory = JSON.parse(readFileSync(new URL('commands.json', destination0116)));
+  assert.ok(inventory.commands[0].rule_ids.includes('issue-batch-label-edit'));
+  const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
+  assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.6/pack.yml').length, 1);
 });
 
 // Paths resolve from the project, so these run in a test-owned one.

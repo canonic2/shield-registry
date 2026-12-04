@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
-import {archiveOutputRevision, gitVersionControlFixtureCases, gitVersionControlPack,
-  versionControlRevision} from './build-git-allow-by-default.mjs';
+import {archiveOutputRevision, gitNoIndexStatPack, gitVersionControlFixtureCases, gitVersionControlPack,
+  noIndexStatRevision, versionControlRevision} from './build-git-allow-by-default.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication, digest} from './registry-release.mjs';
 import {schemaValidator} from './schema-validation.mjs';
@@ -50,6 +52,49 @@ test('Production Shield decides amend, push, leased rewrites and the retained ca
       '--pack', new URL('pack.yml', current).pathname, '--cases', new URL('cases.json', current).pathname], {
       encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024,
     });
+    assert.ifError(result.error);
+    const report = JSON.parse(result.stdout || '{}');
+    assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
+    assert.equal(report.passed, true);
+  });
+
+test('Git checks the reported Gate commands and no-index comparisons',
+  {skip: !process.env.SHIELD_BINARY}, async t => {
+    const candidate = directory(noIndexStatRevision);
+    const pack = read(candidate, 'pack.yml');
+    assert.deepEqual(pack, await gitNoIndexStatPack());
+    const validate = schemaValidator(schema);
+    assert.equal(validate(pack), true, JSON.stringify(validate.errors));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'git-reported-prompts-')));
+    t.after(() => rmSync(root, {recursive: true, force: true}));
+    const cases = join(root, 'cases.json');
+    const gate = ['--git-dir=.gate/repos/public/.git', '--work-tree=.'];
+    const stat = ['diff', '--no-index', '--stat', '--no-ext-diff', '--no-textconv'];
+    const folder = join(root, 'packs');
+    mkdirSync(folder);
+    for (const name of ['first.yml', 'second.yml']) writeFileSync(join(folder, name), name);
+    const requests = [
+      ['gate-log', [...gate, 'log', '-8', '--oneline'], 'allow'],
+      ['gate-explicit-rebase', [...gate, 'rebase', 'origin/staging'], 'ask'],
+      ['no-index-stat', ['diff', '--no-index', '--stat', 'first.yml', 'second.yml'], 'ask'],
+      ['no-index-stat-chdir', ['-C', 'packs', 'diff', '--no-index', '--stat', 'first.yml', 'second.yml'], 'ask'],
+      ['bounded-absolute-stat', [...stat, join(folder, 'first.yml'), join(folder, 'second.yml')], 'allow'],
+      ['bounded-stat-chdir', ['-C', 'packs', ...stat, 'first.yml', 'second.yml'], 'allow'],
+      ['bounded-stat-directory', [...stat, 'packs', 'packs/first.yml'], 'ask'],
+      ['bounded-stat-outside', [...stat, '../first.yml', 'packs/second.yml'], 'ask'],
+      ['bounded-stat-output', [...stat, '--output=report', 'packs/first.yml', 'packs/second.yml'], 'ask'],
+      ['bounded-stat-external-diff', [...stat, '--ext-diff', 'packs/first.yml', 'packs/second.yml'], 'ask'],
+    ];
+    writeFileSync(cases, JSON.stringify({schema_version: 1, cases: [
+      ...requests.map(([name, args, expected]) => ({
+        name, profile: 'recommended', argv: ['git', ...args], expected,
+      })),
+      {name: 'bounded-stat-strict', profile: 'strict',
+        argv: ['git', ...stat, 'packs/first.yml', 'packs/second.yml'], expected: 'ask'},
+    ]}));
+    const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack',
+      '--pack', new URL('pack.yml', candidate).pathname, '--cases', cases],
+      {cwd: root, encoding: 'utf8', timeout: 60_000});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');
     assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);

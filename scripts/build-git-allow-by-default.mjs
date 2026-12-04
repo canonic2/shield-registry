@@ -31,6 +31,7 @@ export const treeRepositoryPathRevision = '0.12.3';
 export const gateRebaseRevision = '0.12.4';
 export const archiveOutputRevision = '0.12.5';
 export const versionControlRevision = '0.13.0';
+export const noIndexStatRevision = '0.13.1';
 const split = value => value.split(' ');
 const everyday = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const always = {loose: 'ask', recommended: 'ask', strict: 'ask'};
@@ -803,6 +804,38 @@ Generate with \`node scripts/build-git-allow-by-default.mjs ${archiveOutputRevis
 Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-archive-output.test.mjs\`.
 `;
 
+export async function gitNoIndexStatPack() {
+  const pack = await gitVersionControlPack();
+  pack.version = noIndexStatRevision;
+  const outsideRead = pack.rules.find(rule => rule.id === 'outside-repository-read');
+  outsideRead.conditions.arguments.prefix = [one(['grep', 'blame', 'annotate'])];
+  pack.rules.push(tokens('diff-contents', ['diff'], [{prefix: '--contents'}], always,
+    outsideRead.reason));
+  const grammar = {
+    kind: 'options', prefix: ['diff'],
+    leading: {flags: ['--no-pager', '-P'], values: []},
+    flags: ['--no-index', '--stat', '--no-ext-diff', '--no-textconv'],
+    values: [],
+    require_all: ['--no-index', '--stat', '--no-ext-diff', '--no-textconv'],
+    operands: {match: {regex: '[^-\\x00\\r\\n][^\\x00\\r\\n]*'}, min: 2, max: 2},
+  };
+  const argumentPaths = {grammar, operands: {kind: 'file', path: {
+    within: {root: 'read'},
+    exclude: ['.git', '.gate', '.shield', '.config/shield', '.codex', '.claude', '.aws', '.ssh', '.env']
+      .map(path => ({root: 'read', path})),
+  }}};
+  const forms = pack.invocations.git.segments.reduce(
+    (prefixes, segment) => prefixes.flatMap(prefix => segment.map(part => [...prefix, ...part])), [[]]);
+  pack.preconditions.push(...forms.map((prefix, index) => ({
+    id: `no-index-stat-files-${index}`,
+    conditions: {...git, arguments: {kind: 'risk_tokens', prefix: [...prefix, 'diff'], any_of: ['--no-index']}},
+    requires_any: [{argument_paths: argumentPaths}],
+    on_unmet: {decision: 'ask',
+      message: 'Use --stat --no-ext-diff --no-textconv and two approved files for a no-index comparison.'},
+  })));
+  return pack;
+}
+
 const builds = {
   [revision[1]]: {pack: gitAllowByDefaultPack, cases: gitAllowByDefaultCases, previous: revision[0], readme},
   [outputRevision]: {pack: gitScopedOutputPack, cases: gitOutputCases, previous: revision[1], readme: outputReadme},
@@ -817,6 +850,14 @@ const builds = {
     previous: gateRebaseRevision, readme: archiveOutputReadme},
   [versionControlRevision]: {pack: gitVersionControlPack, cases: gitVersionControlFixtureCases,
     previous: archiveOutputRevision, readme: versionControlReadme},
+  [noIndexStatRevision]: {pack: gitNoIndexStatPack, cases: gitVersionControlFixtureCases,
+    previous: versionControlRevision, readme: `# Git permissions ${noIndexStatRevision}
+
+Loose and Recommended allow \`git diff --no-index --stat --no-ext-diff --no-textconv A B\`
+when both operands resolve to approved files. Other no-index forms still ask.
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${noIndexStatRevision}\`.
+`},
 };
 
 export async function buildGitAllowByDefault(version = revision[1]) {

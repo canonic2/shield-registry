@@ -3,6 +3,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {usableGithubCases} from './build-github-usable-cases.mjs';
 import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113, destination0114, destination0115} from './build-github-graphql-pack.mjs';
+import {destination0116} from './build-github-graphql-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
 export const reviewQuery = `query { repository(owner:"acme", name:"web") { pullRequest(number:12) {
@@ -706,10 +707,36 @@ export function githubCases0115() {
   return cases;
 }
 
+export function githubCases0116() {
+  const cases = githubCases0115();
+  const repo = ['-R', 'acme/web'];
+  const label = ['--add-label', 'P2'];
+  const requests = [
+    ['single', ['issue', 'edit', '23', ...repo, ...label], read, read],
+    ['batch', ['issue', 'edit', '23', '34', ...repo, ...label, '--remove-label', 'needs-triage'], asked, read],
+    ['batch-options-first', ['issue', 'edit', '--repo=acme/web', '--remove-label=needs-triage', '23', '34'], asked, read],
+    ['repository-before-command', [...repo, 'issue', 'edit', '23', '34', ...label], asked, denied],
+    ['batch-interleaved', ['issue', 'edit', '23', ...label, '34', '--repo=acme/web', '45'], asked, read],
+    ['other-repository', ['issue', 'edit', '23', '34', '-R', 'other/web', ...label], asked, denied],
+    ['conflicting-repository-attached-value', ['issue', 'edit', '23', '34', ...repo, '--repo=other/web', ...label], asked, denied],
+    ['conflicting-repository', ['issue', 'edit', '23', '34', ...repo, '--repo', 'other/web', ...label], asked, denied],
+    ['other-repository-url', ['issue', 'edit', '23', 'https://github.com/other/web/issues/34', ...repo, ...label], asked, denied],
+    ['implicit-repository', ['issue', 'edit', '23', '34', ...label], asked, denied],
+    ['without-label', ['issue', 'edit', '23', '34', ...repo], asked, asked],
+    ['other-edits', ['issue', 'edit', '23', '34', ...repo, ...label, '--body-file', 'body.txt'], asked, asked],
+    ['missing-label-value', ['issue', 'edit', '23', '34', ...repo, '--add-label'], asked, asked],
+    ['pull-request', ['pr', 'edit', '23', '34', ...repo, ...label], asked, asked],
+  ];
+  for (const profile of ['loose', 'recommended', 'strict']) for (const [name, args, unscoped, scoped] of requests) cases.push(
+    {name: `unscoped-issue-label-${name}-${profile}`, profile, argv: ['gh', ...args], expected: unscoped[profile]},
+    {name: `scoped-issue-label-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv: ['gh', ...args], expected: scoped[profile]});
+  return cases;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   // Default: the current candidate. A version argument reproduces a published release.
   const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112], '0.11.3':[destination0113,githubCases0113], '0.11.4':[destination0114,githubCases0114]};
-  const [output, build] = releases[process.argv[2]] ?? [destination0115, githubCases0115];
+  const [output, build] = {...releases, '0.11.5': [destination0115, githubCases0115]}[process.argv[2]] ?? [destination0116, githubCases0116];
   // Larger releases continue in cases-2.json, ... at Shield's per-file limit.
   for (const [name, document] of splitCaseFiles({schema_version:1,cases:build()}))
     await writeFile(new URL(name,output),JSON.stringify(document,null,2)+'\n');

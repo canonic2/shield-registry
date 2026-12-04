@@ -837,6 +837,47 @@ gh release download v1.2.0 -R acme/web --pattern '*.zip' --dir dist
 ## Format read output`);
 }
 
+export const destination0116 = new URL('../packs/canonic/github/0.11.6/', import.meta.url);
+
+export function githubPack0116() {
+  const pack = githubPack0115();
+  pack.version = '0.11.6';
+  const change = pack.rules.find(rule => rule.id === 'issue-pr-change');
+  const labels = ['--add-label', '--remove-label'];
+  const repoOptions = ['-R', '--repo'];
+  const repo = repoOptions.map(name => ({name, match: {var: 'repository'}}));
+  const grammar = {
+    kind: 'options', prefix: ['issue', 'edit'],
+    leading: {flags: [], values: repo, interleaved: true},
+    flags: [], values: [...labels, ...repo],
+    operands: {...change.conditions.arguments.operands, min: 2, max: 256},
+  };
+  pack.rules.push({
+    id: 'issue-batch-label-edit',
+    conditions: {...change.conditions, arguments: {...grammar, require_any: repoOptions}},
+    decision: structuredClone(change.decision),
+    reason: 'Add or remove labels on multiple numbered issues in a listed repository.',
+    requirements: {arguments: {...grammar, require_any: labels}},
+    on_unmet: {decision: 'ask', message: 'Batch issue edits need --add-label or --remove-label to use the scoped label rule.'},
+  });
+  return pack;
+}
+
+export async function githubGuide0116() {
+  return (await githubGuide0115()).replace('Version 0.11.5', 'Version 0.11.6')
+    .replace('## Download release assets', `## Label multiple issues
+
+With repository scope configured, use literal issue numbers, a listed
+repository, and \`--add-label\` or \`--remove-label\` to label multiple issues.
+Loose and Recommended allow the batch. Strict asks.
+
+\`\`\`sh
+gh issue edit 23 34 -R acme/web --add-label P2 --remove-label needs-triage
+\`\`\`
+
+## Download release assets`);
+}
+
 const writePack = async (pack, output) => {
   await mkdir(output, {recursive: true});
   await writeFile(new URL('pack.yml', output), JSON.stringify(pack, null, 2) + '\n');
@@ -876,7 +917,11 @@ export async function buildGithubPack0115() {
   await writePack(githubPack0115(), destination0115);
   await writeFile(new URL('README.md', destination0115), await githubGuide0115());
 }
+export async function buildGithubPack0116() {
+  await writePack(githubPack0116(), destination0116);
+  await writeFile(new URL('README.md', destination0116), await githubGuide0116());
+}
 // Default: the current candidate. A version argument reproduces a published release.
 const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112, '0.11.3': buildGithubPack0113, '0.11.4': buildGithubPack0114};
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await (builds[process.argv[2]] ?? buildGithubPack0115)();
+  await ({...builds, '0.11.5': buildGithubPack0115}[process.argv[2]] ?? buildGithubPack0116)();

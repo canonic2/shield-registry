@@ -96,10 +96,16 @@ function rule(pack, domain) {
     { if: has('invocation'), then: { allOf: [at(['conditions','executable'],one([text(1),object({exact:text(1)})])),at(['conditions'],has('arguments')),{not:at(['conditions','arguments'],has('leading'))}] } },
   );
   if (domain !== 'exact_request') {
-    const supabase = domain === 'argv' ? {
+    const argvRequirements = domain === 'argv' ? {
       supabase_test_db: pack ? one([text(1), ref('variableReference')]) : text(1),
+      command_environment: {
+        type: 'object', minProperties: 1, maxProperties: 256,
+        propertyNames: { type: 'string', pattern: '^[A-Za-z_][A-Za-z0-9_]*$', maxLength: 256 },
+        additionalProperties: one([object({ exact: text() }),
+          object({ within: object({ root: { const: 'read' } }) })]),
+      },
     } : {};
-    props.requirements = { ...object({ ...common, ...predicates[domain], ...supabase }, []), minProperties: 1 };
+    props.requirements = { ...object({ ...common, ...predicates[domain], ...argvRequirements }, []), minProperties: 1 };
     props.on_unmet = object({ decision: unmet, ...guidance }, ['decision']);
     checks.push({ if: has('requirements'), then: has('on_unmet'), else: { not: has('on_unmet') } });
   }
@@ -203,7 +209,7 @@ defs.graphql = {...object({carrier:{const:'gh-api'},operation:enumeration(['quer
   type:'object',minProperties:1,maxProperties:256,additionalProperties:object({types:array(text(1),1,true,64),fields:{type:'object',minProperties:1,maxProperties:256,additionalProperties:graphqlField}}),
 }})}, ['carrier','operation']),
   if:{properties:{operation:{const:'mutation'}}},then:{required:['selection','root_fields']},else:{not:{required:['root_fields']}}};
-const caps = ['structured-rules-v1', 'argument-rules-v1', 'graphql-v1', 'glob-v1', 'regex-v1', 'location-v1', 'requirements-v1', 'possible-effects-v1', 'dependencies-v1', 'access-paths-v1', 'fallback-rules-v1', 'invocation-groups-v1', 'command-sets-v1', 'mcp-integrations-v1', 'mcp-connection-facts-v1', 'mcp-command-fields-v1', 'mcp-effective-fields-v1', 'agent-outputs-v1', 'project-node-tests-v1'];
+const caps = ['structured-rules-v1', 'argument-rules-v1', 'graphql-v1', 'glob-v1', 'regex-v1', 'location-v1', 'requirements-v1', 'possible-effects-v1', 'dependencies-v1', 'access-paths-v1', 'fallback-rules-v1', 'invocation-groups-v1', 'command-sets-v1', 'mcp-integrations-v1', 'mcp-connection-facts-v1', 'mcp-command-fields-v1', 'mcp-effective-fields-v1', 'agent-outputs-v1', 'project-node-tests-v1', 'command-environment-v1'];
 caps.push('argument-paths-v1', 'argument-path-file-kind-v1', 'environment-unset-or-empty-v1', 'trust-execution-v1');
 caps.push('docker-context-exec-trust-v1');
 caps.push('supabase-test-db-v1');
@@ -361,6 +367,7 @@ const feature = {
   'location-v1': any([at(['conditions', 'domain'], { const: 'file' }), at(['conditions', 'executable', 'root']),
     ...['cwd', 'destination', 'sources', 'targets'].map(key => eitherPredicate([key]))]),
   'requirements-v1': has('requirements'),
+  'command-environment-v1': at(['requirements', 'command_environment']),
   'agent-outputs-v1': has('agents'),
   'project-node-tests-v1': at(['agents', 'codex', 'trust_project_node_tests'], { const: true }),
   'trust-execution-v1': at(['trust_execution'], { const: true }),
