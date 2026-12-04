@@ -56,6 +56,26 @@ test('Shield 0.66 grep expectations change only the reviewed late option value',
   assert.throws(() => baselinePreviewCases([altered], '0.66.0'), /explicit review/);
 });
 
+test('Shield 0.70.2 grep expectations change only the reviewed absent path and folder reads', () => {
+  for (const version of ['0.13.0', '0.21.6']) {
+    const cases = JSON.parse(readFileSync(new URL(`../packs/canonic/baseline/${version}/cases.json`, import.meta.url))).cases;
+    const before = structuredClone(cases);
+    const previous = baselinePreviewCases(cases, '0.70.1');
+    const current = baselinePreviewCases(cases, '0.70.2');
+    const changed = current.filter((fixture, index) => fixture.expected !== previous[index].expected);
+    assert.deepEqual(changed.map(fixture => [fixture.name, fixture.argv, fixture.expected]), [
+      ['grep-recursive-missing-recommended', ['grep', '-r', 'Acme', 'missing-folder'], 'allow'],
+      ['grep-folder-without-recursion-recommended', ['grep', 'Acme', 'docs'], 'allow'],
+    ], version);
+    assert.deepEqual(cases, before);
+    assert.deepEqual(previous.map(fixture => fixture.expected),
+      baselinePreviewCases(cases, '0.66.0').map(fixture => fixture.expected), version);
+    assert.deepEqual(baselinePreviewCases(cases, '0.71.0'), current, version);
+  }
+  const altered = {name: 'grep-folder-without-recursion-recommended', argv: ['grep', 'Acme', 'src'], expected: 'deny'};
+  assert.throws(() => baselinePreviewCases([altered], '0.70.2'), /explicit review/);
+});
+
 test('Current Baseline preview expectations preserve every historical case except the nine reviewed sed forms', () => {
   const before = structuredClone(historical);
   const current = baselinePreviewCases(historical, '0.10.0');

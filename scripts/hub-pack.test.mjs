@@ -12,8 +12,8 @@ import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication, digest} from './registry-release.mjs';
 
-// The Hub 0.75.0 source interface, independently of the policy, in catalog
-// order (including preview identities).
+// The Hub 0.75.0 source interface with the agent milestone feed, independently
+// of the policy, in catalog order (including preview identities).
 const catalog = ['init','config_check','config_check_compose','config_plan','config_schema','setup','mcp_catalog_probe','mcp_catalog_show','mcp_app_create_preview','workspace_create','workspace_attach',
   'workspace_list','workspace_show','workspace_remove','workspace_prepare','workspace_data_reset','task_show','task_update',
   'task_history','task_export','task_import','task_step_list','task_step_next','task_step_add','task_step_update',
@@ -22,7 +22,7 @@ const catalog = ['init','config_check','config_check_compose','config_plan','con
   'process_gateway_disable','process_gateway_status','proxy_projects','proxy_status','proxy_deliveries','proxy_route_update',
   'proxy_logout','proxy_endpoint_create','proxy_endpoint_rename','proxy_endpoint_pause','proxy_endpoint_resume','proxy_endpoint_delete',
   'proxy_route_create','proxy_route_delete','proxy_connector_revoke','proxy_login','proxy_connect','proxy_disconnect',
-  'agent_start','agent_list','agent_show','agent_message','agent_report','agent_stop','agent_terminal_read',
+  'agent_start','agent_list','agent_show','agent_message','agent_report','agent_stop','agent_terminal_read','agent_wait',
   'plugin_list','plugin_show','plugin_enable','plugin_disable','plugin_reset','plugin_binding_add','plugin_binding_remove','plugin_binding_list',
   'plugin_context_show','plugin_prepare','plugin_workflow_run','plugin_workflow_resume','plugin_workflow_list',
   'plugin_workflow_show','plugin_workflow_reconcile','plugin_workflow_abandon','plugin_check','status','doctor',
@@ -98,6 +98,9 @@ const unapprovedProbeMarker = /^(cli-mcp|mcp)-catalog-probe-selected-marker-(loo
 const unattendedProjectSetup = /^cli-setup-project-unattended-(loose|recommended)$/;
 // 0.1.16 allows starting an agent in a workspace checkout in every profile.
 const agentStartAllowed = /^(cli-agent-start(-file)?|cli-help-with-prompt|mcp-tool-agent_start|mcp-agent-start-(silent|local|local-manual-prompt))-(recommended|strict)$/;
+// 0.1.20 allows arbitrary workspace programs and prompts to running agents in
+// Recommended, and the proxy login handoff in every profile.
+const executeAllowed = /^((cli-(exec(-.+)?|(current-)?shell|shell-(command|options)|secret-shell-argument-after-separator|create-shell|plugin-launch|workflow-run|agent-message|help-exec-child|workspace-launch|app-create-(dry-run-as-value|override(-equals)?))|mcp-(tool-(process_exec|agent_message)|plugin-(preview|resume-legacy-preview)|exec-.+)|alias)-recommended|mcp-tool-proxy_login-(loose|recommended|strict))$/;
 
 test('Hub retains signed assets and replays the latest and retained fixture sets', {skip:!process.env.SHIELD_BINARY}, async () => {
   const catalog = await checkPublication(new URL('../public', import.meta.url).pathname,
@@ -116,6 +119,7 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
     try {
       let changed = 0;
       let agentStarts = 0;
+      let executions = 0;
       for (const file of fixtures) {
         const document = JSON.parse(readFileSync(new URL(file, previous)));
         const cases = document.cases.map(row => {
@@ -125,12 +129,13 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
             ? unattendedProjectSetup.test(row.name) || version === '0.1.14' && unapprovedProbeMarker.test(row.name)
             : (version === '0.1.3' && authBypass.test(row.name)) || unapprovedRunConfig.test(row.name));
           const agentStart = agentStartAllowed.test(row.name);
-          const relax = agentStart || !latest && !priorSetup && version !== '0.1.10' && hubConfirmed.test(row.name);
+          const execution = executeAllowed.test(row.name) && row.expected === 'ask';
+          const relax = agentStart || execution || !latest && !priorSetup && version !== '0.1.10' && hubConfirmed.test(row.name);
           if (!tighten && !relax) return row;
           assert.equal(row.expected, tighten ? 'allow' : 'ask', row.name);
           const revised = {...row, expected: tighten ? 'ask' : 'allow'};
           assert.deepEqual(current.get(row.name), revised, row.name);
-          if (agentStart) agentStarts += 1; else changed += 1;
+          if (agentStart) agentStarts += 1; else if (execution) executions += 1; else changed += 1;
           return revised;
         });
         const path = join(owner, file);
@@ -142,6 +147,7 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
       }
       assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 2, '0.1.12': 2, '0.1.13': 2, '0.1.14': 6, '0.1.15': 0}[version] ?? 8, version);
       if (version === '0.1.15') assert.equal(agentStarts, 14, 'agent start relaxed in Recommended and Strict');
+      assert.ok(executions > 0, `${version}: arbitrary programs relaxed in Recommended`);
     } finally { rmSync(owner, {recursive:true, force:true}); }
   }
 });

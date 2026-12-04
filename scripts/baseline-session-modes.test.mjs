@@ -3,6 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 import {destination, guide, previous, retained, ruleIds, sessionModeRelease, version} from './build-baseline-session-modes.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
@@ -35,11 +36,12 @@ test('Baseline session mode candidate is reproducible, adds only the mode rules 
 });
 
 test('Production Shield admits Baseline 0.21.6 and checks all decision fixtures',
-  {skip: !process.env.SHIELD_BINARY}, () => {
+  {skip: !process.env.SHIELD_BINARY}, t => {
     const pack = fileURLToPath(new URL('pack.yml', destination));
     for (const name of fixtureNames) {
+      const cases = baselinePreviewCasesPath(t, fileURLToPath(new URL(name, destination)));
       const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', pack,
-        '--cases', fileURLToPath(new URL(name, destination))], {encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
+        '--cases', cases], {encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
       assert.ifError(result.error);
       const report = JSON.parse(result.stdout || '{}');
       assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);

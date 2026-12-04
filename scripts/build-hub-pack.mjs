@@ -11,8 +11,18 @@ export const directory = new URL(`../packs/canonic/hub/${version}/`, import.meta
 export function guide() {
   return `# Hub permissions ${version}
 
-Reviewed against the Hub 0.75.0 CLI and MCP catalog. The
+Reviewed against the Hub 0.75.0 CLI and MCP catalog and its agent milestone
+feed (\`agent watch\`, \`agent wait\` and \`agent_wait\`). The
 \`canonic/box\` pack covers the \`box\` executable.
+
+Pack 0.1.20 lets workspace agents delegate to other agents without anyone
+present. In Recommended, arbitrary programs in a workspace (\`process exec\`,
+\`shell\`, CLI plugin workflows and launch, an explicit \`--claude-bin\`) and
+prompts to running agents (\`agent message\`, \`agent_message\`) are allowed,
+where earlier versions asked. Strict still asks. These programs run outside
+Shield's command rules, so a project that needs every command reviewed should
+use Strict. Where Hub asks its user itself, through its MCP confirmation form or
+terminal review, Shield does not ask again.
 
 Requires Shield \`${engine}\` with \`argument-paths-v1\`, \`field-paths-v1\`
 and \`preconditions-v1\`.
@@ -42,7 +52,7 @@ agent to work in a workspace, and the started agent runs under the policy of
 that checkout. Pack 0.1.16 allows it in Recommended and Strict, where earlier
 versions asked. A \`--prompt-file\` in a protected location or outside the
 approved read roots still asks in every profile. Sending a prompt to a running
-agent with \`agent message\` keeps the arbitrary-program decision. The
+agent with \`agent message\` uses the arbitrary-program decision. The
 \`hub -w WORKSPACE -- COMMAND\` terminal command that Hub returns for hosts it
 cannot start keeps the unlisted decision.
 
@@ -66,6 +76,12 @@ nothing and grants no approval, so it uses the routine decision of other task
 edits. Pack 0.1.17 adds it; earlier versions asked about the unknown tool in
 Recommended and Strict.
 
+Following an agent observes it. \`agent watch EXECUTION\` prints its milestones,
+\`agent wait EXECUTION\` and MCP \`agent_wait\` stop at the first matching one,
+and none of them answers a prompt, writes to the terminal or changes the task.
+They are inspection, allowed in every profile, with any \`--since\`,
+\`--events\`, \`--state\` or \`--timeout-ms\`; Hub validates those values.
+
 On macOS, starting a supported local CLI agent in a managed terminal uses the
 same agent-start decision, including launches with a prompt for the operator
 to enter. Reading bounded output owned by the calling MCP connection is
@@ -83,7 +99,9 @@ binary follows the project's ordinary Shield policy.
 
 Endpoint creation, rename, pause, resume and deletion, route creation and deletion,
 connector revocation, logout and connection-owned connector start/stop are reviewed
-through MCP in all profiles. The login tool returns a terminal handoff for the user.
+through MCP in all profiles. The MCP login tool signs nothing in: it returns
+the terminal command the user runs, so pack 0.1.20 allows it in every profile.
+CLI \`proxy login\` still asks.
 
 Project setup creates missing Hub configuration, registers this directory and
 publishes agent integrations in one call. A full project setup review also
@@ -228,11 +246,12 @@ and personal-scope checks also apply to agent-specific captures. The MCP
 | Full unattended \`setup --yes\` can authorize future workspace publication | Ask | Ask | Ask |
 | Unattended \`setup\` or \`mcp setup\` with \`--scope user\` | Ask | Ask | Ask |
 | Starting an agent in a workspace checkout: CLI \`agent start\` and MCP \`agent_start\` | Allow | Allow | Allow |
-| Arbitrary programs and prompts to running agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, CLI plugin workflows and launch, and \`agent message\` | Allow | Ask | Ask |
+| Arbitrary programs and prompts to running agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, \`mcp workspace-launch\`, CLI plugin workflows and launch, and \`agent message\` | Allow | Allow | Ask |
+| Following an agent: \`agent watch\`, \`agent wait\` and \`agent_wait\` | Allow | Allow | Allow |
 | \`plugin_workflow_run\` and \`plugin_workflow_resume\` through Hub's program and argument confirmation | Allow | Allow | Ask |
 | \`agent attach\` and \`agent attach --resume-capture\` | Ask | Ask | Ask |
 | Direct calls to the private workers \`hook-child\` and \`agent-terminal-owner\`, from any directory | Ask | Ask | Ask |
-| App creation with an explicit \`--claude-bin\` | Allow | Ask | Ask |
+| App creation with an explicit \`--claude-bin\` | Allow | Allow | Ask |
 | \`shell --secrets PROFILE\` and \`config secrets-sync TARGET FILE\` | Ask | Ask | Ask |
 | \`secret approve GRANT\` and its plural alias without \`--dry-run\` | Ask | Ask | Ask |
 | \`secret approve GRANT --dry-run\` and its plural alias with approved paths | Allow | Allow | Allow |
@@ -240,6 +259,7 @@ and personal-scope checks also apply to agent-specific captures. The MCP
 | MCP auth setup with \`--yes\` and without \`--dry-run\` | Ask | Ask | Ask |
 | Hosted proxy inspection at the default Canonic controller with default trust | Allow | Allow | Allow |
 | Hosted proxy access with another controller or private trust root, login changes, connector enrollment and endpoint or route changes | Ask | Ask | Ask |
+| MCP \`proxy_login\`, which returns the terminal sign-in command | Allow | Allow | Allow |
 | The raw \`hub -- COMMAND\` shortcut and \`workspace create NAME -- COMMAND\` | Ask | Ask | Ask |
 | Unknown MCP tools and unrecognized command lines, including \`hub -w WORKSPACE -- COMMAND\` | Allow | Ask | Ask |
 | CLI deletion with \`--confirm DIGEST\`, \`--discard-changes\`, \`--forget\` or \`data-reset --confirm\` | Ask | Ask | Deny |
@@ -248,8 +268,8 @@ and personal-scope checks also apply to agent-specific captures. The MCP
 | A \`task export --output\` file outside the writable roots or in a protected location | Ask | Ask | Ask |
 
 The workflow run and resume tools show the program and arguments and require
-the user's acceptance. CLI program execution and agent prompts retain their
-own Shield review. For MCP workspace disposal, Hub shows the selected resources
+the user's acceptance. CLI program execution and agent prompts use the
+arbitrary-program decision. For MCP workspace disposal, Hub shows the selected resources
 and binds the user's confirmation to that inventory, including discarded files
 or forgotten workspace history. Keeping every resource retires the registration
 without disposal. CLI confirmation digests skip Hub's interactive review.
@@ -315,7 +335,7 @@ Project selection, other explicit configuration files, checkout paths, environme
 overrides and malformed arguments keep the operation's decision; Hub validates
 them. The raw \`--\` forms are matched by risk tokens, which Shield never lets
 allow, so they ask even in Loose; \`process exec\` and \`process shell\` are the
-equivalent commands with the Loose allowance. The current terminal command is
+equivalent commands with the arbitrary-program decision. The current terminal command is
 \`hub shell\`, with the same decisions as retained \`hub process shell\`.
 
 ### Credential and hook review from any directory

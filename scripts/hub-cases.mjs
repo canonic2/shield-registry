@@ -1,10 +1,14 @@
-// Independent expected decisions for canonic/hub, reviewed against Hub 0.75.0.
-// Keep these explicit rather than importing the policy's inventory or deriving
-// expectations from its decisions.
+// Independent expected decisions for canonic/hub, reviewed against Hub 0.75.0
+// and its agent milestone feed. Keep these explicit rather than importing the
+// policy's inventory or deriving expectations from its decisions.
 const profiles = ['loose','recommended','strict'];
 const allow = ['allow','allow','allow'];
 const routine = ['allow','allow','ask'];
-const execute = ['allow','ask','ask'];
+// Arbitrary workspace programs and prompts to running agents: delegated agents
+// run them unattended in Recommended.
+const execute = ['allow','allow','ask'];
+// Unknown MCP tools and unrecognized command lines.
+const unlisted = ['allow','ask','ask'];
 // Starting an agent in a workspace checkout is allowed in every profile.
 const agentStart = allow;
 const review = ['ask','ask','ask'];
@@ -93,7 +97,7 @@ export const tools = [
   ['proxy_route_create',{remote_project:'project-1',endpoint_id:'endpoint-1',method:'GET',path:'/callback',request_id:'retry-2'},review],
   ['proxy_route_delete',{remote_project:'project-1',route_id:'route-1',revision:2},review],
   ['proxy_connector_revoke',{remote_project:'project-1',connector_id:'grant-1',revision:2},review],
-  ['proxy_login',{},review],
+  ['proxy_login',{},allow],
   ['proxy_connect',{remote_project:'project-1',workspace:'feature',services:['web']},review],
   ['proxy_disconnect',{connection_id:'connection-1'},review],
   ['agent_start',{kind:'codex',prompt:'Review Acme'},agentStart],
@@ -103,6 +107,7 @@ export const tools = [
   ['agent_report',{kind:'progress',text:'Indexed Acme search'},routine],
   ['agent_stop',{agent:'a1'},routine],
   ['agent_terminal_read',{execution:id,cursor:'opaque',limit:4096},allow],
+  ['agent_wait',{execution:id,states:['attention','done'],timeout_ms:600000},allow],
   ['plugin_list',{},allow],
   ['plugin_show',{plugin:'speckit'},allow],
   ['plugin_enable',{plugin:'speckit'},routine],
@@ -264,6 +269,8 @@ const mcp = [
   ['remove-forget','workspace_remove',{workspace:'feature',forget:true},confirmedDisposal],
   ['remove-discard-and-forget','workspace_remove',{workspace:'feature',discard_changes:true,forget:true},confirmedDisposal],
   ['remove-discard-malformed','workspace_remove',{workspace:'feature',discard_changes:'true'},routine],
+  // A delegated agent's focused build or test in a package folder.
+  ['exec-package-folder','process_exec',{workspace:'feature',command:['/usr/bin/env','-C','packages/acme','cargo','test','--locked'],timeout_ms:1200000},execute],
   ['exec-borrowed','process_exec',{command:['curl','http://127.0.0.1:4780'],execution:'e1'},execute],
   ['exec-container','process_exec',{execution:'e1',target:'stack',service:'api',command:['yarn','workspace','@acme/api','build']},execute],
   ['exec-container-destructive','process_exec',{execution:'e1',target:'stack',service:'api',command:['rm','-rf','/data']},execute],
@@ -299,13 +306,17 @@ const mcp = [
   ['agent-terminal-read-defaults','agent_terminal_read',{execution:id},allow],
   ['agent-terminal-read-missing-execution','agent_terminal_read',{limit:4096},allow],
   ['agent-terminal-read-malformed','agent_terminal_read',{execution:[],cursor:0,limit:8193},allow],
+  // Following an agent observes it; it answers no prompt and writes nothing.
+  ['agent-wait-resume','agent_wait',{execution:id,events:['agent.report','task.check_changed'],since:'2bd8.12'},allow],
+  ['agent-wait-malformed','agent_wait',{execution:7,states:'all',timeout_ms:-1},allow],
+  ['proxy-login-other-controller','proxy_login',{controller:'https://controller.example.com',device:true},allow],
   // Reports write the task's messages and notify the starting connection; they grant nothing.
   ['agent-report-question','agent_report',{workspace:'feature',kind:'question',text:'Which Acme API?'},routine],
   ['agent-report-missing-text','agent_report',{kind:'done'},routine],
   ['agent-report-malformed','agent_report',{kind:'approved',text:7},routine],
   // Unknown names may be newer operations; Box names are unknown to Hub.
   ...['future_tool','proxy_future','process_shell','plugin_launch','workspace_cleanup','recover','conversation_message','box_docs_read','mcp_app_create','mcp_catalog']
-    .map(tool => [`unknown-${tool}`,tool,{},execute]),
+    .map(tool => [`unknown-${tool}`,tool,{},unlisted]),
 ];
 
 const cli = [
@@ -326,7 +337,7 @@ const cli = [
   ['help-with-prompt',['hub','agent','start','codex','--prompt','Review Acme','--help'],agentStart],
   ['help-after-separator',['hub','--','rm','-rf','/outside','--help'],review],
   ['help-exec-child',['hub','process','exec','--','sh','-c','make','--help'],execute],
-  ['help-workspace-shell',['hub','-w','feature','--','codex','--help'],execute],
+  ['help-workspace-shell',['hub','-w','feature','--','codex','--help'],unlisted],
   ['help-export-outside',['hub','task','export','--output','/outside/task.json','--help'],review],
   ['status',['hub','--json','status'],allow],
   ['doctor',['hub','doctor'],allow],
@@ -452,8 +463,8 @@ const cli = [
   ['mcp-catalog-sensitive',['hub','mcp','catalog','acme','--from=.codex/config.toml'],review],
   ['mcp-catalog-outside',['hub','--json','mcp','catalog','acme','--from','/outside/tools.json'],review],
   // Without a complete --from option, the legacy import is unclassified.
-  ['mcp-catalog-missing-file',['hub','mcp','catalog','acme'],execute],
-  ['mcp-catalog-missing-value',['hub','mcp','catalog','acme','--from'],execute],
+  ['mcp-catalog-missing-file',['hub','mcp','catalog','acme'],unlisted],
+  ['mcp-catalog-missing-value',['hub','mcp','catalog','acme','--from'],unlisted],
   ['mcp-catalog-missing-server',['hub','mcp','catalog','--from','tools.json'],routine],
   ['mcp-catalog-help',['hub','mcp','catalog','--help'],allow],
   ['mcp-catalog-show',['hub','mcp','catalog','show','acme','--cursor','opaque','--limit','20'],allow],
@@ -560,8 +571,14 @@ const cli = [
   ['manager-drain',['hub','manager','drain'],routine],
   ['plugin-enable',['hub','plugin','enable','speckit','--local'],routine],
   ['plugin-check',['hub','plugin','check','speckit','test','--check','c1','--request-id',id],routine],
-  ['unknown',['hub','unknown-operation'],execute],
-  ['box-recover',['hub','recover'],execute],
+  ['unknown',['hub','unknown-operation'],unlisted],
+  ['box-recover',['hub','recover'],unlisted],
+  // Following an agent observes it from any process of the same user.
+  ['agent-watch',['hub','agent','watch',id,'--json'],allow],
+  ['agent-watch-resume',['hub','--project','.','agent','watch',id,'--json','--since','2bd8.12','--events','agent.report,agent.exited','--timeout-ms','86400000'],allow],
+  ['agent-wait',['hub','agent','wait',id,'--json','--state','attention','--timeout-ms','600000'],allow],
+  ['agent-wait-workspace',['hub','agent','wait',id,'-w','feature','--state','idle','--state','done'],allow],
+  ['agent-wait-malformed',['hub','agent','wait','--timeout-ms','soon'],allow],
   // Self-confirmed or irreversible deletion.
   ['remove-confirm',['hub','workspace','remove','-w','feature','--confirm','digest'],destroy],
   ['remove-confirm-attached',['hub','--json','workspace','remove','--workspace=feature','--confirm=digest'],destroy],
@@ -596,14 +613,14 @@ const cli = [
   ['shortcut-empty',['hub','--'],review],
   ['shortcut-json',['hub','--json','--','codex'],review],
   ['shortcut-project',['hub','--project','.','--','codex'],review],
-  ['shortcut-workspace',['hub','-w','feature','--','codex'],execute],
-  ['shortcut-config',['hub','--config','/outside/hub.yml','--','codex'],execute],
+  ['shortcut-workspace',['hub','-w','feature','--','codex'],unlisted],
+  ['shortcut-config',['hub','--config','/outside/hub.yml','--','codex'],unlisted],
   ['other-config-run',['hub','--agent-config','/outside/config.yml','process','run','web'],routine],
   ['run-config-inside',['hub','process','--config=ci/hub.yml','run','web','--detach','--set-env','NODE_ENV=test'],routine],
   ['run-config-outside',['hub','--config','/outside/hub.yml','process','run','web'],review],
   ['run-config-protected',['hub','process','run','web','--config=.codex/config.toml'],review],
   ['run-config-missing-value',['hub','process','run','web','--config'],routine],
-  ['shortcut-workspace-long',['hub','--workspace=feature','--','rm','-rf','/outside'],execute],
+  ['shortcut-workspace-long',['hub','--workspace=feature','--','rm','-rf','/outside'],unlisted],
   ['create-command',['hub','workspace','create','feature','--','codex'],review],
   ['create-command-json',['hub','workspace','--json','create','feature','--','rm','-rf','/outside'],review],
   ['plugin-launch',['hub','plugin','launch','speckit','--','codex'],execute],

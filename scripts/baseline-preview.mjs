@@ -5,6 +5,8 @@
 // Shield 0.36 checks the working directory a recursive grep without a path walks.
 // Shield 0.40 verifies stable missing ripgrep paths through existing ancestors.
 // Shield 0.66 models a late grep option value that names no existing path.
+// Shield 0.70.2 lets grep name a verified-absent path and read a folder without
+// -r through the read rule, checked as the walk -r would make.
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -53,11 +55,23 @@ const lateGrepValueForms = new Map([
 const missingRipgrepForms = new Map([
   ['rg-missing', ['rg', 'Shield', 'missing-folder']],
 ]);
+// Shield 0.70.2 gives these Recommended reads the read rule's decision. The
+// fixture project has no excluded folder inside docs.
+const grepReadForms = new Map([
+  ['grep-recursive-missing-recommended', ['grep', '-r', 'Acme', 'missing-folder']],
+  ['grep-folder-without-recursion-recommended', ['grep', 'Acme', 'docs']],
+]);
 
 export function baselinePreviewCases(cases, version = shieldVersion()) {
-  const [major, minor] = version.split('.').map(Number);
+  const [major, minor, patch] = version.split('.').map(Number);
   if (major === 0 && minor >= 33) return cases.map(fixture => {
     const name = fixture.name.replace(/-(loose|recommended|strict)$/, '');
+    const read = (minor > 70 || (minor === 70 && patch >= 2)) && grepReadForms.get(fixture.name);
+    if (read) {
+      assert.deepEqual(fixture.argv, read, 'A changed historical fixture needs explicit review');
+      assert.ok(['ask', 'deny'].includes(fixture.expected), 'A changed historical decision needs explicit review');
+      return {...fixture, expected: 'allow'};
+    }
     const missing = minor >= 40 && missingRipgrepForms.get(name);
     if (missing) {
       assert.deepEqual(fixture.argv, missing, 'A changed historical fixture needs explicit review');

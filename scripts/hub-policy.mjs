@@ -1,22 +1,23 @@
-// Reviewed Hub CLI and MCP surface of Hub 0.75.0: src/interface/cli.rs, the
+// Reviewed Hub CLI and MCP surface of Hub 0.75.0 with the agent milestone feed
+// (`agent watch`, `agent wait`, `agent_wait`): src/interface/cli.rs, the
 // task, agent, plugin and integration argument types, and the tools of
 // src/interface/mcp/catalog.rs (`hub mcp serve --check`). Hub succeeds Box;
 // canonic/box keeps covering the box executable.
 // Expected decisions live independently in hub-cases.mjs.
 //
-// Ordinary Hub use is allowed: Hub validates its own arguments and asks its
-// user before confirmed effects. The pack reviews only the forms an agent could
-// use to escape other policy or cause loss: arbitrary commands, starting or
-// prompting running agents, self-confirmed or irreversible deletion, named input
+// Ordinary Hub use is allowed, so workspace agents can orchestrate other agents
+// without a person present: Hub validates its own arguments and asks its user
+// before the effects it confirms itself, and Shield does not ask again for those.
+// Recommended also allows arbitrary programs in a workspace and prompts to
+// running agents. Every profile reviews self-confirmed or irreversible
+// deletion, credential and secret routing, hosted proxy changes, named input
 // files in credential or agent-settings locations, and a task export written
-// outside the writable roots. Strict reviews changes. Starting an agent in a
-// workspace checkout is allowed in every profile: it is the core development
-// workflow, and the started agent runs under that checkout's own policy.
+// outside the writable roots. Strict reviews changes and arbitrary programs.
 import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.19';
+export const version = '0.1.20';
 export const engine = '>=0.60.0, <1.0.0';
 export const windowsCommand = 'hub.exe';
 
@@ -24,7 +25,9 @@ const profiles = (loose, recommended = loose, strict = recommended) => ({loose, 
 export const decisions = {
   inspect: profiles('allow'),
   routine: profiles('allow', 'allow', 'ask'),
-  execute: profiles('allow', 'ask', 'ask'),
+  // Arbitrary workspace programs and prompts to running agents. Recommended
+  // allows them so delegated agents run unattended; Strict keeps the review.
+  execute: profiles('allow', 'allow', 'ask'),
   agentStart: profiles('allow'),
   // Raw `--` command forms match through risk tokens, which Shield never lets allow.
   shortcut: profiles('ask'),
@@ -100,7 +103,7 @@ export const hub = {
     ...words(['status', 'workspace list', 'workspace show', 'operation show', 'operation list',
       'manager status', 'manager blocker list', 'process list', 'process url',
       'process logs', 'process stats', 'process gateway status', 'task show', 'task history', 'task step list', 'task step next',
-      'agent list', 'agent show', 'config plan', 'config schema', 'docs list', 'docs search', 'docs read',
+      'agent list', 'agent show', 'agent watch', 'agent wait', 'config plan', 'config schema', 'docs list', 'docs search', 'docs read',
       'plugin list', 'plugin show', 'plugin binding list', 'plugin context show', 'plugin prepare', 'plugin workflow list', 'plugin workflow show',
       'mcp auth list', 'mcp auth show', 'mcp auth manager status', 'mcp serve'],
     'inspect', 'Inspect Hub state, configuration or documentation.'),
@@ -191,6 +194,7 @@ export const hub = {
     ['doctor', ['inspect', 'Inspect Hub prerequisites, project and manager state.', [
       {id: 'execution', fields: {'/execution': nonemptyText}, category: 'routine', reason: composeAssessment}]]],
     ['agent_terminal_read', ['inspect', 'Read bounded terminal output owned by this Hub connection.']],
+    ['agent_wait', ['inspect', 'Wait for an agent milestone; following never answers a prompt or writes to the terminal.']],
     ['mcp_catalog_show', ['inspect', 'Read recorded tool names without connecting to the server.']],
     ['mcp_catalog_probe', ['routine', 'After Hub asks the host user to confirm, start a configured stdio server or contact a configured HTTP endpoint and record its tool catalog.']],
     ['mcp_app_create_preview', ['inspect', 'Prepare a Slack app review and return the command for terminal approval and hidden input.']],
@@ -212,10 +216,12 @@ export const hub = {
       'plugin_reset', 'plugin_binding_add', 'plugin_binding_remove', 'plugin_workflow_reconcile', 'plugin_workflow_abandon',
       'plugin_check', 'manager_stop', 'manager_drain', 'operation_cancel']
       .map(name => [name, ['routine', 'Change Hub configuration, tasks, processes or plugins; Hub asks the host user before confirmed effects.']]),
+    // The tool signs nothing in: it returns the terminal command the user runs.
+    ['proxy_login', ['inspect', 'Return the terminal command for the user to sign in to the controller.']],
     ['proxy_route_update', ['confirmation', 'Change the connector assignment or availability of a public route.']],
     ...['proxy_logout', 'proxy_endpoint_create', 'proxy_endpoint_rename', 'proxy_endpoint_pause',
       'proxy_endpoint_resume', 'proxy_endpoint_delete', 'proxy_route_create', 'proxy_route_delete',
-      'proxy_connector_revoke', 'proxy_login', 'proxy_connect', 'proxy_disconnect']
+      'proxy_connector_revoke', 'proxy_connect', 'proxy_disconnect']
       .map(name => [name, ['confirmation', 'Review hosted proxy configuration, credential or connector lifecycle changes.']]),
     ['workspace_remove', ['routine', 'Remove a workspace. Hub confirms disposal of resources or history.', [
       {id: 'discard', fields: {'/discard_changes': {exact: true}}, category: 'confirmedDisposal', reason: 'Discard uncommitted checkout files after Hub confirms the inventory.'},

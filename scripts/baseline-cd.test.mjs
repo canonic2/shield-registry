@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {baselinePreviewCasesPath} from './baseline-preview.mjs';
 import {cdRelease, destination, guide, previous, retained, version} from './build-baseline-cd.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
@@ -47,10 +48,11 @@ test('Baseline cd candidate is reproducible, adds only cd and retains signed art
 });
 
 test('Production Shield admits Baseline 0.21.5 and checks all decision fixtures',
-  {skip: !process.env.SHIELD_BINARY}, () => {
+  {skip: !process.env.SHIELD_BINARY}, t => {
     const pack = fileURLToPath(new URL('pack.yml', destination));
     for (const name of fixtureNames) {
-      assertDecisions(['--pack', pack, '--cases', fileURLToPath(new URL(name, destination))], json(name).cases.length);
+      const cases = baselinePreviewCasesPath(t, fileURLToPath(new URL(name, destination)));
+      assertDecisions(['--pack', pack, '--cases', cases], json(name).cases.length);
     }
   });
 
