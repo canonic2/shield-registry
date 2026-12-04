@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {usableGithubCases} from './build-github-usable-cases.mjs';
-import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113, destination0114} from './build-github-graphql-pack.mjs';
+import {destination, currentDestination, nextDestination, destination070, destination071, destination080, destination081, destination090, destination0100, destination0110, destination0111, destination0112, destination0113, destination0114, destination0115} from './build-github-graphql-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
 export const reviewQuery = `query { repository(owner:"acme", name:"web") { pullRequest(number:12) {
@@ -682,10 +682,34 @@ export function githubCases0114() {
   return cases;
 }
 
+// Reported 2026-11-30 (canonic2/shield-registry#13): gh release download is
+// refused with the repository setting and asks without it. Published cases
+// avoid project paths: they cover forms whose decision holds wherever the
+// project is. Approved-folder downloads run in a test-owned project
+// (github-release-download.test.mjs).
+export function githubCases0115() {
+  const cases = githubCases0114();
+  const download = ['release', 'download'];
+  const requests = [
+    ['system-folder', [...download, 'v1.2.0', '-R', 'acme/web', '--dir', '/etc'], asked, asked],
+    ['system-output', [...download, 'v1.2.0', '-R', 'acme/web', '-O', '/etc/acme.zip'], asked, asked],
+    ['system-folder-attached', [...download, '-R', 'acme/web', '-D/etc', '--pattern', '*.zip'], asked, asked],
+    ['other-repository', [...download, 'v1.2.0', '-R', 'other/web', '--dir', '/etc'], asked, denied],
+    ['without-repository', [...download, 'v1.2.0', '--dir', '/etc'], asked, denied],
+    ['tag-url', [...download, 'https://github.com/acme/web/releases/tag/v1.2.0', '-R', 'acme/web', '--dir', '/etc'], asked, denied],
+    ['unknown-option', [...download, 'v1.2.0', '-R', 'acme/web', '--unpack'], asked, denied],
+    ['two-tags', [...download, 'v1.2.0', 'v1.3.0', '-R', 'acme/web'], asked, denied],
+  ];
+  for (const profile of ['loose', 'recommended', 'strict']) for (const [name, args, unscoped, scoped] of requests) cases.push(
+    {name: `unscoped-release-download-${name}-${profile}`, profile, argv: ['gh', ...args], expected: unscoped[profile]},
+    {name: `scoped-release-download-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv: ['gh', ...args], expected: scoped[profile]});
+  return cases;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   // Default: the current candidate. A version argument reproduces a published release.
-  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112], '0.11.3':[destination0113,githubCases0113]};
-  const [output, build] = releases[process.argv[2]] ?? [destination0114, githubCases0114];
+  const releases = {'0.4.0': [destination, graphqlGithubCases], '0.5.0': [currentDestination, currentGithubCases], '0.6.0': [nextDestination, nextGithubCases], '0.7.0': [destination070, githubCases070], '0.7.1':[destination071,githubCases071], '0.8.0':[destination080,githubCases080], '0.8.1':[destination081,githubCases081], '0.9.0':[destination090,githubCases090], '0.10.0':[destination0100,githubCases0100], '0.11.0':[destination0110,githubCases0110], '0.11.1':[destination0111,githubCases0111], '0.11.2':[destination0112,githubCases0112], '0.11.3':[destination0113,githubCases0113], '0.11.4':[destination0114,githubCases0114]};
+  const [output, build] = releases[process.argv[2]] ?? [destination0115, githubCases0115];
   // Larger releases continue in cases-2.json, ... at Shield's per-file limit.
   for (const [name, document] of splitCaseFiles({schema_version:1,cases:build()}))
     await writeFile(new URL(name,output),JSON.stringify(document,null,2)+'\n');

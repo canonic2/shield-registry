@@ -755,6 +755,88 @@ keeps its earlier decision.
 ## Search within a listed repository`);
 }
 
+// 0.11.5: gh release download writes release assets into the working folder,
+// --dir or --output. Those paths must be approved writable folders outside Git,
+// Shield and agent settings; other paths ask. With the repository setting, a
+// release gate takes over cli-scope's release list alternative, so the general
+// gate stays within 16 alternatives, and requires -R naming a listed repository.
+export const destination0115 = new URL('../packs/canonic/github/0.11.5/', import.meta.url);
+const protectedFolders = ['.git', '.shield', '.claude', '.codex'];
+const writable = {within: {root: 'write'}, exclude: protectedFolders.map(path => ({root: 'write', path}))};
+// https://cli.github.com/manual/gh_release_download
+function downloadGrammar(leading, repository) {
+  return {kind: 'options', prefix: ['release', 'download'], leading,
+    flags: ['--clobber', '--skip-existing', '--help'],
+    values: ['-A', '--archive', '-D', '--dir', '-O', '--output', '-p', '--pattern', ...repository],
+    // One optional tag; with none, gh downloads the latest release.
+    operands: {match: {regex: '^[^-].*$'}, min: 0, max: 1}, short_attached: true};
+}
+export function githubPack0115() {
+  const pack = structuredClone(githubPack0114());
+  pack.version = '0.11.5';
+  pack.description += ' Release downloads write into approved folders.';
+  for (const capability of ['requirements-v1', 'location-v1', 'access-paths-v1', 'argument-paths-v1'])
+    if (!pack.capabilities.includes(capability)) pack.capabilities.push(capability);
+  const list = pack.rules.find(rule => rule.id === 'release-list');
+  const {executable, arguments: {leading}} = list.conditions;
+  // `-O -` writes to standard output, which is not a path. The two rules'
+  // grammars are disjoint, so neither decision overrides the other.
+  const output = ['-O', '--output'];
+  const files = downloadGrammar(structuredClone(leading), ['-R', '--repo']);
+  files.values = files.values.map(name => output.includes(name) ? {name, match: {not: {regex: '-'}}} : name);
+  const stdout = downloadGrammar(structuredClone(leading), ['-R', '--repo']);
+  stdout.values = stdout.values.filter(name => name !== '-D' && name !== '--dir')
+    .map(name => output.includes(name) ? {name, match: {regex: '-'}} : name);
+  stdout.require_any = output;
+  const decision = {loose: 'allow', recommended: 'allow', strict: 'ask'};
+  pack.rules.splice(pack.rules.indexOf(list) + 1, 0, {id: 'release-download',
+    conditions: {domain: 'argv', executable, arguments: files}, decision,
+    reason: 'Download release assets or source archives into an approved writable folder.',
+    requirements: {cwd: writable, argument_paths: {grammar: structuredClone(files),
+      options: Object.fromEntries(['-D', '--dir', ...output].map(name => [name, {path: writable}]))}},
+    on_unmet: {decision: 'ask', message: 'gh release download writes into the working folder or the --dir/--output path. Use an approved writable folder outside .git, .shield and agent settings, or approve this download.'}},
+  {id: 'release-download-stdout', conditions: {domain: 'argv', executable, arguments: stdout}, decision: structuredClone(decision),
+    reason: 'Write one release asset or source archive to standard output.'});
+
+  const scope = pack.preconditions.find(gate => gate.id === 'cli-scope');
+  const position = scope.requires_any.findIndex(({arguments: args}) => args?.kind === 'options' && sameWords(args.prefix, ['release', 'list']));
+  const releaseList = scope.requires_any[position];
+  const lists = scope.requires_any.find(({arguments: args}) => args?.kind === 'sequence' && args.prefix[1] === 'list');
+  const releases = {kind: 'prefix', leading: structuredClone(releaseList.arguments.leading), values: ['release', {one_of: ['list', 'download']}]};
+  scope.requires_any[position] = {arguments: releases};
+  const repository = releaseList.arguments.values.filter(value => value.name === '-R' || value.name === '--repo');
+  pack.preconditions.splice(pack.preconditions.indexOf(scope) + 1, 0, {id: 'cli-release-scope', when: structuredClone(scope.when),
+    conditions: {...structuredClone(scope.conditions), arguments: structuredClone(releases)},
+    requires_any: [releaseList,
+      {arguments: {...structuredClone(lists.arguments), prefix: ['release', 'list']}},
+      {arguments: {...downloadGrammar(structuredClone(releaseList.arguments.leading), structuredClone(repository)),
+        operands: {match: {not: {regex: otherTarget}}, min: 0, max: 1}, require_any: ['-R', '--repo']}}],
+    on_unmet: {decision: 'deny', message: `For gh release list and download, name ${listed} with -R or --repo. download takes at most one tag and its listed options; URLs, OWNER/REPO#N and owner:branch name other targets.`}});
+  const required = pack.preconditions.find(gate => gate.id === 'cli-repository-required');
+  required.conditions.arguments.prefix[1].one_of.push('download');
+  if (scope.requires_any.length > 16) throw Error('cli-scope exceeds 16 alternatives');
+  return pack;
+}
+
+export async function githubGuide0115() {
+  return (await githubGuide0114()).replace('Version 0.11.4', 'Version 0.11.5')
+    .replace(' `gh release download`\nkeeps its earlier decision.', '')
+    .replace('## Format read output', `## Download release assets
+
+\`gh release download\` writes assets or a source archive into the working
+folder, the \`--dir\` folder or the \`--output\` file. Loose and Recommended allow
+it when the working folder and those paths are approved writable folders
+outside \`.git\`, \`.shield\`, \`.claude\` and \`.codex\`; other paths ask. Strict
+asks for every download. With repository scope enabled, name a listed
+repository with \`-R\` or \`--repo\`.
+
+\`\`\`sh
+gh release download v1.2.0 -R acme/web --pattern '*.zip' --dir dist
+\`\`\`
+
+## Format read output`);
+}
+
 const writePack = async (pack, output) => {
   await mkdir(output, {recursive: true});
   await writeFile(new URL('pack.yml', output), JSON.stringify(pack, null, 2) + '\n');
@@ -790,7 +872,11 @@ export async function buildGithubPack0114() {
   await writePack(githubPack0114(), destination0114);
   await writeFile(new URL('README.md', destination0114), await githubGuide0114());
 }
+export async function buildGithubPack0115() {
+  await writePack(githubPack0115(), destination0115);
+  await writeFile(new URL('README.md', destination0115), await githubGuide0115());
+}
 // Default: the current candidate. A version argument reproduces a published release.
-const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112, '0.11.3': buildGithubPack0113};
+const builds = {'0.4.0': buildGraphqlGithubPack, '0.5.0': buildCurrentGithubPack, '0.6.0': buildNextGithubPack, '0.7.0': buildGithubPack070, '0.7.1': buildGithubPack071, '0.8.0': buildGithubPack080, '0.8.1': buildGithubPack081, '0.9.0': buildGithubPack090, '0.10.0': buildGithubPack0100, '0.11.0': buildGithubPack0110, '0.11.1': buildGithubPack0111, '0.11.2': buildGithubPack0112, '0.11.3': buildGithubPack0113, '0.11.4': buildGithubPack0114};
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await (builds[process.argv[2]] ?? buildGithubPack0114)();
+  await (builds[process.argv[2]] ?? buildGithubPack0115)();

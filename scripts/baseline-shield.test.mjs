@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {baselineShieldCommands, baselineShieldPack, baselineShieldReleaseCases, destination, guide, previous} from './build-baseline-shield.mjs';
-import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldToolCases} from './baseline-shield-cases.mjs';
+import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldToolCases} from './baseline-shield-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
@@ -132,7 +132,16 @@ test('Baseline classifies the installed Shield MCP catalog, including first-run 
           assert.equal(validate(args), false, JSON.stringify({agent, args}));
       }
     }
-    const interfaceCases = hasRestore ? [...shieldToolCases, shieldRestoreToolCase] : shieldToolCases;
+    const hasSessionModes = Number(parsed[1]) > 0 || Number(parsed[2]) >= 69;
+    const interfaceCases = [...shieldToolCases, ...(hasRestore ? [shieldRestoreToolCase] : []),
+      ...(hasSessionModes ? shieldSessionModeToolCases : [])];
+    if (hasSessionModes) {
+      const set = tools.get('session_mode_set');
+      assert.deepEqual(set.inputSchema.required, ['mode']);
+      assert.deepEqual(set.inputSchema.properties.mode.enum, ['default', 'deny-asks', 'allow-asks', 'allow-all']);
+      assert.equal(set.annotations.readOnlyHint, false);
+      assert.equal(tools.get('session_mode_show').annotations.readOnlyHint, true);
+    }
     const fixtures = interfaceCases.map(([name]) => name).sort();
     assert.deepEqual([...tools.keys()].filter(name => name !== 'init').sort(),
       fixtures.filter(name => name !== 'init'));

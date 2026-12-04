@@ -18,5 +18,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const { values, positionals } = parseArgs({ allowPositionals: true,
     options: { shield: { type: 'string' }, workbench: { type: 'string' }, hub: { type: 'string' }, native: { type: 'boolean' } } });
   if (values.native && !(values.shield || process.env.SHIELD_BINARY)) throw Error('Native acceptance requires --shield PATH');
-  process.exitCode = runTests(values.shield, positionals.length ? positionals : values.native ? ['scripts/native/*.test.mjs'] : undefined, values.workbench, values.hub);
+  // Tests run from the registry root; resolve relative binary paths from the caller's folder.
+  const binary = path => path?.includes('/') ? resolve(path) : path;
+  process.exitCode = runTests(binary(values.shield), positionals.length ? positionals : values.native ? ['scripts/native/*.test.mjs'] : undefined, binary(values.workbench), binary(values.hub));
 }

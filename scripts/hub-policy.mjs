@@ -1,4 +1,4 @@
-// Reviewed Hub CLI and MCP surface of Hub 0.66.0: src/interface/cli.rs, the
+// Reviewed Hub CLI and MCP surface of Hub 0.75.0: src/interface/cli.rs, the
 // task, agent, plugin and integration argument types, and the tools of
 // src/interface/mcp/catalog.rs (`hub mcp serve --check`). Hub succeeds Box;
 // canonic/box keeps covering the box executable.
@@ -16,7 +16,7 @@ import {executableForms, homeInstallPattern, toolPack} from './tool-pack.mjs';
 import {addPreviewTools} from './dry-run-tools.mjs';
 import {addHelpRules} from './help-rules.mjs';
 
-export const version = '0.1.18';
+export const version = '0.1.19';
 export const engine = '>=0.60.0, <1.0.0';
 export const windowsCommand = 'hub.exe';
 
@@ -59,6 +59,7 @@ const catalogValues = [...catalogSelection, '--from'];
 const approvedPath = root => ({within: {root}, exclude: ['.shield', '.git', '.aws', '.ssh', '.env', '.mcp.json', '.codex', '.claude']
   .map(path => ({root: 'project', path}))});
 // Complete option sets, so a file check parses every spelling of the command.
+// Retired options stay for older installed Hubs; see the guide's ledger.
 const grammars = {
   taskUpdate: {flags: [...mutation.flags, '--clear-goal'], values: [...mutation.values, '--goal', '--goal-file',
     '--description', '--description-file', '--priority', '--labels', '--work-status', '--reason', '--result']},
@@ -68,7 +69,8 @@ const grammars = {
   create: {flags: ['--no-wait', '--no-copy', '--no-fetch', '--shell'], operands: true, values: [...initial, '--path', '--branch',
     '--existing-branch', '--from', '--source', '--copy-source', '--repo-from', '--request-id', '--provider', ...globals]},
   attach: {flags: ['--no-wait'], operands: true, values: [...initial, '--request-id', '--provider', ...globals]},
-  agentStart: {flags: [], operands: true, values: [...workspace, '--prompt', '--prompt-file', '--model', '--host', '--request-id', ...globals]},
+  agentStart: {flags: [], operands: true, values: [...workspace, '--prompt', '--prompt-file', '--model', '--shield-mode',
+    '--host', '--request-id', ...globals]},
   agentMessage: {flags: [], operands: true, values: [...workspace, '--prompt', '--prompt-file', '--if-operation-sequence', '--request-id', ...globals]},
   taskExport: {flags: ['--overwrite'], values: [...workspace, '--format', '--output', '--cursor', '--limit', ...globals]},
 };
@@ -170,6 +172,7 @@ export const hub = {
       {id: 'preview', any: ['--dry-run'], values: [...globals, '--doppler-cli', '--doppler-scope', '--keychain-entry'],
         category: 'inspect', reason: 'Inspect a suggested process secret grant without reading credentials or saving approval.'}]]),
     [['hook-child'], 'confirmation', 'Directly invoke the private command-hook worker with a launch plan on stdin.'],
+    [['agent-terminal-owner'], 'confirmation', 'Directly invoke the private agent terminal worker, which starts an agent from a launch request on stdin.'],
     [['--'], 'shortcut', 'Run a command on a terminal in the current workspace.'],
     [['agent', 'start'], 'agentStart', 'Start an agent in the workspace checkout.', [
       files(['--prompt-file'], ['--prompt'], grammars.agentStart, 'agentStart')]],
@@ -257,7 +260,7 @@ export function hubPack() {
     // rule only asks, so the current directory cannot weaken it.
     // An explicit project can select a checkout from another directory.
     // The hook worker accepts a host launch request independently of cwd.
-    if (['mcp-auth-setup-confirm', 'shell-secret-profile', 'config-secrets-sync', 'hook-child', 'agent-attach',
+    if (['mcp-auth-setup-confirm', 'shell-secret-profile', 'config-secrets-sync', 'hook-child', 'agent-terminal-owner', 'agent-attach',
       'config-check-lenient', 'process-run-private', 'process-forget-confirm', 'mcp-add'].includes(row.id))
       delete row.conditions.cwd;
     if (row.conditions.domain === 'argv' && (row.id === 'proxy' || row.id.startsWith('proxy-'))) {

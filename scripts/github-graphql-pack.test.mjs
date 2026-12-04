@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,destination0113,destination0114,searchWidening0113,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112,githubPack0113,githubGuide0113,githubPack0114,githubGuide0114} from './build-github-graphql-pack.mjs';
-import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112,githubCases0113,githubCases0114,repositoryRoot0114} from './build-github-graphql-cases.mjs';
+import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,destination0113,destination0114,destination0115,githubPack0115,githubGuide0115,searchWidening0113,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112,githubPack0113,githubGuide0113,githubPack0114,githubGuide0114} from './build-github-graphql-pack.mjs';
+import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112,githubCases0113,githubCases0114,githubCases0115,repositoryRoot0114,forkRepositories} from './build-github-graphql-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
@@ -17,6 +19,7 @@ releases.push(['0.11.1',destination0111,githubPack0111,githubCases0111]);
 releases.push(['0.11.2',destination0112,githubPack0112,githubCases0112]);
 releases.push(['0.11.3',destination0113,githubPack0113,githubCases0113]);
 releases.push(['0.11.4',destination0114,githubPack0114,githubCases0114]);
+releases.push(['0.11.5',destination0115,githubPack0115,githubCases0115]);
 const releaseCases = new Map(releases.map(([,root,,cases])=>[root.href,cases]));
 // Run every fixture file of a release and combine their case reports.
 const run = (root,extra=[]) => {
@@ -107,6 +110,61 @@ test('GitHub 0.11.4 keeps earlier expectations and checks expressions as option 
   assert.deepEqual(inventory.commands[0].rule_ids, before.commands[0].rule_ids.filter(id => id !== 'read-output-expression'));
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.4/pack.yml').length, 1);
+});
+test('GitHub 0.11.5 keeps earlier expectations and adds release downloads', async () => {
+  const previous = githubCases0114();
+  assert.deepEqual(githubCases0115().slice(0, previous.length), previous);
+  const pack = githubPack0115();
+  const old = githubPack0114();
+  const added = ['release-download', 'release-download-stdout'];
+  assert.deepEqual(pack.rules.filter(rule => !added.includes(rule.id)), old.rules);
+  assert.ok(pack.preconditions.find(gate => gate.id === 'cli-scope').requires_any.length <= 16);
+  assert.ok(pack.preconditions.some(gate => gate.id === 'cli-release-scope'));
+  assert.equal(readFileSync(new URL('README.md', destination0115), 'utf8'), await githubGuide0115());
+  const inventory = JSON.parse(readFileSync(new URL('commands.json', destination0115)));
+  const before = JSON.parse(readFileSync(new URL('commands.json', destination0114)));
+  assert.deepEqual(inventory.commands[0].rule_ids.filter(id => !added.includes(id)), before.commands[0].rule_ids);
+  const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
+  assert.equal(manifest.packs.filter(path => path === 'packs/canonic/github/0.11.5/pack.yml').length, 1);
+});
+
+// Paths resolve from the project, so these run in a test-owned one.
+test('GitHub 0.11.5 release downloads allow approved folders and ask for others', {skip: !process.env.SHIELD_BINARY}, t => {
+  const project = mkdtempSync(join(tmpdir(), 'shield-github-download-'));
+  t.after(() => rmSync(project, {recursive: true, force: true}));
+  for (const folder of ['dist', '.git', '.shield', '.claude']) mkdirSync(join(project, folder));
+  const download = ['gh', 'release', 'download', 'v1.2.0', '-R', 'acme/web'];
+  const read = ['allow', 'allow', 'ask'], asked = ['ask', 'ask', 'ask'];
+  const requests = [
+    ['working-folder', [...download, '--pattern', '*.zip'], read, read],
+    ['folder', [...download, '--dir', 'dist', '--clobber'], read, read],
+    ['folder-attached', [...download, '-Ddist', '-p', '*.tar.gz'], read, read],
+    ['absolute-folder', [...download, '--dir', join(project, 'dist')], read, read],
+    ['new-folder', [...download, '--dir', 'dist/assets'], read, read],
+    ['output-file', [...download, '-O', 'dist/acme.zip', '--skip-existing'], read, read],
+    ['standard-output', [...download, '--pattern', 'checksums.txt', '-O', '-'], read, read],
+    ['standard-output-attached', [...download, '--output=-', '--archive', 'tar.gz'], read, read],
+    // Standard output with a folder matches neither download rule and asks.
+    ['standard-output-and-folder', [...download, '-O', '-', '--dir', '/etc'], asked, asked],
+    ['source-archive', [...download, '--archive', 'zip', '--dir', 'dist'], read, read],
+    ['latest-release', ['gh', 'release', 'download', '-R', 'acme/web', '--dir', 'dist'], read, read],
+    ['parent-folder', [...download, '--dir', '..'], asked, asked],
+    ['git-folder', [...download, '--dir', '.git'], asked, asked],
+    ['shield-folder', [...download, '--dir', '.shield'], asked, asked],
+    ['agent-settings', [...download, '-O', '.claude/settings.json'], asked, asked],
+    ['other-repository', ['gh', 'release', 'download', 'v1.2.0', '-R', 'other/web', '--dir', 'dist'], read, ['deny', 'deny', 'deny']],
+  ];
+  const profiles = ['loose', 'recommended', 'strict'];
+  const cases = profiles.flatMap((profile, index) => requests.flatMap(([name, argv, unscoped, scoped]) => [
+    {name: `unscoped-${name}-${profile}`, profile, argv, expected: unscoped[index]},
+    {name: `scoped-${name}-${profile}`, profile, variables: {repository: forkRepositories}, argv, expected: scoped[index]}]));
+  const path = join(project, 'cases.json');
+  writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
+  const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', new URL('pack.yml', destination0115).pathname, '--cases', path],
+    {cwd: project, encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024});
+  const report = JSON.parse(result.stdout || '{}');
+  assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
+  assert.equal(report.cases.length, cases.length);
 });
 
 test('Scoped workflow refusals name the invoked command', {skip: !process.env.SHIELD_BINARY}, () => {

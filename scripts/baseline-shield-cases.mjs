@@ -116,6 +116,48 @@ function mcpCase(name, profile, tool, arguments_, expected, mcp, server = 'shiel
 
 export const shieldRestoreToolCase = ['pack_restore', {}, 'allow'];
 
+// Shield 0.69.0 session modes. A stricter mode applies at once; a looser one
+// changes nothing until the user accepts Shield's own form.
+export const shieldSessionModeToolCases = [
+  ['session_mode_show', {session_ref: 'session-acme'}, 'allow'],
+  ['session_mode_set', {session_ref: 'session-acme', mode: 'deny-asks'}, 'allow'],
+];
+
+export function shieldSessionModeCases() {
+  const registered = binding(stdio('shield'));
+  const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));
+  const claude = binding(stdio('shield', ['mcp', 'serve', '--project', '.', '--agent', 'claude']));
+  const external = binding(stdio('shield', ['mcp', 'serve', '--project', '/outside', '--agent', 'codex']));
+  const wrapped = binding(stdio('env', ['shield', ...registeredArgs]));
+  const remote = binding({type: 'http', url: 'https://shield.example/mcp'});
+  return ['loose', 'recommended', 'strict'].flatMap(profile => [
+    ...shieldSessionModeToolCases.map(([tool, args, expected]) => mcpCase(tool, profile, tool, args, expected, registered)),
+    mcpCase('session-mode-show-host-session', profile, 'session_mode_show', {}, 'allow', claude),
+    mcpCase('session-mode-set-default', profile, 'session_mode_set', {mode: 'default'}, 'allow', claude),
+    mcpCase('session-mode-set-allow-asks', profile, 'session_mode_set', {session_ref: 'session-acme', mode: 'allow-asks'}, 'allow', registered),
+    mcpCase('session-mode-set-allow-all', profile, 'session_mode_set', {mode: 'allow-all'}, 'allow', legacy),
+    // Shield refuses these before changing anything.
+    mcpCase('session-mode-set-unknown-mode', profile, 'session_mode_set', {mode: 'everything'}, 'allow', registered),
+    mcpCase('session-mode-set-missing-mode', profile, 'session_mode_set', {session_ref: 'session-acme'}, 'allow', registered),
+    mcpCase('session-mode-show-malformed-ref', profile, 'session_mode_show', {session_ref: 7}, 'allow', registered),
+    // Unverified connections keep review.
+    mcpCase('session-mode-set-outside-project', profile, 'session_mode_set', {mode: 'deny-asks'}, 'ask', external),
+    mcpCase('session-mode-set-wrapped-launcher', profile, 'session_mode_set', {mode: 'allow-all'}, 'ask', wrapped),
+    mcpCase('session-mode-set-remote', profile, 'session_mode_set', {mode: 'allow-all'}, 'ask', remote),
+    mcpCase('session-mode-show-server-name-only', profile, 'session_mode_show', {}, 'ask', {}, 'shield'),
+    // Shield itself refuses an agent's mode and launch-token commands, so an
+    // agent cannot loosen its own session from a shell. Their help is allowed.
+    {name: `shield-cli-session-mode-set-${profile}`, profile, expected: 'deny',
+      argv: ['shield', 'session', 'mode', 'set', 'allow-all', '--session-ref', 'session-acme']},
+    {name: `shield-cli-session-token-create-${profile}`, profile, expected: 'deny',
+      argv: ['shield', 'session', 'token', 'create', '--agent', 'codex', '--mode', 'deny-asks']},
+    {name: `shield-cli-session-grant-help-${profile}`, profile, expected: 'allow',
+      argv: ['shield', 'session', 'grant', 'list', '--help']},
+    {name: `shield-cli-session-mode-help-${profile}`, profile, expected: 'allow',
+      argv: ['shield', 'session', 'mode', 'set', '--help']},
+  ]);
+}
+
 export const shieldCodexApplyArguments = {
   change: 'Review one exact project rule',
   details: 'Review the selected command and working directory.',

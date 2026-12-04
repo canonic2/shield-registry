@@ -14,7 +14,7 @@ import {testrunHomeInstallPack,trustedTestrunPack,trustedTestrunGuide} from './t
 
 import {protectedBranch, protectedRefspec} from './build-git-allow-by-default.mjs';
 
-export const currentToolVersions = {box:'0.2.8', gate:'0.2.15', testrun:'0.2.18'};
+export const currentToolVersions = {box:'0.2.8', gate:'0.2.16', testrun:'0.2.18'};
 export const currentDirectory = (name, version = currentToolVersions[name]) =>
   new URL(`../packs/canonic/${name}/${version}/`, import.meta.url);
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
@@ -195,6 +195,23 @@ function updateBox(pack) {
   pack.capabilities = [...new Set([...pack.capabilities,'field-paths-v1','preconditions-v1'])].sort();
 }
 
+// Gate's checked integration commands. They change only the local branch they
+// name, after Gate refuses conflicts on or deletions of another repository's
+// files and commits the commit rules refuse, and they pin the Git options
+// that would run commands or an editor. Like merge and rebase in the Git pack,
+// they and the `--continue`/`--abort` forms that finish a stopped one are
+// everyday version control: Allow in Loose and Recommended, reviewed in
+// Strict. Their dry runs and `*_preview` tools change nothing.
+export const gateIntegration = [
+  [['merge'], 'Merge a revision into the checked-out branch after Gate checks ownership and commit rules, or abandon a stopped merge.'],
+  [['rebase'], 'Replay the checked-out branch onto another commit after Gate checks each replayed commit, or continue or abandon a stopped rebase.'],
+  [['branch','fast-forward'], 'Advance a branch no checkout holds to a descendant commit without changing files.'],
+];
+const integrationValues = ['-m','--message','--onto'];
+const integrationFlags = ['--ff-only','--no-ff','--squash','--abort','--continue'];
+const integrationPreview = 'Check the integration and report its outcome without changing anything.';
+const integrationTool = words => words.join('_').replaceAll('-', '_');
+
 function updateGate(pack) {
   extend(pack, gate, [
     [['setup'],'execute','Initialize a repository worktree or change agent registrations.',[
@@ -224,6 +241,9 @@ function updateGate(pack) {
     [['recover'],'routine','Resolve an interrupted operation.',[
       {id:'session-files-closed', any:['--external-files-closed'], values:['--session'],
         flags:['--external-files-closed','--restore-original'], category:'change', reason:filesClosedReason}]],
+    ...gateIntegration.map(([words, reason]) => [words, 'routine', reason, [
+      {id:'dry-run', any:['--dry-run'], values:integrationValues, flags:integrationFlags,
+        category:'inspect', reason:integrationPreview}]]),
   ], {
     remote_list:['inspect','List approved remote bindings without contacting them.'],
     add_preview:['inspect','Inspect owned staging without publishing the index.'],
@@ -235,6 +255,8 @@ function updateGate(pack) {
     discard:['destroy','Discard selected staged and working changes; untracked files only when opted in.',[
       {id:'dry-run', fields:{'/dry_run':{exact:true}}, category:'inspect', reason:'Inspect selected changes without discarding them.'}]],
     ...Object.fromEntries(gateRemoteChanges.map(([,tool,effect]) => [tool,['destroy',effect]])),
+    ...Object.fromEntries(gateIntegration.map(([words, reason]) => [integrationTool(words), ['routine', reason, [
+      {id:'dry-run', fields:{'/dry_run':{exact:true}}, category:'inspect', reason:integrationPreview}]]])),
   });
   // Bare `remote` lists only with options. An unlisted remote subcommand
   // keeps the ordinary unknown-operation decision.
@@ -256,6 +278,16 @@ function updateGate(pack) {
     {field_paths:{'/config':config}});
   pack.rules.find(rule => rule.id === 'mcp-unlisted').conditions.tool.not.one_of.push('setup','setup_preview');
   separatePreview(pack,'discard');
+  // Declaring each value option keeps a value such as `--message --dry-run`
+  // from reading as the preview flag.
+  for (const [words] of gateIntegration) {
+    separatePreview(pack, words.join('-'));
+    // The `mcp-project` preconditions check an explicit project. A separate
+    // project rule would tie with the dry run's Allow and ask, so an explicit
+    // project keeps the tool's own decision, as `rename` does.
+    const id = `mcp-${integrationTool(words)}-project`;
+    pack.rules = pack.rules.filter(rule => rule.id !== id);
+  }
   const template = pack.rules.find(rule => rule.id === 'mcp-status-project');
   const remoteTools = gateRemoteChanges.map(([,tool]) => tool);
   pack.rules.find(rule => rule.id === 'mcp-rename').decision = change;
@@ -1133,6 +1165,7 @@ decided the same way over both interfaces.
 | Delete a session | \`session_remove\` | \`session remove --confirm\` | Ask / Ask / Deny |
 | Change a bound remote | \`remote_set_url\`, \`remote_rename\`, \`remote_remove\` | \`remote set-url\|rename\|remove\|rm --confirm\` | Ask / Ask / Deny |
 | Rename a repository | \`rename\` | \`rename --confirm\` | Allow / Allow / Ask |
+| Integrate a branch | \`merge\`, \`rebase\` and \`branch_fast_forward\`, including \`abort\` and \`continue\` | \`merge\`, \`rebase\` and \`branch fast-forward\`, including \`--abort\` and \`--continue\` | Allow / Allow / Ask |
 | Accept policy | every \`sync\`, with or without \`digest\` | \`sync\` without \`--dry-run\` | Allow / Allow / Ask |
 | Adopt or restore metadata | \`migrate\` with \`apply\` or \`recover\` | \`migrate --apply\|--recover\` | Allow / Ask / Ask |
 | Switch an entry | \`session_start\`, \`session_stop\`, \`session_resume\`, \`recover\` with \`session\` | the same with \`--external-files-closed\` | Allow / Allow / Ask |
@@ -1147,6 +1180,19 @@ it the call switches. Interactive CLI switches without \`--external-files-closed
 plain \`recover --session\`, \`session remove\` and \`worktree remove\` plans, and
 \`remote\` changes without \`--confirm\` are Allow because Gate itself asks or
 only reviews.
+
+\`merge\`, \`rebase\` and \`branch fast-forward\` change only the local branch
+they name. Before Git runs, Gate refuses an integration that conflicts on or
+deletes another repository's file or creates a commit the commit rules refuse,
+and it pins the Git options that would run commands or open an editor, so they
+are everyday version control, as \`git merge\` and \`git rebase\` are in the Git
+pack. \`abort\` drops conflict resolutions still in progress and restores the
+branch, which Git's history keeps. Their CLI \`--dry-run\`, MCP \`dry_run: true\`
+and \`merge_preview\`, \`rebase_preview\` and \`branch_fast_forward_preview\`
+change nothing and are Allow in every profile. Every value option, such as
+\`--message\` and \`--onto\`, is declared, so a value spelled \`--dry-run\` keeps
+the applying decision. Gate releases without these commands refuse them as
+unknown.
 
 Every \`*_preview\` tool is Allow in every profile, including fetch and push
 previews and explicit approved projects. Reads, \`docs_*\`, \`add\`, \`apply\`,

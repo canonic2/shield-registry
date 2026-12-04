@@ -2,6 +2,7 @@
 import {readFile} from 'node:fs/promises';
 import {applyTrustedTestrunExpectations} from './testrun-trusted-cases.mjs';
 import {applyGateVersionControlExpectations, gateVersionControlCases} from './gate-version-control-cases.mjs';
+import {gateIntegrationCases} from './gate-integration-cases.mjs';
 
 const profiles = ['loose','recommended','strict'];
 const allow = ['allow','allow','allow'];
@@ -1201,9 +1202,10 @@ export async function currentToolCases(name) {
   if (name === 'testrun') mcp.push(['preview-outside-root','project_init_preview',{root:'/outside/other'},review],
     ['preview-missing-root','project_init_preview',{},review]);
   if (name === 'gate') {
-    const added = gateVersionControlCases();
-    cli.push(...added.cli);
-    mcp.push(...added.mcp);
+    for (const added of [gateVersionControlCases(), gateIntegrationCases()]) {
+      cli.push(...added.cli);
+      mcp.push(...added.mcp);
+    }
   }
   const binding = {[name]:{transport:{type:'defaults',pack:`canonic/${name}`,integration:name},
     agents:{codex:name},packs:{[`canonic/${name}`]:name}}};

@@ -11,8 +11,7 @@ export const directory = new URL(`../packs/canonic/hub/${version}/`, import.meta
 export function guide() {
   return `# Hub permissions ${version}
 
-Reviewed against the Hub 0.66.0 CLI and MCP catalog, with agent reports
-from Hub 0.68.0. The
+Reviewed against the Hub 0.75.0 CLI and MCP catalog. The
 \`canonic/box\` pack covers the \`box\` executable.
 
 Requires Shield \`${engine}\` with \`argument-paths-v1\`, \`field-paths-v1\`
@@ -46,6 +45,19 @@ approved read roots still asks in every profile. Sending a prompt to a running
 agent with \`agent message\` keeps the arbitrary-program decision. The
 \`hub -w WORKSPACE -- COMMAND\` terminal command that Hub returns for hosts it
 cannot start keeps the unlisted decision.
+
+Hub 0.74.0 can start an agent's session in a Shield mode with
+\`agent start --shield-mode MODE\` or MCP \`agent_start\` with \`shield_mode\`.
+Both keep the agent-start decision in every profile. \`deny-asks\` only makes
+the session stricter. Hub obtains \`allow-asks\` and \`allow-all\` launch tokens
+from Shield, which requires the user's confirmation in its own terminal form;
+the MCP call starts no agent and returns that terminal command instead. Hub
+validates the mode. A \`--prompt-file\` with any mode keeps its path checks.
+
+On macOS, CLI \`agent start\` hands the terminal to a private worker,
+\`hub agent-terminal-owner\`, which starts an agent from the launch request on
+its standard input. Invoking it directly asks in every profile from any
+working directory, like the private hook worker.
 
 A workspace agent posts progress, a question, a blocker or completion with CLI
 \`agent report KIND TEXT\` or MCP \`agent_report\`. The report is added to the
@@ -219,6 +231,7 @@ and personal-scope checks also apply to agent-specific captures. The MCP
 | Arbitrary programs and prompts to running agents: \`process exec\`, \`shell\`, retained \`process shell\`, \`workspace create --shell\`, CLI plugin workflows and launch, and \`agent message\` | Allow | Ask | Ask |
 | \`plugin_workflow_run\` and \`plugin_workflow_resume\` through Hub's program and argument confirmation | Allow | Allow | Ask |
 | \`agent attach\` and \`agent attach --resume-capture\` | Ask | Ask | Ask |
+| Direct calls to the private workers \`hook-child\` and \`agent-terminal-owner\`, from any directory | Ask | Ask | Ask |
 | App creation with an explicit \`--claude-bin\` | Allow | Ask | Ask |
 | \`shell --secrets PROFILE\` and \`config secrets-sync TARGET FILE\` | Ask | Ask | Ask |
 | \`secret approve GRANT\` and its plural alias without \`--dry-run\` | Ask | Ask | Ask |
@@ -347,6 +360,7 @@ The retirement ledger records local-build evidence from Hub 0.39.0, 0.52.0,
 | Disposal, retry and wait options on \`workspace_remove_preview\` | Review default cleanup with \`workspace_remove_preview\`; request a selected cleanup with \`workspace_remove\` for exact review and confirmation | Local Hub 0.52.0 | No qualifying release evidence; the older read-only preview remains allowed in all profiles |
 | CLI \`mcp catalog SERVER --from FILE\` | CLI \`mcp catalog import SERVER --from FILE\` | Hub 0.55.0 source | No qualifying release evidence; removal deferred |
 | MCP \`config_check\` with \`lenient: true\` | MCP \`config_check_compose\` | Local Hub 0.57.0 | No qualifying release evidence; existing Ask decision retained |
+| CLI \`task update --work-status\`, \`--reason\` and \`--result\`; \`workspace list --work-status\`; MCP \`task_update\` \`work_status\`, \`reason\` and \`result\`; MCP \`workspace_list\` \`work_status\` | Task progress from steps and checks; no replacement option | Hub 0.75.0 source | No qualifying release evidence; removal deferred, and file checks still parse these options |
 
 Exact permissions and independent fixtures for these forms remain. Remove no
 coverage until three subsequent published tool feature releases establish

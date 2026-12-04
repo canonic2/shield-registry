@@ -49,13 +49,13 @@ pending candidates. Older artifacts remain available for pinned installations.
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
 | [canonic/aws](packs/canonic/aws/0.2.0/README.md) | 0.2.0 | AWS CLI and MCP operations, optional profile and region restrictions |
-| [canonic/baseline](packs/canonic/baseline/0.21.5/README.md) | 0.21.5 | Everyday shell commands, `cd` into approved folders, approved file paths, tar archives, listing timestamps, IPv4 and IPv6 loopback fetches, and Shield CLI and MCP workflows |
+| [canonic/baseline](packs/canonic/baseline/0.21.6/README.md) | 0.21.6 | Everyday shell commands, `cd` into approved folders, approved file paths, tar archives, listing timestamps, IPv4 and IPv6 loopback fetches, and Shield CLI and MCP workflows, including session modes |
 | [canonic/box](packs/canonic/box/0.2.8/README.md) | 0.2.8 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal |
 | [canonic/docker](packs/canonic/docker/0.2.1/README.md) | 0.2.1 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
-| [canonic/gate](packs/canonic/gate/0.2.15/README.md) | 0.2.15 | Repository and worktree workflows, everyday commits, amends and pushes, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, and support for the default per-user Gate installation |
+| [canonic/gate](packs/canonic/gate/0.2.16/README.md) | 0.2.16 | Repository and worktree workflows, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, and support for the default per-user Gate installation |
 | [canonic/git](packs/canonic/git/0.13.0/README.md) | 0.13.0 | Everyday local commands, network reads, rebase, amends and pushes outside `main`/`master` leases, with project-scoped repository selectors for every command, Gate repository rebases and archives written to approved files |
-| [canonic/github](packs/canonic/github/0.11.4/README.md) | 0.11.4 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, reviewed mutations, output expressions checked as option values, and optional repository boundaries that accept listed pull request URLs, labels, releases, repository endpoints and plain search words |
-| [canonic/hub](packs/canonic/hub/0.1.18/README.md) | 0.1.18 | Workspaces, tasks, managed agents, Compose recipes, development secret grant previews, reviewed MCP publication and agent-scoped MCP catalogs |
+| [canonic/github](packs/canonic/github/0.11.5/README.md) | 0.11.5 | GitHub CLI/MCP, public repository search, workflow run formatting and watching, release downloads into approved folders, reviewed mutations, output expressions checked as option values, and optional repository boundaries that accept listed pull request URLs, labels, releases, repository endpoints and plain search words |
+| [canonic/hub](packs/canonic/hub/0.1.19/README.md) | 0.1.19 | Workspaces, tasks, managed agents started in a Shield mode, Compose recipes, development secret grant previews, reviewed MCP publication and agent-scoped MCP catalogs |
 | [canonic/node](packs/canonic/node/0.6.3/README.md) | 0.6.3 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
 | [canonic/rust](packs/canonic/rust/0.2.5/README.md) | 0.2.5 | Cargo and Nextest workflows, Cargo's global options after the subcommand, registry metadata reads, review reasons that name their effect, bounded backtrace settings, explicit argument paths and reviewed local executable lists |
 | [canonic/testrun](packs/canonic/testrun/0.2.18/README.md) | 0.2.18 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
@@ -91,7 +91,8 @@ operators are refused. Verified public-only repository searches are also allowed
 Searches without a verified public-only filter ask for approval. With a repository
 list configured, every GraphQL query root must name the same listed repository.
 Nested fields and related-object reads are unrestricted. `gh api repos/OWNER/REPO`
-reads a listed repository itself. GitHub 0.11.4 requires Shield `>=0.66.0, <1.0.0`
+reads a listed repository itself. `gh release download` writes into approved
+writable folders outside `.git`, `.shield` and agent settings. GitHub 0.11.5 requires Shield `>=0.66.0, <1.0.0`
 with `graphql-v1`, `graphql-mutations-v1`, `graphql-subtree-v1`, `variable-prefixes-v1`,
 `variable-exact-parts-v1` and `variable-list-branches-v1`. Baseline 0.21.4 creates
 and lists tar archives of approved paths and asks before extraction. It allows
@@ -118,14 +119,18 @@ removal, remote changes, rename, sync, migrate apply, entry switches and
 setup that writes agent approvals ask, matching the CLI forms that skip
 Gate's own prompt. Every `*_preview` tool is Allow, and adding a remote no
 longer asks outside Strict.
+Gate 0.2.16 allows `merge`, `rebase` and `branch fast-forward` of a local
+branch outside Strict, with their previews Allow in every profile.
 Docker 0.2.1 keeps opt-in trust for direct `docker exec` on selected daemons in
 Loose and Recommended and requires Shield 0.63.1, which recognizes its digest. Strict still asks. Explicit
 restrictions on the command and child commands Shield can inspect still apply.
-Hub 0.1.17 is reviewed against Hub 0.66.0, with agent reports from Hub 0.68.0.
-It allows starting agents in workspace checkouts in every profile and treats
-`agent report` and `agent_report` as routine task edits. It allows built-in
-help everywhere, covers `hub.exe` on Windows, and asks for full unattended
-`setup --yes`, which can authorize future workspace publication.
+Hub 0.1.19 is reviewed against Hub 0.75.0. It allows starting agents in
+workspace checkouts in every profile, including with a Shield mode, whose
+looser forms need the user's confirmation in Shield's terminal form. It asks
+before direct calls to Hub's private workers and keeps coverage for the
+retired task work status options. Baseline 0.21.6 allows Shield's
+`session_mode_show` and `session_mode_set` on matching connections; a looser
+mode changes only after the user accepts Shield's form.
 Supabase 0.1.2 allows default `migration new` when Shield verifies the write
 destination inside the checkout. A reviewed local Docker database binding allows
 bare `test db` when Shield verifies both database routes and the checkout test

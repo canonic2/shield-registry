@@ -1,4 +1,4 @@
-// Independent expected decisions for canonic/hub, reviewed against Hub 0.66.0.
+// Independent expected decisions for canonic/hub, reviewed against Hub 0.75.0.
 // Keep these explicit rather than importing the policy's inventory or deriving
 // expectations from its decisions.
 const profiles = ['loose','recommended','strict'];
@@ -287,6 +287,15 @@ const mcp = [
   ['agent-start-local-manual-prompt','agent_start',{kind:'amp',prompt:'Review this workspace'},agentStart],
   ['agent-start-workspace','agent_start',{kind:'claude',workspace:'issue-1-acme',prompt:'/deliver-change Fix Acme search'},agentStart],
   ['agent-start-malformed','agent_start',{kind:[],workspace:7,prompt:null},agentStart],
+  // A stricter Shield mode starts the agent; Hub returns a terminal command for
+  // the user's Shield confirmation of a looser one and starts nothing.
+  ['agent-start-shield-deny-asks','agent_start',{kind:'claude',workspace:'feature',shield_mode:'deny-asks'},agentStart],
+  ['agent-start-shield-allow-all','agent_start',{kind:'codex',workspace:'feature',shield_mode:'allow-all',prompt:'Review Acme'},agentStart],
+  ['agent-start-shield-malformed','agent_start',{kind:'codex',shield_mode:7},agentStart],
+  // Retained task work status arguments for older Hubs; see the retirement ledger.
+  ['legacy-task-update-work-status','task_update',{work_status:'complete',result:'Shipped Acme search',...mutation},routine],
+  ['legacy-task-update-preview-work-status','task_update_preview',{work_status:'cancelled',reason:'Duplicate',...mutation},allow],
+  ['legacy-workspace-list-work-status','workspace_list',{work_status:'active',runtime_state:'running'},allow],
   ['agent-terminal-read-defaults','agent_terminal_read',{execution:id},allow],
   ['agent-terminal-read-missing-execution','agent_terminal_read',{limit:4096},allow],
   ['agent-terminal-read-malformed','agent_terminal_read',{execution:[],cursor:0,limit:8193},allow],
@@ -576,6 +585,9 @@ const cli = [
   ['secret-sync-missing-file',['hub','config','secrets-sync','billing'],review],
   ['private-hook-worker',['hub','--json','hook-child'],review],
   ['private-hook-worker-selected-project',['hub','--project','/outside/acme','hook-child'],review],
+  // The private terminal worker starts an agent from the request on its stdin.
+  ['private-agent-terminal-worker',['hub','agent-terminal-owner','/outside/acme'],review],
+  ['private-agent-terminal-worker-selected-project',['hub','--project','/outside/acme','--json','agent-terminal-owner','.'],review],
   ['shell-command',['hub','shell','--execution','e1','--','node','scripts/check.mjs'],execute],
   ['shell-options',['hub','--config','/outside/hub.yml','shell','--shell','/bin/sh','--timeout-ms','1000'],execute],
   ['create-shell',['hub','workspace','create','feature','--shell'],execute],
@@ -605,6 +617,17 @@ const cli = [
   ['agent-attach-missing-execution',['hub','agent','attach','--resume-capture'],review],
   ['agent-attach-help',['hub','agent','attach','--help'],allow],
   ['agent-start-file',['hub','agent','start','codex','--prompt-file','notes/prompt.md'],agentStart],
+  // Hub obtains a launch token from Shield; looser modes need Shield's terminal form.
+  ['agent-start-shield-deny-asks',['hub','agent','start','claude','-w','feature','--shield-mode','deny-asks'],agentStart],
+  ['agent-start-shield-allow-all',['hub','agent','start','codex','--shield-mode=allow-all','--prompt','Review Acme'],agentStart],
+  ['agent-start-shield-file',['hub','agent','start','codex','--shield-mode','allow-asks','--prompt-file','notes/prompt.md'],agentStart],
+  ['agent-start-shield-unknown',['hub','agent','start','codex','--shield-mode','everything'],agentStart],
+  ['agent-start-shield-sensitive-file',['hub','agent','start','claude','--shield-mode=deny-asks','--prompt-file','.env'],review],
+  // Retained task work status options for older Hubs; see the retirement ledger.
+  ['legacy-task-update-work-status',['hub','task','update','--if-revision','3','--work-status','complete','--result','Shipped'],routine],
+  ['legacy-task-update-work-status-file',['hub','task','update','--if-revision','3','--work-status','cancelled','--reason','Duplicate','--goal-file','notes/goal.md'],routine],
+  ['legacy-task-update-work-status-sensitive-file',['hub','task','update','--work-status=active','--description-file','.ssh/id_ed25519'],review],
+  ['legacy-workspace-list-work-status',['hub','workspace','list','--work-status','active'],allow],
   ['agent-message',['hub','agent','message','a1','--prompt','Continue'],execute],
   // Named files in credential or agent-settings locations, or outside the approved roots.
   ['task-update-env',['hub','task','update','--if-revision','3','--goal-file','.env'],review],

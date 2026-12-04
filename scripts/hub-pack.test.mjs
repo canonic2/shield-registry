@@ -12,7 +12,7 @@ import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication, digest} from './registry-release.mjs';
 
-// The Hub 0.68.0 source interface, independently of the policy, in catalog
+// The Hub 0.75.0 source interface, independently of the policy, in catalog
 // order (including preview identities).
 const catalog = ['init','config_check','config_check_compose','config_plan','config_schema','setup','mcp_catalog_probe','mcp_catalog_show','mcp_app_create_preview','workspace_create','workspace_attach',
   'workspace_list','workspace_show','workspace_remove','workspace_prepare','workspace_data_reset','task_show','task_update',
@@ -63,7 +63,7 @@ test('Hub sources reproduce with schema-valid policy and fixtures', async () => 
     assert.equal(Object.hasOwn(rule.conditions, 'cwd'), false, id);
     assert.deepEqual(rule.decision, {loose:'ask', recommended:'ask', strict:'ask'}, id);
   }
-  for (const id of ['shell-secret-profile', 'config-secrets-sync', 'secret-approve', 'secrets-approve', 'hook-child', 'agent-attach',
+  for (const id of ['shell-secret-profile', 'config-secrets-sync', 'secret-approve', 'secrets-approve', 'hook-child', 'agent-terminal-owner', 'agent-attach',
     'config-check-lenient', 'process-run-private', 'process-forget-confirm', 'mcp-add']) {
     const rule = pack.rules.find(row => row.id === id);
     assert.equal(Object.hasOwn(rule.conditions, 'cwd'), false, id);

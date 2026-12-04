@@ -23,7 +23,8 @@ test('Gate current names and retained compatibility names have independent profi
     'setup_preview','add_preview','apply_preview','commit_preview','fetch_preview','push_preview',
     'discard_preview','rename_preview','sync_preview','migrate_preview','branch_remove_preview',
     'session_remove_preview','worktree_remove_preview','remote_set_url_preview','remote_rename_preview',
-    'remote_remove_preview','docs_list','docs_search','docs_read'];
+    'remote_remove_preview','docs_list','docs_search','docs_read',
+    'merge','rebase','branch_fast_forward','merge_preview','rebase_preview','branch_fast_forward_preview'];
   const retained = ['gate_docs_list','gate_docs_search','gate_docs_read','worktree_repair'];
   const pack = await currentToolPack('gate');
   const listed = [...new Set(pack.rules.map(rule => rule.conditions.tool).filter(tool => typeof tool === 'string'))];
@@ -145,6 +146,20 @@ test('Gate MCP checks project, worktree and input file paths', {skip:!process.en
         ['setup-default-project','setup',{project},['ask','ask','ask']],
         ['commit-project','commit',{repo:'acme',message:'fix',project},['allow','allow','allow']],
         ['fetch-project','fetch',{repo:'acme',remote:'origin',project},['allow','allow','allow']],
+        // Checked integration is everyday version control; its dry runs change nothing.
+        ['merge-project','merge',{repo:'acme',revision:'feature',project},['allow','allow','ask']],
+        ['merge-abort-project','merge',{repo:'acme',abort:true,project},['allow','allow','ask']],
+        ['merge-dry-run-project','merge',{repo:'acme',revision:'feature',dry_run:true,project},['allow','allow','allow']],
+        ['merge-protected-project','merge',{repo:'acme',revision:'feature',project:join(project,'.ssh')},['ask','ask','ask']],
+        ['rebase-project','rebase',{repo:'acme',upstream:'origin/main',project},['allow','allow','ask']],
+        ['rebase-continue-project','rebase',{repo:'acme',continue:true,project},['allow','allow','ask']],
+        ['rebase-dry-run-project','rebase',{repo:'acme',upstream:'origin/main',dry_run:true,project},['allow','allow','allow']],
+        ['fast-forward-project','branch_fast_forward',{repo:'acme',branch:'main',project},['allow','allow','ask']],
+        ['fast-forward-dry-run-project','branch_fast_forward',{repo:'acme',branch:'main',dry_run:true,project},['allow','allow','allow']],
+        ...[
+          ['merge_preview',{repo:'acme',revision:'feature'}], ['rebase_preview',{repo:'acme',upstream:'origin/main'}],
+          ['branch_fast_forward_preview',{repo:'acme',branch:'main'}],
+        ].map(([tool,args]) => [`${tool}-project`,tool,{...args,project},['allow','allow','allow']]),
         ...[
           ['remote_list',{repo:'acme'}], ['add_preview',{repo:'acme',paths:['src']}],
           ['apply_preview',{repo:'acme',patch_text:'example patch'}], ['commit_preview',{repo:'acme',message:'fix'}],
