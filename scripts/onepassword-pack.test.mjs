@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {directory, guide} from './build-onepassword-pack.mjs';
+import {credentialEnvironmentDirectory} from './build-credential-environment-packs.mjs';
+import {compatibleDirectory} from './pack-formats.mjs';
 import {onepasswordPack, onepasswordInventory} from './onepassword-policy.mjs';
 import {onepasswordCases} from './onepassword-cases.mjs';
 import {splitCaseFiles, caseFileNames} from './fixture-files.mjs';
@@ -30,10 +32,11 @@ test('1Password sources reproduce schema-valid policy, fixtures and inventory', 
 });
 
 test('production Shield reproduces every independent 1Password decision', {skip: !process.env.SHIELD_BINARY}, async t => {
+  const policy = compatibleDirectory([credentialEnvironmentDirectory('1password'), directory]);
   let total = 0;
   for (const file of await caseFileNames(directory)) {
     const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack',
-      new URL('pack.yml', directory).pathname, '--cases', new URL(file, directory).pathname],
+      new URL('pack.yml', policy).pathname, '--cases', new URL(file, directory).pathname],
     {encoding: 'utf8', timeout: 30000, maxBuffer: 16 * 1024 * 1024});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');

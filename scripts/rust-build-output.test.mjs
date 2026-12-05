@@ -10,6 +10,7 @@ import { caseFileNames } from './fixture-files.mjs';
 import { schema } from './policy-schema.mjs';
 import { rustBuildOutputCases } from './rust-build-output-cases.mjs';
 import { schemaValidator } from './schema-validation.mjs';
+import { rustEnvironmentPreview } from './rust-environment-preview.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
 const json = (name, root) => JSON.parse(read(name, root));
@@ -46,9 +47,11 @@ test('Rust build output candidate reproduces, adds one rule and retains previous
 
 test('Production Shield admits Rust 0.2.8 and checks every fixture, alone and with Baseline',
   { skip: !process.env.SHIELD_BINARY }, t => {
-    for (const name of [...retained, 'cases-3.json']) assertDecisions(path(name));
     const root = mkdtempSync(join(tmpdir(), 'rust-build-output-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
+    for (const name of [...retained, 'cases-3.json']) {
+      assertDecisions(name === 'cases-2.json' ? rustEnvironmentPreview(root) : path(name));
+    }
     const combined = join(root, 'cases.json');
     writeFileSync(combined, JSON.stringify(rustBuildOutputCases(true)));
     assertDecisions(combined, undefined, ['--with-pack', baseline]);

@@ -197,6 +197,14 @@ npm run test:native -- --shield /absolute/path/to/shield
 
 ## Publish
 
+AWS, Doppler and 1Password declare CLI credential, configuration and endpoint
+overrides in `scripts/build-credential-environment-packs.mjs`. Regenerate with
+`node scripts/build-credential-environment-packs.mjs`. Validate their inherited
+and independent fixtures with
+`npm test -- --shield /absolute/path/to/shield scripts/credential-environment-packs.test.mjs`.
+The runtime tests select the updated packs on Shield 0.73 or later and retain
+the signed versions for source reproduction and older compatible engines.
+
 Run `git status --short --branch --untracked-files=all` to confirm the release
 branch, inspect pending paths, and check for unmerged entries. The short format
 shows conflicts without printing blob IDs.

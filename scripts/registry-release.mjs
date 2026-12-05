@@ -124,16 +124,31 @@ async function validateRelease(shield, bytes, fixtures) {
   const owner = await mkdtemp(resolve(tmpdir(), 'shield-release-'));
   try {
     await writeFile(resolve(owner, 'pack.json'), bytes);
-    const commands = [['__internal', 'validate', '--pack', resolve(owner, 'pack.json')]];
+    const pack = document(bytes);
+    const registry = resolve(import.meta.dirname, '..');
+    const packArgs = ['--pack', resolve(owner, 'pack.json')];
+    const commands = [{ args: ['__internal', 'validate', ...packArgs], cwd: registry }];
     for (const [name, cases] of fixtures) {
       await writeFile(resolve(owner, name), cases);
-      commands.push(['__internal', 'test-pack', '--pack', resolve(owner, 'pack.json'), '--cases', resolve(owner, name)]);
+      let cwd = registry;
+      // The compiler metadata cases check Cargo commands in a writable package.
+      if (pack.id === 'canonic/rust' && ['0.2.9', '0.2.10'].includes(pack.version) && name === 'cases-4.json') {
+        cwd = resolve(owner, 'package');
+        await mkdir(resolve(cwd, 'src'), { recursive: true });
+        await writeFile(resolve(cwd, 'Cargo.toml'), '[package]\nname = "example"\nversion = "0.1.0"\n');
+        await writeFile(resolve(cwd, 'src/main.rs'), 'fn main() {}\n');
+      }
+      commands.push({ args: ['__internal', 'test-pack', ...packArgs, '--cases', resolve(owner, name)], cwd });
     }
-    for (const args of commands) {
-      // Fixtures name paths in the registry checkout, wherever the release starts.
-      const result = spawnSync(shield, args, { cwd: resolve(import.meta.dirname, '..'), encoding: 'utf8', timeout: 120_000 });
-      if (result.error || result.status !== 0) throw Error('Shield validation failed');
+    for (const { args, cwd } of commands) {
+      const result = spawnSync(shield, args, { cwd, encoding: 'utf8', timeout: 120_000 });
+      if (result.error || !result.stdout) throw Error(`Shield validation failed: ${result.error?.code || result.stderr?.trim() || result.status}`);
       const value = JSON.parse(result.stdout);
+      if (result.status !== 0) {
+        const failures = value.cases?.filter(row => !row.passed)
+          .map(row => `${row.name}: expected ${row.expected}, got ${row.actual}`);
+        throw Error(`Shield validation failed: ${failures?.join('; ') || result.stderr?.trim() || result.status}`);
+      }
       if (!(value.valid === true || value.passed === true)) throw Error('Shield validation did not pass');
     }
   } finally { await rm(owner, { recursive: true, force: true }); }

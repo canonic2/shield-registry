@@ -115,6 +115,8 @@ test('Gate MCP checks project, worktree and input file paths', {skip:!process.en
         ['remove-dirty-project-outside-path','worktree_remove',{project,path:'/outside/feature',discard_changes:true},['ask','ask','deny']],
         ['remove-branch-project','worktree_remove',{project,path,remove_branch:true},['ask','ask','ask']],
         ['remove-preview-project','worktree_remove_preview',{project,path},['allow','allow','allow']],
+        ['remove-preview-branch-project','worktree_remove_preview',{project,path,details:true,discard_changes:true,remove_branch:true},['allow','allow','allow']],
+        ['remove-preview-branch-outside-path','worktree_remove_preview',{project,path:'/outside/feature',details:true,discard_changes:true,remove_branch:true},['ask','ask','ask']],
         ['protected','status',{config:protectedFile},['allow','allow','allow']],
         // One approval per operation with an explicit approved project: each
         // -project variant keeps its tool's decision. Everyday version control
@@ -145,7 +147,10 @@ test('Gate MCP checks project, worktree and input file paths', {skip:!process.en
         ['setup-claude-project','setup',{agents:['claude'],project},['ask','ask','ask']],
         ['setup-default-project','setup',{project},['ask','ask','ask']],
         ['commit-project','commit',{repo:'acme',message:'fix',project},['allow','allow','allow']],
-        ['fetch-project','fetch',{repo:'acme',remote:'origin',project},['allow','allow','allow']],
+        ['fetch-project','fetch',{repo:'acme',remote:'origin',branches:['main'],project},['allow','allow','allow']],
+        ['fetch-unregistered-sibling','fetch',{
+          repo:'acme',remote:'origin',branches:['main'],project:`${project}-feature`,
+        },['ask','ask','ask']],
         // Checked integration is everyday version control; its dry runs change nothing.
         ['merge-project','merge',{repo:'acme',revision:'feature',project},['allow','allow','ask']],
         ['merge-abort-project','merge',{repo:'acme',abort:true,project},['allow','allow','ask']],

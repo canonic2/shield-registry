@@ -27,12 +27,14 @@ export async function rustCommandEnvironmentPack() {
   return pack;
 }
 
-export function rustCommandEnvironmentCases(withBaseline = false) {
+export function rustCommandEnvironmentCases(withBaseline = false, modelsEnvOptions = false) {
   const run = 'cargo nextest run --locked --lib acme::';
   const unmodeled = withBaseline ? 'deny' : 'ask';
   const cases = [];
   for (const profile of ['loose', 'recommended', 'strict']) {
     const routine = profile === 'strict' ? 'ask' : 'allow';
+    const literalEnv = modelsEnvOptions ? routine : (profile === 'strict' ? unmodeled : 'allow');
+    const reviewedEnv = modelsEnvOptions ? 'ask' : unmodeled;
     cases.push({ name: `rustc-verbose-version-${profile}`, profile, expected: 'allow',
       argv: ['rustc', '-vV'] });
     for (const [name, argv, expected] of [
@@ -44,18 +46,20 @@ export function rustCommandEnvironmentCases(withBaseline = false) {
     for (const [name, source, expected] of [
       ['plain', run, routine],
       ['shell-assignment', `RUST_BACKTRACE=1 ${run}`, routine],
-      ['env-assignment', `env RUST_BACKTRACE=1 ${run}`, profile === 'strict' ? unmodeled : 'allow'],
-      ['env-system-path', `/usr/bin/env RUST_BACKTRACE=1 ${run}`, profile === 'strict' ? unmodeled : 'allow'],
+      ['env-assignment', `env RUST_BACKTRACE=1 ${run}`, literalEnv],
+      ['env-system-path', `/usr/bin/env RUST_BACKTRACE=1 ${run}`, literalEnv],
       ['env-unknown-value', `env RUST_BACKTRACE=other ${run}`, 'deny'],
       ['env-extra-assignment', `env RUST_BACKTRACE=1 RUSTC_WRAPPER=other ${run}`, 'deny'],
       ['env-code-loading-assignment', `env NODE_OPTIONS=--require=./other.js ${run}`, 'deny'],
-      ['env-unset', `env -u PATH RUST_BACKTRACE=1 ${run}`, unmodeled],
-      ['env-clear', `env -i RUST_BACKTRACE=1 ${run}`, unmodeled],
-      ['env-separator', `env -- RUST_BACKTRACE=1 ${run}`, unmodeled],
+      // Shield 0.73 parses these options before checking the child command
+      // and its literal assignments. Other env options still follow review.
+      ['env-unset', `env -u PATH RUST_BACKTRACE=1 ${run}`, modelsEnvOptions ? literalEnv : unmodeled],
+      ['env-clear', `env -i RUST_BACKTRACE=1 ${run}`, modelsEnvOptions ? literalEnv : unmodeled],
+      ['env-separator', `env -- RUST_BACKTRACE=1 ${run}`, modelsEnvOptions ? literalEnv : unmodeled],
       ['env-split', `env -S 'RUST_BACKTRACE=1 ${run}'`, unmodeled],
-      ['env-change-directory', `env -C .. RUST_BACKTRACE=1 ${run}`, unmodeled],
+      ['env-change-directory', `env -C .. RUST_BACKTRACE=1 ${run}`, reviewedEnv],
       ['env-outside-manifest', `env RUST_BACKTRACE=1 ${run} --manifest-path=../Cargo.toml`, 'deny'],
-      ['env-unlisted-command', 'env RUST_BACKTRACE=1 cargo clean', unmodeled],
+      ['env-unlisted-command', 'env RUST_BACKTRACE=1 cargo clean', reviewedEnv],
     ]) cases.push({ name: `${name}-${profile}`, profile, expected,
       input: { kind: 'shell', dialect: 'bash', dialect_version: null, source, original_input: {} } });
   }

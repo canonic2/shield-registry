@@ -80,5 +80,63 @@ def run(binary, baseline_pack, git_pack):
     return {"passed": True, "cases": results}
 
 
+def run_selected_repository(binary, baseline_pack, git_pack):
+    with fixtures.fixture(baseline_pack, git_pack) as (project, _, outside, env):
+        (project / "meta/acme").mkdir(parents=True)
+        selector = "git --git-dir=meta/acme/.git --work-tree=."
+        git_argv = selector.split()
+        for args in [
+            ["init", "-b", "feature"],
+            ["add", "--", "item.txt"],
+            ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "commit", "-m", "fixture"],
+            ["update-ref", "refs/remotes/origin/main", "HEAD"],
+        ]:
+            result = subprocess.run([*git_argv, *args], cwd=project, env=env,
+                                    text=True, capture_output=True, timeout=10)
+            assert result.returncode == 0, result.stderr
+        (project / "gitfile").write_text(f"gitdir: {outside}\n")
+        fixtures.usable.initialize(binary, project, env)
+        cases = [
+            ("revision", f"{selector} rev-parse HEAD", "allow"),
+            ("blob", f"{selector} rev-parse HEAD:item.txt", "allow"),
+            ("hash", f"{selector} hash-object item.txt", "allow"),
+            ("diff", f"{selector} diff --name-status HEAD...refs/remotes/origin/main -- sub/", "allow"),
+            # The native policy-file guard reviews a rebase when it cannot
+            # establish the write set. The Git pack still recognizes the form.
+            ("rebase", f"{selector} rebase refs/remotes/origin/main", "ask"),
+            ("rebase-continue", f"{selector} rebase --continue", "ask"),
+            ("rebase-abort", f"{selector} rebase --abort", "ask"),
+            ("rebase-exec", f"{selector} rebase --exec true origin/main", "ask"),
+            ("gitfile", "git --git-dir=gitfile --work-tree=. rev-parse HEAD", "deny"),
+        ]
+        for name, source, expected in cases:
+            hook(binary, project, env, "claude", "PreToolUse", name, source, expected)
+    return {"passed": True, "cases": [name for name, _, _ in cases]}
+
+
+def run_uuidgen(binary, baseline_pack, git_pack):
+    cases = [
+        ("plain", "uuidgen", "allow"),
+        ("absolute", "/usr/bin/uuidgen", "allow"),
+        ("random", "uuidgen -r", "allow"),
+        ("time", "uuidgen -t", "allow"),
+        ("header", "uuidgen -hdr", "allow"),
+        ("name-based", "uuidgen --md5 --namespace @dns --name example.com", "allow"),
+        ("output-option", "uuidgen --output out.txt", "deny"),
+        ("positional-output", "uuidgen out.txt", "deny"),
+    ]
+    checked = []
+    for profile in ["loose", "recommended", "strict"]:
+        with fixtures.fixture(baseline_pack, git_pack, profile) as (project, _, _, env):
+            fixtures.usable.initialize(binary, project, env)
+            for agent in ["claude", "codex"]:
+                for name, source, expected in cases:
+                    hook(binary, project, env, agent, "PreToolUse", name, source, expected)
+                    checked.append({"profile": profile, "agent": agent, "name": name})
+    return {"passed": True, "cases": checked}
+
+
 if __name__ == "__main__":
-    print(json.dumps(run(*sys.argv[1:4])))
+    runners = {"selected-repository": run_selected_repository, "uuidgen": run_uuidgen}
+    runner = runners[sys.argv[4]] if len(sys.argv) > 4 else run
+    print(json.dumps(runner(*sys.argv[1:4])))

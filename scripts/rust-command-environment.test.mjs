@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { destination, guide, rustCommandEnvironmentCases, rustCommandEnvironmentPack } from './build-rust-command-environment.mjs';
 import { schema } from './policy-schema.mjs';
 import { schemaValidator } from './schema-validation.mjs';
+import { rustEnvironmentPreview } from './rust-environment-preview.mjs';
 
 const path = name => fileURLToPath(new URL(name, destination));
 
@@ -26,12 +27,11 @@ test('Rust command environment artifacts reproduce and satisfy the source schema
 test('Rust command environment preserves argv decisions and checks shell assignments', { skip: !process.env.SHIELD_BINARY }, t => {
   const root = mkdtempSync(join(tmpdir(), 'rust-command-environment-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const combined = join(root, 'cases.json');
-  writeFileSync(combined, JSON.stringify(rustCommandEnvironmentCases(true)));
+  const combined = rustEnvironmentPreview(root, true);
   const baseline = version => fileURLToPath(new URL(`../packs/canonic/baseline/${version}/pack.yml`, import.meta.url));
   for (const [cases, extra] of [
     [path('cases.json'), []],
-    [path('cases-2.json'), []],
+    [rustEnvironmentPreview(root), []],
     ...['0.21.3', '0.21.7'].map(version => [combined, ['--with-pack', baseline(version)]]),
   ]) {
     const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack',

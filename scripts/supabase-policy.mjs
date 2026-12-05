@@ -1,11 +1,17 @@
 import {executableForms} from './tool-pack.mjs';
 
-export const version = '0.1.2';
+export const version = '0.1.3';
 export const engine = '>=0.60.1, <1.0.0';
 
 const inspect = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const change = {loose: 'ask', recommended: 'ask', strict: 'deny'};
 const highImpact = {loose: 'ask', recommended: 'deny', strict: 'deny'};
+const lintUrl = 'postgres(?:ql)?://(?:[A-Za-z_][A-Za-z0-9_]*@)?127\\.0\\.0\\.1:[1-9][0-9]{0,4}/[A-Za-z_][A-Za-z0-9_]*';
+const lintValues = [
+  ...['--schema', '-s'].map(name => ({name, match: {regex: '[A-Za-z_][A-Za-z0-9_]*(?:,[A-Za-z_][A-Za-z0-9_]*)*'}})),
+  {name: '--level', match: {one_of: ['warning', 'error']}},
+  {name: '--fail-on', match: {one_of: ['none', 'warning', 'error']}},
+];
 
 // The display grammar is shared by the account inspection commands. The full
 // leading grammar recognizes target-changing flags for effect classification.
@@ -121,6 +127,9 @@ export function supabasePack() {
       test_db_container: {type: 'string', layer: 'local',
         description: 'Trust test code in this checkout to run against its verified local Docker database. Enter the full container ID for its reviewed Supabase database.',
         match: {regex: '^[0-9a-f]{64}$'}},
+      lint_db_url: {type: 'string', layer: 'local',
+        description: 'Allow lint against this exact reviewed local development database URL. Verify the loopback port belongs to the local instance. Omit passwords and connection parameters.',
+        match: {regex: `^${lintUrl}$`}},
       read_only_sql: {type: 'list', layer: 'local', max_items: 16,
         description: 'Allow SQL on each listed managed connection. Enter the Shield connection ID, one space, and its exact project-scoped Supabase URL with read_only=true and optional features=database.',
         items: {type: 'string', match: {regex: `^[A-Za-z0-9._-]{1,128} ${readOnlySqlUrl}$`}}},
@@ -158,6 +167,16 @@ export function supabasePack() {
         on_unmet: {decision: 'ask', message: 'Review the migration. Automatic allowance requires one slug, default CLI configuration and a verified destination in the checkout.'},
       },
       ...cliReads.map(command => cliEffect(command, 'ask', 'Review the selected project, connection, logs and any generated output.')),
+      {
+        ...argv('db-lint-reviewed-url', {kind: 'options', prefix: ['db', 'lint'], flags: [],
+          values: [...lintValues, {name: '--db-url', match: {var: 'lint_db_url'}, repeat: 'forbid'}],
+          operands: false, require_all: ['--db-url'], short_clusters: false}, inspect,
+        'Lint the operator-reviewed local development database URL.', {cwd: {exact: {root: 'project'}}}),
+        when: [{var: 'lint_db_url', set: true}],
+        requirements: {environment: {unset_or_empty: ['SUPABASE_WORKDIR', 'SUPABASE_PROFILE', 'SUPABASE_HOME',
+          'SUPABASE_DB_URL', 'BUN_OPTIONS', 'PGHOST', 'PGHOSTADDR', 'PGPORT', 'PGDATABASE', 'PGSERVICE', 'PGSERVICEFILE', 'PGOPTIONS']}},
+        on_unmet: {decision: 'ask', message: 'Review lint when the CLI project or Postgres target is overridden in the environment.'},
+      },
       ...additionalChanges.map(command => cliEffect(command, change, 'Review implicit file changes, execution and remote project effects.')),
       {
         ...argv('test-db-local', {kind: 'exact', values: ['test', 'db']}, 'allow',

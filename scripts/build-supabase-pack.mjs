@@ -26,6 +26,7 @@ also cover the legacy \`get_logs\` operation. Requires Shield \`${engine}\`.
 | CLI \`migration new <slug>\` with default configuration and verified writes inside the checkout | Allow | Allow | Allow |
 | Local stack lifecycle, status, function/test creation, type generation and project inspection | Ask | Ask | Ask |
 | Bare \`test db\` on an opted-in, verified local Docker database with checkout-scoped tests | Allow | Allow | Allow |
+| \`db lint --db-url\` on an operator-reviewed local development endpoint | Allow | Allow | Ask |
 | Other database test runs, project linking/pulling, config conversion/pull, generated keys/JWTs, reports, snippets and experimental compute | Ask | Ask | Deny |
 | Unlisted CLI forms and explicit workdirs on account listings | Ask | Ask | Ask |
 | MCP SQL execution on an opted-in, project-scoped read-only connection | Allow | Allow | Allow |
@@ -86,6 +87,23 @@ port and Docker network alias. The check supports the default local Unix socket
 and the local Docker Desktop context. A replaced container needs a new review.
 Managed stacks, explicit targets and test paths, and target or runtime overrides
 use the ordinary review policy.
+
+## Lint a reviewed local database
+
+From the checkout root, verify that the loopback port reaches the intended
+development database, then opt in with its exact URL, without a password or
+connection parameters:
+
+\`shield pack configure canonic/supabase --local --set lint_db_url=postgresql://127.0.0.1:54322/postgres\`
+
+\`supabase db lint --db-url postgresql://127.0.0.1:54322/postgres --schema public --level warning\`
+
+Use a literal IPv4 loopback URL with an explicit port and database. The URL
+may include a username. Recheck port ownership if it changes or is forwarded.
+Linting can load the \`plpgsql_check\` extension. Loose and Recommended allow
+the exact reviewed URL, literal schemas and the documented severity flags.
+Strict, indirect target selection (including \`--local\`), and other URLs
+require review.
 
 ## CLI effect coverage
 

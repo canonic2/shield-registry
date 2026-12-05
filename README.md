@@ -48,26 +48,26 @@ pending candidates. Older artifacts remain available for pinned installations.
 
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
-| [canonic/aws](packs/canonic/aws/0.2.0/README.md) | 0.2.0 | AWS CLI and MCP operations, optional profile and region restrictions |
-| [canonic/baseline](packs/canonic/baseline/0.21.9/README.md) | 0.21.9 | Everyday shell commands, approved paths, jq guidance, `find` reference-file checks, tar archives, loopback fetches, web searches, and Shield CLI and MCP workflows |
+| [canonic/aws](packs/canonic/aws/0.2.1/README.md) | 0.2.1 | AWS CLI and MCP operations, optional profile and region restrictions, reviewed credential and endpoint overrides |
+| [canonic/baseline](packs/canonic/baseline/0.21.10/README.md) | 0.21.10 | Everyday shell commands, approved paths, jq guidance, `find` reference-file checks, tar archives, loopback fetches, web searches, and Shield CLI and MCP workflows |
 | [canonic/box](packs/canonic/box/0.2.9/README.md) | 0.2.9 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal |
 | [canonic/docker](packs/canonic/docker/0.2.1/README.md) | 0.2.1 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal |
-| [canonic/gate](packs/canonic/gate/0.2.16/README.md) | 0.2.16 | Repository and worktree workflows, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, and support for the default per-user Gate installation |
+| [canonic/gate](packs/canonic/gate/0.2.17/README.md) | 0.2.17 | Repository and worktree workflows, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, and support for the default per-user Gate installation |
 | [canonic/git](packs/canonic/git/0.13.1/README.md) | 0.13.1 | Everyday local commands, network reads, rebase, amends, pushes, project-scoped repository selectors, approved archive paths, and no-index diff statistics for approved files |
-| [canonic/github](packs/canonic/github/0.11.11/README.md) | 0.11.11 | GitHub CLI and MCP, local CLI help, repository search, workflow runs, release downloads into approved folders, reviewed mutations, output expression checks, and optional repository boundaries |
+| [canonic/github](packs/canonic/github/0.11.15/README.md) | 0.11.15 | GitHub CLI and MCP, local CLI help, repository search, workflow runs, release downloads into approved folders, reviewed mutations, output expression checks, and optional repository boundaries |
 | [canonic/hub](packs/canonic/hub/0.1.22/README.md) | 0.1.22 | Workspaces, tasks, managed agents started in a Shield mode and followed through their milestones, agent delegation without anyone present, Compose recipes, development secret grant previews, reviewed MCP publication and agent-scoped MCP catalogs |
-| [canonic/node](packs/canonic/node/0.6.4/README.md) | 0.6.4 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
-| [canonic/rust](packs/canonic/rust/0.2.8/README.md) | 0.2.8 | Cargo and Nextest workflows, registry metadata reads, compiler identity queries, bounded Nextest backtrace settings, explicit argument paths and reviewed local executable lists |
+| [canonic/node](packs/canonic/node/0.6.7/README.md) | 0.6.7 | JavaScript ecosystem, browser QA, offline npm package previews, and separate opt-ins for trusted Node tests and Codex host access |
+| [canonic/rust](packs/canonic/rust/0.2.10/README.md) | 0.2.10 | Cargo and Nextest workflows, registry metadata reads, compiler identity queries, bounded Nextest backtrace settings, explicit argument paths and reviewed local executable lists |
 | [canonic/testrun](packs/canonic/testrun/0.2.18/README.md) | 0.2.18 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads and screenshot output |
 | [canonic/workbench](packs/canonic/workbench/0.4.0/README.md) | 0.4.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files |
-| [canonic/1password](packs/canonic/1password/0.1.0/README.md) | 0.1.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing and mutations |
+| [canonic/1password](packs/canonic/1password/0.1.1/README.md) | 0.1.1 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing, mutations and connection overrides |
 | [canonic/android](packs/canonic/android/0.1.0/README.md) | 0.1.0 | Android devices, emulators, SDK tooling, signing and application packages |
 | [canonic/ansible](packs/canonic/ansible/0.1.0/README.md) | 0.1.0 | Nine Ansible CLIs, with reviewed configuration, plugins, remote execution, Galaxy and Vault |
 | [canonic/apple](packs/canonic/apple/0.1.0/README.md) | 0.1.0 | Xcode, Swift, CocoaPods, simulators, devices, signing and submission |
 | [canonic/aws-cdk-sam](packs/canonic/aws-cdk-sam/0.1.0/README.md) | 0.1.0 | AWS CDK and SAM development, infrastructure, deployment and credentials |
 | [canonic/bun](packs/canonic/bun/0.1.0/README.md) | 0.1.0 | Bun runtime, package management, builds, tests and bunx launchers |
 | [canonic/cloudflare](packs/canonic/cloudflare/0.1.1/README.md) | 0.1.1 | Wrangler and cloudflared deployments, storage, secrets, tunnels and Access |
-| [canonic/doppler](packs/canonic/doppler/0.1.0/README.md) | 0.1.0 | CLI and official MCP, with reviewed secret retrieval, injection, edits and tokens |
+| [canonic/doppler](packs/canonic/doppler/0.1.1/README.md) | 0.1.1 | CLI and official MCP, with reviewed secret retrieval, injection, edits, tokens and API host overrides |
 | [canonic/go](packs/canonic/go/0.1.0/README.md) | 0.1.0 | Go toolchain, formatting, analysis, tests, coverage and vulnerability tools |
 | [canonic/java](packs/canonic/java/0.1.0/README.md) | 0.1.0 | JVM/JDK tools, Maven and Gradle, including wrappers, signing and packaging |
 | [canonic/opensearch-elasticsearch](packs/canonic/opensearch-elasticsearch/0.1.0/README.md) | 0.1.0 | Search clients, nodes, plugins, credentials and cluster/data operations |
@@ -78,7 +78,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/python](packs/canonic/python/0.1.1/README.md) | 0.1.1 | Python, package environments, tests, linting, formatting, types and security tools |
 | [canonic/sqlite](packs/canonic/sqlite/0.1.0/README.md) | 0.1.0 | SQLite shell, SQL, exports, analysis, differences and synchronization |
 | [canonic/ssh](packs/canonic/ssh/0.1.0/README.md) | 0.1.0 | SSH, SCP, SFTP, rsync, keys and agent operations |
-| [canonic/supabase](packs/canonic/supabase/0.1.2/README.md) | 0.1.2 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection |
+| [canonic/supabase](packs/canonic/supabase/0.1.3/README.md) | 0.1.3 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection |
 | [canonic/terraform](packs/canonic/terraform/0.1.0/README.md) | 0.1.0 | Terraform infrastructure, providers, state, plans and reviewed mutations |
 
 GitHub 0.11.3 allows watching a workflow run by numeric ID and formatting run

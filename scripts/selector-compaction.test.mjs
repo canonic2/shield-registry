@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import test from 'node:test';
 import {compactRelease, compactSelectors, packDirectory, releases} from './build-selector-compaction.mjs';
 import {caseFileNames} from './fixture-files.mjs';
 import {schema} from './policy-schema.mjs';
 import {schemaValidator} from './schema-validation.mjs';
+import {rustEnvironmentPreview} from './rust-environment-preview.mjs';
 
 const read = (directory, name) => readFile(new URL(name, directory), 'utf8');
 const readJSON = async (directory, name) => JSON.parse(await read(directory, name));
@@ -59,11 +63,14 @@ for (const [name, previousVersion, version] of releases) {
 
   test(`Shield preserves ${name} decision fixtures after compaction`,
     {skip: !process.env.SHIELD_BINARY}, async t => {
+      const owner = mkdtempSync(join(tmpdir(), 'shield-selector-compaction-'));
+      t.after(() => rmSync(owner, {recursive: true, force: true}));
       let cases = 0;
       for (const file of await caseFileNames(directory)) {
-        const fixtures = new URL(file, directory);
+        const fixtures = name === 'rust' && file === 'cases-2.json'
+          ? rustEnvironmentPreview(owner) : new URL(file, directory).pathname;
         const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack',
-          '--pack', new URL('pack.yml', directory).pathname, '--cases', fixtures.pathname],
+          '--pack', new URL('pack.yml', directory).pathname, '--cases', fixtures],
           {encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024});
         assert.ifError(result.error);
         const report = JSON.parse(result.stdout || '{}');

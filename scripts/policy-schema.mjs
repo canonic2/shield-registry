@@ -458,6 +458,7 @@ for (const [name, shape] of Object.entries({
   'executable-path-lists-v1': at(['variables','@'], {allOf: [at(['type'], {const: 'list'}), has('discover')]}),
   'preconditions-v1': at(['preconditions'], {minItems: 1}),
   'directory-options-v1': at(['directory_options'], {minItems: 1}),
+  'code-variables-v1': at(['code_variables'], {minItems: 1}),
 })) defs.documentCapabilities.allOf.push({if: shape, then: at(['capabilities'], {contains: {const: name}}), else: at(['capabilities'], {not: {contains: {const: name}}})});
 // Without templates-v1, double braces are ordinary literal text.
 defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const: 'templates-v1'}}), then:
@@ -465,7 +466,7 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1'] : caps;
+  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1'] : caps;
   const base = { schema_version: { const: 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },
     rules: array(ref(pack ? 'packRule' : 'customRule'), 0, false, 500000),
@@ -475,12 +476,16 @@ const document = pack => {
     // The Shield versions the pack supports; Shield can check no other program.
     engines: object({ shield: text(1, 1024) }),
     dependencies: array(ref('dependency'), 0, false, 256),
+    code_variables: array(object({
+      name: {...text(1, 256), pattern: '^[A-Za-z_](?:[A-Za-z0-9_]|\\*(?!\\*))*$'},
+      reason: {...text(1, 512), pattern: '^[^\\u0000]+$'},
+    }, ['name']), 0, true, 256),
     variables: {type: 'object', maxProperties: 64, propertyNames: variableName, additionalProperties: ref('variableDeclaration')},
     preconditions: array(ref('precondition'), 0, false, 256),
     mcp_integrations: {type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('mcpIntegration')},
     invocations:{type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('invocation')},
     command_sets:{type:'object',maxProperties:500000,propertyNames:ref('bindingName'),additionalProperties:ref('commandSet')} } : {};
-  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations'].includes(key))]),
+  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables'].includes(key))]),
     allOf: [ref('documentCapabilities')] };
 };
 defs.pack = document(true); defs.custom = document(false);

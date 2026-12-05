@@ -6,6 +6,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {directory, guide} from './build-doppler-pack.mjs';
+import {credentialEnvironmentDirectory} from './build-credential-environment-packs.mjs';
+import {compatibleDirectory} from './pack-formats.mjs';
 import {dopplerCases, mcpCase, transport} from './doppler-cases.mjs';
 import {mcpMetadata, mcpProtected, mcpReview} from './doppler-mcp.mjs';
 import {dopplerInventory, dopplerPack} from './doppler-policy.mjs';
@@ -43,18 +45,19 @@ test('Doppler MCP categories partition the reviewed catalog', () => {
   assert.equal(mcpProtected.length, 80);
 });
 
-function evaluate(file) {
+function evaluate(file, policy = directory) {
   const result = spawnSync(process.env.SHIELD_BINARY,
-    ['__internal', 'test-pack', '--pack', fileURLToPath(new URL('pack.yml', directory)), '--cases', file],
+    ['__internal', 'test-pack', '--pack', fileURLToPath(new URL('pack.yml', policy)), '--cases', file],
     {encoding: 'utf8', timeout: 30000, maxBuffer: 16 * 1024 * 1024});
   assert.ifError(result.error);
   return result;
 }
 
 test('production Shield reproduces the independent Doppler decisions', {skip: !process.env.SHIELD_BINARY}, async t => {
+  const policy = compatibleDirectory([credentialEnvironmentDirectory('doppler'), directory]);
   let total = 0;
   for (const file of await caseFileNames(directory)) {
-    const result = evaluate(fileURLToPath(new URL(file, directory)));
+    const result = evaluate(fileURLToPath(new URL(file, directory)), policy);
     const report = JSON.parse(result.stdout || '{}');
     assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
     assert.equal(report.passed, true);

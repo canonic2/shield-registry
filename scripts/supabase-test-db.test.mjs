@@ -110,6 +110,7 @@ test('bare Supabase pgTAP tests require both reviewed Docker routes and containe
     assert.deepEqual(accesses, []);
     await check([
       ['verified', command, allow],
+      ['lint-is-not-a-pgtap-test', 'supabase db lint --local --schema public --level warning', ['ask', 'ask', 'ask']],
       ['requires-review-without-registration', command, review, null],
       ['loopback-url', `${command} --db-url postgresql://postgres@127.0.0.1:54322/postgres`, review],
       ['hosted-project', `${command} --remote`, review],

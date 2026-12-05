@@ -217,6 +217,26 @@ function readOnlySqlCases(profile, reviewedDecision) {
   ));
 }
 
+const lintUrl = 'postgresql://127.0.0.1:54322/postgres';
+const lint = [
+  ['reviewed', ['--db-url', lintUrl, '--schema', 'public', '--level', 'warning'], inspect],
+  ['equals', [`--db-url=${lintUrl}`, '-s', 'public,app', '--fail-on', 'error'], inspect],
+  ['no-opt-in', ['--db-url', lintUrl], review, {}],
+  ['different-port', ['--db-url', 'postgresql://127.0.0.1:54323/postgres'], review],
+  ['different-db', ['--db-url', 'postgresql://127.0.0.1:54322/other'], review],
+  ['duplicate', ['--db-url', lintUrl, '--db-url', lintUrl], review],
+  ['remote-host', ['--db-url', 'postgresql://example.invalid:54322/postgres'], review],
+  ['parameters', ['--db-url', `${lintUrl}?sslmode=disable`], review],
+  ['linked', ['--linked'], review],
+  ['remote', [`--remote=${lintUrl}`], review],
+  ['local', ['--local', '--schema', 'public', '--level', 'warning'], review],
+  ['conflicting-target', ['--db-url', lintUrl, '--local'], review],
+  ['schema-pattern', ['--db-url', lintUrl, '--schema', 'public,*'], review],
+  ['unknown-level', ['--db-url', lintUrl, '--level', 'notice'], review],
+  ['workdir', ['--db-url', lintUrl, '--workdir', '.'], review],
+  ['extra-operand', ['--db-url', lintUrl, 'extra'], review],
+];
+
 export function supabaseCases() {
   return {schema_version: 1, cases: profiles.flatMap((profile, index) => [
     ...[...cli, ...expandedCli].map(([args, expected], n) => ({name: `cli-${n}-${args[0]}-${profile}`, profile, argv: ['supabase', ...args], expected: expected[index]})),
@@ -247,6 +267,15 @@ export function supabaseCases() {
       transport: {type: 'http', url: `${hosted}&read_only=true`},
     }),
     ...readOnlySqlCases(profile, change[index]),
+    ...lint.map(([name, args, expected, variables = {lint_db_url: lintUrl}]) => ({
+      name: `lint-${name}-${profile}`, profile, variables, expected: expected[index],
+      input: {kind: 'shell', source: `supabase db lint ${args.join(' ')}`, dialect: 'bash', dialect_version: null, original_input: {}},
+    })),
+    ...['PGHOST', 'SUPABASE_WORKDIR', 'SUPABASE_DB_URL'].map(name => ({
+      name: `lint-environment-${name}-${profile}`, profile, variables: {lint_db_url: lintUrl}, expected: 'ask',
+      input: {kind: 'shell', source: `${name}=example.invalid supabase db lint --db-url ${lintUrl}`,
+        dialect: 'bash', dialect_version: null, original_input: {}},
+    })),
     mcpCase(`reordered-query-${profile}`, profile, 'search_docs', {graphql_query}, 'allow', {
       transport: {type: 'http', url: 'https://mcp.supabase.com/mcp?features=database%2Cdocs&read_only=false&project_ref=abcdefghijklmnopqrst'},
     }),

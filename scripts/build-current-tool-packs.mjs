@@ -14,7 +14,7 @@ import {testrunHomeInstallPack,trustedTestrunPack,trustedTestrunGuide} from './t
 
 import {protectedBranch, protectedRefspec} from './build-git-allow-by-default.mjs';
 
-export const currentToolVersions = {box:'0.2.8', gate:'0.2.16', testrun:'0.2.18'};
+export const currentToolVersions = {box:'0.2.8', gate:'0.2.17', testrun:'0.2.18'};
 export const currentDirectory = (name, version = currentToolVersions[name]) =>
   new URL(`../packs/canonic/${name}/${version}/`, import.meta.url);
 const profiles = (loose, recommended = loose, strict = recommended) => ({loose, recommended, strict});
@@ -320,11 +320,8 @@ function updateGate(pack) {
   mcpRule(pack,'mcp-worktree_remove-discard-dry-run','worktree_remove',destroy,{
     ...discardChanges, '/dry_run':{exact:true},
   });
-  // This pack also matches older Gate binaries. Keep host approval where an
-  // older removal or preview can perform branch cleanup without its own form.
   mcpRule(pack,'mcp-worktree_remove-branch','worktree_remove',review,removeBranch);
   mcpRule(pack,'mcp-worktree_remove-discard-and-branch','worktree_remove',destroy,{...discardChanges,...removeBranch});
-  mcpRule(pack,'mcp-worktree_remove_preview-branch','worktree_remove_preview',review,removeBranch);
   const removal = pack.rules.find(rule => rule.id === 'worktree-remove-confirm');
   const risky = structuredClone(removal);
   risky.id = 'worktree-remove-discard';
@@ -1075,10 +1072,17 @@ worktree. CLI discard and worktree removal previews accept \`--details\`.
 Their MCP previews accept \`details: true\`. Detail flags keep the operation's
 review and path checks.
 
-An MCP \`project\` outside the approved roots asks, and the prompt says why: a
-Gate worktree beside the main checkout, such as a Hub workspace, is its own
-Shield project. Run the agent session from that worktree, add the folder as a
-reviewed access path, or approve the call. A \`project\` inside \`.git\`,
+On Shield and Hub builds with [managed workspace verification](https://github.com/canonic2/canonic/pull/354),
+a live Hub-created Gate worktree verified for the calling project counts as an
+approved write root. MCP \`fetch\` can then fetch a named branch from a bound
+remote in that worktree. Shield checks the private Hub binding and the live Git
+worktree registration. Each Gate operation applies its ordinary profile rules
+once the project path passes that check.
+
+An MCP \`project\` outside the approved roots asks. This includes unregistered,
+stale, and unrelated sibling checkouts unless the folder was separately approved.
+Run the agent session from that worktree, add the folder as a reviewed access
+path, or approve the call. A \`project\` inside \`.git\`,
 \`.shield\`, \`.aws\`, \`.ssh\`, \`.codex\` or \`.claude\` asks with its own
 message. Worktrees under \`.gate/worktrees\` keep the ordinary decision.
 `;
@@ -1228,13 +1232,13 @@ was Allow / Allow / Deny), \`worktree_remove\` (its destination check; Allow /
 Ask / Ask, was Allow), and \`sync\`, \`session_remove\` or \`worktree_remove\` with
 an explicit \`project\`. Use the matching \`*_preview\` tool instead; it is Allow.
 
-Gate 0.33.0 can delete branches when a completed removal is replayed with
-\`--remove-branch\`, even for a dry run, and remains within the retirement
-window. \`worktree_remove_preview\` with \`remove_branch: true\` therefore keeps
-Ask in every profile, the one preview that asks; omit \`remove_branch\` to
-inspect a removal. Gate 0.34.0 confirms branch cleanup itself, and on the
-reviewed branch the preview is read-only. The CLI asks in all profiles for
-branch cleanup and Strict denies it with \`--discard-changes\`.
+With current Gate, \`worktree_remove_preview\` with \`remove_branch: true\`
+shows the proposed branch cleanup and is Allow in all profiles within approved
+read roots. Upgrade older Gate installations before using this pack. Gate
+0.33.0 could delete branches during a completed-removal replay even in a dry
+run. Use the [0.2.16 pack](../0.2.16/README.md) if you still run Gate 0.33.0.
+The CLI asks in all profiles for branch cleanup and Strict denies it with
+\`--discard-changes\`.
 
 Explicit MCP \`project\` paths for \`discard\` and \`rename\` must be inside approved
 writable roots; otherwise \`discard\` asks (Strict denies) and \`rename\` asks.

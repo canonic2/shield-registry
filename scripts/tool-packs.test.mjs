@@ -41,13 +41,13 @@ for (const pack of packs()) {
     const cases = read(pack, 'cases.json').cases;
     run(cases);
 
-    // Each command of a compound request is decided separately, and inline
-    // environment assignments keep Shield's own review.
+    // Each command of a compound request is decided separately. An inline
+    // loader override retains Shield's independent review.
     const shell = (id, profile, source, expected) => ({name: `${id}-${profile}`, profile,
       input: {kind: 'shell', source, dialect: 'posix', dialect_version: null, original_input: {}}, expected});
     const shellCases = ['loose', 'recommended', 'strict'].flatMap(profile => [
       shell('shell-inspect', profile, `${name} --version && ${name} --help`, 'allow'),
-      shell('shell-inline-env', profile, `ACME_TOKEN=x ${name} --version`, 'ask'),
+      shell('shell-inline-loader', profile, `LD_PRELOAD=/acme/example.so ${name} --version`, 'ask'),
     ]);
     if (name === 'box') for (const profile of ['loose', 'recommended', 'strict']) {
       const expected = profile === 'strict' ? 'deny' : 'ask';

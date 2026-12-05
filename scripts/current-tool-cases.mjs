@@ -320,9 +320,9 @@ export async function currentToolCases(name) {
       ['worktree-discard-protected','worktree_remove',{path:'.git/worktrees/feature',discard_changes:true},destroy],
       ['worktree-discard-branch','worktree_remove',{path:'.gate/worktrees/feature',discard_changes:true,remove_branch:true},destroy],
       ['worktree-remove-branch','worktree_remove',{path:'.gate/worktrees/feature',remove_branch:true},review],
-      ['worktree-remove-preview-branch','worktree_remove_preview',{path:'.gate/worktrees/feature',remove_branch:true},review],
+      ['worktree-remove-preview-branch','worktree_remove_preview',{path:'.gate/worktrees/feature',remove_branch:true},allow],
       ['worktree-remove-preview-details','worktree_remove_preview',{path:'.gate/worktrees/feature',details:true},allow],
-      ['worktree-remove-preview-details-branch','worktree_remove_preview',{path:'.gate/worktrees/feature',remove_branch:true,details:true},review],
+      ['worktree-remove-preview-details-branch','worktree_remove_preview',{path:'.gate/worktrees/feature',remove_branch:true,details:true},allow],
       // Gate rejects a missing required destination before opening a worktree.
       ['worktree-remove-preview-missing-path','worktree_remove_preview',{details:true},allow],
       ['worktree-remove-preview-malformed-path','worktree_remove_preview',{path:42,details:true},review],
@@ -457,8 +457,6 @@ export async function currentToolCases(name) {
       ['one-unknown-tool-malformed','gate_future_operation',{repo:42,force:'yes'},routine],
     );
     // Every preview is Allow, with its applying tool's arguments. Older Gate
-    // 0.33.0 can delete a branch during a worktree removal dry run, so
-    // remove_branch keeps its review (worktree-remove-preview-branch above).
     for (const [tool, args] of [
       ['add_preview',{repo:'acme',paths:['src'],force:true}],
       ['apply_preview',{repo:'acme',patch_text:'example patch',check:true}],
@@ -475,7 +473,7 @@ export async function currentToolCases(name) {
       ['migrate_preview',{apply:true}],
       ['branch_remove_preview',{repo:'acme',branches:['old'],force:true}],
       ['session_remove_preview',{session:'s1'}],
-      ['worktree_remove_preview',{path:'.gate/worktrees/feature',discard_changes:true,details:true}],
+      ['worktree_remove_preview',{path:'.gate/worktrees/feature',discard_changes:true,details:true,remove_branch:true}],
     ]) {
       mcp.push([`one-preview-${tool}`,tool,args,allow]);
       mcp.push([`one-preview-${tool}-malformed`,tool,{repo:42,paths:'src',session:null},allow]);
