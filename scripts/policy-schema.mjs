@@ -82,9 +82,12 @@ const identityFields = (domain, pack) => Object.fromEntries(Object.entries(ident
 function rule(pack, domain) {
   const decision = pack ? one([enumeration(decisions), profileDecision(decisions)]) : enumeration(decisions);
   const unmet = pack ? one([enumeration(['ask', 'deny']), profileDecision(['ask', 'deny'])]) : enumeration(['ask', 'deny']);
+  const rulePredicates = domain === 'argv'
+    ? { ...predicates.argv, executable_location: ref('executableLocation') }
+    : predicates[domain];
   const condition = domain === 'exact_request'
     ? object({ domain: { const: domain }, input: ref('input'), context: object({ cwd: text(1), environment: nullable(stringMap) }), executable: nullable(text(1)) })
-    : object({ domain: { const: domain }, ...common, ...predicates[domain], ...identityFields(domain, pack) }, ['domain', ...Object.keys(identities[domain])]);
+    : object({ domain: { const: domain }, ...common, ...rulePredicates, ...identityFields(domain, pack) }, ['domain', ...Object.keys(identities[domain])]);
   const props = { id: { ...text(1, 128), pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]*$' }, decision, conditions: condition,
     reason: text(1), guidance: { ...object(guidance, []), minProperties: 1 },
     ...(pack ? { when: array(ref('variableTest'), 1, false, 16), fallback: { const: true }, ...(domain === 'argv' ? { invocation: ref('bindingName'), command_set: ref('bindingName') } : {}) } : {}),
@@ -105,7 +108,7 @@ function rule(pack, domain) {
           object({ within: object({ root: { const: 'read' } }) })]),
       },
     } : {};
-    props.requirements = { ...object({ ...common, ...predicates[domain], ...argvRequirements }, []), minProperties: 1 };
+    props.requirements = { ...object({ ...common, ...rulePredicates, ...argvRequirements }, []), minProperties: 1 };
     props.on_unmet = object({ decision: unmet, ...guidance }, ['decision']);
     checks.push({ if: has('requirements'), then: has('on_unmet'), else: { not: has('on_unmet') } });
   }
@@ -114,6 +117,7 @@ function rule(pack, domain) {
     props.agents = agentOutputs;
     props.trust_execution = { const: true };
     checks.push({ if: has('trust_execution'), then: { allOf: [allows, { not: has('fallback') }] } });
+    checks.push({ if: eitherPredicate(['executable_location']), then: { not: allows } });
   }
   if (domain === 'web') for (const [action, field] of [['fetch', 'url'], ['search', 'query']])
     checks.push({ if: at(['conditions', 'action'], { const: action }), then: eitherPredicate([field]) });
@@ -153,6 +157,12 @@ const defs = {
     object({ root: { const: 'absolute' }, path: { ...text(1), pattern: '^(?:/|[A-Za-z]:[\\\\/]|\\\\\\\\)' } })]),
   pathPredicate: one([object({ exact: ref('pathReference') }), object({ outside: ref('pathReference') }),
     object({ within: ref('pathReference'), exclude: array(ref('pathReference')), match: ref('textSelector') }, ['within'])]),
+  executableLocation: object({
+    path: object({ within: object({ root: enumeration(['project', 'read', 'write']) }),
+      exclude: array(ref('pathReference')), match: ref('textSelector') }, ['within']),
+    marker: object({ file: { ...text(1), pattern: '^[^/\\\\:\\u0000-\\u001f\\u007f-\\u009f]*[^/\\\\:. \\u0000-\\u001f\\u007f-\\u009f]$' },
+      levels_above: { type: 'integer', minimum: 1, maximum: 16 } }),
+  }, ['path']),
   targets: one([target, array(target, 1)]),
   environment: one([object({ exact: stringMap }), object({ fields: { type: 'object', minProperties: 1, maxProperties: 256, propertyNames: text(1), additionalProperties: ref('textSelector') } }),
     object({ unset_or_empty: array({ ...text(1, 256), pattern: '^[A-Za-z0-9_]+$' }, 1) })]),
@@ -224,6 +234,7 @@ caps.push('risk-token-exceptions-v1');
 caps.push('graphql-mutations-v1');
 caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
+caps.push('executable-location-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -330,7 +341,9 @@ const textPaths = [
 ];
 const argumentPathSelections = [['argument_paths', 'options', '@', 'path'], ['argument_paths', 'operands', 'path'], ['field_paths', '@', 'path']];
 textPaths.push(...argumentPathSelections.map(path => [...path, 'match']));
+textPaths.push(['executable_location', 'path', 'match']);
 const feature = {
+  'executable-location-v1': eitherPredicate(['executable_location']),
   'graphql-v1': eitherPredicate(['graphql']),
   'graphql-mutations-v1': eitherPredicate(['graphql', 'operation'], {const: 'mutation'}),
   'graphql-subtree-v1': eitherPredicate(['graphql', 'selection', 'states', '@', 'fields', '@', 'subtree'], {const: true}),
@@ -375,7 +388,12 @@ const feature = {
   'fallback-rules-v1': has('fallback'),
   'url-subdomains-v1': eitherPredicate(['url', 'subdomains']),
 };
-feature['location-v1'] = any([feature['location-v1'], eitherPredicate(['argument_paths']), eitherPredicate(['field_paths'])]);
+feature['location-v1'] = any([feature['location-v1'], eitherPredicate(['argument_paths']), eitherPredicate(['field_paths']),
+  feature['executable-location-v1']]);
+feature['access-paths-v1'].anyOf.push(
+  eitherPredicate(['executable_location', 'path', 'within', 'root'], {enum: ['read', 'write']}),
+  eitherPredicate(['executable_location', 'path', 'exclude', '*', 'root'], {enum: ['read', 'write']}),
+);
 feature['access-paths-v1'].anyOf.push(...argumentPathSelections.flatMap(path => [
   ...['exact', 'within', 'outside'].map(operator => eitherPredicate([...path, operator, 'root'], {enum: ['read', 'write']})),
   eitherPredicate([...path, 'exclude', '*', 'root'], {enum: ['read', 'write']}),
