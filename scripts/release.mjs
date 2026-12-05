@@ -1,7 +1,7 @@
 // One-step maintainer release: update release.json, admit the pending packs,
 // run the affected tests against a real Shield, then sign and verify public/.
 // With --publish it also commits, pushes and confirms the deployment.
-// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full] [--publish]
+// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]
 //        npm run release -- --publish   (finish a signed release)
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import {createPrivateKey, createPublicKey} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import { build, checkPending, checkPublication, checkReleaseInventory } from './registry-release.mjs';
+import { checkPending, checkPublication, checkReleaseInventory } from './registry-release.mjs';
 import {checkLivePublication} from './live-publication.mjs';
 import {publish} from './publish.mjs';
 import { runTests } from './test.mjs';
@@ -64,7 +64,10 @@ async function ask(prompt, given, remembered) {
 async function main(args) {
   const { values, positionals: [reference] } = parseArgs({ args, allowPositionals: true,
     options: { key: { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
-      preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'}, publish:{type:'boolean'} } });
+      preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'}, publish:{type:'boolean'},
+      jobs: {type:'string', default:'4'} } });
+  const jobs = Number(values.jobs);
+  if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
   if (values['check-live']) {
     if (reference || values.preflight) throw Error('--check-live takes no release reference or --preflight');
     const catalog = await checkLivePublication(root);
@@ -78,7 +81,7 @@ async function main(args) {
     return;
   }
   const match = /^(canonic\/[a-z0-9-]+)@(\d+\.\d+\.\d+)$/.exec(reference ?? '');
-  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--full] [--publish]');
+  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]');
   const path = `packs/${match[1]}/${match[2]}/pack.yml`;
   await access(resolve(root, path)).catch(() => { throw Error(`Missing ${path}; generate the pack first`); });
 
@@ -97,7 +100,9 @@ async function main(args) {
   const published = await checkLivePublication(root).catch(error => {
     throw Error(`${error.message}. To finish a signed release, run npm run release -- --publish`);
   });
-  const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
+  const manifestPath = resolve(root, 'release.json');
+  const originalManifest = await readFile(manifestPath);
+  const release = JSON.parse(originalManifest);
   const next = planRelease(release, published.sequence, path);
   const local = await checkPublication(resolve(root,'public'),publicKey);
   const retained = new Set((local.releases??local.packs).map(entry=>entry.path));
@@ -106,13 +111,16 @@ async function main(args) {
   if (values.preflight || pending.length === 0) return;
   // Fail on a missing companion file or an unadmitted pack in seconds, not
   // after the test suite.
-  await checkPending(root, shield, pending);
+  const manifest = Buffer.from(JSON.stringify(next, null, 2) + '\n');
+  const sign = await checkPending(root, shield, pending, manifest);
   console.log(`Admitted ${pending.length} pending pack${pending.length === 1 ? '' : 's'} and their companion files.`);
 
   const save = full => writeFile(settingsPath, JSON.stringify({ key, shield, ...(hub ? {hub} : {}),
     ...(full ? { tested } : settings.tested ? { tested: settings.tested } : {}) }, null, 2) + '\n');
   await save(false);
-  await writeFile(resolve(root, 'release.json'), JSON.stringify(next, null, 2) + '\n');
+  if (!(await readFile(manifestPath)).equals(originalManifest))
+    throw Error('release.json changed during pack admission; restart the release');
+  await writeFile(manifestPath, manifest);
   console.log(`Releasing ${reference} as catalog sequence ${next.sequence}.`);
 
   // A different Shield version reruns everything; a different Hub version
@@ -123,10 +131,13 @@ async function main(args) {
   if (selection.full) console.log(`Running every test: ${selection.reason}.`);
   else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
   const paths = selection.full ? undefined : selection.tests.map(name => `scripts/${name}`);
-  if (paths?.length !== 0 && runTests(shield, paths, undefined, hub) !== 0) throw Error('Tests failed; nothing was signed');
+  if (paths?.length !== 0) {
+    console.log(`Test worker limit: ${jobs}.`);
+    if (await runTests(shield, paths, undefined, hub, jobs) !== 0) throw Error('Tests failed; nothing was signed');
+  }
   if (selection.full) await save(true);
 
-  const { catalog } = await build(root, key, shield);
+  const { catalog } = await sign(key);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());
   const entry = (verified.releases??catalog.packs).find(pack => pack.path === path);
   console.log(`Signed ${reference} (sha256 ${entry.sha256}) in public/.`);

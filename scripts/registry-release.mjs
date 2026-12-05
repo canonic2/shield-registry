@@ -146,27 +146,46 @@ function companionNames(pack, fixtureNames) {
   return [...fixtureNames, 'README.md', 'LICENSE', ...(discovery ? ['commands.json'] : [])];
 }
 
-/** Admit unpublished packs and their companion files before the slower test suite. */
-export async function checkPending(root, shield, paths) {
-  const validate = schemaValidator(document(await regular(root, 'schemas/policy.schema.json')));
+/** Admit unpublished packs and return a signing build bound to the admitted bytes. */
+export async function checkPending(root, shield, paths, manifest) {
+  const schema = await regular(root, 'schemas/policy.schema.json');
+  const validate = schemaValidator(document(schema));
+  const admitted = new Map();
   for (const path of paths) {
     const bytes = await regular(root, path);
     const pack = document(bytes);
     if (pack.license === 'UNLICENSED') throw Error(`${path}: publication license required`);
     const fixtureNames = await caseFileNames(resolve(root, dirname(path)));
     const fixtures = await Promise.all(fixtureNames.map(async name => [name, await regular(root, `${dirname(path)}/${name}`)]));
+    const companions = new Map(fixtures);
     for (const name of companionNames(pack, fixtureNames)) {
-      await regular(root, `${dirname(path)}/${name}`).catch(error => { throw Error(`${path}: ${name}: ${error.message}`); });
+      if (companions.has(name)) continue;
+      const content = await regular(root, `${dirname(path)}/${name}`)
+        .catch(error => { throw Error(`${path}: ${name}: ${error.message}`); });
+      companions.set(name, content);
     }
     if (!validate(pack) || fixtures.some(([, cases]) => !validate(document(cases))))
       throw Error(`${path}: structured schema validation failed`);
     await validateRelease(shield, bytes, fixtures).catch(error => { throw Error(`${path}: ${error.message}`); });
+    admitted.set(path, {bytes, companions, fixtureNames});
   }
+  const release = manifest ?? await regular(root, 'release.json');
+  return keyPath => buildRelease(root, keyPath, shield, {schema, release, admitted});
 }
 
-export async function build(root, keyPath, shield) {
+export function build(root, keyPath, shield) {
+  return buildRelease(root, keyPath, shield);
+}
+
+function unchanged(path, current, expected) {
+  if (!current.equals(expected)) throw Error(`${path} changed after pack admission; restart the release`);
+  return expected;
+}
+
+async function buildRelease(root, keyPath, shield, snapshot) {
   if (!keyPath || !shield) throw Error('Build requires a private key path and Shield binary');
-  const release = document(await regular(root, 'release.json'));
+  const manifest = await regular(root, 'release.json');
+  const release = document(snapshot ? unchanged('release.json', manifest, snapshot.release) : manifest);
   checkReleaseInventory(release.packs, release.catalog_version);
   const privateKey = createPrivateKey(await readFile(keyPath));
   if (privateKey.asymmetricKeyType !== 'ed25519') throw Error('Ed25519 key required');
@@ -182,13 +201,18 @@ export async function build(root, keyPath, shield) {
   // Authenticate retained bytes before admitting new releases. Historical
   // fixtures can encode an older engine's modeling limits; never rewrite them.
   if (previousExists) previous = await checkPublication(output, key, new Date(0));
-  const validate = schemaValidator(document(await regular(root, 'schemas/policy.schema.json')));
-  artifacts.push(['schemas/policy.schema.json', await regular(root, 'schemas/policy.schema.json')],
+  const schemaPath = 'schemas/policy.schema.json';
+  const schema = await regular(root, schemaPath);
+  if (snapshot) unchanged(schemaPath, schema, snapshot.schema);
+  const validate = snapshot ? undefined : schemaValidator(document(schema));
+  artifacts.push([schemaPath, schema],
     ['schemas/policy-legacy.schema.json', await regular(root, 'schemas/policy-legacy.schema.json')],
     ['schemas/policy-shield-0.1.12.schema.json', await regular(root, 'schemas/policy-shield-0.1.12.schema.json')],
     ['LICENSE', await regular(root, 'LICENSE')]);
   for (const path of release.packs) {
-    const bytes = await regular(root, path);
+    const current = await regular(root, path);
+    const admitted = snapshot?.admitted.get(path);
+    const bytes = admitted ? unchanged(path, current, admitted.bytes) : current;
     const pack = document(bytes);
     if (pack.license === 'UNLICENSED') throw Error('Publication license required');
     const retained = (previous?.releases??previous?.packs)?.some(entry => entry.path === path && entry.id === pack.id
@@ -197,11 +221,14 @@ export async function build(root, keyPath, shield) {
       throw Error('Historical format requires an unchanged authenticated published release');
     }
     const fixtureNames = await caseFileNames(resolve(root, dirname(path)));
+    if (admitted && JSON.stringify(fixtureNames) !== JSON.stringify(admitted.fixtureNames))
+      throw Error(`${path}: fixture files changed after pack admission; restart the release`);
     const fixtures = await Promise.all(fixtureNames.map(async name =>
       [name, await regular(root, `${dirname(path)}/${name}`)]));
     if (retained && JSON.stringify(fixtureNames) !== JSON.stringify(await caseFileNames(resolve(output, dirname(path)))))
       throw Error('Historical release assets changed');
-    if (!retained) {
+    if (!retained && !admitted) {
+      if (snapshot) throw Error(`${path} was not admitted; restart the release`);
       if (!validate(pack) || fixtures.some(([, cases]) => !validate(document(cases))))
         throw Error('Structured schema validation failed');
       await validateRelease(shield, bytes, fixtures);
@@ -212,7 +239,7 @@ export async function build(root, keyPath, shield) {
       const relative = `${dirname(path)}/${name}`;
       const content = fixtures.find(([file]) => file === name)?.[1] ?? await regular(root, relative);
       if (retained && !content.equals(await regular(output, relative))) throw Error('Historical release assets changed');
-      artifacts.push([relative, content]);
+      artifacts.push([relative, admitted ? unchanged(relative, content, admitted.companions.get(name)) : content]);
     }
   }
   const commands = release.commands === undefined ? undefined : checkCommands(release.commands, entries);

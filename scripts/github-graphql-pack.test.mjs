@@ -57,7 +57,8 @@ test('GitHub workflow watch retains existing independent cases and declares its 
   assert.ok(inventory.commands.find(row=>row.name==='gh').rule_ids.includes('run-watch'));
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path=>path==='packs/canonic/github/0.11.0/pack.yml').length,1);
-  assert.deepEqual(manifest.commands['canonic/github'], ['gh']);
+  // Later releases add commands (actionlint in 0.11.9); gh stays first.
+  assert.equal(manifest.commands['canonic/github'][0], 'gh');
 });
 test('GitHub 0.11.1 retains independent cases and reproduces its release companions', async () => {
   const previous = githubCases0110();

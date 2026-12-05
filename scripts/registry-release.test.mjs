@@ -4,7 +4,7 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { build, checkCatalog, checkPrevious, checkPublication, digest } from './registry-release.mjs';
+import { build, checkCatalog, checkPending, checkPrevious, checkPublication, digest } from './registry-release.mjs';
 import { currentFormat } from './pack-formats.mjs';
 
 const pair = generateKeyPairSync('ed25519');
@@ -110,6 +110,27 @@ test('Current Rust validates a new structured release while authenticated expire
     assert.ok((await readFile(join(f.root, 'public/index.html'), 'utf8')).includes('main/git@0.3.0'));
     assert.deepEqual(await readFile(join(f.root, 'public/packs/canonic/git/0.3.0/commands.json')),
       await readFile(join(f.root, 'packs/canonic/git/0.3.0/commands.json')));
+  });
+test('Signing uses admitted bytes and rejects changes before writing public files',
+  { skip: !process.env.SHIELD_BINARY }, async t => {
+    const f = await releaseFixture(t);
+    const [path] = f.release.packs.slice(-1);
+    const sign = await checkPending(f.root, process.env.SHIELD_BINARY, [path]);
+    const keyPath = join(f.root, 'test-key.pem');
+    const previous = await readFile(join(f.root, 'public/catalog.json'));
+    for (const input of ['release.json', 'schemas/policy.schema.json', path,
+      `${dirname(path)}/cases.json`, `${dirname(path)}/README.md`]) {
+      const bytes = await readFile(join(f.root, input));
+      await f.put(input, Buffer.concat([bytes, Buffer.from('\n')]));
+      await assert.rejects(sign(keyPath), error => error.message.includes(`${input} changed after pack admission`));
+      assert.deepEqual(await readFile(join(f.root, 'public/catalog.json')), previous);
+      await f.put(input, bytes);
+    }
+    const extra = `${dirname(path)}/cases-2.json`;
+    await f.put(extra, await readFile(join(f.root, dirname(path), 'cases.json')));
+    await assert.rejects(sign(keyPath), /fixture files changed after pack admission/);
+    await rm(join(f.root, extra));
+    assert.equal((await sign(keyPath)).catalog.sequence, 2);
   });
 test('An oversized manifest fails before key access, validation or public writes', async t => {
   const f = await releaseFixture(t);
