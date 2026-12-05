@@ -1,5 +1,48 @@
 schema_version: 1
 kind: custom
 capabilities:
+- argument-path-file-kind-v1
+- argument-paths-v1
+- argument-rules-v1
+- location-v1
+- regex-v1
 - structured-rules-v1
-rules: []
+- trust-execution-v1
+rules:
+- id: registry-node-scripts
+  decision: allow
+  reason: Run one of this repository's scripts/*.mjs builders or checks with node from the project root, without arguments.
+  conditions:
+    argument_paths:
+      grammar:
+        kind: options
+        flags: []
+        operands:
+          match:
+            regex: scripts/[A-Za-z0-9_][A-Za-z0-9._-]*\.mjs
+          max: 1
+          min: 1
+        prefix: []
+        values: []
+      operands:
+        kind: file
+        path:
+          within:
+            path: scripts
+            root: project
+    arguments:
+      kind: options
+      flags: []
+      operands:
+        match:
+          regex: scripts/[A-Za-z0-9_][A-Za-z0-9._-]*\.mjs
+        max: 1
+        min: 1
+      prefix: []
+      values: []
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    executable: node
+  trust_execution: true
