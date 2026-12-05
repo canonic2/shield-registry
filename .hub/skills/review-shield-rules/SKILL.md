@@ -6,9 +6,11 @@ disable-model-invocation: false
 
 # Review the session and update Shield rules
 
-Turn this session's prompts and refusals into durable fixes, each at the right owner. The
-request to run this skill authorizes the reviews, proposals and issue filing below; every
-policy change still takes effect only through Shield's own approval form.
+Generic pack behavior belongs in `canonic2/shield-registry`. Use a declared
+pack setting when it covers the need. Reserve custom rules for the project's
+own scripts, workflows, or resources. Frequent use of a generic command does
+not make it project-specific. Apply policy changes through Shield's review
+and approval workflow.
 
 ## 1. Inventory
 
@@ -60,19 +62,25 @@ cannot see) are not failures: check whether the real call ran.
 | Should stay reviewed: code from outside the project, secrets, production or hosted targets, destructive or outward-facing effects | Nobody | Keep the Ask or Deny; say why in the report. |
 | Agent misuse: an unquoted glob, a form Shield does not model when a supported one exists | The agent | Note the supported form; no rule. Unclear guidance that caused it is a Shield documentation bug. |
 | A pack setting covers it (repository lists, trusted contexts, other declared variables) | The project | `pack_info` with `view: settings`, then `pack_configure` with `review: true`. |
-| The pack decides wrongly for a form within its own purpose: asks or denies a safe, modeled operation; allows something it should review; names the wrong pack in its suggestion; gives a misleading reason | The pack's publisher | Registry issue (step 5). Add a project rule as a workaround only if the need is recurring now. |
+| The pack makes the wrong decision for a request it owns, or gives misleading feedback | The pack's publisher | Keep the pack's decision pending an upstream fix. Reuse an existing registry issue, or follow step 5. |
+| A custom rule overrides generic pack behavior | The pack's publisher and project policy | Propose removing the override through Shield and route the finding to the registry. |
 | Shield itself is wrong: crash or hang, contradictory decision, unhelpful or wrong error, docs that do not match behavior, a tool that cannot do what its docs say | Shield | Issue in `canonic2/canonic` (step 5, same redaction rules). |
 | Double ask: one action prompted the user twice, for example Shield asked and then the MCP server (or the host) asked again for the same call | Shield | Always a bug, even when both prompts were approved: issue in `canonic2/canonic`. Record both prompts, which surface raised each, and their order. |
 | Recurring, project-specific and safe, with no pack that should own it | The project | Project custom rule (step 4). |
 | A personal or machine-specific preference (for example one developer's local tool) | That developer | Local rule: the same proposal with `"layer": "local"`. Rare; say why it is not a project rule. |
 
-One family can land in two rows, for example a pack issue plus a temporary project rule.
+For example, generic Compose validation with `hub config check --lenient`
+belongs to the Hub pack. Keep the pack's current decision while the registry
+handles the finding.
 
 ## 4. Propose project or local rules
 
 Follow the `shield:custom-rules` skill. In addition:
 
-- Prefer, in order: a pack setting, editing an existing custom rule, a new custom rule.
+- Prefer a pack setting. For a project-specific need, edit an existing custom
+  rule or propose a new one. For an existing generic override, propose its
+  removal with `policy_propose` and confirm that the comparison restores the
+  pack decision.
 - Keep each rule to the reviewed operation and its observed variants: `exact` for a fixed
   command, `options` or a bounded `prefix` for reviewed flags, `argument_paths` requirements
   to keep path operands inside the project. Never `prefix` a script runner without bounds.
@@ -96,9 +104,11 @@ Follow the `shield:custom-rules` skill. In addition:
 
 ## 5. Fix or file pack issues in `canonic2/shield-registry`
 
-This repository is the registry. A wrong pack decision can be fixed here as a new pack
-version (see `docs/maintaining.md` and `CONTRIBUTING.md`), but only when the user asks for
-that change; otherwise file an issue for it.
+Fix a pack here when the user asks for that change. See `docs/maintaining.md`
+and `CONTRIBUTING.md`. File an issue only when the user explicitly authorizes
+filing. Otherwise return a sanitized draft with its title, body, and
+`canonic2/shield-registry` as the destination. Shield defects go to
+`canonic2/canonic`.
 
 1. Search first with plain terms (Shield refuses qualifiers, quotes and boolean operators):
    `gh issue list -R canonic2/shield-registry --state all --limit 200 --search <term>`, for
@@ -114,8 +124,9 @@ that change; otherwise file an issue for it.
      `policy_evaluate` reported them.
    - **Expected decision**: what the pack should decide and why (the operation's actual
      effects, the pack's own reason text, comparable forms it already allows).
-   - **Workaround**: the project rule used meanwhile, if any, described generically.
-4. `gh issue create -R canonic2/shield-registry --title '<title>' --body-file <scratch file>`.
+   - **Supported alternative**: a command or workflow observed to work, if any.
+4. When filing is authorized, use
+   `gh issue create -R canonic2/shield-registry --title '<title>' --body-file <scratch file>`.
    Shield defects go to `-R canonic2/canonic` with the same structure.
 
 The issue is public, so nothing specific to this project or machine may appear in it: no
@@ -129,4 +140,5 @@ placeholders that keep the triggering shape (`<project>/src/app.ts`, `<scratch>/
 - Rules and settings changed, with their ids, and the boundary checks that passed.
 - Issues created or reused, with links, under **Tool bugs** (pack and Shield defects) or
   **Tool suggestions** (enhancements).
-- What was kept as Ask or Deny, and misuse notes.
+- What was kept as Ask or Deny, and any supported alternative command or
+  workflow observed during the review.
