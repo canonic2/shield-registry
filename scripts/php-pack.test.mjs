@@ -1,18 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {commands, discoveryCommands, phpPack} from './php-policy.mjs';
-import {phpCases, toolRequests} from './php-cases.mjs';
+import {phpCases, phpTestRunnerCases, toolRequests} from './php-cases.mjs';
 import {directory, guide} from './build-php-pack.mjs';
 import {splitCaseFiles, caseFileNames} from './fixture-files.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 
+function casesForRelease() {
+  const {cases} = phpCases();
+  return {schema_version: 1, cases: [...cases, ...phpTestRunnerCases().cases]};
+}
+
 test('PHP and Laravel sources reproduce with valid policy, fixtures and discovery', async () => {
   const pack = phpPack();
   const validate = schemaValidator(schema);
-  const fixtures = splitCaseFiles(phpCases());
+  const fixtures = splitCaseFiles(casesForRelease());
   assert.deepEqual(await caseFileNames(directory), fixtures.map(([file]) => file));
   for (const [file, document] of [['pack.yml', pack], ...fixtures]) {
     const bytes = readFileSync(new URL(file, directory));
@@ -31,6 +38,8 @@ test('PHP and Laravel sources reproduce with valid policy, fixtures and discover
   const manifest = JSON.parse(readFileSync(new URL('../release.json', import.meta.url)));
   assert.equal(manifest.packs.filter(path => path === `packs/${pack.id}/${pack.version}/pack.yml`).length, 1);
   assert.deepEqual(manifest.commands[pack.id], discoveryCommands);
+  const previous = new URL('../0.1.0/pack.yml', directory);
+  assert.deepEqual(phpPack('0.1.0'), JSON.parse(readFileSync(previous)));
 });
 
 test('Shield verifies every independent PHP and Laravel decision', {skip: !process.env.SHIELD_BINARY}, async t => {
@@ -44,6 +53,24 @@ test('Shield verifies every independent PHP and Laravel decision', {skip: !proce
     assert.equal(report.cases.length, JSON.parse(readFileSync(new URL(file, directory))).cases.length);
     count += report.cases.length;
   }
-  assert.equal(count, phpCases().cases.length);
+  assert.equal(count, casesForRelease().cases.length);
   t.diagnostic(`Evaluated ${count} independent decisions.`);
 });
+
+test('Baseline yields to explicit PHP test runner review and still denies unrelated executables',
+  {skip: !process.env.SHIELD_BINARY}, t => {
+    const owner = mkdtempSync(join(tmpdir(), 'shield-php-runners-'));
+    t.after(() => rmSync(owner, {recursive: true, force: true}));
+    const cases = join(owner, 'cases.json');
+    writeFileSync(cases, JSON.stringify(phpTestRunnerCases(true)));
+    for (const version of ['0.21.9', '0.21.10']) {
+      const baseline = new URL(`../packs/canonic/baseline/${version}/pack.yml`, import.meta.url);
+      const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack',
+        '--pack', new URL('pack.yml', directory).pathname, '--cases', cases, '--with-pack', baseline.pathname],
+      {encoding: 'utf8', timeout: 30000});
+      assert.ifError(result.error);
+      const report = JSON.parse(result.stdout || '{}');
+      assert.equal(result.status, 0, `${version}: ${JSON.stringify(report.cases?.filter(row => !row.passed) ?? report)}${result.stderr}`);
+      assert.equal(report.cases.length, phpTestRunnerCases(true).cases.length);
+    }
+  });

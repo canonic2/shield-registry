@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {commands, engine, phpPack, tools, version} from './php-policy.mjs';
-import {phpCases} from './php-cases.mjs';
+import {phpCases, phpTestRunnerCases} from './php-cases.mjs';
 import {writePack, destinationOf} from './tool-pack.mjs';
 import {splitCaseFiles} from './fixture-files.mjs';
 
@@ -49,6 +49,10 @@ coding standards, PHP CS Fixer, Rector and Pint can load custom PHP code or
 rules, inspect source and write caches, baselines, reports or fixes. Dry runs,
 test listing and check-only switches retain review for configuration execution.
 Larastan uses the phpstan entry point. Infection executes mutated tests.
+
+Direct PHPUnit, Pest and ParaTest invocations retain the PHP pack's review
+decision alongside Baseline, including the Composer \`vendor/bin\` forms.
+Strict denies these invocations.
 
 ## Laravel ownership
 
@@ -101,7 +105,9 @@ export async function buildPhpPack() {
   const inventory = {schema_version: 1, commands: commands.map(name => ({name,
     rule_ids: pack.rules.filter(rule => rule.conditions.executable.one_of.includes(name)).map(rule => rule.id)}))};
   await writeFile(new URL('commands.json', directory), JSON.stringify(inventory, null, 2) + '\n');
-  for (const [file, cases] of splitCaseFiles(phpCases()))
+  const fixtures = phpCases();
+  fixtures.cases.push(...phpTestRunnerCases().cases);
+  for (const [file, cases] of splitCaseFiles(fixtures))
     await writeFile(new URL(file, directory), JSON.stringify(cases, null, 2) + '\n');
   await writeFile(new URL('README.md', directory), guide());
 }

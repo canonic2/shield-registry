@@ -14,7 +14,7 @@ const read = (name, root = destination) => readFileSync(new URL(name, root));
 const path = (name, root = destination) => fileURLToPath(new URL(name, root));
 const buildRule = pack => pack.rules.find(rule => rule.id === 'project-build-output');
 
-test('Rust release reproduces and the schema restricts executable location rules to Ask and Deny', async () => {
+test('Rust release reproduces and executable location rules cannot grant Allow', async t => {
   const pack = JSON.parse(read('pack.yml'));
   assert.deepEqual(pack, await rustVerifiedBuildOutputPack());
   const old = JSON.parse(read('pack.yml', previous));
@@ -25,6 +25,17 @@ test('Rust release reproduces and the schema restricts executable location rules
   const invalid = structuredClone(pack);
   buildRule(invalid).decision = {loose: 'allow', recommended: 'allow', strict: 'ask'};
   assert.equal(validate(invalid), false);
+  if (process.env.SHIELD_BINARY) {
+    const folder = mkdtempSync(join(tmpdir(), 'rust-executable-location-admission-'));
+    t.after(() => rmSync(folder, {recursive: true, force: true}));
+    const candidate = join(folder, 'pack.json');
+    writeFileSync(candidate, JSON.stringify(invalid));
+    const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'validate', '--pack', candidate],
+      {encoding: 'utf8', timeout: 30_000});
+    assert.ifError(result.error);
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.match(result.stdout + result.stderr, /executable.location.*(?:allow|ask|deny)/i);
+  }
   buildRule(invalid).decision = 'ask';
   invalid.capabilities = invalid.capabilities.filter(name => name !== 'executable-location-v1');
   assert.equal(validate(invalid), false);

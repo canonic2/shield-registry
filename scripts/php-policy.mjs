@@ -1,6 +1,6 @@
 import {executableForms} from './tool-pack.mjs';
 
-export const version = '0.1.0';
+export const version = '0.1.1';
 export const engine = '>=0.53.0, <1.0.0';
 export const tools = {
   php: {operations: ['script', 'inline', 'stdin', 'interactive', 'server', 'lint'], source: 'https://www.php.net/manual/en/features.commandline.options.php'},
@@ -47,15 +47,23 @@ export const destructiveArtisan = ['migrate:fresh', 'migrate:refresh', 'migrate:
 const executable = name => ({one_of: [...executableForms(name), ...(name === 'php' ? []
   : [`vendor/bin/${name}`, `./vendor/bin/${name}`, ...(name === 'artisan' ? ['./artisan'] : [])])]});
 
-export function phpPack() {
+export function phpPack(release = version) {
   const rules = [];
   const add = (name, id, args, decision, reason, extra = {}) => {
     const rule = {id: `${name}-${id}`, conditions: {domain: 'argv', executable: executable(name), arguments: args}, decision, reason, ...extra};
     rules.push(rule);
     return rule;
   };
-  for (const name of commands) add(name, 'review', {kind: 'any'}, review,
-    'Review PHP startup configuration, project code, plugins, dependencies, files, credentials, network access and persistent processes.', {fallback: true});
+  const testRunners = new Set(['phpunit', 'pest', 'paratest']);
+  for (const name of commands) {
+    if (release !== '0.1.0' && testRunners.has(name)) {
+      add(name, 'review', {kind: 'any'}, review,
+        'Review execution of PHP tests, bootstrap code, extensions and project dependencies.');
+    } else {
+      add(name, 'review', {kind: 'any'}, review,
+        'Review PHP startup configuration, project code, plugins, dependencies, files, credentials, network access and persistent processes.', {fallback: true});
+    }
+  }
   for (const mode of ['-v', '--version', '-h', '--help', '-m', '--modules'])
     add('php', `isolated-${mode.replaceAll('-', '')}`, {kind: 'exact', values: ['-n', mode]}, 'allow',
       'Print PHP version, help or compiled module metadata without loading php.ini.');
@@ -83,7 +91,7 @@ export function phpPack() {
   for (const name of ['php', 'artisan', 'sail']) add(name, 'destructive-artisan',
     {kind: 'risk_tokens', prefix: [], any_of: destructiveArtisan}, destructive,
     'Review rollback/reset, database deletion, key rotation, decrypted secrets and queue deletion.');
-  return {schema_version: 1, kind: 'pack', id: 'canonic/php', version,
+  return {schema_version: 1, kind: 'pack', id: 'canonic/php', version: release,
     description: 'PHP, Composer, testing and quality tools, and Laravel/Artisan workflows with isolated lint and reviewed project execution.',
     license: 'MIT', maintainers: ['Canonic'], engines: {shield: engine},
     capabilities: ['structured-rules-v1', 'argument-rules-v1', 'argument-paths-v1', 'location-v1', 'access-paths-v1',

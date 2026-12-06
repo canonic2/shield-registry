@@ -88,3 +88,17 @@ export function phpCases() {
     })),
   ])};
 }
+
+export function phpTestRunnerCases(withBaseline = false) {
+  return {schema_version: 1, cases: ['loose', 'recommended', 'strict'].flatMap((profile, index) => [
+    ...[
+      ['./vendor/bin/phpunit', '--filter', 'testExample'],
+      ['./vendor/bin/phpunit', '--filter', 'testExample', 'tests/ExampleTest.php'],
+      ['phpunit', '--filter', 'testExample', 'tests/ExampleTest.php'],
+      ['./vendor/bin/pest', '--group=example'],
+      ['vendor/bin/paratest', '--processes=2'],
+    ].map((argv, n) => ({name: `php-runner-${n}-${profile}`, profile, argv, expected: review[index]})),
+    {name: `unknown-runner-${profile}`, profile, argv: ['./vendor/bin/unknown-test-runner', '--filter', 'testExample'],
+      expected: withBaseline ? 'deny' : 'ask'},
+  ])};
+}
