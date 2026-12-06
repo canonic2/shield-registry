@@ -30,8 +30,8 @@ test('Hub relay pack reproduces and keeps prior fixtures and command inventory',
   assert.ok(manifest.packs.includes(`packs/${pack.id}/${pack.version}/pack.yml`));
 });
 
-test('Shield allows the exact relay tool and preserves neighboring MCP decisions', async () => {
-  assert.ok(process.env.SHIELD_BINARY, 'Pass --shield PATH to exercise the evaluator');
+test('Shield allows the exact relay tool and preserves neighboring MCP decisions',
+  { skip: !process.env.SHIELD_BINARY }, async () => {
   const pack = fileURLToPath(new URL('pack.yml', destination));
   for (const name of await caseFileNames(destination)) {
     const cases = fileURLToPath(new URL(name, destination));
