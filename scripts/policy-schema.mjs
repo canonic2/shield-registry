@@ -156,6 +156,7 @@ const defs = {
   pathReference: one([object({ root: { enum: ['project','read','write'] }, path: { ...text(1), pattern: '^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).*$' } }, ['root']),
     object({ root: { const: 'absolute' }, path: { ...text(1), pattern: '^(?:/|[A-Za-z]:[\\\\/]|\\\\\\\\)' } })]),
   pathPredicate: one([object({ exact: ref('pathReference') }), object({ outside: ref('pathReference') }),
+    object({ reaches: ref('pathReference') }),
     object({ within: ref('pathReference'), exclude: array(ref('pathReference')), match: ref('textSelector') }, ['within'])]),
   executableLocation: object({
     path: object({ within: object({ root: enumeration(['project', 'read', 'write']) }),
@@ -234,7 +235,7 @@ caps.push('risk-token-exceptions-v1');
 caps.push('graphql-mutations-v1');
 caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
-caps.push('executable-location-v1');
+caps.push('executable-location-v1', 'path-reaches-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -332,18 +333,18 @@ defs.dependency = object({ pack: { ...text(1, 128), pattern: '^[a-z0-9-]{1,64}/[
 const directText = ['executable', 'source', 'query', 'server', 'tool'];
 const argumentText = [['values', '*'], ['prefix', '*'], ['any_of', '*'], ['rest', 'match'], ['operands', 'match'],
   ...['values', 'optional_values'].flatMap(key => [[key, '*', 'match'], ['leading', key, '*', 'match']])];
-const pathText = [['cwd', 'match'], ['destination', 'match'], ['sources', 'all', 'match'], ['sources', 'any', 'match'],
-  ...['all', 'any'].flatMap(key => [['targets', key, 'match'], ['targets', '*', key, 'match']])];
+const pathSelections = [['cwd'], ['destination'], ...['all', 'any'].flatMap(key => [
+  ['sources', key], ['targets', key], ['targets', '*', key],
+]), ['argument_paths', 'options', '@', 'path'], ['argument_paths', 'operands', 'path'], ['field_paths', '@', 'path']];
 const textPaths = [
   ['graphql','selection','states','@','fields','@','arguments','@','match','text'],
   ...directText.map(key => [key]), ['url', 'path'], ['environment', 'fields', '@'],
-  ['fields', '@', 'text'], ['request_fields', '@', 'text'], ...pathText,
+  ['fields', '@', 'text'], ['request_fields', '@', 'text'], ...pathSelections.map(path => [...path, 'match']),
 ];
-const argumentPathSelections = [['argument_paths', 'options', '@', 'path'], ['argument_paths', 'operands', 'path'], ['field_paths', '@', 'path']];
-textPaths.push(...argumentPathSelections.map(path => [...path, 'match']));
 textPaths.push(['executable_location', 'path', 'match']);
 const feature = {
   'executable-location-v1': eitherPredicate(['executable_location']),
+  'path-reaches-v1': any(pathSelections.map(path => eitherPredicate([...path, 'reaches']))),
   'graphql-v1': eitherPredicate(['graphql']),
   'graphql-mutations-v1': eitherPredicate(['graphql', 'operation'], {const: 'mutation'}),
   'graphql-subtree-v1': eitherPredicate(['graphql', 'selection', 'states', '@', 'fields', '@', 'subtree'], {const: true}),
@@ -361,19 +362,9 @@ const feature = {
   'command-sets-v1': has('command_set'),
   'access-paths-v1': any([
     at(['conditions','executable','root'], { enum:['read','write'] }),
-    ...['exact','within','outside'].flatMap(operator => [
-      ...['cwd','destination'].map(key => eitherPredicate([key,operator,'root'],{enum:['read','write']})),
-      ...['all','any'].flatMap(q => [
-        eitherPredicate(['sources',q,operator,'root'],{enum:['read','write']}),
-        eitherPredicate(['targets',q,operator,'root'],{enum:['read','write']}),
-        eitherPredicate(['targets','*',q,operator,'root'],{enum:['read','write']}),
-      ]),
-    ]),
-    ...['cwd','destination'].map(key => eitherPredicate([key,'exclude','*','root'],{enum:['read','write']})),
-    ...['all','any'].flatMap(q => [
-      eitherPredicate(['sources',q,'exclude','*','root'],{enum:['read','write']}),
-      eitherPredicate(['targets',q,'exclude','*','root'],{enum:['read','write']}),
-      eitherPredicate(['targets','*',q,'exclude','*','root'],{enum:['read','write']}),
+    ...pathSelections.flatMap(path => [
+      ...['exact', 'within', 'outside', 'reaches'].map(operator => eitherPredicate([...path, operator, 'root'], {enum: ['read', 'write']})),
+      eitherPredicate([...path, 'exclude', '*', 'root'], {enum: ['read', 'write']}),
     ]),
   ]),
   'argument-rules-v1': { allOf: [at(['conditions', 'domain'], { const: 'argv' }), eitherPredicate(['arguments'])] },
@@ -394,10 +385,6 @@ feature['access-paths-v1'].anyOf.push(
   eitherPredicate(['executable_location', 'path', 'within', 'root'], {enum: ['read', 'write']}),
   eitherPredicate(['executable_location', 'path', 'exclude', '*', 'root'], {enum: ['read', 'write']}),
 );
-feature['access-paths-v1'].anyOf.push(...argumentPathSelections.flatMap(path => [
-  ...['exact', 'within', 'outside'].map(operator => eitherPredicate([...path, operator, 'root'], {enum: ['read', 'write']})),
-  eitherPredicate([...path, 'exclude', '*', 'root'], {enum: ['read', 'write']}),
-]));
 feature['interleaved-leading-v1'] = eitherPredicate(['arguments', 'leading', 'interleaved'], {const: true});
 feature['unknown-options-v1'] =eitherPredicate(['arguments'], {allOf: [at(['kind'], {const: 'options'}), at(['unknown_options'], {const: 'skip'})]});
 feature['risk-token-exceptions-v1'] = eitherPredicate(['arguments', 'except_options']);
@@ -424,6 +411,10 @@ const capabilityChecks = Object.entries(feature).map(([name, shape]) => ({
   if: any([at(['rules', '*'], shape),
     ...(name === 'argument-rules-v1' ? [at(['preconditions', '*', 'conditions', 'domain'], {const: 'argv'})] : []),
     ...(name === 'location-v1' ? [at(['preconditions', '*', 'conditions', 'domain'], {const: 'file'})] : []),
+    ...(name === 'path-reaches-v1' ? pathSelections.flatMap(path => [
+      at(['preconditions', '*', 'conditions', ...path, 'reaches']),
+      at(['preconditions', '*', 'requires_any', '*', ...path, 'reaches']),
+    ]) : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? ['match', 'items'].map(key => at(['variables', '@', ...(key === 'items' ? ['items'] : []), 'match'], negated(object({[name.split('-')[0]]: text()})))) : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? [at(['mcp_integrations', '@', 'fields', '@', 'text'], negated(object({[name.split('-')[0]]: text()})))] : []),
     ...(name === 'negated-selectors-v1' ? [at(['variables', '@', 'match'], object({not: {}})), at(['variables', '@', 'items', 'match'], object({not: {}}))] : []),
