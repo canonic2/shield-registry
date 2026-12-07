@@ -38,6 +38,48 @@ export function gitRepositoryPathCases() {
   return cases;
 }
 
+// Issue #52: `git --git-dir=… --work-tree=. diff --no-ext-diff --no-textconv
+// --check` reads the same changes as a plain `git diff --check`. A leading
+// `-C` keeps the selectors as written, so these cases reach the
+// repository-path check instead of the plain command's decision.
+export function gitDiffRepositoryPathCases() {
+  const chdir = ['-C', 'scripts', '--git-dir=../.git', '--work-tree=..'];
+  const reported = [...chdir, 'diff', '--no-ext-diff', '--no-textconv', '--check'];
+  const scenarios = [
+    ['check', reported, routine],
+    ['stat', [...chdir, 'diff', '--no-ext-diff', '--no-textconv', '--stat'], routine],
+    ['plain', [...chdir, 'diff'], routine],
+    ['revisions', ['-C', 'scripts', '--git-dir', '../.git', 'diff', '--name-only', 'HEAD~1', 'HEAD'], routine],
+    ['pager', [...chdir, '--no-pager', 'diff', '--cached', '--', 'README.md'], routine],
+    ['git-dir-outside', ['--git-dir=../other/.git', 'diff', '--check'], review],
+    ['work-tree-outside', ['-C', 'scripts', '--git-dir=../.git', '--work-tree=../..', 'diff', '--check'], review],
+    ['chdir-outside', ['-C', '..', '--work-tree=.', 'diff', '--check'], review],
+    ['protected-selector', ['--git-dir=.shield', 'diff', '--check'], review],
+    ['repeated-selector', ['--git-dir=../other/.git', '--git-dir=.git', 'diff', '--check'], review],
+    ['empty-selector', ['--git-dir=', 'diff', '--check'], review],
+    ['missing-selector-value', ['--git-dir', '--work-tree=.', 'diff', '--check'], review],
+    ['external-diff', [...chdir, 'diff', '--ext-diff'], review],
+    ['abbreviated-external-diff', [...chdir, 'diff', '--ext'], review],
+    ['text-conversion', [...chdir, 'diff', '--textconv'], review],
+    ['file-output', [...chdir, 'diff', '--output=review.diff'], review],
+    ['abbreviated-output', [...chdir, 'diff', '--out=review.diff'], review],
+    ['separate-output', [...chdir, 'diff', '--output', 'review.diff'], review],
+    ['no-index', [...chdir, 'diff', '--no-index', '/etc/hosts', 'README.md'], review],
+    ['contents', [...chdir, 'diff', '--contents', '/etc/hosts'], review],
+    ['config-override', [...chdir, '-c', 'diff.external=helper', 'diff'], review],
+  ];
+  const cases = scenarios.flatMap(([name, argv, decisions]) =>
+    ['loose', 'recommended', 'strict'].map((profile, index) => ({
+      name: `diff-repository-paths-${name}-${profile}`, profile, argv: ['git', ...argv], expected: decisions[index],
+    })));
+  cases.push({
+    name: 'diff-repository-paths-check-bash-recommended', profile: 'recommended', expected: 'allow',
+    input: {kind: 'shell', dialect: 'bash', dialect_version: null, original_input: {},
+      source: `git ${reported.join(' ')}`},
+  });
+  return cases;
+}
+
 export function gitTreeRepositoryPathCases() {
   const gate = ['--git-dir=.gate/repos/public/.git', '--work-tree=.', 'ls-tree',
     '--name-only', 'origin/staging', 'supabase/migrations/'];
