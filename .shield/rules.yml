@@ -1,6 +1,7 @@
 schema_version: 1
 kind: custom
 capabilities:
+- agent-outputs-v1
 - argument-path-file-kind-v1
 - argument-paths-v1
 - argument-rules-v1
@@ -46,3 +47,23 @@ rules:
     domain: argv
     executable: node
   trust_execution: true
+- id: registry-release
+  decision: allow
+  reason: "Run this registry's release helper (npm run release) from the project root: tests, signing, the release commit, the push to main and live verification."
+  agents:
+    codex:
+      prefixes:
+      - - npm
+        - run
+        - release
+  conditions:
+    arguments:
+      kind: prefix
+      values:
+      - run
+      - release
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    executable: npm
