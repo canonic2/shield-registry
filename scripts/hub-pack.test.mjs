@@ -354,7 +354,11 @@ test('installed Hub catalog agrees with the reviewed inventory when available', 
     return;
   }
   assert.equal(result.status, 0, result.stderr);
+  // The pack allows the agent-run tool under its current name and the earlier
+  // agent_run_relay, so a released Hub with either name agrees with it.
+  const {tools} = JSON.parse(result.stdout);
   const currentCatalog = [...catalog];
-  currentCatalog.splice(catalog.indexOf('agent_list') + 1, 0, 'agent_run');
-  assert.deepEqual(JSON.parse(result.stdout).tools, currentCatalog);
+  currentCatalog.splice(catalog.indexOf('agent_list') + 1, 0,
+    tools.includes('agent_run_relay') ? 'agent_run_relay' : 'agent_run');
+  assert.deepEqual(tools, currentCatalog);
 });
