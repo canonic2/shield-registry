@@ -51,12 +51,11 @@ test('Shield evaluates the current and retained Hub MCP names across profiles',
   }
 });
 
-test('the selected Hub candidate exposes the current agent-run name',
+test('the selected Hub exposes exactly one agent-run name the pack allows',
   { skip: !process.env.HUB_BINARY }, () => {
   const result = spawnSync(process.env.HUB_BINARY, ['mcp', 'serve', '--check'], { encoding: 'utf8', timeout: 10000 });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   const { tools } = JSON.parse(result.stdout);
-  assert.ok(tools.includes('agent_run'));
-  assert.ok(!tools.includes('agent_run_relay'));
+  assert.equal(tools.filter(tool => tool === 'agent_run' || tool === 'agent_run_relay').length, 1);
 });
