@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: registry-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -27,6 +24,11 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
+    # Serialize only the Pages deployment, so validation always starts. A running
+    # deployment finishes first; a newer one replaces any still waiting.
+    concurrency:
+      group: registry-pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       pages: write
