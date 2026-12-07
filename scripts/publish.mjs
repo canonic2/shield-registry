@@ -18,10 +18,12 @@ const releaseScope = /^(?:packs|public|scripts|schemas|docs)\/|^(?:release\.json
 export function releaseCommit(changed) {
   const outside = changed.filter(path => !releaseScope.test(path));
   if (outside.length) throw Error(`Not release files; commit or remove them first: ${outside.join(', ')}`);
-  const versions = changed.flatMap(path => {
-    const match = /^packs\/canonic\/([^/]+)\/([^/]+)\/pack\.yml$/.exec(path);
+  // Name each version from its source or its signed copy: the source may
+  // already be committed when the release commits the signed output.
+  const versions = [...new Set(changed.flatMap(path => {
+    const match = /^(?:public\/)?packs\/canonic\/([^/]+)\/([^/]+)\/pack\.yml$/.exec(path);
     return match ? [`${match[1]} ${match[2]}`] : [];
-  });
+  }))];
   return {paths: changed, message: versions.length ? `Release ${versions.join(', ')}` : 'Update registry release'};
 }
 
@@ -38,7 +40,9 @@ const git = (root, ...args) => run('git', ['-C', root, ...args], root);
 export async function publish(root) {
   if (git(root, 'rev-parse', '--abbrev-ref', 'HEAD') !== 'main') throw Error('Publish from the local main branch');
   git(root, 'fetch', 'origin', 'main');
-  const changed = changedPaths(root);
+  // Only uncommitted files go into the release commit. Commits already on
+  // local main are pushed with it in one push, so no separate push races it.
+  const changed = changedPaths(root, 'HEAD');
   if (changed.length) {
     const {paths, message} = releaseCommit(changed);
     git(root, 'add', '-A', '--', ...paths);
@@ -56,6 +60,7 @@ export async function publish(root) {
 
   const id = await findRun(root, head);
   console.log(`Watching https://github.com/${repository}/actions/runs/${id}`);
+  await waitForJobs(root, id);
   const watched = spawnSync('gh', ['run', 'watch', id, '--repo', repository, '--exit-status', '--compact'], {cwd: root, stdio: 'inherit'});
   if (watched.status !== 0) throw Error(`Workflow run ${id} failed; read its logs with gh run view ${id} --repo ${repository} --log-failed`);
 
@@ -74,10 +79,29 @@ export async function publish(root) {
 
 async function findRun(root, commit) {
   for (let attempt = 1; attempt <= 24; attempt++) {
+    // The push run, or one started by hand on main for the same commit.
     const id = run('gh', ['run', 'list', '--repo', repository, '--workflow', workflow, '--commit', commit,
-      '--event', 'push', '--limit', '1', '--json', 'databaseId', '--jq', '.[0].databaseId // empty'], root);
+      '--branch', 'main', '--limit', '1', '--json', 'databaseId', '--jq', '.[0].databaseId // empty'], root);
     if (id) return id;
     await sleep(5000);
   }
   throw Error(`No ${workflow} run started for ${commit}; check the repository's Actions settings`);
+}
+
+// A run GitHub never gives a job stays queued indefinitely, and `gh run watch`
+// would wait on it forever. Stop and say how to recover instead.
+export const queuedLimitMs = 10 * 60 * 1000;
+async function waitForJobs(root, id, limit = queuedLimitMs) {
+  const started = Date.now();
+  for (;;) {
+    const jobs = Number(run('gh', ['api', `repos/${repository}/actions/runs/${id}/jobs`, '--jq', '.total_count'], root));
+    if (jobs > 0) return;
+    if (Date.now() - started >= limit) throw Error(stuckRunMessage(id, limit));
+    await sleep(15000);
+  }
+}
+
+export function stuckRunMessage(id, limit = queuedLimitMs) {
+  return `Workflow run ${id} has had no job for ${limit / 60000} minutes, so GitHub has not started it. ` +
+    `Start a new run with gh workflow run ${workflow} --repo ${repository} --ref main, then rerun npm run release -- --publish.`;
 }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fullRunReason, planRelease } from './release.mjs';
-import { releaseCommit } from './publish.mjs';
+import { releaseCommit, stuckRunMessage } from './publish.mjs';
 
 test('Only a new Shield version reruns every test', () => {
   const tested = {shield: 'shield 0.70.0', hub: 'hub 0.75.0'};
@@ -21,6 +21,20 @@ test('A release commit names its new pack versions and refuses files outside the
   assert.deepEqual(releaseCommit(changed), {paths: changed, message: 'Release hub 0.1.19, gate 0.2.16'});
   assert.equal(releaseCommit(['public/catalog.json', 'release.json']).message, 'Update registry release');
   assert.throws(() => releaseCommit([...changed, '.release.local.json', 'notes.txt']), /\.release\.local\.json, notes\.txt/);
+});
+
+test('A release of already committed sources names its versions from the signed output, once each', () => {
+  assert.equal(releaseCommit(['README.md', 'public/catalog.json', 'public/packs/canonic/gate/0.2.18/pack.yml',
+    'public/packs/canonic/hub/0.1.25/pack.yml', 'release.json']).message, 'Release gate 0.2.18, hub 0.1.25');
+  assert.equal(releaseCommit(['packs/canonic/gate/0.2.18/pack.yml', 'public/packs/canonic/gate/0.2.18/pack.yml']).message,
+    'Release gate 0.2.18');
+});
+
+test('A run GitHub never starts stops the release with a way to recover', () => {
+  const message = stuckRunMessage('123', 10 * 60 * 1000);
+  assert.match(message, /run 123 has had no job for 10 minutes/);
+  assert.match(message, /gh workflow run publish\.yml --repo canonic2\/shield-registry --ref main/);
+  assert.match(message, /npm run release -- --publish/);
 });
 
 test('A release adds its pack once and follows the signed catalog sequence', () => {

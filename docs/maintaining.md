@@ -291,14 +291,17 @@ runs its test files serially and shares schema compilation between them. Set
 `--jobs 1` for a serial release run. Standalone `npm test` defaults to one
 worker and accepts `--jobs N` to change that limit.
 
-After signing, it commits every path changed since `origin/main`, the set the
-release tested, with a message naming each new pack version. It refuses paths
-outside the release's files (`packs/`, `public/`, `scripts/`, `schemas/`,
+After signing, it commits every uncommitted path with a message naming each
+new pack version, from its source or its signed copy. It refuses uncommitted
+paths outside the release's files (`packs/`, `public/`, `scripts/`, `schemas/`,
 `docs/`, `release.json`, `README.md` and the npm manifests) before committing
-anything. It then pushes local `main` without force after confirming
-`origin/main` is its ancestor, waits for the **Validate and publish registry**
-run for that exact commit, and verifies the live registry, allowing for Pages
-propagation. No custom GitHub signing secrets are required.
+anything; commit other work first, and the release pushes it in the same push.
+Don't push `main` separately just before a release. It then pushes local `main`
+without force after confirming `origin/main` is its ancestor, waits for the
+**Validate and publish registry** run on `main` for that exact commit, and
+verifies the live registry, allowing for Pages propagation. If GitHub gives
+that run no job within 10 minutes, the release stops and names the command that
+starts a new run. No custom GitHub signing secrets are required.
 
 To finish an interrupted publication, run it without a reference. It commits
 any remaining signed release files, pushes and confirms the deployment:
