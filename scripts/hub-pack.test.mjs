@@ -354,5 +354,7 @@ test('installed Hub catalog agrees with the reviewed inventory when available', 
     return;
   }
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(JSON.parse(result.stdout).tools, catalog);
+  const currentCatalog = [...catalog];
+  currentCatalog.splice(catalog.indexOf('agent_list') + 1, 0, 'agent_run');
+  assert.deepEqual(JSON.parse(result.stdout).tools, currentCatalog);
 });

@@ -18,10 +18,14 @@ import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gitOutputCases} from './git-output-cases.mjs';
-import {gitRepositoryPathCases, gitTreeRepositoryPathCases} from './git-repository-path-cases.mjs';
+import {gitDiffRepositoryPathCases, gitRepositoryPathCases, gitTreeRepositoryPathCases} from './git-repository-path-cases.mjs';
 import {gitGateRebaseCases} from './git-gate-rebase-cases.mjs';
 import {archiveOutputChanged, gitArchiveOutputCases} from './git-archive-output-cases.mjs';
 import {gitVersionControlCases, versionControlChanged} from './git-version-control-cases.mjs';
+import {splitCaseFiles} from './fixture-files.mjs';
+import {gitGateStashCases} from './git-gate-stash-cases.mjs';
+import {gitRemoteRefDeletionCases} from './git-remote-ref-deletion-cases.mjs';
+import {gitMergeTreePrefixCases} from './git-merge-tree-prefix-cases.mjs';
 
 export const revision = ['0.10.0', '0.11.0'];
 export const outputRevision = '0.12.0';
@@ -32,6 +36,10 @@ export const gateRebaseRevision = '0.12.4';
 export const archiveOutputRevision = '0.12.5';
 export const versionControlRevision = '0.13.0';
 export const noIndexStatRevision = '0.13.1';
+export const diffRepositoryPathRevision = '0.13.2';
+export const gateStashRevision = '0.13.3';
+export const remoteRefDeletionRevision = '0.13.4';
+export const mergeTreePrefixRevision = '0.13.5';
 const split = value => value.split(' ');
 const everyday = {loose: 'allow', recommended: 'allow', strict: 'ask'};
 const always = {loose: 'ask', recommended: 'ask', strict: 'ask'};
@@ -836,6 +844,170 @@ export async function gitNoIndexStatPack() {
   return pack;
 }
 
+// 0.13.2: `git --git-dir=DIR --work-tree=TREE diff` inspects the same changes
+// as a plain `git diff`, but when the selector stays as written (a Git file, a
+// selector after `-C`, a work tree other than the working folder) no rule
+// matched it and the baseline fallback refused it. It now takes the same
+// in-project repository-path check as `log` and `ls-tree`. Options that run
+// configured programs, write a file or read outside the repository are
+// forbidden, because the risk-token reviews do not see past the selectors.
+export const diffRepositoryPathOptions = ['--ext-diff', '--textconv', '--output', '--no-index', '--contents'];
+export async function gitDiffRepositoryPathPack() {
+  const pack = await gitNoIndexStatPack();
+  pack.version = diffRepositoryPathRevision;
+  pack.rules.push(...repositoryPathRules('diff',
+    'Inspect changes with explicit repository paths inside the project.', {
+      flags: ['--ext-diff', '--textconv', '--no-index'], values: ['--output', '--contents'],
+      forbid: diffRepositoryPathOptions,
+    }));
+  return pack;
+}
+
+export function gitDiffRepositoryPathFixtureCases() {
+  return [...gitVersionControlFixtureCases(), ...gitDiffRepositoryPathCases()];
+}
+
+// 0.13.3: in a Gate checkout, rebase recovery restores a stash with
+// `git --git-dir=.gate/repos/public/.git --work-tree=. stash apply OID`. Shield
+// allows it, but Codex keeps `.git` folders read-only in its sandbox and asks
+// again (issue #58). Like `gate-public-rebase-onto`, a rule exports the literal
+// managed-checkout form as a Codex prefix. Because the prefix covers every
+// command that starts with it, the rule asks for anything beyond the reviewed
+// form: one stash reference and the flags `form-66-stash-apply` lists, from the
+// project root, with both selectors inside the project. A Git directory that
+// is a Git file, which can point to another repository, also asks.
+export const gatePublicSelectors = ['--git-dir=.gate/repos/public/.git', '--work-tree=.'];
+export const stashReference = '(?:stash@\\{[0-9]+\\}|[0-9a-f]{7,64})';
+export async function gitGateStashPack() {
+  const pack = await gitDiffRepositoryPathPack();
+  pack.version = gateStashRevision;
+  const apply = pack.rules.find(entry => entry.id === 'form-66-stash-apply');
+  const prefix = [...gatePublicSelectors, 'stash', 'apply'];
+  const projectRoot = {root: 'project'};
+  const path = {within: projectRoot,
+    exclude: ['.shield', '.config/shield', '.codex', '.claude', '.aws', '.ssh', '.env']
+      .map(name => ({root: 'project', path: name}))};
+  const selectors = {kind: 'options', prefix: ['stash', 'apply'],
+    leading: {flags: [], values: ['--git-dir', '--work-tree']},
+    flags: [...apply.conditions.arguments.flags], values: [], operands: true};
+  pack.rules.push({
+    id: 'gate-public-stash-apply', decision: everyday,
+    reason: 'Restore a stash in the public repository of a Gate checkout.',
+    conditions: {...git, arguments: {kind: 'prefix', values: prefix}},
+    requirements: {
+      cwd: {exact: projectRoot},
+      arguments: {kind: 'options', prefix, flags: [...apply.conditions.arguments.flags], values: [],
+        operands: {match: {regex: stashReference}, min: 0, max: 1}},
+      argument_paths: {grammar: selectors, options: {'--git-dir': {path}, '--work-tree': {path}}},
+    },
+    on_unmet: {decision: 'ask',
+      message: 'From the project root, restore one stash (stash@{N} or an object ID) with only --index or --quiet, or ask for approval.'},
+    agents: {codex: {prefixes: [['git', ...prefix]]}},
+  }, {
+    id: 'gate-public-stash-apply-gitfile', decision: always,
+    reason: 'Review a Git directory selector that names a file, which can point to another repository.',
+    conditions: {...git, arguments: {kind: 'prefix', values: prefix},
+      argument_paths: {grammar: {...selectors, require_all: ['--git-dir']},
+        options: {'--git-dir': {path, kind: 'file'}}}},
+  });
+  return pack;
+}
+
+export function gitGateStashFixtureCases() {
+  return [...gitDiffRepositoryPathFixtureCases(), ...gitGateStashCases()];
+}
+
+// 0.13.4: `git update-ref -d refs/remotes/origin/feature-x OID` asked with "May
+// discard uncommitted work" (issue #61). Deleting, replacing or expiring refs
+// never touches the index or the work tree; what is at stake is history that
+// only the deleted ref or reflog entry kept reachable. The three rules now say so.
+//
+// Deleting a stale remote-tracking ref is what `git fetch --prune` does, which
+// is everyday work outside Strict. The exact form `update-ref --no-deref -d
+// refs/remotes/REMOTE/BRANCH OLD-OID` takes that decision: the old value makes
+// Git refuse if the ref moved, and `--no-deref` keeps a symbolic ref under
+// refs/remotes/ from deleting the local branch it points to. Without either,
+// or for any other ref, deletion keeps its review and Strict's refusal.
+export const refHistoryReasons = {
+  'delete-ref': 'Delete a ref; commits only it kept reachable can be pruned later. The index and work tree are not affected.',
+  'replace-ref-destruction': 'Delete or overwrite a replacement ref, which changes the history Git shows for an object. The index and work tree are not affected.',
+  'reflog-destruction': 'Delete or expire reflog entries, which removes the record used to recover earlier ref positions. The index and work tree are not affected.',
+};
+// Each component starts without a dot, so no `..` component can leave refs/remotes/.
+const refComponent = '[A-Za-z0-9_-][A-Za-z0-9._-]*';
+export const remoteTrackingRef = `refs/remotes/${refComponent}/(?:${refComponent}/)*${refComponent}`;
+export const fullObjectId = '[0-9a-f]{40}|[0-9a-f]{64}';
+// One entry per flag order: a sequence cannot require two distinct flags in
+// either order, and the ref must precede its old value.
+const remoteRefDeletionOrders = [['', ['--no-deref', '-d']], ['-flags-reversed', ['-d', '--no-deref']]];
+const remoteRefDeletion = flags => ['update-ref', ...flags, {regex: remoteTrackingRef}, {regex: fullObjectId}];
+export async function gitRemoteRefDeletionPack() {
+  const pack = await gitGateStashPack();
+  pack.version = remoteRefDeletionRevision;
+  for (const id of ['replace-ref-destruction', 'reflog-destruction'])
+    pack.rules.find(entry => entry.id === id).reason = refHistoryReasons[id];
+  // A review rule always outranks a checked allowance, so the `update-ref -d`
+  // review moves to preconditions, as archive output did in 0.12.5: anything
+  // but the exact remote-tracking form keeps the review and Strict's refusal.
+  // Preconditions do not follow shared invocation routing, so the gate repeats
+  // for every leading form the invocation group declares.
+  const deleteRef = pack.rules.find(entry => entry.id === 'delete-ref');
+  pack.rules = pack.rules.filter(entry => entry !== deleteRef);
+  const forms = pack.invocations.git.segments.reduce(
+    (prefixes, segment) => prefixes.flatMap(prefix => segment.map(part => [...prefix, ...part])), [[]]);
+  pack.preconditions.push(...forms.map((prefix, index) => ({
+    id: `ref-deletion-${index}`,
+    conditions: {...git, arguments: {kind: 'risk_tokens', prefix: [...prefix, 'update-ref'],
+      any_of: deleteRef.conditions.arguments.any_of}},
+    requires_any: remoteRefDeletionOrders.map(([, flags]) =>
+      ({arguments: {kind: 'sequence', prefix: [...prefix, ...remoteRefDeletion(flags)], rest: {kind: 'none'}}})),
+    on_unmet: {decision: {...deleteRef.decision}, message: refHistoryReasons['delete-ref']},
+  })));
+  pack.rules.push(...remoteRefDeletionOrders.map(([suffix, flags]) => ({
+    id: `delete-remote-tracking-ref${suffix}`, decision: {loose: 'allow', recommended: 'allow', strict: 'ask'},
+    reason: 'Delete a remote-tracking ref only if it still points to the given object, as fetch --prune does; a fetch restores it while the remote branch exists.',
+    conditions: {...git, arguments: {kind: 'sequence', prefix: remoteRefDeletion(flags), rest: {kind: 'none'}}},
+    invocation: 'git',
+  })));
+  return pack;
+}
+
+export function gitRemoteRefDeletionFixtureCases() {
+  return [...gitGateStashFixtureCases(), ...gitRemoteRefDeletionCases()];
+}
+
+// 0.13.5: Shield allows `git merge-tree` outside Strict, but no rule exported a
+// Codex prefix for it. Since Git 2.38 the command writes the merged tree to the
+// object store by default, which Codex's sandbox keeps read-only, so Codex asked
+// for approval itself after Shield had allowed the command. A dedicated rule
+// with the reviewed grammar and decision now exports ['git', 'merge-tree'].
+// The reviewed rule itself can't: its invocation group adds leading options,
+// and a Codex prefix needs a literal executable and argument prefix.
+//
+// The command's general allowance accepts every other `merge-tree` form, so the
+// prefix covers those too. No merge-tree option runs a program; merge drivers
+// configured for the repository can, as for any merge. Shield still decides each
+// command, and Strict's Ask keeps the prefix out of `.codex/rules/shield.rules`.
+export const reviewedMergeTreeRule = 'form-73-merge-tree';
+export const mergeTreeRule = 'merge-tree-codex-prefix';
+export const mergeTreePrefix = ['git', 'merge-tree'];
+export async function gitMergeTreePrefixPack() {
+  const pack = await gitRemoteRefDeletionPack();
+  pack.version = mergeTreePrefixRevision;
+  const reviewed = pack.rules.find(entry => entry.id === reviewedMergeTreeRule);
+  const {conditions, decision} = structuredClone(reviewed);
+  if (conditions.executable !== 'git' || conditions.arguments.prefix.join(' ') !== 'merge-tree')
+    throw Error(`${reviewedMergeTreeRule} changed`);
+  pack.rules.push({id: mergeTreeRule, conditions, decision,
+    reason: 'Compute a merge result without changing refs, the index or the working tree, and let Codex run it outside its sandbox, since it may add objects to the object store. Strict reviews it.',
+    agents: {codex: {prefixes: [mergeTreePrefix]}}});
+  return pack;
+}
+
+export function gitMergeTreePrefixFixtureCases() {
+  return [...gitRemoteRefDeletionFixtureCases(), ...gitMergeTreePrefixCases()];
+}
+
 const builds = {
   [revision[1]]: {pack: gitAllowByDefaultPack, cases: gitAllowByDefaultCases, previous: revision[0], readme},
   [outputRevision]: {pack: gitScopedOutputPack, cases: gitOutputCases, previous: revision[1], readme: outputReadme},
@@ -858,6 +1030,116 @@ when both operands resolve to approved files. Other no-index forms still ask.
 
 Generate with \`node scripts/build-git-allow-by-default.mjs ${noIndexStatRevision}\`.
 `},
+  [diffRepositoryPathRevision]: {pack: gitDiffRepositoryPathPack, cases: gitDiffRepositoryPathFixtureCases,
+    previous: noIndexStatRevision, split: true, readme: `# Git permissions ${diffRepositoryPathRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+Loose and Recommended allow \`git diff\` with explicit repository selectors
+when the working directory and the supplied \`--git-dir\` and \`--work-tree\`
+paths resolve inside the project, as \`git log\` and \`git ls-tree\` already do:
+
+\`\`\`sh
+git --git-dir=meta/acme/.git --work-tree=. diff --no-ext-diff --no-textconv --check
+git -C scripts --git-dir=../.git --work-tree=.. diff --stat
+\`\`\`
+
+Strict reviews explicit repository selection. In every profile, a \`--git-dir\`
+that names a Git file asks, because the file can point to another repository.
+Outside or protected paths, repeated selectors, \`--ext-diff\`, \`--textconv\`,
+\`--output\`, \`--no-index\`, \`--contents\` and their abbreviations, and
+leading options other than \`--no-pager\` and \`-P\` also ask. Before this
+release such a request matched no Git rule and the baseline fallback refused it.
+
+Other commands follow [${noIndexStatRevision}](../${noIndexStatRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${diffRepositoryPathRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-diff-repository-paths.test.mjs\`.
+`},
+  [gateStashRevision]: {pack: gitGateStashPack, cases: gitGateStashFixtureCases,
+    previous: diffRepositoryPathRevision, split: true, readme: `# Git permissions ${gateStashRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+From a Gate project root, Loose and Recommended publish a Codex prefix for
+
+\`\`\`sh
+git --git-dir=.gate/repos/public/.git --work-tree=. stash apply
+\`\`\`
+
+so restoring a stash during rebase recovery runs without a second Codex prompt
+for writing the repository. Shield still checks the full command: the working
+directory must be the project root, both selectors must resolve inside the
+project, and the command may add only \`--index\`, \`--quiet\` or \`-q\` and at
+most one stash reference (\`stash@{N}\` or an object ID). Anything else under the
+prefix, or a Git directory that is a Git file, asks in every profile; Codex
+then refuses it rather than run it outside its sandbox. Strict asks and
+exports no prefix.
+
+Another Git directory or work tree, \`stash pop\`, \`drop\` and other stash
+commands keep their existing decisions and get no prefix.
+
+Other commands follow [${diffRepositoryPathRevision}](../${diffRepositoryPathRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${gateStashRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-gate-stash.test.mjs\`.
+`},
+  [remoteRefDeletionRevision]: {pack: gitRemoteRefDeletionPack, cases: gitRemoteRefDeletionFixtureCases,
+    previous: gateStashRevision, split: true, readme: `# Git permissions ${remoteRefDeletionRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+Loose and Recommended allow deleting a stale remote-tracking ref with a
+precondition, the cleanup \`git fetch --prune\` performs after a merged pull
+request's branch is deleted:
+
+\`\`\`sh
+git update-ref --no-deref -d refs/remotes/origin/feature-x 4f3c2b1a9e8d7c6b5a4f3c2b1a9e8d7c6b5a4f3c
+\`\`\`
+
+Git refuses if the ref no longer points to the full object ID given, and
+\`--no-deref\` deletes the ref itself even if it is a symbolic ref pointing
+elsewhere. \`-d\` and \`--no-deref\` may come in either order. Strict asks.
+
+Any other ref deletion keeps its review, and Strict refuses it: a local branch
+or tag, a remote-tracking ref without \`--no-deref\` or a full old object ID, or
+extra options. Its reason now says what is at stake, commits that only the ref
+kept reachable, instead of "May discard uncommitted work". \`git replace\`
+deletions and reflog expiry get the same correction.
+
+Other commands follow [${gateStashRevision}](../${gateStashRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${remoteRefDeletionRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-remote-ref-deletion.test.mjs\`.
+`},
+  [mergeTreePrefixRevision]: {pack: gitMergeTreePrefixPack, cases: gitMergeTreePrefixFixtureCases,
+    previous: remoteRefDeletionRevision, split: true, readme: `# Git permissions ${mergeTreePrefixRevision}
+
+Requires Shield \`>=0.66.1, <1.0.0\`.
+
+Loose and Recommended export the Codex prefix \`git merge-tree\`, so Codex runs
+an allowed merge preview such as
+
+\`\`\`sh
+git merge-tree --write-tree --name-only HEAD origin/main
+\`\`\`
+
+without asking for approval itself. Since Git 2.38 the command writes the
+merged tree to the object store by default, which Codex's sandbox keeps
+read-only. Shield's decisions don't change: \`git merge-tree\` never changes
+refs, the index or the work tree, so it is allowed outside Strict.
+
+The prefix covers every \`git merge-tree\` command Shield allows. No
+\`merge-tree\` option runs a program, but merge drivers configured for the
+repository can, as for any merge, and they now run outside the Codex sandbox.
+Strict asks and exports no prefix. Leading options such as \`git --no-pager\`
+or \`git -C DIR\` aren't covered by the prefix.
+
+Other commands follow [${remoteRefDeletionRevision}](../${remoteRefDeletionRevision}/README.md).
+
+Generate with \`node scripts/build-git-allow-by-default.mjs ${mergeTreePrefixRevision}\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield scripts/git-merge-tree-prefix.test.mjs\`.
+`},
 };
 
 export async function buildGitAllowByDefault(version = revision[1]) {
@@ -869,7 +1151,11 @@ export async function buildGitAllowByDefault(version = revision[1]) {
   const cases = await build.cases();
   await mkdir(directory, {recursive: true});
   await writeFile(new URL('pack.yml', directory), JSON.stringify(pack, null, 2) + '\n');
-  await writeFile(new URL('cases.json', directory), JSON.stringify({schema_version: 1, cases}, null, 2) + '\n');
+  // Releases from 0.13.2 split fixtures at Shield's 1024-case document limit;
+  // earlier releases keep their single published cases.json.
+  const fixtures = build.split ? splitCaseFiles({schema_version: 1, cases}) : [['cases.json', {schema_version: 1, cases}]];
+  for (const [file, document] of fixtures)
+    await writeFile(new URL(file, directory), JSON.stringify(document, null, 2) + '\n');
   await copyFile(new URL('commands.json', previous), new URL('commands.json', directory));
   await copyFile(new URL('../LICENSE', import.meta.url), new URL('LICENSE', directory));
   await writeFile(new URL('README.md', directory), build.readme);

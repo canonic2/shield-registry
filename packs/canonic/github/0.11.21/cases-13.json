@@ -1,0 +1,1112 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "view-expression-slice-in-interpolation-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-plain-interpolation-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\(.body)\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-slice-outside-interpolation-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        ".title + \"\\n\" + .body[0:1500]"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-short-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "-q",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-attached-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq=\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-object-slice-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "{title,head:.body[:200]}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-selector-like-text-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "acme/other#3"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-template-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--template",
+        "{{.title}}:{{.state}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-pr-view-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body",
+        "--jq",
+        "\"\\(.title):\\(.body[0:80])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-unlisted-repository-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/other",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-missing-repository-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-owner-branch-operand-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:feature",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-issue-reference-operand-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "acme/other#3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-url-operand-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/other/issues/3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-environment-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(env.GH_TOKEN[0:4])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-leading-repository-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-leading-repository-slice-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-slice-in-interpolation-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-plain-interpolation-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\(.body)\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-slice-outside-interpolation-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        ".title + \"\\n\" + .body[0:1500]"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-short-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "-q",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-attached-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq=\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-object-slice-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "{title,head:.body[:200]}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-selector-like-text-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "acme/other#3"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-template-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--template",
+        "{{.title}}:{{.state}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-pr-view-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body",
+        "--jq",
+        "\"\\(.title):\\(.body[0:80])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-unlisted-repository-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/other",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-missing-repository-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-owner-branch-operand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:feature",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-issue-reference-operand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "acme/other#3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-url-operand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/other/issues/3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-environment-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(env.GH_TOKEN[0:4])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-leading-repository-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-leading-repository-slice-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-slice-in-interpolation-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-plain-interpolation-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\(.body)\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-slice-outside-interpolation-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        ".title + \"\\n\" + .body[0:1500]"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-short-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "-q",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-attached-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq=\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-object-slice-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "{title,head:.body[:200]}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-selector-like-text-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "acme/other#3"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-template-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--template",
+        "{{.title}}:{{.state}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-pr-view-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body",
+        "--jq",
+        "\"\\(.title):\\(.body[0:80])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-unlisted-repository-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/other",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-missing-repository-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-owner-branch-operand-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:feature",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-issue-reference-operand-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "acme/other#3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-url-operand-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/other/issues/3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-environment-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(env.GH_TOKEN[0:4])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-leading-repository-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-leading-repository-slice-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    }
+  ]
+}
