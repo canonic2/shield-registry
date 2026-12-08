@@ -4,6 +4,7 @@ import {isMain} from '../../main.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
 import {caseFileNames} from '../../validation/fixture-files.mjs';
 import {programCases} from './program-cases.mjs';
+import {addCodexExecutablePrefixes, executablePrefixGuide} from '../shared/build-codex-executable-prefixes.mjs';
 
 const previous = packDirectory('testrun', '0.2.19');
 export const version = '0.2.20';
@@ -65,7 +66,7 @@ export async function programTargetPack() {
       }
     }
   }
-  return {pack, inventory};
+  return {pack: addCodexExecutablePrefixes(pack, ['testrun']), inventory};
 }
 
 export async function build() {
@@ -84,8 +85,10 @@ export async function build() {
 Testrun 0.22 can start commands, terminal programs and MCP clients. Shield asks
 before opening those targets or sending them input. It also asks before running
 goal files, accepting snapshots or saving a recorded session as a goal. Device
-and browser policy and the optional Codex host prefixes carry forward from
+and browser policy carries forward from
 [0.2.19](../0.2.19/README.md).
+
+${executablePrefixGuide(['testrun'])}
 
 Generate with \`npm run build:pack -- testrun\`. Validate with
 \`npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-targets.test.mjs\`.

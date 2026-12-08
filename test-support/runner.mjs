@@ -41,10 +41,16 @@ export async function runTests(shield, paths, workbench, hub, jobs = 1, {cache =
   const files = resolveTests(root, paths, { native });
   const run = mkdtempSync(join(tmpdir(), 'shield-registry-tests-'));
   const replay = cache && shield ? join(run, 'replays') : undefined;
+  // Tests may run Shield with a PATH that has no node, so the stand-in names
+  // this Node by absolute path rather than relying on `#!/usr/bin/env node`.
+  const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
+  const replayBinary = join(run, 'shield');
+  if (replay) writeFileSync(replayBinary,
+    `#!/bin/sh\nexec ${quote(process.execPath)} ${quote(replayCache)} "$@"\n`, { mode: 0o755 });
   const options = {
     cwd: root, stdio: 'inherit',
     env: { ...process.env,
-      ...(shield ? { SHIELD_BINARY: replay ? replayCache : shield } : {}),
+      ...(shield ? { SHIELD_BINARY: replay ? replayBinary : shield } : {}),
       ...(replay ? { SHIELD_REPLAY_TARGET: shield, SHIELD_REPLAY_CACHE: replay } : {}),
       ...(workbench ? { WORKBENCH_BINARY: workbench } : {}), ...(hub ? { HUB_BINARY: hub } : {}), ...(rg ? { RG_BINARY: rg } : {}) },
   };

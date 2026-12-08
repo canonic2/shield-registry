@@ -448,6 +448,7 @@ for (const [name, shape] of Object.entries({
   'mcp-command-fields-v1': at(['mcp_integrations','@','command_fields'], {minProperties:1}),
   'mcp-effective-fields-v1': at(['mcp_integrations','@','effective_fields'], {minProperties:1}),
   'claude-mcp-permissions-v1': at(['mcp_integrations','@'], has('agents')),
+  'codex-executable-prefixes-v1': at(['codex_executable_prefixes'], {minItems:1}),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
   'variables-v1': at(['variables'], {minProperties: 1}),
   'docker-context-exec-trust-v1': {
@@ -465,7 +466,7 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1'] : caps;
+  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1'] : caps;
   const base = { schema_version: { const: 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },
     rules: array(ref(pack ? 'packRule' : 'customRule'), 0, false, 500000),
@@ -482,9 +483,10 @@ const document = pack => {
     variables: {type: 'object', maxProperties: 64, propertyNames: variableName, additionalProperties: ref('variableDeclaration')},
     preconditions: array(ref('precondition'), 0, false, 256),
     mcp_integrations: {type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('mcpIntegration')},
+    codex_executable_prefixes: array(array({...text(1, 128), pattern:'^[A-Za-z0-9][A-Za-z0-9_.-]*$'}, 1, true, 1), 0, true, 16),
     invocations:{type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('invocation')},
     command_sets:{type:'object',maxProperties:500000,propertyNames:ref('bindingName'),additionalProperties:ref('commandSet')} } : {};
-  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables'].includes(key))]),
+  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables','codex_executable_prefixes'].includes(key))]),
     allOf: [ref('documentCapabilities')] };
 };
 defs.pack = document(true); defs.custom = document(false);
