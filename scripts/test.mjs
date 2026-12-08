@@ -4,7 +4,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -33,11 +33,15 @@ export function balance(files, jobs, timings = {}) {
   return shards.map(shard => shard.files.sort());
 }
 
-export async function runTests(shield, paths = ['scripts/*.test.mjs'], workbench, hub, jobs = 1, {cache = true} = {}) {
+export async function runTests(shield, paths = ['tests/*.test.mjs'], workbench, hub, jobs = 1, {cache = true} = {}) {
   const rg = spawnSync('which', ['rg'], { encoding: 'utf8' }).stdout?.trim();
   if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
   const files = [...new Set(paths.flatMap(path => {
-    const matches = globSync(path, { cwd: root });
+    // Published pack guides still point at the old test paths.
+    const legacy = relative(root, resolve(root, path)).split(sep).join('/');
+    const moved = /^scripts\/(.+\.test\.mjs)$/.exec(legacy);
+    let matches = moved ? globSync(`tests/${moved[1]}`, { cwd: root }) : [];
+    if (!matches.length) matches = globSync(path, { cwd: root });
     if (!matches.length) throw Error(`No tests matched ${path}`);
     return matches;
   }))].sort();
@@ -86,6 +90,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (values.native && !(values.shield || process.env.SHIELD_BINARY)) throw Error('Native acceptance requires --shield PATH');
   // Tests run from the registry root; resolve relative binary paths from the caller's folder.
   const binary = path => path?.includes('/') ? resolve(path) : path;
-  process.exitCode = await runTests(binary(values.shield), positionals.length ? positionals : values.native ? ['scripts/native/*.test.mjs'] : undefined,
+  process.exitCode = await runTests(binary(values.shield), positionals.length ? positionals : values.native ? ['tests/native/*.test.mjs'] : undefined,
     binary(values.workbench), binary(values.hub), Number(values.jobs), { cache: values.cache && !values.native });
 }

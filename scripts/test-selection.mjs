@@ -1,33 +1,33 @@
 // Choose the release test files a change can affect. Pure selection lives in
 // selectTests; changedPaths reads the checkout.
 import {spawnSync} from 'node:child_process';
-import {readFile, readdir} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {glob, readFile} from 'node:fs/promises';
+import {posix, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-// `from './x.mjs'`, side-effect `import './x.mjs'` and `import('./x.mjs')`.
-const imports = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"]\.\/([^'"]+\.mjs)['"]/g;
+// Static and dynamic imports of local modules.
+const imports = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"]+\.mjs)['"]/g;
 // Paths that only describe a release, or that the build writes after tests.
 const releaseOnly = /^(?:release\.json|README\.md|docs\/|public\/)/;
 
 /**
  * Select test files for the changed paths.
- * `sources` maps each scripts/ file name to its text; `changed` lists
+ * `sources` maps repository-relative module paths to their text; `changed` lists
  * repository-relative paths; `variables` names environment variables whose
  * executable changed, such as HUB_BINARY, so the tests that read them rerun.
  * Returns {full, reason} or {full: false, tests}.
  */
 export function selectTests(sources, changed, variables = []) {
-  const tests = [...sources.keys()].filter(name => name.endsWith('.test.mjs')).sort();
-  const shared = changed.find(path => !releaseOnly.test(path) && !/^(?:scripts|packs)\//.test(path));
+  const tests = [...sources.keys()].filter(path => /^tests\/[^/]+\.test\.mjs$/.test(path)).sort();
+  const shared = changed.find(path => !releaseOnly.test(path) && !/^(?:scripts|tests|packs)\//.test(path));
   if (shared) return {full: true, reason: `${shared} changed`};
   const closures = new Map(tests.map(test => [test, closure(sources, test)]));
   const selected = new Set(tests.filter(test => variables.some(name => (sources.get(test) ?? '').includes(name))));
   for (const path of changed) {
-    const script = /^scripts\/([^/]+\.mjs)$/.exec(path)?.[1];
+    const source = /^(?:scripts|tests)\//.test(path);
     const pack = /^packs\/canonic\/([^/]+)\//.exec(path)?.[1];
-    if (!script && !pack) continue;
-    const matches = tests.filter(test => script ? closures.get(test).has(script)
+    if (!source && !pack) continue;
+    const matches = tests.filter(test => source ? closures.get(test).has(path)
       : [...closures.get(test)].some(name => mentions(sources.get(name) ?? '', pack)));
     if (matches.length === 0) return {full: true, reason: `no test covers ${path}`};
     for (const test of matches) selected.add(test);
@@ -39,7 +39,9 @@ function closure(sources, start) {
   const seen = new Set([start]);
   const queue = [start];
   while (queue.length) {
-    for (const [, name] of (sources.get(queue.pop()) ?? '').matchAll(imports)) {
+    const path = queue.pop();
+    for (const [, specifier] of (sources.get(path) ?? '').matchAll(imports)) {
+      const name = posix.join(posix.dirname(path), specifier);
       if (!seen.has(name)) { seen.add(name); queue.push(name); }
     }
   }
@@ -53,11 +55,12 @@ function mentions(text, pack) {
   return new RegExp(`/${name}/|['"\`]${name}['"\`]`).test(text);
 }
 
-/** Read every scripts/*.mjs file. */
+/** Read the test and script modules, keyed by repository-relative path. */
 export async function scriptSources(root) {
-  const directory = resolve(root, 'scripts');
-  const names = (await readdir(directory)).filter(name => name.endsWith('.mjs'));
-  return new Map(await Promise.all(names.map(async name => [name, await readFile(resolve(directory, name), 'utf8')])));
+  const paths = await Array.fromAsync(glob(['scripts/**/*.mjs', 'tests/**/*.mjs'], {
+    cwd: root, exclude: ['scripts/**/*.test.mjs'],
+  }));
+  return new Map(await Promise.all(paths.map(async path => [path.split(sep).join('/'), await readFile(resolve(root, path), 'utf8')])));
 }
 
 /** Paths changed since the published branch, including untracked files. */

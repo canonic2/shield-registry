@@ -9,7 +9,7 @@ const repository = 'canonic2/shield-registry';
 const workflow = 'publish.yml';
 // Paths a release owns: pack sources and their builders, tests and schemas,
 // the manifest, its documentation and the signed output.
-const releaseScope = /^(?:packs|public|scripts|schemas|docs)\/|^(?:release\.json|README\.md|package\.json|package-lock\.json)$/;
+const releaseScope = /^(?:packs|public|scripts|tests|schemas|docs)\/|^(?:release\.json|README\.md|package\.json|package-lock\.json)$/;
 
 /**
  * Plan the release commit for the changed paths: the tested set, which must

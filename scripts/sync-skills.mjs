@@ -1,10 +1,9 @@
-// Copy each skill in .hub/skills into the folders Claude Code (.claude/skills) and Codex
-// (.agents/skills) read. Copies carry a marker file so skills removed from .hub/skills are
-// pruned without touching skills added there by hand.
+// Copy skills from .hub-agents/skills into .claude/skills and .agents/skills.
+// A marker lets us prune generated copies when their source skills are removed.
 import {cp, mkdir, readdir, rm, stat, writeFile} from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
-const source = new URL('.hub/skills/', root);
+const source = new URL('.hub-agents/skills/', root);
 const targets = ['.claude/skills/', '.agents/skills/'].map(path => new URL(path, root));
 const marker = '.hub-skill';
 
@@ -29,7 +28,7 @@ for (const target of targets) {
     const destination = new URL(`${name}/`, target);
     await rm(destination, {recursive: true, force: true});
     await cp(new URL(`${name}/`, source), destination, {recursive: true});
-    await writeFile(new URL(marker, destination), 'Generated from .hub/skills by scripts/sync-skills.mjs.\n');
+    await writeFile(new URL(marker, destination), 'Generated from .hub-agents/skills by scripts/sync-skills.mjs.\n');
   }
   console.log(`${target.pathname.slice(root.pathname.length)}: ${skills.join(', ') || '(none)'}`);
 }

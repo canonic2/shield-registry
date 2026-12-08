@@ -130,7 +130,7 @@ async function main(args) {
     : selectTests(await scriptSources(root), changedPaths(root), settings.tested?.hub !== tested.hub ? ['HUB_BINARY'] : []);
   if (selection.full) console.log(`Running every test: ${selection.reason}.`);
   else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
-  const paths = selection.full ? undefined : selection.tests.map(name => `scripts/${name}`);
+  const paths = selection.full ? undefined : selection.tests;
   if (paths?.length !== 0) {
     console.log(`Test worker limit: ${jobs}.`);
     if (await runTests(shield, paths, undefined, hub, jobs) !== 0) throw Error('Tests failed; nothing was signed');

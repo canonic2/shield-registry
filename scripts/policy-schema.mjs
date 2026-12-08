@@ -236,6 +236,7 @@ caps.push('graphql-mutations-v1');
 caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
 caps.push('executable-location-v1', 'path-reaches-v1');
+caps.push('claude-mcp-permissions-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -433,13 +434,20 @@ defs.documentCapabilities = { allOf: [...capabilityChecks, {
   else: at(['capabilities'], { not: { contains: { const: 'dependencies-v1' } } }),
 }] };
 defs.mcpCommandField = object({executable: text(1,128), pointer: text(1,1024), encoding: enumeration(['argv-v1','posix-literal-v1'])});
+const mcpAgentOutputs = object({claude: object({permissions: {
+  type: 'object', minProperties: 1, maxProperties: 64,
+  propertyNames: {...text(1, 128), pattern: '^(?!.*__)[A-Za-z0-9_-]+$'},
+  additionalProperties: one([enumeration(decisions), profileDecision(decisions)]),
+}})});
 defs.mcpIntegration = object({transport: enumeration(['stdio','http']), fields,
   defaults: {type:'object'}, command_fields: {type:'object',maxProperties:64,additionalProperties:ref('mcpCommandField')},
-  effective_fields: {type:'object',maxProperties:64,additionalProperties:object({argument:text(1,1024),default:text(1,1024)})}}, ['transport','fields']);
+  effective_fields: {type:'object',maxProperties:64,additionalProperties:object({argument:text(1,1024),default:text(1,1024)})},
+  agents: mcpAgentOutputs}, ['transport','fields']);
 for (const [name, shape] of Object.entries({
   'mcp-integrations-v1': at(['mcp_integrations'], {minProperties:1}),
   'mcp-command-fields-v1': at(['mcp_integrations','@','command_fields'], {minProperties:1}),
   'mcp-effective-fields-v1': at(['mcp_integrations','@','effective_fields'], {minProperties:1}),
+  'claude-mcp-permissions-v1': at(['mcp_integrations','@'], has('agents')),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
   'variables-v1': at(['variables'], {minProperties: 1}),
   'docker-context-exec-trust-v1': {
