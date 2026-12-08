@@ -133,10 +133,14 @@ Each fixture file contains at most 1,024 cases and fits the 1 MiB artifact limit
 Larger current-tool suites are generated as `cases.json`, `cases-2.json`, and
 consecutive numbered files, with at most 64 files per release. The generator
 preserves every case and its order. Source checks and the release builder validate
-every file independently through the schema and Shield; every fixture file is
-published and retained byte-for-byte on later releases. A failure in any file
-prevents signing and publication. To reproduce a decision, pass the corresponding
-file to Shield's `__internal test-pack --pack PACK --cases FILE` entry point.
+each fixture file through the schema and Shield. With Shield 0.79 or later, the
+release builder and tests using the shared fixture runner evaluate up to 16 files
+at a time for the same pack, companion packs and working directory. Older Shield
+versions evaluate one file per invocation. Every fixture file is published and
+retained byte-for-byte on later releases. A failure in any file prevents signing
+and publication. To reproduce a decision, use Shield's
+`__internal test-pack --pack PACK --cases FILE` entry point. Repeat `--cases`
+to replay a batch with Shield 0.79 or later.
 
 ## Source contract
 
@@ -298,20 +302,21 @@ finish in the same call:
 npm run release -- canonic/PACK@VERSION --publish
 ```
 
-Releases and `npm test` run the selected tests with one worker per CPU core
-by default; set `--jobs N` to change that limit, or `--jobs 1` for a serial
-run. Each worker runs its test files serially and shares schema compilation
-between them. Files are spread across workers by the duration each took last
-time, longest first, as recorded in the ignored `.test-timings.json`. A file
-without a recorded duration counts as a median one.
+Local releases and `npm test` default to one worker per available CPU core.
+CI uses one worker for `npm test`. Set `--jobs N` to choose a different limit.
+Each worker runs its test files serially and shares schema compilation and
+verification of the checked-in signed publication between them. The runner
+assigns files to workers by their last recorded duration, longest first, using
+the ignored `.test-timings.json`. A file without a recorded duration counts
+as a median one.
 
-Within one run, an identical passing Shield fixture replay is reused rather
-than evaluated again: `scripts/shield-replay-cache.mjs` stands in for the
-Shield executable and reuses a passing `__internal test-pack` result when the
-Shield executable, every argument (files by their contents), the working
-directory and the environment match. Failures always run again, other Shield
-commands pass through, and the cache is deleted after the run. Pass
-`--no-cache` to `npm test` to evaluate every replay. Native acceptance runs never use the cache.
+During a test run, `scripts/shield-replay-cache.mjs` reuses a passing
+`__internal test-pack` result when the Shield executable, arguments, file
+contents, working directory and environment match. Batched replays also
+check the fixture paths because the report identifies files by path. Failures
+run again, and other Shield commands pass through. The runner deletes the cache
+after the run. Pass `--no-cache` to `npm test` to evaluate every replay.
+Native acceptance runs always evaluate every replay.
 
 After signing, it commits every uncommitted path with a message naming each
 new pack version, from its source or its signed copy. It refuses uncommitted

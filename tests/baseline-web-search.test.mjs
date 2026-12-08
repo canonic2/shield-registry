@@ -5,7 +5,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {destination, grepReads, guide, previous, retained, ruleId, version, webSearchRelease} from '../scripts/build-baseline-web-search.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
@@ -14,7 +14,7 @@ const fixtureNames = ['cases.json', 'cases-2.json', 'cases-3.json', 'cases-4.jso
 
 test('Baseline web search candidate is reproducible, adds only the search rule and retains signed artifacts', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(row => row.id === 'canonic/baseline' && row.version === '0.21.6');
   assert.ok(entry, 'Missing published Baseline 0.21.6');
   const published = new URL('.', new URL(entry.path, publicDirectory));

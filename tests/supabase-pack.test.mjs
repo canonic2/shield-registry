@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {directory, guide} from '../scripts/build-supabase-pack.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {hosted, mcpCase, reviewedMcpTools, supabaseCases} from '../scripts/supabase-cases.mjs';
 import {supabasePack} from '../scripts/supabase-policy.mjs';
 
@@ -42,8 +43,7 @@ test('Supabase release inputs reproduce with schema-valid policy and independent
 test('Supabase preserves the authenticated 0.1.1 release and its companion files', async () => {
   const published = new URL('../public/', import.meta.url);
   const source = 'packs/canonic/supabase/0.1.1/';
-  const key = readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim();
-  const catalog = await checkPublication(fileURLToPath(published), key);
+  const catalog = await publishedCatalog();
   const releases = catalog.releases ?? catalog.packs;
   const release = releases.find(pack => pack.id === 'canonic/supabase' && pack.version === '0.1.1');
   assert.ok(release, 'Supabase 0.1.1 must remain in the authenticated catalog history');

@@ -7,7 +7,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {ipv6Companions, ipv6Destination, ipv6Guide, ipv6Previous, loopbackIpv6Release, ruleId} from '../scripts/build-baseline-loopback.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 
@@ -28,7 +28,7 @@ function assertDecisions(args, count, cwd) {
 
 test('Baseline candidate is reproducible and retains signed artifacts', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const entry = (catalog.releases ?? catalog.packs).find(row => row.id === 'canonic/baseline' && row.version === '0.21.2');
   assert.ok(entry, 'Missing published Baseline 0.21.2');
   const published = new URL('.', new URL(entry.path, publicDirectory));

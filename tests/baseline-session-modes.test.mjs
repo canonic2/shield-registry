@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 import {destination, guide, previous, retained, ruleIds, sessionModeRelease, version} from '../scripts/build-baseline-session-modes.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
@@ -15,7 +15,7 @@ const fixtureNames = ['cases.json', 'cases-2.json', 'cases-3.json', 'cases-4.jso
 
 test('Baseline session mode candidate is reproducible, adds only the mode rules and retains signed artifacts', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(row => row.id === 'canonic/baseline' && row.version === '0.21.5');
   assert.ok(entry, 'Missing published Baseline 0.21.5');
   const published = new URL('.', new URL(entry.path, publicDirectory));

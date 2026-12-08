@@ -8,7 +8,8 @@ import {currentDirectory,currentToolPack} from '../scripts/build-current-tool-pa
 import {binding,requests,trustedTestrunCases,hostPathCases} from '../scripts/testrun-trusted-cases.mjs';
 import {trustedTestrunGuide} from '../scripts/testrun-trusted-policy.mjs';
 import {caseFileNames} from '../scripts/fixture-files.mjs';
-import {checkPublication,digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 
 const allowed=decision=>decision==='allow' || Object.values(decision).every(value=>value==='allow');
 const asked=decision=>Object.values(decision).every(value=>value==='ask');
@@ -94,8 +95,7 @@ test('browser screenshot output permits an absolute path in the approved write r
   });
 
 test('Testrun retains authenticated 0.2.11 through 0.2.17 policy and companion bytes',async()=>{
-  const catalog=await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog=await publishedCatalog();
   for(const version of ['0.2.11','0.2.12','0.2.13','0.2.14','0.2.15','0.2.16','0.2.17']) {
     const directory=currentDirectory('testrun',version);
     const published=catalog.releases.find(row=>row.id==='canonic/testrun' && row.version===version);
@@ -274,8 +274,7 @@ test('Testrun checks the last multipart field in direct, batch and act calls',
 
 test('Testrun retains signed 0.2.10 bytes and its independent decisions',{skip:!process.env.SHIELD_BINARY},async()=>{
   const previous=currentDirectory('testrun','0.2.10');
-  const catalog=await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog=await publishedCatalog();
   const published=catalog.releases.find(row=>row.id==='canonic/testrun' && row.version==='0.2.10');
   assert.ok(published);
   assert.equal(digest(readFileSync(new URL('pack.yml',previous))),published.sha256);

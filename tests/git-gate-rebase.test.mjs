@@ -7,7 +7,8 @@ import test from 'node:test';
 import {gateRebaseRevision, gitGateRebaseFixtureCases, gitGateRebasePack,
   treeRepositoryPathRevision} from '../scripts/build-git-allow-by-default.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const directory = version => new URL(`../packs/canonic/git/${version}/`, import.meta.url);
@@ -37,8 +38,7 @@ test('Git Gate rebase exports the literal Codex prefix only in allowing profiles
 
 test('Git preserves the authenticated previous release and its companion files', async () => {
   const published = new URL('../public/', import.meta.url);
-  const key = readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim();
-  const catalog = await checkPublication(published.pathname, key);
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(pack => pack.id === 'canonic/git' && pack.version === treeRepositoryPathRevision);
   assert.ok(entry, `authenticated Git ${treeRepositoryPathRevision} release`);
   assert.equal(digest(readFileSync(new URL('pack.yml', previous))), entry.sha256);

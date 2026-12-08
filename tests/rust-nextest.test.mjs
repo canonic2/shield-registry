@@ -5,14 +5,14 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {destination, guide, previous, rustCases, rustPack} from '../scripts/build-rust-nextest.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
 
 test('Rust Nextest rules extend the signed baseline without rewriting it', async () => {
   const directory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(directory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const published = (catalog.releases ?? catalog.packs).find(row => row.path === 'packs/canonic/rust/0.2.2/pack.yml');
   assert.ok(published, 'authenticated Rust 0.2.2 baseline');
   for (const name of ['pack.yml', 'cases.json', 'README.md', 'LICENSE', 'commands.json'])

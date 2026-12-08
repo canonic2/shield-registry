@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {baselineSedExpressionsCases, baselineSedExpressionsCommands, baselineSedExpressionsPack, baselineShieldInspectionCases,
   destination, guide, previous} from '../scripts/build-baseline-sed-expressions.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 
@@ -14,8 +14,7 @@ const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name,
 
 test('Baseline sed expression sources reproduce the candidate and preserve the signed predecessor', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory),
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   const entry = (catalog.releases ?? catalog.packs)
     .find(row => row.id === 'canonic/baseline' && row.version === '0.20.0');
   assert.ok(entry);

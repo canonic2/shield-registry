@@ -9,7 +9,8 @@ import {currentToolCases} from '../scripts/current-tool-cases.mjs';
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 
 // Independent source inventory: catalog.rs and its mobile, browser, build,
 // project, diagnostic and bundled-documentation schema owners, Testrun 0.21.0.
@@ -201,8 +202,7 @@ test('published Testrun permissions cover 0.18.0 read, fixture and cleanup forms
   });
 
 test('Status, discovery and Perfetto options preserve published and candidate decisions across profiles', {skip:!process.env.SHIELD_BINARY}, async () => {
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const published = catalog.releases.find(row=>row.id==='canonic/testrun' && row.version==='0.2.16');
   const pack = new URL('pack.yml',currentDirectory('testrun','0.2.16')).pathname;
   assert.equal(digest(readFileSync(pack)),published?.sha256);
@@ -295,8 +295,7 @@ test('production Shield evaluates every independent Testrun case', {skip:!proces
 
 test('Testrun retains signed 0.2.8 bytes and independent historical decisions', {skip:!process.env.SHIELD_BINARY}, async () => {
   const previous = currentDirectory('testrun','0.2.8');
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const published = catalog.releases.find(row=>row.id==='canonic/testrun' && row.version==='0.2.8');
   assert.ok(published);
   assert.equal(digest(readFileSync(new URL('pack.yml',previous))),published.sha256);

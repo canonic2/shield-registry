@@ -8,9 +8,11 @@ import {hubPack} from '../scripts/hub-policy.mjs';
 import {hubCases, tools, binding, crossDirectoryReview, workspaceCatalogReview} from '../scripts/hub-cases.mjs';
 import {directory, guide} from '../scripts/build-hub-pack.mjs';
 import {splitCaseFiles, caseFileNames} from '../scripts/fixture-files.mjs';
+import {runShieldFixtures} from '../scripts/shield-fixtures.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 
 // The Hub 0.75.0 source interface with the agent milestone feed, independently
 // of the policy, in catalog order (including preview identities).
@@ -103,8 +105,7 @@ const agentStartAllowed = /^(cli-agent-start(-file)?|cli-help-with-prompt|mcp-to
 const executeAllowed = /^((cli-(exec(-.+)?|(current-)?shell|shell-(command|options)|secret-shell-argument-after-separator|create-shell|plugin-launch|workflow-run|agent-message|help-exec-child|workspace-launch|app-create-(dry-run-as-value|override(-equals)?))|mcp-(tool-(process_exec|agent_message)|plugin-(preview|resume-legacy-preview)|exec-.+)|alias)-recommended|mcp-tool-proxy_login-(loose|recommended|strict))$/;
 
 test('Hub retains signed assets and replays the latest and retained fixture sets', {skip:!process.env.SHIELD_BINARY}, async () => {
-  const catalog = await checkPublication(new URL('../public', import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   const current = new Map(hubCases().cases.map(row => [row.name, row]));
   for (const version of ['0.1.3', '0.1.5', '0.1.6', '0.1.7', '0.1.10', '0.1.11', '0.1.12', '0.1.13', '0.1.14', '0.1.15']) {
     const previous = new URL(`../packs/canonic/hub/${version}/`, import.meta.url);
@@ -120,6 +121,7 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
       let changed = 0;
       let agentStarts = 0;
       let executions = 0;
+      const files = [];
       for (const file of fixtures) {
         const document = JSON.parse(readFileSync(new URL(file, previous)));
         const cases = document.cases.map(row => {
@@ -140,11 +142,9 @@ test('Hub retains signed assets and replays the latest and retained fixture sets
         });
         const path = join(owner, file);
         writeFileSync(path, JSON.stringify({...document, cases}));
-        const result = evaluate(path);
-        const report = JSON.parse(result.stdout || '{}');
-        assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
-        assert.equal(report.passed, true);
+        files.push(path);
       }
+      runShieldFixtures(process.env.SHIELD_BINARY, new URL('pack.yml', directory).pathname, files);
       assert.equal(changed, {'0.1.3': 10, '0.1.10': 2, '0.1.11': 2, '0.1.12': 2, '0.1.13': 2, '0.1.14': 6, '0.1.15': 0}[version] ?? 8, version);
       if (version === '0.1.15') assert.equal(agentStarts, 14, 'agent start relaxed in Recommended and Strict');
       assert.ok(executions > 0, `${version}: arbitrary programs relaxed in Recommended`);
@@ -225,18 +225,10 @@ test('production Shield admits the Hub source pack', {skip:!process.env.SHIELD_B
 });
 
 test('production Shield reproduces every independent Hub decision', {skip:!process.env.SHIELD_BINARY}, async t => {
-  let total = 0;
-  for (const file of await caseFileNames(directory)) {
-    const path = new URL(file, directory).pathname;
-    const result = evaluate(path);
-    const report = JSON.parse(result.stdout || '{}');
-    assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
-    assert.equal(report.passed, true);
-    assert.equal(report.cases.length, JSON.parse(readFileSync(path)).cases.length);
-    total += report.cases.length;
-  }
-  assert.equal(total, hubCases().cases.length);
-  t.diagnostic(`Evaluated all ${total} independent hub cases.`);
+  const files = (await caseFileNames(directory)).map(file => new URL(file, directory).pathname);
+  const {count} = runShieldFixtures(process.env.SHIELD_BINARY, new URL('pack.yml', directory).pathname, files);
+  assert.equal(count, hubCases().cases.length);
+  t.diagnostic(`Evaluated all ${count} independent hub cases.`);
 });
 
 test('the default Hub CLI install keeps inspection, confirmation and path decisions', {skip:!process.env.SHIELD_BINARY}, () => {

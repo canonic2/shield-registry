@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 import {destination, effectsRelease, guide, previous, retained, version} from '../scripts/build-baseline-effects.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
@@ -27,7 +27,7 @@ function assertDecisions(args, count, cwd) {
 
 test('Baseline candidate is reproducible and retains signed artifacts', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const entry = (catalog.releases ?? catalog.packs).find(row => row.id === 'canonic/baseline' && row.version === '0.21.3');
   assert.ok(entry, 'Missing published Baseline 0.21.3');
   const published = new URL('.', new URL(entry.path, publicDirectory));

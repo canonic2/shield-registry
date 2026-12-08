@@ -9,7 +9,8 @@ import {editorRevision, gitRepositoryPathFixtureCases, gitRepositoryPathPack,
   treeRepositoryPathRevision} from '../scripts/build-git-allow-by-default.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 
 const directory = version => new URL(`../packs/canonic/git/${version}/`, import.meta.url);
 const current = directory(treeRepositoryPathRevision);
@@ -43,8 +44,7 @@ for (const [version, previousVersion, buildPack, buildCases] of [
 
 test('Git preserves authenticated 0.12.1 and 0.12.2 releases and their companion files', async () => {
   const published = new URL('../public/', import.meta.url);
-  const key = readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim();
-  const catalog = await checkPublication(published.pathname, key);
+  const catalog = await publishedCatalog();
   for (const version of [editorRevision, repositoryPathRevision]) {
     const entry = catalog.releases.find(pack => pack.id === 'canonic/git' && pack.version === version);
     assert.ok(entry, `authenticated Git ${version} release`);

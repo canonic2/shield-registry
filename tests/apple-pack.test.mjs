@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {applePack, appleInventory, commands, tools, discoveryCommands} from '../scripts/apple-policy.mjs';
@@ -10,11 +9,11 @@ import {directory, guide} from '../scripts/build-apple-pack.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
+import {runShieldFixtures} from '../scripts/shield-fixtures.mjs';
 
 test('Apple authenticates the catalog and preserves any published version bytes', async () => {
-  const catalog = await checkPublication(new URL('../public/', import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   const published = catalog.releases.find(row => row.id === 'canonic/apple' && row.version === '0.1.0');
   if (published) for (const file of ['pack.yml', 'commands.json', 'README.md', 'LICENSE', ...await caseFileNames(directory)])
     assert.deepEqual(readFileSync(new URL(file, directory)),
@@ -61,33 +60,26 @@ test('Production Shield verifies Apple decisions and Baseline/Node composition',
   const scratch = mkdtempSync(join(tmpdir(), 'apple-pack-'));
   const companions = ['baseline/0.17.0', 'node/0.5.1'].map(path =>
     new URL(`../packs/canonic/${path}/pack.yml`, import.meta.url).pathname);
-  let count = 0;
   try {
-    for (const file of await caseFileNames(directory)) {
-      const originalPath = new URL(file, directory).pathname;
-      const document = JSON.parse(readFileSync(originalPath));
-      for (const withPacks of [[], companions]) {
-        const casesPath = withPacks.length ? join(scratch, file) : originalPath;
-        if (withPacks.length) writeFileSync(casesPath, JSON.stringify({...document, cases: document.cases.map(row =>
-          // Independent Baseline 0.17.0 expectation: these direct secret reads
-          // are denied even when Apple alone would request review.
-          row.argv && ['security', '/usr/bin/security'].includes(row.argv[0]) &&
-          ['find-generic-password', 'find-internet-password', 'dump-keychain', 'export'].includes(row.argv[1])
-            ? {...row, expected: 'deny'} : row)}));
-        const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', new URL('pack.yml', directory).pathname,
-          '--cases', casesPath, ...withPacks.flatMap(path => ['--with-pack', path])],
-        {encoding: 'utf8', timeout: 60000, maxBuffer: 16 * 1024 * 1024});
-        assert.ifError(result.error);
-        const report = JSON.parse(result.stdout || '{}');
-        assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
-        assert.equal(report.passed, true);
-        assert.equal(report.cases.length, document.cases.length);
-        if (!withPacks.length) count += report.cases.length;
-      }
+    const files = await caseFileNames(directory);
+    const originals = files.map(file => new URL(file, directory).pathname);
+    const composed = files.map(file => join(scratch, file));
+    for (const [index, path] of originals.entries()) {
+      const document = JSON.parse(readFileSync(path));
+      writeFileSync(composed[index], JSON.stringify({...document, cases: document.cases.map(row =>
+        // Independent Baseline 0.17.0 expectation: these direct secret reads
+        // are denied even when Apple alone would request review.
+        row.argv && ['security', '/usr/bin/security'].includes(row.argv[0]) &&
+        ['find-generic-password', 'find-internet-password', 'dump-keychain', 'export'].includes(row.argv[1])
+          ? {...row, expected: 'deny'} : row)}));
     }
+    const pack = new URL('pack.yml', directory).pathname;
+    const alone = runShieldFixtures(process.env.SHIELD_BINARY, pack, originals);
+    const together = runShieldFixtures(process.env.SHIELD_BINARY, pack, composed, {withPacks: companions});
+    assert.equal(alone.count, appleCases().cases.length);
+    assert.equal(together.count, alone.count);
+    t.diagnostic(`Evaluated ${alone.count} independent decisions alone and with Baseline/Node.`);
   } finally {
     rmSync(scratch, {recursive: true, force: true});
   }
-  assert.equal(count, appleCases().cases.length);
-  t.diagnostic(`Evaluated ${count} independent decisions alone and with Baseline/Node.`);
 });

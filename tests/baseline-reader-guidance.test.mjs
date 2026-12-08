@@ -10,7 +10,7 @@ import {shieldApprovalArgumentCases, shieldDocsPagingCases} from '../scripts/bas
 import {baselineReaderGuidancePack, companions, destination, guide, previous} from '../scripts/build-baseline-reader-guidance.mjs';
 import {loopbackProxyBypassCases} from '../scripts/loopback-fetch-cases.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
@@ -18,8 +18,7 @@ const packPath = fileURLToPath(new URL('pack.yml', destination));
 
 test('Baseline reader guidance preserves the signed releases and their decisions', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory),
-    read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   for (const [version, source] of [['0.21.0', previous], ['0.21.1', destination]]) {
     const entry = (catalog.releases ?? catalog.packs)
       .find(row => row.id === 'canonic/baseline' && row.version === version);

@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
 import {cloudflarePack, cloudflareInventory, commands, discoveryCommands} from '../scripts/cloudflare-policy.mjs';
 import {cloudflareCases} from '../scripts/cloudflare-cases.mjs';
 import {directory, guide} from '../scripts/build-cloudflare-pack.mjs';
@@ -9,11 +8,11 @@ import {wranglerOperations, wranglerCompatibilityOperations, cloudflaredOperatio
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
+import {runShieldFixtures} from '../scripts/shield-fixtures.mjs';
 
 test('Cloudflare authenticates the publication baseline and preserves any published bytes', async () => {
-  const catalog = await checkPublication(new URL('../public/', import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   if (catalog.releases.some(row => row.id === 'canonic/cloudflare' && row.version === '0.1.0'))
     for (const file of ['pack.yml', 'commands.json', 'README.md', 'LICENSE', ...await caseFileNames(directory)])
       assert.deepEqual(readFileSync(new URL(file, directory)),
@@ -61,18 +60,11 @@ test('Every current/compatibility operation has independent fixture decisions ac
 test('Production Shield verifies Cloudflare decisions alone and with Baseline/Node/Bun', {skip: !process.env.SHIELD_BINARY}, async t => {
   const companions = ['baseline/0.17.0', 'node/0.5.1', 'bun/0.1.0'].map(path =>
     new URL(`../packs/canonic/${path}/pack.yml`, import.meta.url).pathname);
-  let count = 0;
-  for (const file of await caseFileNames(directory)) for (const withPacks of [[], companions]) {
-    const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', new URL('pack.yml', directory).pathname,
-      '--cases', new URL(file, directory).pathname, ...withPacks.flatMap(path => ['--with-pack', path])],
-    {encoding: 'utf8', timeout: 60000, maxBuffer: 16 * 1024 * 1024});
-    assert.ifError(result.error);
-    const report = JSON.parse(result.stdout || '{}');
-    assert.equal(result.status, 0, JSON.stringify(report.cases?.filter(row => !row.passed) ?? report) + result.stderr);
-    assert.equal(report.passed, true);
-    assert.equal(report.cases.length, JSON.parse(readFileSync(new URL(file, directory))).cases.length);
-    if (!withPacks.length) count += report.cases.length;
-  }
-  assert.equal(count, cloudflareCases().cases.length);
-  t.diagnostic(`Evaluated ${count} independent decisions alone and with Baseline/Node/Bun.`);
+  const files = (await caseFileNames(directory)).map(file => new URL(file, directory).pathname);
+  const pack = new URL('pack.yml', directory).pathname;
+  const alone = runShieldFixtures(process.env.SHIELD_BINARY, pack, files);
+  const composed = runShieldFixtures(process.env.SHIELD_BINARY, pack, files, {withPacks: companions});
+  assert.equal(alone.count, cloudflareCases().cases.length);
+  assert.equal(composed.count, alone.count);
+  t.diagnostic(`Evaluated ${alone.count + composed.count} decisions in ${alone.invocations + composed.invocations} Shield fixture invocations.`);
 });

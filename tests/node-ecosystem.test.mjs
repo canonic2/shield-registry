@@ -9,6 +9,7 @@ import {candidate, previous, nodeEcosystemRelease} from '../scripts/build-node-e
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
+import {runShieldFixtures} from '../scripts/shield-fixtures.mjs';
 
 const read = async (dir, name) => JSON.parse(await readFile(new URL(name, dir)));
 test('Node ecosystem reproduces, admits and preserves all published policy and fixtures', async () => {
@@ -78,27 +79,25 @@ test('explicit project sources, outputs and configs follow symlinks and manager 
 test('Node ecosystem decisions pass alone and with published Baseline', {skip: !process.env.SHIELD_BINARY}, async t => {
   const temporary = await mkdtemp(join(tmpdir(), 'shield-node-composition-'));
   t.after(() => rm(temporary, {recursive: true, force: true}));
-  let count = 0;
-  for (const cases of await caseFileNames(candidate)) for (const combined of [false, true]) {
-    const document = await read(candidate, cases);
+  const names = await caseFileNames(candidate);
+  const pack = fileURLToPath(new URL('pack.yml', candidate));
+  const baseline = fileURLToPath(new URL('../packs/canonic/baseline/0.17.0/pack.yml', import.meta.url));
+  const files = [];
+  for (const name of names) {
+    const document = await read(candidate, name);
     // Baseline 0.17.0's non-fallback project-tools rule deliberately asks for
-    // these six executables in Strict, including their metadata. Cross-pack
-    // composition keeps that independent restriction. No evaluator-derived
-    // expectations are used here.
-    if (combined) for (const row of document.cases) {
+    // these six executables in Strict, including their metadata.
+    for (const row of document.cases) {
       if (row.profile === 'strict' && ['tsc', 'eslint', 'prettier', 'biome', 'vitest', 'jest'].includes(row.argv?.[0])
         && row.argv.length === 2 && ['--help', '-h', '--version'].includes(row.argv[1])) row.expected = 'ask';
     }
-    const source = join(temporary, cases);
+    const source = join(temporary, name);
     await writeFile(source, JSON.stringify(document));
-    const args = ['__internal', 'test-pack', '--pack', fileURLToPath(new URL('pack.yml', candidate)),
-      '--cases', source, '--json'];
-    if (combined) args.push('--with-pack', fileURLToPath(new URL('../packs/canonic/baseline/0.17.0/pack.yml', import.meta.url)));
-    const result = spawnSync(process.env.SHIELD_BINARY, args, {encoding: 'utf8', timeout: 60_000, maxBuffer: 8_000_000});
-    const report = JSON.parse(result.stdout || '{}');
-    assert.equal(result.status, 0, result.stderr + JSON.stringify(report.cases?.filter(row => !row.passed).slice(0, 24) ?? report));
-    assert.equal(report.cases.length, document.cases.length);
-    if (!combined) count += report.cases.length;
+    files.push(source);
   }
-  t.diagnostic(`Evaluated ${count} decisions alone and ${count} with Baseline.`);
+  const originals = names.map(name => fileURLToPath(new URL(name, candidate)));
+  const alone = runShieldFixtures(process.env.SHIELD_BINARY, pack, originals, {json: true});
+  const composed = runShieldFixtures(process.env.SHIELD_BINARY, pack, files, {withPacks: [baseline], json: true});
+  assert.equal(composed.count, alone.count);
+  t.diagnostic(`Evaluated ${alone.count} decisions alone and ${composed.count} with Baseline.`);
 });

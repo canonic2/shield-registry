@@ -171,7 +171,9 @@ test('A failed decision in a secondary fixture prevents signing and public write
     const row={...fixture.cases[0],expected:fixture.cases[0].expected==='allow'?'deny':'allow'};
     await f.put(`${prefix}/cases-2.json`,JSON.stringify({...fixture,cases:[row]}));
     const catalogBefore=await readFile(join(f.root,'public/catalog.json'));
-    await assert.rejects(build(f.root,join(f.root,'test-key.pem'),process.env.SHIELD_BINARY),/Shield validation failed/);
+    await assert.rejects(build(f.root,join(f.root,'test-key.pem'),process.env.SHIELD_BINARY),
+      error => error.message.includes('Shield validation failed') && error.message.includes('cases-2.json')
+        && error.message.includes(`${row.name}: expected ${row.expected}`));
     assert.deepEqual(await readFile(join(f.root,'public/catalog.json')),catalogBefore);
   });
 test('Indexed publication signs and retains old pins beyond 64 releases',

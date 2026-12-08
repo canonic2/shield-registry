@@ -5,15 +5,14 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {destination, guide, previous, rustCases, rustPack} from '../scripts/build-rust-development.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
 
 test('Rust development extends the authenticated published release', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory),
-    read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const manifest = JSON.parse(read('../release.json', import.meta.url));
   const files = ['pack.yml', 'cases.json', 'commands.json', 'README.md', 'LICENSE'];
   for (const [source, version] of [[previous, '0.2.1'], [destination, '0.2.2']]) {

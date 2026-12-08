@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import childProcess, { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { balance } from '../scripts/test.mjs';
+import { runShieldFixtures } from '../scripts/shield-fixtures.mjs';
 
 const cache = fileURLToPath(new URL('../scripts/shield-replay-cache.mjs', import.meta.url));
 
@@ -68,4 +69,35 @@ process.exit(failing ? 1 : 0);
   assert.equal(run('--version').status, 0);
   assert.equal(count(), 6, 'other commands pass straight through');
   assert.ok(existsSync(replays));
+
+  const copy = join(owner, 'copied-cases.json');
+  writeFileSync(cases, '{"cases": ["pass"]}');
+  writeFileSync(copy, readFileSync(cases));
+  const originalBatch = ['__internal', 'test-pack', '--pack', cases, '--cases', cases, `--cases=${cases}`];
+  assert.equal(run(...originalBatch).status, 0);
+  assert.equal(run(...originalBatch).status, 0);
+  const copiedBatch = [...originalBatch.slice(0, -1), `--cases=${copy}`];
+  assert.deepEqual(JSON.parse(run(...copiedBatch).stdout).args, copiedBatch);
+  assert.equal(count(), 8, 'identical batches reuse reports only at the same fixture paths');
+});
+
+test('the fixture runner bounds batches and uses single files with older Shield versions', t => {
+  const owner = mkdtempSync(join(tmpdir(), 'shield-fixture-test-'));
+  t.after(() => rmSync(owner, {recursive: true, force: true}));
+  const files = Array.from({length: 17}, (_, index) => join(owner, `cases-${index + 1}.json`));
+  for (const path of files) writeFileSync(path, JSON.stringify({cases: [{name: 'fixture'}]}));
+  const runs = [];
+  t.mock.method(childProcess, 'spawnSync', (shield, args) => {
+    if (args[0] === '--version') return {status: 0, stdout: `shield ${shield}\n`};
+    const paths = args.flatMap((arg, index) => arg === '--cases' ? [args[index + 1]] : []);
+    runs.push(paths);
+    const reports = paths.map(path => ({path, passed: true, cases: [{name: 'fixture', passed: true}]}));
+    const report = reports.length === 1 ? reports[0] : {passed: true, files: reports};
+    return {status: 0, stdout: JSON.stringify(report)};
+  });
+  assert.deepEqual(runShieldFixtures('0.79.0', 'pack.yml', files), {count: 17, invocations: 2});
+  assert.deepEqual(runs, [files.slice(0, 16), files.slice(16)]);
+  runs.length = 0;
+  assert.deepEqual(runShieldFixtures('0.78.0', 'pack.yml', files.slice(0, 2)), {count: 2, invocations: 2});
+  assert.deepEqual(runs, [[files[0]], [files[1]]]);
 });

@@ -8,8 +8,10 @@ import {currentToolVersions,currentDirectory,currentToolPack,gateRelaxed,applyGa
 import {currentToolCases} from '../scripts/current-tool-cases.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication,digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {splitCaseFiles,caseFileNames} from '../scripts/fixture-files.mjs';
+import {runShieldFixtures} from '../scripts/shield-fixtures.mjs';
 import {gate} from '../scripts/gate-policy.mjs';
 import {toolPack} from '../scripts/tool-pack.mjs';
 
@@ -35,8 +37,7 @@ test('Gate current names and retained compatibility names have independent profi
 });
 
 test('Gate parity pack preserves the authenticated 0.2.10 artifact', async () => {
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const prior = (catalog.releases??catalog.packs).find(row=>row.id==='canonic/gate' && row.version==='0.2.10');
   assert.ok(prior);
   assert.equal(digest(readFileSync(new URL('pack.yml',currentDirectory('gate','0.2.10')))),prior.sha256);
@@ -284,8 +285,7 @@ test('Gate help is allowed outside the approved project while other commands sti
 });
 
 test('tool permission reset retains published setup and preview decisions', {skip:!process.env.SHIELD_BINARY}, async () => {
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const dir = mkdtempSync(join(tmpdir(),'tool-permission-reset-pack-'));
   try {
     for (const name of ['box','gate','testrun']) {
@@ -950,20 +950,11 @@ for (const name of Object.keys(currentToolVersions)) {
     assert.deepEqual(pack.mcp_integrations[name].fields['/args'],{exact:['mcp','serve']});
   });
   test(`${name} new and retained decisions use the production evaluator`,{skip:!process.env.SHIELD_BINARY},async t=>{
-    let total = 0;
-    for (const file of await caseFileNames(currentDirectory(name))) {
-      const result = spawnSync(process.env.SHIELD_BINARY,['__internal','test-pack',
-        '--pack',new URL('pack.yml',currentDirectory(name)).pathname,
-        '--cases',new URL(file,currentDirectory(name)).pathname],
-      {encoding:'utf8',timeout:120000,maxBuffer:32*1024*1024});
-      const report = JSON.parse(result.stdout||'{}');
-      assert.equal(result.status,0,JSON.stringify(report.cases?.filter(row=>!row.passed)??report)+result.stderr);
-      assert.equal(report.passed,true);
-      assert.equal(report.cases.length,JSON.parse(readFileSync(new URL(file,currentDirectory(name)))).cases.length);
-      total += report.cases.length;
-    }
-    assert.equal(total,(await currentToolCases(name)).cases.length);
-    t.diagnostic(`Evaluated all ${total} independent ${name} cases.`);
+    const directory = currentDirectory(name);
+    const files = (await caseFileNames(directory)).map(file => new URL(file, directory).pathname);
+    const {count} = runShieldFixtures(process.env.SHIELD_BINARY, new URL('pack.yml', directory).pathname, files);
+    assert.equal(count,(await currentToolCases(name)).cases.length);
+    t.diagnostic(`Evaluated all ${count} independent ${name} cases.`);
   });
   test(`${name} a launch with extra project arguments cannot gain this pack`,{skip:!process.env.SHIELD_BINARY},()=>{
     const dir = mkdtempSync(join(tmpdir(),'current-pack-launch-'));

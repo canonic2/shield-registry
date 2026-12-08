@@ -7,7 +7,8 @@ import test from 'node:test';
 import {diffRepositoryPathRevision, gitDiffRepositoryPathFixtureCases, gitDiffRepositoryPathPack,
   noIndexStatRevision} from '../scripts/build-git-allow-by-default.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
 
@@ -42,8 +43,7 @@ test('Git diff repository paths add only the diff rules and their fixtures', asy
 
 test('Git preserves the authenticated 0.13.1 release', async () => {
   const published = new URL('../public/', import.meta.url);
-  const key = readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim();
-  const catalog = await checkPublication(published.pathname, key);
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(pack => pack.id === 'canonic/git' && pack.version === noIndexStatRevision);
   assert.ok(entry, `authenticated Git ${noIndexStatRevision} release`);
   assert.equal(digest(readFileSync(new URL('pack.yml', previous))), entry.sha256);

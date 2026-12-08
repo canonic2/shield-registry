@@ -11,11 +11,10 @@ import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
 import {caseFileNames, splitCaseFiles} from '../scripts/fixture-files.mjs';
 import {ecosystem, ecosystemAliases, discoveryCommands} from '../scripts/python-ecosystem-policy.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 
 test('Python authenticates the publication baseline and preserves published assets', async () => {
-  const catalog = await checkPublication(new URL('../public/', import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   if (catalog.releases.some(row => row.id === 'canonic/python' && row.version === '0.1.0')) {
     const published = new URL('../public/packs/canonic/python/0.1.0/', import.meta.url);
     assert.deepEqual(await caseFileNames(directory), await caseFileNames(published));

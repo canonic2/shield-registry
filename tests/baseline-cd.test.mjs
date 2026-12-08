@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 import {cdRelease, destination, guide, previous, retained, version} from '../scripts/build-baseline-cd.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root));
@@ -27,7 +27,7 @@ function assertDecisions(args, count, cwd) {
 
 test('Baseline cd candidate is reproducible, adds only cd and retains signed artifacts', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory), read('../keys/main.pub', import.meta.url).toString().trim());
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(row => row.id === 'canonic/baseline' && row.version === '0.21.4');
   assert.ok(entry, 'Missing published Baseline 0.21.4');
   const published = new URL('.', new URL(entry.path, publicDirectory));

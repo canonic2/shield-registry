@@ -2,7 +2,7 @@
 // Stands in for the Shield binary during one test run. Many tests replay the
 // same published pack and fixtures; Shield decides an identical replay the same
 // way, so a passing `__internal test-pack` result is reused for the rest of the
-// run. The key covers the Shield binary, every argument (files by content), the
+// run. The key covers the Shield binary, every argument, the
 // working directory and the environment. Failures are never reused, and every
 // other command passes straight through. The cache is deleted after the run.
 import { createHash } from 'node:crypto';
@@ -30,10 +30,14 @@ function replayKey() {
   const environment = Object.entries(process.env)
     .filter(([name]) => !name.startsWith('SHIELD_REPLAY_'))
     .sort(([a], [b]) => a.localeCompare(b));
+  const batched = args.filter(arg => arg === '--cases' || arg.startsWith('--cases=')).length > 1;
   return digest(JSON.stringify({
     target, targetFile: fileDigest(target), cwd: process.cwd(), environment,
-    args: args.map(arg => {
+    args: args.map((arg, index) => {
       const option = /^(--[^=]+)=(.*)$/.exec(arg);
+      // Batch reports label results with the literal fixture paths.
+      if (batched && (option?.[1] === '--cases' || args[index - 1] === '--cases'))
+        return [arg, fileDigest(option?.[2] ?? arg)];
       return option ? `${option[1]}=${fileDigest(option[2]) ?? option[2]}` : fileDigest(arg) ?? arg;
     }),
   }));

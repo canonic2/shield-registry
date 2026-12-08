@@ -4,7 +4,8 @@ import {readFileSync, mkdtempSync, writeFileSync, rmSync, mkdirSync, realpathSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {currentDirectory, currentToolPack} from '../scripts/build-current-tool-packs.mjs';
 import {currentToolCases} from '../scripts/current-tool-cases.mjs';
 import {previewSources} from '../scripts/dry-run-tools.mjs';
@@ -89,8 +90,7 @@ test('Box candidate CLI and MCP cases use the production evaluator', {skip:!proc
 });
 
 test('Box 0.29 candidate keeps the authenticated 0.2.4 release immutable', async () => {
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const baseline = catalog.releases.find(row => row.id==='canonic/box' && row.version==='0.2.4');
   assert.ok(baseline);
   const directory = new URL('../packs/canonic/box/0.2.4/',import.meta.url);
@@ -196,8 +196,7 @@ test('Box explicit current-checkout paths preserve ordinary MCP decisions', {ski
 
 test('Box 0.27 cleanup and retired-workspace repair retain signed 0.2.3 boundaries', {skip:!process.env.SHIELD_BINARY}, async () => {
   const directory = new URL('../packs/canonic/box/0.2.3/',import.meta.url);
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const published = catalog.releases.find(row => row.id === 'canonic/box' && row.version === '0.2.3');
   assert.ok(published,'authenticated published baseline');
   assert.equal(digest(readFileSync(new URL('pack.yml',directory))),published.sha256);
@@ -289,8 +288,7 @@ test('Box 0.27 cleanup and retired-workspace repair retain signed 0.2.3 boundari
 });
 
 test('Box optional MCP experience retains signed 0.2.2 permission boundaries', {skip:!process.env.SHIELD_BINARY}, async () => {
-  const catalog = await checkPublication(new URL('../public',import.meta.url).pathname,
-    readFileSync(new URL('../keys/main.pub',import.meta.url),'utf8').trim());
+  const catalog = await publishedCatalog();
   const pack = new URL('../packs/canonic/box/0.2.2/pack.yml',import.meta.url);
   const published = (catalog.releases??catalog.packs).find(row => row.id === 'canonic/box' && row.version === '0.2.2');
   assert.ok(published, 'authenticated published baseline');

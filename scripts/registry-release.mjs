@@ -8,6 +8,7 @@ import { schemaValidator } from './schema-validation.mjs';
 import { registryPage } from './registry-page.mjs';
 import {buildHistory,checkReference,historyEntries} from './catalog-history.mjs';
 import {caseFileNames} from './fixture-files.mjs';
+import {runShieldFixtures} from './shield-fixtures.mjs';
 
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const document = bytes => JSON.parse(bytes.toString('utf8'));
@@ -123,13 +124,14 @@ export async function checkPublication(root, expectedKey, now = new Date()) {
 async function validateRelease(shield, bytes, fixtures) {
   const owner = await mkdtemp(resolve(tmpdir(), 'shield-release-'));
   try {
-    await writeFile(resolve(owner, 'pack.json'), bytes);
+    const packPath = resolve(owner, 'pack.json');
+    await writeFile(packPath, bytes);
     const pack = document(bytes);
     const registry = resolve(import.meta.dirname, '..');
-    const packArgs = ['--pack', resolve(owner, 'pack.json')];
-    const commands = [{ args: ['__internal', 'validate', ...packArgs], cwd: registry }];
+    const groups = [];
     for (const [name, cases] of fixtures) {
-      await writeFile(resolve(owner, name), cases);
+      const path = resolve(owner, name);
+      await writeFile(path, cases);
       let cwd = registry;
       // The compiler metadata cases check Cargo commands in a writable package.
       if (pack.id === 'canonic/rust' && ['0.2.9', '0.2.10'].includes(pack.version) && name === 'cases-4.json') {
@@ -138,19 +140,15 @@ async function validateRelease(shield, bytes, fixtures) {
         await writeFile(resolve(cwd, 'Cargo.toml'), '[package]\nname = "example"\nversion = "0.1.0"\n');
         await writeFile(resolve(cwd, 'src/main.rs'), 'fn main() {}\n');
       }
-      commands.push({ args: ['__internal', 'test-pack', ...packArgs, '--cases', resolve(owner, name)], cwd });
+      if (groups.at(-1)?.cwd !== cwd) groups.push({cwd, files: []});
+      groups.at(-1).files.push(path);
     }
-    for (const { args, cwd } of commands) {
-      const result = spawnSync(shield, args, { cwd, encoding: 'utf8', timeout: 120_000 });
-      if (result.error || !result.stdout) throw Error(`Shield validation failed: ${result.error?.code || result.stderr?.trim() || result.status}`);
-      const value = JSON.parse(result.stdout);
-      if (result.status !== 0) {
-        const failures = value.cases?.filter(row => !row.passed)
-          .map(row => `${row.name}: expected ${row.expected}, got ${row.actual}`);
-        throw Error(`Shield validation failed: ${failures?.join('; ') || result.stderr?.trim() || result.status}`);
-      }
-      if (!(value.valid === true || value.passed === true)) throw Error('Shield validation did not pass');
-    }
+    const result = spawnSync(shield, ['__internal', 'validate', '--pack', packPath],
+      { cwd: registry, encoding: 'utf8', timeout: 120_000 });
+    if (result.error || result.status !== 0 || !result.stdout)
+      throw Error(`Shield validation failed: ${result.error?.code || result.stderr?.trim() || result.stdout?.trim() || result.status}`);
+    if (JSON.parse(result.stdout).valid !== true) throw Error('Shield validation did not pass');
+    for (const {cwd, files} of groups) runShieldFixtures(shield, packPath, files, {cwd});
   } finally { await rm(owner, { recursive: true, force: true }); }
 }
 

@@ -9,15 +9,14 @@ import {baselineShieldCommands, baselineShieldPack, baselineShieldReleaseCases, 
 import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldSupersedingProposal, shieldToolCases} from '../scripts/baseline-shield-cases.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {baselinePreviewCasesPath} from '../scripts/baseline-preview.mjs';
 
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
 
 test('Baseline preserves the authenticated published release and its companion files', async () => {
   const publicDirectory = new URL('../public/', import.meta.url);
-  const catalog = await checkPublication(fileURLToPath(publicDirectory),
-    readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim());
+  const catalog = await publishedCatalog();
   const releases = catalog.releases ?? catalog.packs;
   assert.ok(releases.some(row => row.id === 'canonic/baseline' && row.version === '0.18.0'));
   for (const [version, source] of [['0.18.0', previous], ['0.19.0', destination]]) {

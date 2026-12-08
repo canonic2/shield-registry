@@ -7,7 +7,8 @@ import test from 'node:test';
 import {archiveOutputRevision, gitNoIndexStatPack, gitVersionControlFixtureCases, gitVersionControlPack,
   noIndexStatRevision, versionControlRevision} from '../scripts/build-git-allow-by-default.mjs';
 import {schema} from '../scripts/policy-schema.mjs';
-import {checkPublication, digest} from '../scripts/registry-release.mjs';
+import {digest} from '../scripts/registry-release.mjs';
+import {publishedCatalog} from './helpers/published-catalog.mjs';
 import {schemaValidator} from '../scripts/schema-validation.mjs';
 
 const directory = version => new URL(`../packs/canonic/git/${version}/`, import.meta.url);
@@ -39,8 +40,7 @@ test('Git version control changes only amend, push and their fixtures', async ()
 
 test('Git preserves the authenticated previous release', async () => {
   const published = new URL('../public/', import.meta.url);
-  const key = readFileSync(new URL('../keys/main.pub', import.meta.url), 'utf8').trim();
-  const catalog = await checkPublication(published.pathname, key);
+  const catalog = await publishedCatalog();
   const entry = catalog.releases.find(pack => pack.id === 'canonic/git' && pack.version === archiveOutputRevision);
   assert.ok(entry, `authenticated Git ${archiveOutputRevision} release`);
   assert.equal(digest(readFileSync(new URL('pack.yml', previous))), entry.sha256);
