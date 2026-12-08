@@ -32,6 +32,12 @@ fixtures, license and inventory, must keep its exact bytes.
 
 Current source builders are grouped by capability rather than a release diary:
 
+For Testrun 0.2.20, `src/packs/testrun/build-program-targets.mjs` adds approval
+rules for program connections and inputs, suites, and snapshot and goal writes.
+The independent cases are in `src/packs/testrun/program-cases.mjs`. Regenerate
+with `npm run build:pack -- testrun` and validate with
+`npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-targets.test.mjs`.
+
 | Pack | Policy and fixture sources |
 | --- | --- |
 | Cloudflare | `src/packs/cloudflare/policy.mjs`, factual `src/packs/cloudflare/inventory.mjs` and independent `src/packs/cloudflare/cases.mjs`; regenerate with `node scripts/build-cloudflare-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/cloudflare-pack.test.mjs`. |
