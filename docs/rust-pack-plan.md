@@ -57,7 +57,7 @@ cache retention and when to run checks remain project instructions.
 ## Lessons carried over from Node
 
 Use the [Node guide](../packs/canonic/node/0.1.0/README.md),
-[`build-node-pack.mjs`](../scripts/build-node-pack.mjs) and
+[`build-node-pack.mjs`](../src/packs/node/build.mjs) and
 [`node-pack.test.mjs`](../scripts/node-pack.test.mjs) as implementation references:
 
 1. State execution trust directly. Node installs can run lifecycle scripts;
@@ -303,8 +303,8 @@ changes generated agent settings, grants device/cloud access, or installs Shield
    fixture set: ordinary build/test; absolute Cargo proxy; toolchain route;
    cleanup; config override; unknown option/plugin; Baseline coexistence.
    Inventory path-observation gaps before granting target-dependent permission.
-3. Implement registry sources: `scripts/build-rust-pack.mjs`, an independently
-   maintained `scripts/build-rust-cases.mjs`, and focused `rust-pack.test.mjs`.
+3. Implement registry sources: `src/packs/rust/build.mjs`, an independently
+   maintained `src/packs/rust/build-cases.mjs`, and focused `rust-pack.test.mjs`.
    Generate `packs/canonic/rust/0.1.0/{pack.yml,cases.json,commands.json,README.md,LICENSE}`.
    Declare only capabilities actually used and an engine range verified against
    the implementing Shield build; do not copy Node's range without checking.
@@ -397,7 +397,7 @@ pack requires that capability as well as `argument-paths-v1`.
 The inspected [Node source guide](../packs/canonic/node/0.1.0/README.md) is marked
 prepared, not signed/published. The inspected Baseline source is
 [`0.6.0/pack.yml`](../packs/canonic/baseline/0.6.0/pack.yml), with inherited broad
-development rules in [`build-baseline-everyday.mjs`](../scripts/build-baseline-everyday.mjs).
+development rules in [`build-baseline-everyday.mjs`](../src/packs/baseline/build-everyday.mjs).
 [Command discovery and rollout](command-discovery.md) owns existing catalog
 and client rollout instructions.
 

@@ -11,11 +11,11 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import {createPrivateKey, createPublicKey} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import { checkPending, checkPublication, checkReleaseInventory } from './registry-release.mjs';
-import {checkLivePublication} from './live-publication.mjs';
-import {publish} from './publish.mjs';
-import { runTests } from './test.mjs';
-import { changedPaths, scriptSources, selectTests } from './test-selection.mjs';
+import { checkPending, checkPublication, checkReleaseInventory } from '../src/registry/registry-release.mjs';
+import {checkLivePublication} from '../src/registry/live-publication.mjs';
+import {publish} from '../src/registry/publish.mjs';
+import { runTests } from '../test-support/runner.mjs';
+import { changedPaths, scriptSources, selectTests } from '../test-support/selection.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 // Remembers file paths only, never key material; ignored by Git.

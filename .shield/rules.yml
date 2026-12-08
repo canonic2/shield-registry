@@ -5,6 +5,7 @@ capabilities:
 - argument-path-file-kind-v1
 - argument-paths-v1
 - argument-rules-v1
+- environment-unset-or-empty-v1
 - location-v1
 - regex-v1
 - structured-rules-v1
@@ -12,7 +13,7 @@ capabilities:
 rules:
 - id: registry-node-scripts
   decision: allow
-  reason: Run one of this repository's scripts/*.mjs builders or checks with node from the project root, without arguments.
+  reason: Run one of this repository's scripts/ or src/ entry points with node from the project root, without arguments.
   conditions:
     argument_paths:
       grammar:
@@ -20,7 +21,7 @@ rules:
         flags: []
         operands:
           match:
-            regex: scripts/[A-Za-z0-9_][A-Za-z0-9._-]*\.mjs
+            regex: (scripts|src(/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*\.mjs
           max: 1
           min: 1
         prefix: []
@@ -29,14 +30,13 @@ rules:
         kind: file
         path:
           within:
-            path: scripts
             root: project
     arguments:
       kind: options
       flags: []
       operands:
         match:
-          regex: scripts/[A-Za-z0-9_][A-Za-z0-9._-]*\.mjs
+          regex: (scripts|src(/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*\.mjs
         max: 1
         min: 1
       prefix: []
@@ -46,6 +46,9 @@ rules:
         root: project
     domain: argv
     executable: node
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
   trust_execution: true
 - id: registry-release
   decision: allow
@@ -67,3 +70,60 @@ rules:
         root: project
     domain: argv
     executable: npm
+- id: registry-node-builders-with-arguments
+  decision: allow
+  reason: Run a pack builder that takes a pack version or pack name, with one or two plain arguments.
+  conditions:
+    arguments:
+      kind: sequence
+      prefix:
+      - one_of:
+        - scripts/build-pack.mjs
+        - scripts/build-git-allow-by-default.mjs
+        - scripts/build-current-tool-packs.mjs
+        - scripts/build-baseline-loopback.mjs
+        - scripts/build-credential-environment-packs.mjs
+        - scripts/build-selector-compaction.mjs
+        - scripts/build-codex-host-access.mjs
+        - scripts/build-iac-packs.mjs
+        - src/packs/git/build-allow-by-default.mjs
+        - src/packs/shared/build-current-tool-packs.mjs
+        - src/packs/baseline/build-loopback.mjs
+        - src/packs/shared/build-credential-environment-packs.mjs
+        - src/packs/shared/build-selector-compaction.mjs
+        - src/packs/shared/build-codex-host-access.mjs
+        - src/packs/iac/build.mjs
+      rest:
+        kind: each
+        match:
+          regex: "[0-9]+\\.[0-9]+\\.[0-9]+|[0-9a-z][0-9a-z-]*"
+        max: 2
+        min: 1
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-release-check
+  decision: allow
+  reason: Verify the signed public/ catalog against keys/main.pub; reads only.
+  conditions:
+    arguments:
+      kind: exact
+      values:
+      - scripts/registry-release.mjs
+      - check
+      - public
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true

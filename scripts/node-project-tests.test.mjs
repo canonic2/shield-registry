@@ -1,1 +1,1 @@
-../tests/node-project-tests.test.mjs
+../tests/packs/node/node-project-tests.test.mjs

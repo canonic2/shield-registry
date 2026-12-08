@@ -47,15 +47,15 @@ do not establish containment of executed code or individual human approval.
 
 ## Sources and verification
 
-`scripts/build-reviewed-profiles.mjs` derives eight releases from their
+`src/packs/shared/build-reviewed-profiles.mjs` derives eight releases from their
 maintained sources, preserving path requirements, on-unmet boundaries and
 preconditions. It separates mixed operation groups where necessary. The shared
 tool builder accepts version-specific category decisions while keeping the
 published 0.1.0 Gate/Box/Testrun generators reproducible. GitHub's release uses
-`scripts/build-github-usable-pack.mjs`.
+`src/packs/github/build-usable-pack.mjs`.
 
-Independent expectations are in `scripts/build-reviewed-profile-cases.mjs` and
-`scripts/build-github-usable-cases.mjs`. Run focused policy verification with:
+Independent expectations are in `src/packs/shared/build-reviewed-profile-cases.mjs` and
+`src/packs/github/build-usable-cases.mjs`. Run focused policy verification with:
 
 ```sh
 npm test -- --shield /absolute/path/to/shield scripts/reviewed-profiles.test.mjs

@@ -58,10 +58,10 @@ npm ci --ignore-scripts
 Run the focused suite for your change, for example:
 
 ```sh
-npm test -- --shield /absolute/path/to/shield tests/current-tool-packs.test.mjs
+npm test -- --shield /absolute/path/to/shield tests/packs/shared/current-tool-packs.test.mjs
 ```
 
-Use `tests/github-graphql-pack.test.mjs` for GitHub GraphQL work, or the
+Use `tests/packs/github/github-graphql-pack.test.mjs` for GitHub GraphQL work, or the
 corresponding test file for another capability. Record the command, Shield
 version, result and any skipped or unverified behavior in your pull request.
 Documentation-only changes need link/example inspection and `git diff --check`.

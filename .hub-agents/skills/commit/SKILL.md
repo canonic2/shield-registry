@@ -28,8 +28,9 @@ repository root.
 ## Registry scope
 
 - A pack candidate is one unit: its generated `packs/canonic/<pack>/<version>/`
-  directory, its builder, cases and test under `scripts/`, its `release.json`
-  entry and its row in `docs/maintaining.md`. Stage them together.
+  directory, its builder and cases under `src/packs/`, its test under
+  `tests/packs/`, its `release.json` entry and its row in
+  `docs/maintaining.md`. Stage them together.
 - `release.json` and `docs/maintaining.md` can hold several candidates. When
   only some candidates are in scope, stage the matching hunks with
   `git apply --cached` from a filtered `git diff` patch rather than the whole

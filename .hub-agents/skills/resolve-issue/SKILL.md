@@ -70,14 +70,16 @@ Follow `AGENTS.md` and `docs/maintaining.md`:
   Otherwise create the next version from the latest published one, add its
   `release.json` entry and its row in `docs/maintaining.md`. Never edit a
   published version.
-- **Generate, don't hand-edit.** Change the pack through a builder under
-  `scripts/` (extend the candidate's builder, or add one following the nearby
-  ones) and regenerate. Copy the retained fixtures, LICENSE and inventory from
-  the previous version; update `commands.json` only when the rule ids change.
+- **Generate, don't hand-edit.** Change the pack through its builder under
+  `src/packs/` and regenerate. Extend the candidate's builder or add the
+  successor recipe beside the existing pack sources. Update the pack's entry
+  in `scripts/build-pack.mjs` when its maintained recipe changes. Copy the
+  retained fixtures, LICENSE and inventory from the previous version. Update
+  `commands.json` only when the rule ids change.
 - **Independent fixtures.** Write expected decisions in a cases module from the
   tool's real behavior, never from evaluator output. Cover the reported form,
   its ordinary variants, and nearby forms that must keep asking or denying.
-- **Test.** Add or extend a test in `tests/` that checks the build reproduces,
+- **Test.** Add or extend a test in `tests/packs/` that checks the build reproduces,
   only the intended rules changed, retained fixtures are kept, the schema
   validates and Shield verifies every fixture, and that compares unchanged
   forms with the previous version so no other decision moves.
@@ -87,8 +89,8 @@ Follow `AGENTS.md` and `docs/maintaining.md`:
 Run the focused tests and nothing broader, each as its own command:
 
 ```sh
-node scripts/build-<name>.mjs
-npm test -- --shield /absolute/path/to/shield tests/<name>.test.mjs
+npm run build:pack -- <pack>
+npm test -- --shield /absolute/path/to/shield <pack-test-path>
 git diff --check
 ```
 

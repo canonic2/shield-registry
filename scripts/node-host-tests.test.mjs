@@ -1,1 +1,1 @@
-../tests/node-host-tests.test.mjs
+../tests/packs/node/node-host-tests.test.mjs
