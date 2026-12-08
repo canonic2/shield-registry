@@ -5,7 +5,7 @@
 //        npm run release -- --publish   (finish a signed release)
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
-import { homedir } from 'node:os';
+import { availableParallelism, homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -65,7 +65,7 @@ async function main(args) {
   const { values, positionals: [reference] } = parseArgs({ args, allowPositionals: true,
     options: { key: { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
       preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'}, publish:{type:'boolean'},
-      jobs: {type:'string', default:'4'} } });
+      jobs: {type:'string', default:String(availableParallelism())} } });
   const jobs = Number(values.jobs);
   if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
   if (values['check-live']) {

@@ -290,10 +290,20 @@ finish in the same call:
 npm run release -- canonic/PACK@VERSION --publish
 ```
 
-Releases run the selected tests across up to four local workers. Each worker
-runs its test files serially and shares schema compilation between them. Set
-`--jobs 1` for a serial release run. Standalone `npm test` defaults to one
-worker and accepts `--jobs N` to change that limit.
+Releases and `npm test` run the selected tests with one worker per CPU core
+by default; set `--jobs N` to change that limit, or `--jobs 1` for a serial
+run. Each worker runs its test files serially and shares schema compilation
+between them. Files are spread across workers by the duration each took last
+time, longest first, as recorded in the ignored `.test-timings.json`. A file
+without a recorded duration counts as a median one.
+
+Within one run, an identical passing Shield fixture replay is reused rather
+than evaluated again: `scripts/shield-replay-cache.mjs` stands in for the
+Shield executable and reuses a passing `__internal test-pack` result when the
+Shield executable, every argument (files by their contents), the working
+directory and the environment match. Failures always run again, other Shield
+commands pass through, and the cache is deleted after the run. Pass
+`--no-cache` to `npm test` to evaluate every replay. Native acceptance runs never use the cache.
 
 After signing, it commits every uncommitted path with a message naming each
 new pack version, from its source or its signed copy. It refuses uncommitted

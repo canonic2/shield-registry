@@ -33,9 +33,8 @@ test('Gate config checks extend the published pack and retain its fixtures', asy
   assert.deepEqual(JSON.parse(await read(addition)), gateConfigPathCases);
 });
 
-test('Shield admits Gate and checks explicit CLI and MCP configuration paths', async t => {
+test('Shield admits Gate and checks explicit CLI and MCP configuration paths', {skip: !process.env.SHIELD_BINARY}, async t => {
   const shield = process.env.SHIELD_BINARY;
-  assert.ok(shield, 'Pass --shield PATH to run the Gate candidate checks');
   const run = (args, cwd) => {
     const result = spawnSync(shield, ['__internal', ...args], {cwd, encoding: 'utf8', timeout: 120_000, maxBuffer: 16 * 1024 * 1024});
     assert.ifError(result.error);

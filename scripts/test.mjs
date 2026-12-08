@@ -1,43 +1,89 @@
-// Each worker runs its files serially and shares schema compilation.
+// Each worker runs its files serially and shares schema compilation. Files are
+// spread across workers by their last recorded duration, longest first, and
+// identical passing Shield fixture replays are reused within one run.
 import { spawn, spawnSync } from 'node:child_process';
-import { globSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism, tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
+const timingsPath = join(root, '.test-timings.json');
+const replayCache = join(root, 'scripts', 'shield-replay-cache.mjs');
+const timingReporter = join(root, 'scripts', 'test-timing-reporter.mjs');
 
-export async function runTests(shield, paths = ['scripts/*.test.mjs'], workbench, hub, jobs = 1) {
+function readTimings() {
+  try { return JSON.parse(readFileSync(timingsPath, 'utf8')); } catch { return {}; }
+}
+
+/** Splits files into at most `jobs` shards, longest recorded duration first. */
+export function balance(files, jobs, timings = {}) {
+  const known = files.map(file => timings[file]).filter(value => typeof value === 'number').sort((a, b) => a - b);
+  // A file without a recorded duration counts as the median one.
+  const fallback = known.length ? known[Math.floor(known.length / 2)] : 1;
+  const cost = file => typeof timings[file] === 'number' ? timings[file] : fallback;
+  const shards = Array.from({length: Math.min(jobs, files.length)}, () => ({files: [], total: 0}));
+  for (const file of [...files].sort((a, b) => cost(b) - cost(a) || a.localeCompare(b))) {
+    const lightest = shards.reduce((best, shard) => shard.total < best.total ? shard : best);
+    lightest.files.push(file);
+    lightest.total += cost(file);
+  }
+  // Within a worker, keep the familiar alphabetical order; it doesn't change the total.
+  return shards.map(shard => shard.files.sort());
+}
+
+export async function runTests(shield, paths = ['scripts/*.test.mjs'], workbench, hub, jobs = 1, {cache = true} = {}) {
   const rg = spawnSync('which', ['rg'], { encoding: 'utf8' }).stdout?.trim();
+  if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
+  const files = [...new Set(paths.flatMap(path => {
+    const matches = globSync(path, { cwd: root });
+    if (!matches.length) throw Error(`No tests matched ${path}`);
+    return matches;
+  }))].sort();
+  const run = mkdtempSync(join(tmpdir(), 'shield-registry-tests-'));
+  const replay = cache && shield ? join(run, 'replays') : undefined;
   const options = {
     cwd: root, stdio: 'inherit',
-    env: { ...process.env, ...(shield ? { SHIELD_BINARY: shield } : {}), ...(workbench ? { WORKBENCH_BINARY: workbench } : {}), ...(hub ? { HUB_BINARY: hub } : {}), ...(rg ? { RG_BINARY: rg } : {}) },
+    env: { ...process.env,
+      ...(shield ? { SHIELD_BINARY: replay ? replayCache : shield } : {}),
+      ...(replay ? { SHIELD_REPLAY_TARGET: shield, SHIELD_REPLAY_CACHE: replay } : {}),
+      ...(workbench ? { WORKBENCH_BINARY: workbench } : {}), ...(hub ? { HUB_BINARY: hub } : {}), ...(rg ? { RG_BINARY: rg } : {}) },
   };
-  if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
-  let shards = [paths];
-  if (jobs > 1) {
-    const files = [...new Set(paths.flatMap(path => {
-      const matches = globSync(path, { cwd: root });
-      if (!matches.length) throw Error(`No tests matched ${path}`);
-      return matches;
-    }))].sort();
-    shards = Array.from({ length: Math.min(jobs, files.length) }, () => []);
-    for (const [index, file] of files.entries()) shards[index % shards.length].push(file);
+  try {
+    const shards = balance(files, jobs, readTimings());
+    const results = await Promise.allSettled(shards.map((shard, index) => new Promise((resolve, reject) => {
+      const worker = spawn(process.execPath, ['--test', '--test-isolation=none', '--test-concurrency=1',
+        '--test-reporter=spec', '--test-reporter-destination=stdout',
+        `--test-reporter=${pathToFileURL(timingReporter).href}`, `--test-reporter-destination=${join(run, `timings-${index}.json`)}`,
+        ...shard], options);
+      worker.once('error', reject);
+      worker.once('close', status => resolve(status ?? 1));
+    })));
+    for (const result of results) if (result.status === 'rejected') throw result.reason;
+    const timings = readTimings();
+    for (const index of shards.keys()) {
+      const path = join(run, `timings-${index}.json`);
+      if (existsSync(path)) try { Object.assign(timings, JSON.parse(readFileSync(path, 'utf8'))); } catch {}
+    }
+    writeFileSync(timingsPath, JSON.stringify(Object.fromEntries(Object.entries(timings).sort()), null, 2) + '\n');
+    if (replay && existsSync(join(replay, 'hits.log'))) {
+      const hits = readFileSync(join(replay, 'hits.log'), 'utf8').split('\n').filter(Boolean).length;
+      console.log(`Reused ${hits} identical passing Shield fixture replays.`);
+    }
+    return results.find(result => result.value !== 0)?.value ?? 0;
+  } finally {
+    rmSync(run, { recursive: true, force: true });
   }
-  const results = await Promise.allSettled(shards.map(files => new Promise((resolve, reject) => {
-    const worker = spawn(process.execPath, ['--test', '--test-isolation=none', '--test-concurrency=1', ...files], options);
-    worker.once('error', reject);
-    worker.once('close', status => resolve(status ?? 1));
-  })));
-  for (const result of results) if (result.status === 'rejected') throw result.reason;
-  return results.find(result => result.value !== 0)?.value ?? 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const { values, positionals } = parseArgs({ allowPositionals: true,
-    options: { shield: { type: 'string' }, workbench: { type: 'string' }, hub: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '1' } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, allowNegative: true,
+    options: { shield: { type: 'string' }, workbench: { type: 'string' }, hub: { type: 'string' }, native: { type: 'boolean' },
+      jobs: { type: 'string', default: String(availableParallelism()) }, cache: { type: 'boolean', default: true } } });
   if (values.native && !(values.shield || process.env.SHIELD_BINARY)) throw Error('Native acceptance requires --shield PATH');
   // Tests run from the registry root; resolve relative binary paths from the caller's folder.
   const binary = path => path?.includes('/') ? resolve(path) : path;
-  process.exitCode = await runTests(binary(values.shield), positionals.length ? positionals : values.native ? ['scripts/native/*.test.mjs'] : undefined, binary(values.workbench), binary(values.hub), Number(values.jobs));
+  process.exitCode = await runTests(binary(values.shield), positionals.length ? positionals : values.native ? ['scripts/native/*.test.mjs'] : undefined,
+    binary(values.workbench), binary(values.hub), Number(values.jobs), { cache: values.cache && !values.native });
 }

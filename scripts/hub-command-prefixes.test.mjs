@@ -39,7 +39,7 @@ function inventory(words = []) {
     .flatMap(name => name === 'help' ? [[...words, name].join(' ')] : inventory([...words, name]));
 }
 
-test('inventory agrees with the current Hub CLI help', () => {
+test('inventory agrees with the current Hub CLI help', {skip: !process.env.HUB_BINARY}, () => {
   const expected = [...namedCommands, ...groupHelpCommands, ['help']].map(words => words.join(' '));
   assert.deepEqual(inventory().sort(), expected.sort());
 });
