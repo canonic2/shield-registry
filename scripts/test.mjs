@@ -80,7 +80,9 @@ export async function runTests(shield, paths = ['scripts/*.test.mjs'], workbench
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const { values, positionals } = parseArgs({ allowPositionals: true, allowNegative: true,
     options: { shield: { type: 'string' }, workbench: { type: 'string' }, hub: { type: 'string' }, native: { type: 'boolean' },
-      jobs: { type: 'string', default: String(availableParallelism()) }, cache: { type: 'boolean', default: true } } });
+      // CI keeps one worker: parallel workers starved the hosted runner.
+      jobs: { type: 'string', default: process.env.CI ? '1' : String(availableParallelism()) },
+      cache: { type: 'boolean', default: true } } });
   if (values.native && !(values.shield || process.env.SHIELD_BINARY)) throw Error('Native acceptance requires --shield PATH');
   // Tests run from the registry root; resolve relative binary paths from the caller's folder.
   const binary = path => path?.includes('/') ? resolve(path) : path;
