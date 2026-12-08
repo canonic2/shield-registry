@@ -183,6 +183,21 @@ export const shieldRecurringProposal = {
     commandCheck(['verify', '--write'], 'ask')],
 };
 
+export const shieldSupersedingProposal = {...shieldRecurringProposal, supersedes_proposal_id: 'proposal-acme'};
+
+export function shieldProposalReplacementCases() {
+  const registered = binding(stdio('shield'));
+  return {schema_version: 1, cases: ['loose', 'recommended', 'strict'].flatMap(profile => [
+    mcpCase('supersede-proposal', profile, 'policy_propose', shieldSupersedingProposal, 'allow', registered),
+    mcpCase('supersede-proposal-malformed', profile, 'policy_propose',
+      {...shieldSupersedingProposal, supersedes_proposal_id: 42}, 'allow', registered),
+    mcpCase('review-replacement', profile, 'policy_review', {proposal_id: 'replacement-acme'}, 'allow', registered),
+    mcpCase('apply-replacement', profile, 'policy_apply', shieldCodexApplyArguments, 'ask', registered),
+    mcpCase('supersede-proposal-unverified', profile, 'policy_propose', shieldSupersedingProposal, 'ask',
+      binding({type: 'http', url: 'https://shield.example/mcp'})),
+  ])};
+}
+
 export function shieldRecurringProposalCases() {
   const registered = binding(stdio('shield'));
   const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));

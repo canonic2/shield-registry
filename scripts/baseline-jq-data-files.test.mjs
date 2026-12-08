@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {jqDataFileCases} from './baseline-jq-data-file-cases.mjs';
+import {shieldProposalReplacementCases} from './baseline-shield-cases.mjs';
 import {destination, fixtureName, guide, jqDataFileRelease, previous} from './build-baseline-jq-data-files.mjs';
 import {fixtureName as shellSyntaxFixture} from './build-baseline-shell-syntax-check.mjs';
 import {caseFileNames} from './fixture-files.mjs';
@@ -33,7 +34,8 @@ test('Baseline jq data-file candidate reproduces and scopes changes to jq review
 
   const retained = await caseFileNames(previous);
   const fixture = await fixtureName();
-  assert.deepEqual(await caseFileNames(destination), [...retained, fixture]);
+  const proposals = await fixtureName(2);
+  assert.deepEqual(await caseFileNames(destination), [...retained, fixture, proposals]);
   for (const name of ['LICENSE', 'commands.json', ...retained.slice(1)]) {
     assert.equal(await read(name), await read(name, previous), name);
   }
@@ -44,12 +46,13 @@ test('Baseline jq data-file candidate reproduces and scopes changes to jq review
   changed.expected = 'allow';
   assert.deepEqual(candidate['cases.json'], oldCases);
   assert.deepEqual(JSON.parse(await read(fixture)), jqDataFileCases());
+  assert.deepEqual(JSON.parse(await read(proposals)), shieldProposalReplacementCases());
   assert.equal(await read('README.md'), guide);
 
   const manifest = JSON.parse(await read('../release.json', import.meta.url));
   assert.equal(manifest.packs.filter(file => file === `packs/${pack.id}/${pack.version}/pack.yml`).length, 1);
   const validate = schemaValidator(schema);
-  for (const document of [pack, jqDataFileCases()]) {
+  for (const document of [pack, jqDataFileCases(), shieldProposalReplacementCases()]) {
     assert.equal(validate(document), true, JSON.stringify(validate.errors));
   }
 });
@@ -96,4 +99,10 @@ test('Production Shield checks both jq data-file flags and retains existing revi
         cwd: name === shellFixture ? project : registry,
       });
     }
+  });
+
+test('Production Shield preserves proposal preparation and approval boundaries in the candidate',
+  {skip: !process.env.SHIELD_BINARY}, async () => {
+    const fixture = fileURLToPath(new URL(await fixtureName(2), destination));
+    assert.equal(evaluate(destination, fixture).cases.length, shieldProposalReplacementCases().cases.length);
   });

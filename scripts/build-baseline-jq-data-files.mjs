@@ -2,6 +2,7 @@ import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {jqDataFileCases} from './baseline-jq-data-file-cases.mjs';
+import {shieldProposalReplacementCases} from './baseline-shield-cases.mjs';
 import {caseFileNames} from './fixture-files.mjs';
 
 export const version = '0.21.14';
@@ -32,6 +33,11 @@ positional inputs. Unverified inputs are refused with jq-specific guidance.
 Loading a jq program file, loading modules or reading the environment keeps
 its approval requirement.
 
+On Shield 0.78.0, \`policy_propose\` can name a pending proposal with
+\`supersedes_proposal_id\`. Preparing or reviewing a replacement keeps its
+existing permission on a verified Shield connection. Applying it still
+requires approval in every profile.
+
 This release requires Shield 0.77.3 or later within the 0.x series. Shield
 0.77.2 and older continue to use a compatible Baseline release.
 
@@ -45,8 +51,8 @@ using a Shield build that includes
 Licensed under MIT.
 `;
 
-export async function fixtureName() {
-  return `cases-${(await caseFileNames(previous)).length + 1}.json`;
+export async function fixtureName(offset = 1) {
+  return `cases-${(await caseFileNames(previous)).length + offset}.json`;
 }
 
 export async function build() {
@@ -56,6 +62,7 @@ export async function build() {
   }
   const documents = await jqDataFileRelease();
   documents[await fixtureName()] = jqDataFileCases();
+  documents[await fixtureName(2)] = shieldProposalReplacementCases();
   for (const [name, document] of Object.entries(documents)) {
     await writeFile(new URL(name, destination), JSON.stringify(document, null, name === 'pack.yml' ? 0 : 2) + '\n');
   }

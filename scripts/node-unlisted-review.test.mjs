@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { candidate, casesFile, changedFixtures, fallbacks, nodeUnlistedReviewInventory, nodeUnlistedReviewPack, previous, reviewId,
   reviewIds, version } from './build-node-unlisted-review.mjs';
 import { caseFileNames } from './fixture-files.mjs';
+import { nodeEngineCasesPath } from './node-engine-cases.mjs';
 import { nodeUnlistedReviewCases, nodeUnlistedReviewRows } from './node-unlisted-review-cases.mjs';
 import { schema } from './policy-schema.mjs';
 import { schemaValidator } from './schema-validation.mjs';
@@ -59,7 +60,7 @@ test('Node unlisted review adds regular twins and keeps the rest of 0.6.10', asy
 });
 
 function run(pack, cases, cwd, extra = []) {
-  const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', pack, '--cases', cases, ...extra],
+  const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', pack, '--cases', nodeEngineCasesPath(cases), ...extra],
     {cwd, encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024});
   assert.ifError(result.error);
   return {result, report: JSON.parse(result.stdout || '{}')};

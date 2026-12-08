@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {nodeEngineCasesPath} from './node-engine-cases.mjs';
 import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {mkdtempSync, rmSync} from 'node:fs';
@@ -68,7 +69,7 @@ for (const [name, previousVersion, version] of releases) {
       let cases = 0;
       for (const file of await caseFileNames(directory)) {
         const fixtures = name === 'rust' && file === 'cases-2.json'
-          ? rustEnvironmentPreview(owner) : new URL(file, directory).pathname;
+          ? rustEnvironmentPreview(owner) : nodeEngineCasesPath(new URL(file, directory).pathname);
         const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack',
           '--pack', new URL('pack.yml', directory).pathname, '--cases', fixtures],
           {encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024});

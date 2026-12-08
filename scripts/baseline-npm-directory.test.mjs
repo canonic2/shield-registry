@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { baselineNpmDirectoryPack, destination, guide, nodeDestination, nodeNpmDirectoryPack, nodePrevious, previous } from './build-baseline-npm-directory.mjs';
 import { caseFileNames } from './fixture-files.mjs';
+import { nodeEngineCasesPath } from './node-engine-cases.mjs';
 import { schema } from './policy-schema.mjs';
 import { schemaValidator } from './schema-validation.mjs';
 
@@ -48,7 +49,7 @@ for (const [name, root] of [['Baseline', destination], ['Node', nodeDestination]
   test(`${name} retains its fixture decisions`, { skip: !process.env.SHIELD_BINARY }, async () => {
     for (const file of await caseFileNames(root)) {
       const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', path('pack.yml', root),
-        '--cases', path(file, root)], { encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
+        '--cases', nodeEngineCasesPath(path(file, root))], { encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024 });
       assert.ifError(result.error);
       const report = JSON.parse(result.stdout || '{}');
       assert.equal(result.status, 0, `${file}: ${JSON.stringify(report.cases?.filter(row => !row.passed) ?? report)}${result.stderr}`);

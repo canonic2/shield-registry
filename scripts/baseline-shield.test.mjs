@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {baselineShieldCommands, baselineShieldPack, baselineShieldReleaseCases, destination, guide, previous} from './build-baseline-shield.mjs';
-import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldToolCases} from './baseline-shield-cases.mjs';
+import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldSupersedingProposal, shieldToolCases} from './baseline-shield-cases.mjs';
 import {schemaValidator} from './schema-validation.mjs';
 import {schema} from './policy-schema.mjs';
 import {checkPublication} from './registry-release.mjs';
@@ -108,6 +108,10 @@ test('Baseline classifies the installed Shield MCP catalog, including first-run 
       const validate = schemaValidator(proposal.inputSchema);
       const {command_checks} = shieldRecurringProposal;
       assert.equal(validate(shieldRecurringProposal), true, JSON.stringify(validate.errors));
+      if (Number(parsed[1]) > 0 || Number(parsed[2]) >= 78) {
+        assert.equal(validate(shieldSupersedingProposal), true, JSON.stringify(validate.errors));
+        assert.equal(validate({...shieldSupersedingProposal, supersedes_proposal_id: 42}), false);
+      }
       for (const checks of [[], [command_checks[0], command_checks[1]],
         Array.from({length: 34}, (_, index) => command_checks[index % command_checks.length]),
         [{...command_checks[0], expected: 'invalid'}, ...command_checks.slice(1)]]) {

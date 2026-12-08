@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {nodeEngineCasesPath} from './node-engine-cases.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -76,7 +77,7 @@ test('Node keeps earlier fixtures except the listed changes', async () => {
 });
 
 const run = (pack, cases, extra = []) => {
-  const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', pack, '--cases', cases, '--json', ...extra],
+  const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', pack, '--cases', nodeEngineCasesPath(cases), '--json', ...extra],
     {encoding: 'utf8', timeout: 120000, maxBuffer: 16 * 1024 * 1024});
   return {result, report: JSON.parse(result.stdout || '{}')};
 };

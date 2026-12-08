@@ -29,8 +29,11 @@ export function shieldFor(pack) {
       { encoding: 'utf8', timeout: 120000 });
     if (result.status === 0) return process.env.SHIELD_BINARY;
     const output = JSON.parse(result.stdout || '{}');
+    // Shield 0.78.0 names the pack, its range and the running version.
     if (result.status === 2 && output.error?.code === 'invalid-contract'
-      && output.error.message === 'invalid policy: pack requires a different Shield version') return undefined;
+      && (output.error.message === 'invalid policy: pack requires a different Shield version'
+        || /^pack \S+ requires Shield .+, which excludes the running Shield \S+$/.test(output.error.message)))
+      return undefined;
     throw Error(`Shield admission failed: ${result.error || result.stderr || result.stdout}`);
   } finally { rmSync(owner, { recursive: true, force: true }); }
 }

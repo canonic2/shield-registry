@@ -7,6 +7,11 @@ positional inputs. Unverified inputs are refused with jq-specific guidance.
 Loading a jq program file, loading modules or reading the environment keeps
 its approval requirement.
 
+On Shield 0.78.0, `policy_propose` can name a pending proposal with
+`supersedes_proposal_id`. Preparing or reviewing a replacement keeps its
+existing permission on a verified Shield connection. Applying it still
+requires approval in every profile.
+
 This release requires Shield 0.77.3 or later within the 0.x series. Shield
 0.77.2 and older continue to use a compatible Baseline release.
 

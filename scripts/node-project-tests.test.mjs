@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { candidate, previous, nodeProjectTestsRelease } from './build-node-project-tests.mjs';
 import { caseFileNames } from './fixture-files.mjs';
+import { nodeEngineCasesPath } from './node-engine-cases.mjs';
 import { nodeProjectTestsCases } from './node-project-tests-cases.mjs';
 import { schema } from './policy-schema.mjs';
 import { schemaValidator } from './schema-validation.mjs';
@@ -37,7 +38,7 @@ test('Node project test successor preserves rules and separates execution from t
 
 test('Shield evaluates the independent Node test settings', {skip: !process.env.SHIELD_BINARY}, async () => {
   const args = ['__internal', 'test-pack', '--pack', file(candidate, 'pack.yml'),
-    '--cases', file(candidate, await caseName()), '--json'];
+    '--cases', nodeEngineCasesPath(file(candidate, await caseName())), '--json'];
   const result = spawnSync(process.env.SHIELD_BINARY, args, {
     cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 30_000,
   });

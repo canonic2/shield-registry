@@ -8,10 +8,11 @@
 // Shield 0.70.2 lets grep name a verified-absent path and read a folder without
 // -r through the read rule, checked as the walk -r would make.
 import assert from 'node:assert/strict';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 let selectedVersion;
 export function shieldVersion() {
@@ -55,6 +56,11 @@ const lateGrepValueForms = new Map([
 const missingRipgrepForms = new Map([
   ['rg-missing', ['rg', 'Shield', 'missing-folder']],
 ]);
+// Shield 0.77.3 models jq data-file bindings, so a verified --slurpfile input
+// gets the jq read rule's decision. Baseline 0.21.14 records the same change.
+const jqDataFileForms = new Map([
+  ['jq-slurp-file-recommended', ['jq', '--slurpfile', 'data', 'package.json', '$data']],
+]);
 // Shield 0.70.2 gives these Recommended reads the read rule's decision. The
 // fixture project has no excluded folder inside docs.
 const grepReadForms = new Map([
@@ -62,11 +68,21 @@ const grepReadForms = new Map([
   ['grep-folder-without-recursion-recommended', ['grep', 'Acme', 'docs']],
 ]);
 
-export function baselinePreviewCases(cases, version = shieldVersion()) {
+/** Whether a Baseline lacks the jq review rule that keeps asking for data files. */
+export const jqDataFilesRead = pack => !pack.rules.some(rule => rule.id === 'jq-load-or-read-environment');
+
+export function baselinePreviewCases(cases, version = shieldVersion(), {jqRead = false} = {}) {
   const [major, minor, patch] = version.split('.').map(Number);
   if (major === 0 && minor >= 33) return cases.map(fixture => {
     const name = fixture.name.replace(/-(loose|recommended|strict)$/, '');
-    const read = (minor > 70 || (minor === 70 && patch >= 2)) && grepReadForms.get(fixture.name);
+    // Baselines from 0.21.3 on review --slurpfile in a rule, which still asks.
+    const jq = jqRead && (minor > 77 || (minor === 77 && patch >= 3)) && jqDataFileForms.get(fixture.name);
+    if (jq) {
+      assert.deepEqual(fixture.argv, jq, 'A changed historical fixture needs explicit review');
+      assert.ok(['ask', 'allow'].includes(fixture.expected), 'A changed historical decision needs explicit review');
+      return {...fixture, expected: 'allow'};
+    }
+    const read =(minor > 70 || (minor === 70 && patch >= 2)) && grepReadForms.get(fixture.name);
     if (read) {
       assert.deepEqual(fixture.argv, read, 'A changed historical fixture needs explicit review');
       assert.ok(['ask', 'deny'].includes(fixture.expected), 'A changed historical decision needs explicit review');
@@ -111,7 +127,9 @@ export function baselinePreviewCasesPath(t, cases) {
   const owner = mkdtempSync(join(tmpdir(), 'shield-baseline-cases-'));
   t.after(() => rmSync(owner, {recursive: true, force: true}));
   const document = JSON.parse(readFileSync(cases));
+  const pack = new URL('pack.yml', cases instanceof URL ? cases : pathToFileURL(cases));
+  const jqRead = existsSync(pack) && jqDataFilesRead(JSON.parse(readFileSync(pack)));
   const path = join(owner, 'cases.json');
-  writeFileSync(path, JSON.stringify({...document, cases: baselinePreviewCases(document.cases)}));
+  writeFileSync(path, JSON.stringify({...document, cases: baselinePreviewCases(document.cases, undefined, {jqRead})}));
   return path;
 }

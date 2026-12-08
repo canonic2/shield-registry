@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { nodeEngineCasesPath } from './node-engine-cases.mjs';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -34,7 +35,7 @@ test('Node Corepack shorthand release reproduces and preserves existing rules an
 
 function evaluate(root, cases, options = {}) {
   const { baseline, cwd } = options;
-  const args = ['__internal', 'test-pack', '--pack', new URL('pack.yml', root).pathname, '--cases', cases];
+  const args = ['__internal', 'test-pack', '--pack', new URL('pack.yml', root).pathname, '--cases', nodeEngineCasesPath(cases)];
   if (baseline) args.push('--with-pack', new URL(`../packs/canonic/baseline/${baseline}/pack.yml`, import.meta.url).pathname);
   const result = spawnSync(process.env.SHIELD_BINARY, args, { cwd, encoding: 'utf8', timeout: 60000, maxBuffer: 16 * 1024 * 1024 });
   assert.ifError(result.error);

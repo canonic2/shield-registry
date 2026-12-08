@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { nodeEngineCasesPath } from './node-engine-cases.mjs';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -51,7 +52,7 @@ test('Node Turbo previews add only the preview rules and their fixtures', async 
 
 function evaluate(packRoot, cases, cwd, details = []) {
   const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'test-pack', '--pack', path('pack.yml', packRoot),
-    '--cases', cases, ...details], {cwd, encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024});
+    '--cases', nodeEngineCasesPath(cases), ...details], {cwd, encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024});
   assert.ifError(result.error);
   const report = JSON.parse(result.stdout || '{}');
   assert.equal(result.status, 0, `${cases}: ${JSON.stringify(report.cases?.filter(row => !row.passed) ?? report)}${result.stderr}`);
