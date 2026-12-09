@@ -339,18 +339,5 @@ test('the Hub name cannot authorize another executable, wrapper, transport or ex
   } finally { rmSync(owner, {recursive:true, force:true}); }
 });
 
-test('installed Hub catalog agrees with the reviewed inventory when available', t => {
-  const result = spawnSync(process.env.HUB_BINARY || 'hub', ['mcp','serve','--check'], {encoding:'utf8',timeout:10000});
-  if (result.error?.code === 'ENOENT' && !process.env.HUB_BINARY) {
-    t.skip('Hub is not installed; set HUB_BINARY to validate an explicit build');
-    return;
-  }
-  assert.equal(result.status, 0, result.stderr);
-  // The pack allows the agent-run tool under its current name and the earlier
-  // agent_run_relay, so a released Hub with either name agrees with it.
-  const {tools} = JSON.parse(result.stdout);
-  const currentCatalog = [...catalog];
-  currentCatalog.splice(catalog.indexOf('agent_list') + 1, 0,
-    tools.includes('agent_run_relay') ? 'agent_run_relay' : 'agent_run');
-  assert.deepEqual(tools, currentCatalog);
-});
+// The installed Hub catalog is checked against the newest pack's inventory in
+// hub-tool-permissions.test.mjs; this file covers the published 0.1.20 source.

@@ -21,9 +21,9 @@ export const toolNames = pack =>
 export async function testrunToolPermissionsPack() {
   const pack = JSON.parse(await readFile(new URL('pack.yml', previous)));
   pack.version = version;
-  // Shield 0.81.0 is the first release with mcp-tool-permissions-v1 and more
+  // Shield 0.81.0 adds mcp-tool-permissions-v1, but only 0.82.0 admits more
   // than 64 tools per integration.
-  pack.engines.shield = '>=0.81.0, <1.0.0';
+  pack.engines.shield = '>=0.82.0, <1.0.0';
   pack.capabilities = [...pack.capabilities, 'mcp-tool-permissions-v1'].sort();
   pack.mcp_integrations.testrun.permissions = Object.fromEntries(toolNames(pack).map(tool => [tool, 'allow']));
   return pack;
@@ -31,8 +31,8 @@ export async function testrunToolPermissionsPack() {
 
 export const guide = `# canonic/testrun ${version}
 
-Requires Shield \`>=0.81.0, <1.0.0\`, the first release with
-\`mcp-tool-permissions-v1\` and more than 64 tools per integration.
+Requires Shield \`>=0.82.0, <1.0.0\`, the first release that admits more
+than 64 \`mcp-tool-permissions-v1\` tools per integration.
 
 Shield publishes an exact Allow permission for every Testrun MCP tool on the
 matched server to every agent it supports: Claude Code permission rules and

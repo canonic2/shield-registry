@@ -1,0 +1,7559 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "stop-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-absolute-loose",
+      "profile": "loose",
+      "argv": [
+        "/opt/homebrew/bin/hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-windows-loose",
+      "profile": "loose",
+      "argv": [
+        "hub.exe",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-leading-json-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--json",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-leading-project-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-workspace-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "-w",
+        "feature"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-malformed-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-protected-config-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef",
+        "--check-replacement",
+        "--config=.codex/config.toml"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "allow-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "list"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-child-dry-run-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "program",
+        "--dry-run"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--dry-run",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-preview-jobs-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--project=.",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs",
+        "2",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-preview-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=/outside",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-protected-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=.shield",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-invalid-jobs-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs=0",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "exec-child-all-workspaces-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--",
+        "program",
+        "--all-workspaces"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "always-ask-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "billing",
+        "APP_ENV_FILE"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "always-ask-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "destroy-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "feature",
+        "--discard-changes"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "help-with-output-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        "/outside/task.json",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "raw-shortcut-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--",
+        "true"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-command-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "not-a-command"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "private-worker-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "hook-child"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-stop-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_stop",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run_relay-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run_relay",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "help-task-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-update-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-history-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "history",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-export-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-import-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-next-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "next",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-add-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-update-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-add-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-update-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-add-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-update-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-start-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-message-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-stop-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-report-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "report",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-watch-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "watch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-wait-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-attach-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-enable-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-disable-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-reset-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-add-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-prepare-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-launch-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "launch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-run-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-resume-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-reconcile-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "reconcile",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-abandon-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "abandon",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-check-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-login-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "login",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-logout-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-projects-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-status-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-deliveries-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "deliveries",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-create-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-rename-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "rename",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-pause-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-resume-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-create-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-update-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-revoke-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "revoke",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-connect-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-add-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-create-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-setup-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-logout-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-headers-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "headers",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-status-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-stop-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-drain-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-probe-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-import-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-serve-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "serve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-setup-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-setup-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-secrets-sync-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-check-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-plan-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "plan",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-schema-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "schema",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-approve-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-init-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "init",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-prepare-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-attach-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-create-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-data-reset-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "data-reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-shell-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-pause-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-resume-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stats-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stats",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-run-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-exec-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-restart-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stop-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-forget-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-logs-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-url-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "url",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-enable-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-disable-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-status-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-status-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "docs",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-search-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "docs",
+        "search",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-read-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "operation",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "operation",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-cancel-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "operation",
+        "cancel",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-status-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-stop-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-drain-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-doctor-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "doctor",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secrets-approve-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-shell-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "agent",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "config",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "secret",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "workspace",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "docs",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "operation",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-help-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-absolute-recommended",
+      "profile": "recommended",
+      "argv": [
+        "/opt/homebrew/bin/hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-windows-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub.exe",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-leading-json-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-leading-project-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-workspace-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "-w",
+        "feature"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-malformed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-protected-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef",
+        "--check-replacement",
+        "--config=.codex/config.toml"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "allow-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "list"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-child-dry-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "program",
+        "--dry-run"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--dry-run",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-preview-jobs-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--project=.",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs",
+        "2",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-preview-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=/outside",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-protected-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=.shield",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-invalid-jobs-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs=0",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "exec-child-all-workspaces-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--",
+        "program",
+        "--all-workspaces"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "always-ask-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "billing",
+        "APP_ENV_FILE"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "always-ask-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "destroy-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "feature",
+        "--discard-changes"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "help-with-output-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        "/outside/task.json",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "raw-shortcut-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--",
+        "true"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-command-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "not-a-command"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "private-worker-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "hook-child"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-stop-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_stop",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run_relay-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run_relay",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "help-task-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-update-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-history-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "history",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-export-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-import-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-next-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "next",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-add-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-update-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-add-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-update-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-add-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-update-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-start-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-message-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-stop-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-report-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "report",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-watch-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "watch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-wait-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-attach-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-enable-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-disable-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-reset-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-add-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-prepare-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-launch-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "launch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-resume-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-reconcile-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "reconcile",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-abandon-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "abandon",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-check-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-login-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "login",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-logout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-projects-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-deliveries-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "deliveries",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-rename-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "rename",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-pause-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-resume-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-update-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-revoke-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "revoke",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-connect-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-add-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-setup-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-logout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-headers-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "headers",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-stop-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-drain-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-probe-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-import-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-serve-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "serve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-setup-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-setup-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-secrets-sync-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-check-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-plan-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "plan",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-schema-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "schema",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-approve-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-init-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "init",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-prepare-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-attach-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-data-reset-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "data-reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-shell-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-pause-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-resume-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stats-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stats",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-exec-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-restart-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stop-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-forget-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-logs-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-url-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "url",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-enable-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-disable-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-search-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "search",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-read-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-cancel-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "cancel",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-stop-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-drain-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-doctor-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "doctor",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secrets-approve-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-shell-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "config",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stop-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-absolute-strict",
+      "profile": "strict",
+      "argv": [
+        "/opt/homebrew/bin/hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-windows-strict",
+      "profile": "strict",
+      "argv": [
+        "hub.exe",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-leading-json-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--json",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-leading-project-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-workspace-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "-w",
+        "feature"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-malformed-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stop-protected-config-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "0123456789abcdef0123456789abcdef",
+        "--check-replacement",
+        "--config=.codex/config.toml"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "allow-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "list"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "batch-exec-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-child-dry-run-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--",
+        "program",
+        "--dry-run"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--dry-run",
+        "--all-workspaces",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-jobs-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--project=.",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs",
+        "2",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=/outside",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-protected-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--project=.shield",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "batch-exec-preview-invalid-jobs-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--all-workspaces",
+        "--jobs=0",
+        "--dry-run",
+        "--",
+        "pwd"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "exec-child-all-workspaces-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--",
+        "program",
+        "--all-workspaces"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "always-ask-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "billing",
+        "APP_ENV_FILE"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "always-ask-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "destroy-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "feature",
+        "--discard-changes"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "help-with-output-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        "/outside/task.json",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "raw-shortcut-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--",
+        "true"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-command-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "not-a-command"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "private-worker-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "hook-child"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-stop-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_stop",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "agent_run_relay-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_run_relay",
+        "arguments": {
+          "kind": "claude",
+          "prompt": "Read the Acme report."
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "help-task-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-update-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-history-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "history",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-export-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-import-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-next-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "next",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-add-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-update-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-add-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-update-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-add-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-update-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-start-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-message-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-stop-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-report-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "report",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-watch-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "watch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-wait-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-attach-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-enable-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-disable-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-reset-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-add-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-prepare-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-launch-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "launch",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-run-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-resume-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-reconcile-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "reconcile",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-abandon-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "abandon",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-check-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-login-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "login",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-logout-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-projects-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-status-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-deliveries-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "deliveries",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-create-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-rename-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "rename",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-pause-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-resume-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-create-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-update-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "update",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "delete",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-revoke-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "revoke",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-connect-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-add-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-create-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-setup-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-logout-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "logout",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-headers-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "headers",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-status-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-stop-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-drain-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-probe-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-import-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-serve-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "serve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-setup-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-setup-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "setup",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-secrets-sync-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-check-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "check",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-plan-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "plan",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-schema-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "schema",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-approve-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-init-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "init",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-prepare-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-attach-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "attach",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-create-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-data-reset-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "data-reset",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-shell-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-pause-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "pause",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-resume-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "resume",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stats-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stats",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-run-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-exec-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-restart-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-stop-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-forget-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-logs-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-url-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "url",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-enable-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "enable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-disable-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "disable",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-status-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-status-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "docs",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-search-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "docs",
+        "search",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-read-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "operation",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "operation",
+        "show",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-cancel-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "operation",
+        "cancel",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "list",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-status-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "status",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-stop-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "stop",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-drain-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "drain",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-doctor-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "doctor",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secrets-approve-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-shell-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "shell",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-step-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-check-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-task-note-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-agent-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "agent",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-binding-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-context-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-plugin-workflow-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-endpoint-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-proxy-route-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-app-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-auth-manager-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-mcp-catalog-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-config-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "config",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-secret-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "secret",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-workspace-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "workspace",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-process-gateway-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-docs-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "docs",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-operation-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "operation",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "help-manager-blocker-help-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "manager",
+        "blocker",
+        "help",
+        "--help"
+      ],
+      "variables": {
+        "codex_host_hub_commands": "enabled"
+      },
+      "expected": "allow"
+    }
+  ]
+}

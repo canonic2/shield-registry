@@ -1,7 +1,7 @@
 # canonic/testrun 0.2.21
 
-Requires Shield `>=0.81.0, <1.0.0`, the first release with
-`mcp-tool-permissions-v1` and more than 64 tools per integration.
+Requires Shield `>=0.82.0, <1.0.0`, the first release that admits more
+than 64 `mcp-tool-permissions-v1` tools per integration.
 
 Shield publishes an exact Allow permission for every Testrun MCP tool on the
 matched server to every agent it supports: Claude Code permission rules and

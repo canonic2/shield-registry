@@ -31,18 +31,8 @@ function invoke(executable, args) {
   return result;
 }
 
-function inventory(words = []) {
-  const help = cli(process.env.HUB_BINARY || 'hub', [...words, '--help']);
-  const section = help.match(/^Commands:\s*\n((?:  .+\n)+)/m)?.[1];
-  if (!section) return [words.join(' ')];
-  return section.trim().split('\n').map(line => line.trim().split(/\s+/)[0])
-    .flatMap(name => name === 'help' ? [[...words, name].join(' ')] : inventory([...words, name]));
-}
-
-test('inventory agrees with the current Hub CLI help', {skip: !process.env.HUB_BINARY}, () => {
-  const expected = [...namedCommands, ...groupHelpCommands, ['help']].map(words => words.join(' '));
-  assert.deepEqual(inventory().sort(), expected.sort());
-});
+// The installed Hub CLI is checked against the newest pack's inventory in
+// hub-tool-permissions.test.mjs; this file covers the published 0.1.26 build.
 
 test('Hub exports only inventoried CLI prefixes, behind an unset-by-default setting', async () => {
   const pack = json('pack.yml');

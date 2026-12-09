@@ -35,7 +35,7 @@ test('the candidate allows every Testrun tool in the agent-neutral form and keep
   const pack = json('pack.yml');
   const expected = json('pack.yml', previous);
   expected.version = version;
-  expected.engines.shield = '>=0.81.0, <1.0.0';
+  expected.engines.shield = '>=0.82.0, <1.0.0';
   expected.capabilities = [...expected.capabilities, capability].sort();
   expected.mcp_integrations.testrun.permissions =
     Object.fromEntries([...current, ...retained].sort().map(tool => [tool, 'allow']));
