@@ -437,7 +437,7 @@ defs.mcpCommandField = object({executable: text(1,128), pointer: text(1,1024), e
 // Whole-tool decisions: agent-neutral `permissions` (Shield 0.81) or the
 // Claude-only `agents.claude.permissions` that earlier packs declare, never both.
 const mcpToolPermissions = {
-  type: 'object', minProperties: 1, maxProperties: 64,
+  type: 'object', minProperties: 1, maxProperties: 2048,
   propertyNames: {...text(1, 128), pattern: '^(?!.*__)[A-Za-z0-9_-]+$'},
   additionalProperties: one([enumeration(decisions), profileDecision(decisions)]),
 };

@@ -45,6 +45,10 @@ fallback and scope escapes where they affect the change.
 Fixtures should express independently reviewed behavior. Do not copy evaluator
 output into expected cases or weaken tests to obtain a passing result. When
 changing an MCP integration, cover both matching and nonmatching transports.
+Its `permissions` allow every tool the pack allows or asks about and deny only
+tools it always denies; see [MCP tool permissions](docs/maintaining.md#mcp-tool-permissions).
+Codex executable prefixes work the same way: they stop Codex prompting and pass
+each command to Shield; see [Codex executable prefixes](docs/maintaining.md#codex-executable-prefixes).
 
 ## Verify
 
