@@ -200,6 +200,44 @@ Regenerate the schema after changing its source:
 node scripts/build-policy-schema.mjs
 ```
 
+### Codex executable prefixes
+
+`codex_executable_prefixes` (`codex-executable-prefixes-v1`) lists executables,
+such as `[gh]` or `[~/.cargo/bin/cargo]`, whose commands Codex runs without
+prompting and passes to Shield. Shield then decides each command with the
+pack's rules: Allow runs it, Ask refuses it with a one-time `request_approve`
+(packs with executable prefixes need explicit policy), and Deny refuses it.
+The prefix removes Codex's prompt; it never decides a command.
+
+Declare a prefix for every executable whose commands the pack decides, Allow
+and Ask alike, so its Asks reach the user through Shield rather than a Codex
+prompt. An allowed covered command runs outside Codex's sandbox, so declare a
+prefix only for an executable whose Allow rules are complete enough to be its
+only guard. The shared helper `src/packs/shared/build-codex-executable-prefixes.mjs`
+adds the declaration and its guide text.
+
+### MCP tool permissions
+
+An MCP integration's `permissions` (`mcp-tool-permissions-v1`, Shield 0.81.0)
+sets each agent's own approval for whole tools. Shield writes it as Claude Code
+permission rules and Codex per-tool settings, and its hook still decides every
+call, the same division as Codex executable prefixes. Declare:
+
+- `allow` for every tool the pack allows or asks about in that profile. Shield
+  still asks for, or refuses, the calls its rules ask about; the native Allow
+  only removes the agent's duplicate prompt.
+- `deny` only for a tool the pack denies on every call in that profile. The
+  agent blocks or hides it before Shield sees the call.
+- No `ask`. It makes the agent prompt even for calls Shield allows.
+
+Use a `loose`/`recommended`/`strict` map when the profiles differ. Take the tool
+names from the pack's own MCP tool inventory and test the map against it, as
+`src/packs/workbench/build-tool-permissions.mjs` does. An integration declares
+at most 2048 tools; a map with more than 64 needs Shield 0.81.0. Packs
+published before Shield 0.81.0 use the Claude-only
+`agents.claude.permissions` (`claude-mcp-permissions-v1`); moving a pack to
+`permissions` extends its decisions to Codex and shows in the pack review.
+
 Structural checks do not establish Rust regex validity, resolved capabilities,
 argument relationships, path semantics or resource bounds. Production Shield
 admission and fixture decisions remain required. Historical schemas are retained
