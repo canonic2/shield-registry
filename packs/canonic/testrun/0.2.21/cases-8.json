@@ -1,0 +1,992 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "program-device-connect-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "connect",
+        "--target",
+        "android:acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-browser-connect-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-terminal-connect-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "--json",
+        "connect",
+        "--kind=terminal",
+        "--program",
+        "/workspace/acme/tool"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-command-connect-home-loose",
+      "profile": "loose",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "connect",
+        "--program",
+        "/workspace/acme/tool",
+        "--kind",
+        "command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-leading-target-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "--target",
+        "terminal:one",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-final-target-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}",
+        "--target=terminal:one"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-device-act-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "--target",
+        "android:acme",
+        "act",
+        "{\"action\":\"tap\",\"point\":{\"x\":0.5,\"y\":0.5}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-save-goal-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "disconnect",
+        "--target",
+        "terminal:one",
+        "--save-goal",
+        "acme.goal"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-suite-run-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "--json",
+        "suite",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-snapshot-accept-loose",
+      "profile": "loose",
+      "argv": [
+        "testrun",
+        "snapshot",
+        "accept"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-mobile-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "targetId": "android:acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-http-target-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "kind": "mcp",
+          "url": "https://example.com/mcp"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-act-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "act",
+        "arguments": {
+          "targetId": "mcp:one",
+          "actions": [
+            {
+              "action": "mcp_list",
+              "what": "tools"
+            }
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-close-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-save-goal-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one",
+          "saveGoal": "acme.goal"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-suite-run-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "suite_run",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-snapshot-accept-loose",
+      "profile": "loose",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "snapshot_accept",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-device-connect-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "connect",
+        "--target",
+        "android:acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-browser-connect-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-terminal-connect-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "--json",
+        "connect",
+        "--kind=terminal",
+        "--program",
+        "/workspace/acme/tool"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-command-connect-home-recommended",
+      "profile": "recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "connect",
+        "--program",
+        "/workspace/acme/tool",
+        "--kind",
+        "command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-leading-target-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "--target",
+        "terminal:one",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-final-target-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}",
+        "--target=terminal:one"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-device-act-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "--target",
+        "android:acme",
+        "act",
+        "{\"action\":\"tap\",\"point\":{\"x\":0.5,\"y\":0.5}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-save-goal-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "disconnect",
+        "--target",
+        "terminal:one",
+        "--save-goal",
+        "acme.goal"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-suite-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "--json",
+        "suite",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-snapshot-accept-recommended",
+      "profile": "recommended",
+      "argv": [
+        "testrun",
+        "snapshot",
+        "accept"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-mobile-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "targetId": "android:acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-http-target-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "kind": "mcp",
+          "url": "https://example.com/mcp"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-act-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "act",
+        "arguments": {
+          "targetId": "mcp:one",
+          "actions": [
+            {
+              "action": "mcp_list",
+              "what": "tools"
+            }
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-close-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-save-goal-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one",
+          "saveGoal": "acme.goal"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-suite-run-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "suite_run",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-snapshot-accept-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "snapshot_accept",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-device-connect-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "connect",
+        "--target",
+        "android:acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-browser-connect-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-terminal-connect-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "--json",
+        "connect",
+        "--kind=terminal",
+        "--program",
+        "/workspace/acme/tool"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-command-connect-home-strict",
+      "profile": "strict",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "connect",
+        "--program",
+        "/workspace/acme/tool",
+        "--kind",
+        "command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-leading-target-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "--target",
+        "terminal:one",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-program-act-final-target-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "act",
+        "{\"action\":\"type\",\"text\":\"hello\"}",
+        "--target=terminal:one"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-device-act-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "--target",
+        "android:acme",
+        "act",
+        "{\"action\":\"tap\",\"point\":{\"x\":0.5,\"y\":0.5}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-save-goal-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "disconnect",
+        "--target",
+        "terminal:one",
+        "--save-goal",
+        "acme.goal"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-suite-run-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "--json",
+        "suite",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-snapshot-accept-strict",
+      "profile": "strict",
+      "argv": [
+        "testrun",
+        "snapshot",
+        "accept"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-mobile-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "targetId": "android:acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-http-target-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "kind": "mcp",
+          "url": "https://example.com/mcp"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-act-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "act",
+        "arguments": {
+          "targetId": "mcp:one",
+          "actions": [
+            {
+              "action": "mcp_list",
+              "what": "tools"
+            }
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-program-close-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-save-goal-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one",
+          "saveGoal": "acme.goal"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-suite-run-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "suite_run",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-snapshot-accept-strict",
+      "profile": "strict",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "snapshot_accept",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}
