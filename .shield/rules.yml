@@ -13,7 +13,7 @@ capabilities:
 rules:
 - id: registry-node-scripts
   decision: allow
-  reason: Run one of this repository's scripts/ or src/ entry points with node from the project root, without arguments.
+  reason: Run a single existing registry script or test-support entry point from the project root without arguments.
   conditions:
     argument_paths:
       grammar:
@@ -21,7 +21,7 @@ rules:
         flags: []
         operands:
           match:
-            regex: (scripts|src(/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*\.mjs
+            regex: ^(?:\./)?(?:(?:scripts|src(?:/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*|test-support/(?:runner|selection))\.mjs$
           max: 1
           min: 1
         prefix: []
@@ -36,7 +36,7 @@ rules:
       flags: []
       operands:
         match:
-          regex: (scripts|src(/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*\.mjs
+          regex: ^(?:\./)?(?:(?:scripts|src(?:/[a-z0-9-]+){0,3})/[A-Za-z0-9_][A-Za-z0-9_-]*|test-support/(?:runner|selection))\.mjs$
         max: 1
         min: 1
       prefix: []
@@ -72,7 +72,7 @@ rules:
     executable: npm
 - id: registry-node-builders-with-arguments
   decision: allow
-  reason: Run a pack builder that takes a pack version or pack name, with one or two plain arguments.
+  reason: Run a named registry pack builder with one or two plain pack or version arguments.
   conditions:
     arguments:
       kind: sequence
@@ -93,6 +93,10 @@ rules:
         - src/packs/shared/build-selector-compaction.mjs
         - src/packs/shared/build-codex-host-access.mjs
         - src/packs/iac/build.mjs
+        - scripts/build-github-graphql-cases.mjs
+        - scripts/build-github-graphql-pack.mjs
+        - src/packs/github/build-graphql-cases.mjs
+        - src/packs/github/build-graphql-pack.mjs
       rest:
         kind: each
         match:
@@ -110,14 +114,231 @@ rules:
   trust_execution: true
 - id: registry-release-check
   decision: allow
-  reason: Verify the signed public/ catalog against keys/main.pub; reads only.
+  reason: Verify the signed public catalog against keys/main.pub using the current or legacy script path.
   conditions:
     arguments:
-      kind: exact
-      values:
-      - scripts/registry-release.mjs
+      kind: sequence
+      prefix:
+      - one_of:
+        - scripts/registry-release.mjs
+        - ./scripts/registry-release.mjs
+        - src/registry/registry-release.mjs
+        - ./src/registry/registry-release.mjs
       - check
-      - public
+      - one_of:
+        - public
+        - ./public
+        - public/
+        - ./public/
+      rest:
+        kind: none
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-node-pack-recipe
+  decision: allow
+  reason: List the available pack recipes or build one named candidate with the registry pack dispatcher.
+  conditions:
+    arguments:
+      kind: sequence
+      prefix:
+      - one_of:
+        - scripts/build-pack.mjs
+        - ./scripts/build-pack.mjs
+      rest:
+        kind: each
+        match:
+          regex: ^(?:--help|(?:canonic/)?(?:1password|android|ansible|apple|aws|aws-cdk-sam|baseline|box|bun|cloudflare|docker|doppler|gate|git|github|go|hub|java|node|opensearch-elasticsearch|opentofu|php|postgresql|prisma|python|rust|sqlite|ssh|supabase|terraform|testrun|workbench))$
+        max: 1
+        min: 1
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-node-executable-prefix-builder
+  decision: allow
+  reason: Regenerate the executable-prefix candidate for one pack supported by this builder.
+  conditions:
+    arguments:
+      kind: sequence
+      prefix:
+      - one_of:
+        - src/packs/shared/build-codex-executable-prefixes.mjs
+        - ./src/packs/shared/build-codex-executable-prefixes.mjs
+      - one_of:
+        - baseline
+        - gate
+        - git
+        - github
+        - hub
+      rest:
+        kind: none
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-node-test-selection
+  decision: allow
+  reason: List affected tests against one Git revision from the project root.
+  conditions:
+    arguments:
+      kind: sequence
+      prefix:
+      - one_of:
+        - scripts/test-selection.mjs
+        - ./scripts/test-selection.mjs
+        - test-support/selection.mjs
+        - ./test-support/selection.mjs
+      rest:
+        kind: each
+        match:
+          regex: ^(?:[A-Za-z0-9][A-Za-z0-9_-]*(?:/[A-Za-z0-9][A-Za-z0-9_.-]*)*|[A-Fa-f0-9]{7,64})(?:~[0-9]+)?$
+        max: 1
+        min: 1
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-release-check-live
+  decision: allow
+  reason: Read the signed live registry and verify its pack digests.
+  conditions:
+    arguments:
+      kind: sequence
+      prefix:
+      - one_of:
+        - scripts/release.mjs
+        - ./scripts/release.mjs
+      - --check-live
+      rest:
+        kind: none
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-node-test-runner
+  decision: allow
+  reason: Run the registry test runner with project test files, a worker count or cache control.
+  conditions:
+    argument_paths:
+      grammar:
+        kind: options
+        flags:
+        - --cache
+        - --no-cache
+        operands:
+          match:
+            regex: ^(?:\./)?tests/(?:packs|registry|tooling|native)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.test\.mjs$
+          max: 64
+          min: 0
+        prefix:
+        - one_of:
+          - scripts/test.mjs
+          - ./scripts/test.mjs
+          - test-support/runner.mjs
+          - ./test-support/runner.mjs
+        values:
+        - match:
+            regex: ^[1-9][0-9]*$
+          name: --jobs
+      operands:
+        kind: file
+        path:
+          within:
+            root: project
+    arguments:
+      kind: options
+      flags:
+      - --cache
+      - --no-cache
+      operands:
+        match:
+          regex: ^(?:\./)?tests/(?:packs|registry|tooling|native)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.test\.mjs$
+        max: 64
+        min: 0
+      prefix:
+      - one_of:
+        - scripts/test.mjs
+        - ./scripts/test.mjs
+        - test-support/runner.mjs
+        - ./test-support/runner.mjs
+      values:
+      - match:
+          regex: ^[1-9][0-9]*$
+        name: --jobs
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
+- id: registry-node-direct-tests
+  decision: allow
+  reason: Run explicitly named, existing Node tests in the registry test directories.
+  conditions:
+    argument_paths:
+      grammar:
+        kind: options
+        flags: []
+        operands:
+          match:
+            regex: ^(?:\./)?tests/(?:packs|registry|tooling|native)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.test\.mjs$
+          max: 64
+          min: 1
+        prefix:
+        - --test
+        values:
+        - match:
+            regex: ^[1-9][0-9]*$
+          name: --test-concurrency
+      operands:
+        kind: file
+        path:
+          within:
+            root: project
+    arguments:
+      kind: options
+      flags: []
+      operands:
+        match:
+          regex: ^(?:\./)?tests/(?:packs|registry|tooling|native)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.test\.mjs$
+        max: 64
+        min: 1
+      prefix:
+      - --test
+      values:
+      - match:
+          regex: ^[1-9][0-9]*$
+        name: --test-concurrency
     cwd:
       exact:
         root: project
