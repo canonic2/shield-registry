@@ -28,6 +28,8 @@ const current = [
   'cancel','docs_list','docs_search','docs_read',
 ];
 const retained = ['testrun_docs_list','testrun_docs_search','testrun_docs_read'];
+// Testrun 0.22.0 adds these after `cancel`; canonic/testrun 0.2.20 reviews them.
+const installed = current.flatMap(name => name === 'cancel' ? [name,'suite_run','snapshot_accept'] : [name]);
 const directory = currentDirectory('testrun');
 const binding = {testrun:{transport:{type:'defaults',pack:'canonic/testrun',integration:'testrun'},
   agents:{codex:'testrun'},packs:{'canonic/testrun':'testrun'}}};
@@ -74,7 +76,7 @@ test('installed Testrun agrees with the reviewed current catalog when available'
   }
   assert.equal(result.status,0,result.stderr);
   const tools = JSON.parse(result.stdout).tools;
-  assert.deepEqual(tools.map(tool=>tool.name),current);
+  assert.deepEqual(tools.map(tool=>tool.name),installed);
   for (const name of ['docs_list','docs_search','project_list','project_discover','build_log']) {
     const properties = tools.find(tool=>tool.name===name).inputSchema.properties;
     assert.ok(properties.cursor && properties.limit,name);
@@ -114,7 +116,11 @@ test('installed Testrun agrees with the reviewed current catalog when available'
     assert.equal(properties.includeDetails.default,false);
     assert.equal(properties.waitMs.maximum,30000);
   }
-  for (const {properties} of [browserStatus,...statusVariants]) {
+  // Testrun 0.22 adds a program-target status with no retained operation history.
+  const programStatus = statusVariants.filter(schema=>!schema.properties.history);
+  assert.deepEqual(programStatus.map(schema=>Object.keys(schema.properties).sort()),[['cursor','limit','targetId']]);
+  assert.equal(statusVariants.length,3);
+  for (const {properties} of [browserStatus,...statusVariants.filter(schema=>schema.properties.history)]) {
     assert.deepEqual(properties.history,{type:'boolean',default:false});
     assert.ok(properties.cursor && properties.limit);
   }

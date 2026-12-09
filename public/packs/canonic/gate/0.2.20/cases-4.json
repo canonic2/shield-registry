@@ -1,0 +1,854 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "cli-config-leading-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--config=fixtures/gate.yml",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-after-command-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        "fixtures/gate.yml",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-protected-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        ".shield/config.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-credentials-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "diff",
+        "--config=.mcp.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-diff-operand-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "diff",
+        "--",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-help-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-docs-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--config=/outside/gate.yml",
+        "docs",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-config-omitted-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-relative-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "diff",
+        "arguments": {
+          "config": "gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-malformed-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": 42
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-docs-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md",
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-current-push-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "cli-config-leading-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--config=fixtures/gate.yml",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-after-command-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        "fixtures/gate.yml",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-protected-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        ".shield/config.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-credentials-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "diff",
+        "--config=.mcp.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-diff-operand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "diff",
+        "--",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-docs-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--config=/outside/gate.yml",
+        "docs",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-config-omitted-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-relative-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "diff",
+        "arguments": {
+          "config": "gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-malformed-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": 42
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-docs-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md",
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-current-push-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "cli-config-leading-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--config=fixtures/gate.yml",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-after-command-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        "fixtures/gate.yml",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-protected-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "status",
+        "--config",
+        ".shield/config.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-credentials-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "diff",
+        "--config=.mcp.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-config-diff-operand-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "diff",
+        "--",
+        "--config=/outside/gate.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-help-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "status",
+        "--config=/outside/gate.yml",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-docs-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--config=/outside/gate.yml",
+        "docs",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-config-omitted-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-relative-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "diff",
+        "arguments": {
+          "config": "gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-malformed-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "status",
+        "arguments": {
+          "config": 42
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-docs-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md",
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-config-current-push-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      }
+    }
+  ]
+}

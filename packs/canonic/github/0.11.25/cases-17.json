@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "download-all-explicit-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--dir",
+        "evidence"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-options-first-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence",
+        "123456789"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-project-root-default-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-project-root-explicit-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-outside-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-protected-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unconfigured-loose",
+      "profile": "loose",
+      "variables": {},
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unlisted-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "outside/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-repository-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-run-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-invalid-run-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "latest",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-repository-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-directory-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--dir",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-wildcard-flag-loose",
+      "profile": "loose",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--pattern",
+        "*",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-explicit-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--dir",
+        "evidence"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-options-first-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence",
+        "123456789"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-project-root-default-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-project-root-explicit-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-outside-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-protected-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unconfigured-recommended",
+      "profile": "recommended",
+      "variables": {},
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unlisted-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "outside/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-repository-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-run-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-invalid-run-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "latest",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-repository-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-directory-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--dir",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-wildcard-flag-recommended",
+      "profile": "recommended",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--pattern",
+        "*",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-explicit-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--dir",
+        "evidence"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-options-first-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence",
+        "123456789"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "download-all-project-root-default-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-project-root-explicit-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-outside-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-protected-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unconfigured-strict",
+      "profile": "strict",
+      "variables": {},
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unlisted-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "outside/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-repository-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-run-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-invalid-run-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "latest",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-repository-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-directory-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--dir",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-wildcard-flag-strict",
+      "profile": "strict",
+      "variables": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--pattern",
+        "*",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    }
+  ]
+}

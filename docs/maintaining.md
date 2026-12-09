@@ -32,11 +32,15 @@ fixtures, license and inventory, must keep its exact bytes.
 
 Current source builders are grouped by capability rather than a release diary:
 
-For Testrun 0.2.20, `src/packs/testrun/build-program-targets.mjs` adds approval
-rules for program connections and inputs, suites, and snapshot and goal writes.
-The independent cases are in `src/packs/testrun/program-cases.mjs`. Regenerate
-with `npm run build:pack -- testrun` and validate with
-`npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-targets.test.mjs`.
+The Git, Baseline, GitHub, Gate and Hub executable-prefix candidates use
+`src/packs/shared/build-codex-executable-prefixes.mjs`. The pending Testrun
+and Workbench candidates use the same prefix helper in their existing
+builders. Run `npm run build:pack -- PACK` for each candidate. Shield's
+`codex-executable-prefixes-v1` capability covers CLI invocations with leading
+options while the pack's policy continues to decide each invocation. Codex
+MCP calls use the existing connection and tool policy.
+Validate the batch with
+`npm test -- --shield /absolute/path/to/shield tests/packs/shared/codex-executable-prefixes.test.mjs`.
 
 | Pack | Policy and fixture sources |
 | --- | --- |
@@ -103,7 +107,8 @@ with `npm run build:pack -- testrun` and validate with
 | GitHub 0.11.16 | `src/packs/github/build-rest-write-reasons.mjs` extends 0.11.15 with `repository-pull-review-submit` and `repository-branch-delete`, which keep REST review submissions and branch deletions in listed repositories at Ask in every profile with reasons that name their effects instead of the generic `review-api` reason. Independent expectations, including the rule whose reason applies, are in `src/packs/github/rest-write-reason-cases.mjs`. Regenerate with `node scripts/build-github-rest-write-reasons.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-rest-write-reasons.test.mjs`. |
 | GitHub | `src/packs/github/build-graphql-pack.mjs` and `src/packs/github/build-graphql-cases.mjs` |
 | Workbench | `src/packs/workbench/policy.mjs` and independent `src/packs/workbench/cases.mjs`; regenerate with `node scripts/build-workbench-pack.mjs`. Image path checks require Shield 0.55.0 with `field-path-arrays-v1`. Validate with `npm test -- --shield /absolute/path/to/shield --workbench /absolute/path/to/workbench tests/packs/workbench/workbench-pack.test.mjs`. |
-| Workbench 0.4.2 | `src/packs/workbench/build-claude-mcp.mjs` adds an exact Claude Allow for `image_edit` and retains the 0.4.1 policy and fixtures. Regenerate with `node scripts/build-workbench-claude-mcp.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/workbench/workbench-claude-mcp.test.mjs`. Use a Shield build with `claude-mcp-permissions-v1`. Set the minimum engine version to the first release with that capability before publishing. |
+| Workbench 0.4.2 | `src/packs/workbench/build-claude-mcp.mjs` adds an exact Claude Allow for `image_edit` and retains the 0.4.1 policy and fixtures. Regenerate with `node scripts/build-workbench-claude-mcp.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/workbench/workbench-claude-mcp.test.mjs`. It requires Shield 0.79.0, the first release with `claude-mcp-permissions-v1`. |
+| Testrun 0.2.20 | `src/packs/testrun/build-program-targets.mjs` extends 0.2.19 with review for Testrun 0.22's command, terminal and MCP program connections and inputs, `suite run`, `snapshot accept` and goal saves, in every profile. Independent cases are in `src/packs/testrun/program-cases.mjs`. Regenerate with `npm run build:pack -- testrun` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-targets.test.mjs`. |
 | Docker | `src/packs/docker/policy.mjs` and independent `src/packs/docker/cases.mjs`. Regenerate with `node scripts/build-docker-pack.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/docker-pack.test.mjs`. |
 | Java / JVM, Maven and Gradle | `src/packs/java/policy.mjs` and independent `src/packs/java/cases.mjs`; regenerate with `node scripts/build-java-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/java-pack.test.mjs`. |
 | Bun | `src/packs/bun/policy.mjs` and independent `src/packs/bun/cases.mjs`; regenerate with `node scripts/build-bun-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/bun-pack.test.mjs`. |

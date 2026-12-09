@@ -15,12 +15,14 @@ const read = (name, root = directory) => readFileSync(new URL(name, root));
 const json = (name, root) => JSON.parse(read(name, root));
 const capability = 'claude-mcp-permissions-v1';
 
-test('the candidate adds only the exact Claude permission for image_edit', async () => {
+test('the candidate adds the exact Claude image permission and the Codex executable prefix', async () => {
   const pack = json('pack.yml');
   const expected = json('pack.yml', previous);
   expected.version = version;
-  expected.engines.shield = '>=0.78.0, <1.0.0';
-  expected.capabilities.push(capability);
+  expected.engines.shield = '>=0.79.0, <1.0.0';
+  expected.capabilities.push(capability, 'codex-executable-prefixes-v1');
+  expected.capabilities.sort();
+  expected.codex_executable_prefixes = [['workbench']];
   expected.mcp_integrations.workbench.agents = {claude: {permissions: {image_edit: 'allow'}}};
   assert.deepEqual(pack, expected);
   assert.deepEqual(pack, await workbenchClaudeMcpPack());

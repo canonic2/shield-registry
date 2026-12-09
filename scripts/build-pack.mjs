@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 const compact = 'shared/build-selector-compaction.mjs';
 const credentials = 'shared/build-credential-environment-packs.mjs';
 const iac = 'iac/build.mjs';
+const executablePrefixes = 'shared/build-codex-executable-prefixes.mjs';
 
 // Each recipe builds exactly one pack. Historical entry points still expose
 // their original destinations and multi-pack behavior.
@@ -14,17 +15,17 @@ const recipes = {
   apple: ['apple/build.mjs'],
   aws: ['aws/build-codex-prefix.mjs'],
   'aws-cdk-sam': ['aws-cdk-sam/build.mjs'],
-  baseline: ['baseline/build-jq-data-files.mjs'],
+  baseline: [executablePrefixes, 'baseline'],
   box: [compact, 'box'],
   bun: ['bun/build.mjs'],
   cloudflare: [compact, 'cloudflare'],
   docker: ['docker/build.mjs'],
   doppler: [credentials, 'doppler'],
-  gate: ['gate/build-config-paths.mjs'],
-  git: ['git/build-allow-by-default.mjs', '0.13.5'],
-  github: ['github/build-api-prefix.mjs'],
+  gate: [executablePrefixes, 'gate'],
+  git: [executablePrefixes, 'git'],
+  github: [executablePrefixes, 'github'],
   go: ['go/build.mjs'],
-  hub: ['hub/build-command-prefixes.mjs'],
+  hub: [executablePrefixes, 'hub'],
   java: ['java/build.mjs'],
   node: ['node/build-unlisted-review.mjs'],
   'opensearch-elasticsearch': ['opensearch-elasticsearch/build.mjs'],
