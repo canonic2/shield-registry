@@ -1,0 +1,1 @@
+../src/packs/workbench/build-tool-permissions.mjs

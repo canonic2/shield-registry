@@ -123,6 +123,36 @@ export const shieldSessionModeToolCases = [
   ['session_mode_set', {session_ref: 'session-acme', mode: 'deny-asks'}, 'allow'],
 ];
 
+// Shield 0.81.0 patch preparation. It reads file metadata and project or Hub
+// registration, opens no file contents, grants nothing and edits nothing; Codex
+// applies the returned patch through its own tool, which Shield's hook checks.
+const patch = 'diff --git a/note.txt b/note.txt\n--- a/note.txt\n+++ b/note.txt\n@@ -1 +1 @@\n-draft\n+ready\n';
+export const shieldPatchPrepareToolCase = ['patch_prepare', {patch}, 'allow'];
+
+export function shieldPatchPrepareCases() {
+  const registered = binding(stdio('shield'));
+  const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));
+  const codex = binding(stdio('shield', ['mcp', 'serve', '--project', '.', '--agent', 'codex']));
+  const external = binding(stdio('shield', ['mcp', 'serve', '--project', '/outside', '--agent', 'codex']));
+  const wrapped = binding(stdio('env', ['shield', ...registeredArgs]));
+  const remote = binding({type: 'http', url: 'https://shield.example/mcp'});
+  const [tool, args] = shieldPatchPrepareToolCase;
+  return ['loose', 'recommended', 'strict'].flatMap(profile => [
+    mcpCase('patch-prepare', profile, tool, args, 'allow', registered),
+    mcpCase('patch-prepare-codex', profile, tool, args, 'allow', codex),
+    mcpCase('patch-prepare-legacy', profile, tool, args, 'allow', legacy),
+    // Shield verifies a Hub checkout's live registration before reading it.
+    mcpCase('patch-prepare-hub-checkout', profile, tool, {...args, checkout: '/workspace/acme/.gate/worktrees/fix'}, 'allow', codex),
+    // Shield refuses a malformed request before reading anything.
+    mcpCase('patch-prepare-missing-patch', profile, tool, {}, 'allow', registered),
+    // Unverified connections keep review.
+    mcpCase('patch-prepare-outside-project', profile, tool, args, 'ask', external),
+    mcpCase('patch-prepare-wrapped-launcher', profile, tool, args, 'ask', wrapped),
+    mcpCase('patch-prepare-remote', profile, tool, args, 'ask', remote),
+    mcpCase('patch-prepare-server-name-only', profile, tool, args, 'ask', {}, 'shield'),
+  ]);
+}
+
 export function shieldSessionModeCases() {
   const registered = binding(stdio('shield'));
   const legacy = binding(stdio('shield', ['__internal', 'mcp', '--project', '.', '--agent', 'codex']));

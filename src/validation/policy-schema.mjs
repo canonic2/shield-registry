@@ -236,7 +236,7 @@ caps.push('graphql-mutations-v1');
 caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
 caps.push('executable-location-v1', 'path-reaches-v1');
-caps.push('claude-mcp-permissions-v1');
+caps.push('claude-mcp-permissions-v1', 'mcp-tool-permissions-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -434,21 +434,27 @@ defs.documentCapabilities = { allOf: [...capabilityChecks, {
   else: at(['capabilities'], { not: { contains: { const: 'dependencies-v1' } } }),
 }] };
 defs.mcpCommandField = object({executable: text(1,128), pointer: text(1,1024), encoding: enumeration(['argv-v1','posix-literal-v1'])});
-const mcpAgentOutputs = object({claude: object({permissions: {
+// Whole-tool decisions: agent-neutral `permissions` (Shield 0.81) or the
+// Claude-only `agents.claude.permissions` that earlier packs declare, never both.
+const mcpToolPermissions = {
   type: 'object', minProperties: 1, maxProperties: 64,
   propertyNames: {...text(1, 128), pattern: '^(?!.*__)[A-Za-z0-9_-]+$'},
   additionalProperties: one([enumeration(decisions), profileDecision(decisions)]),
-}})});
-defs.mcpIntegration = object({transport: enumeration(['stdio','http']), fields,
+};
+defs.mcpIntegration = {...object({transport: enumeration(['stdio','http']), fields,
   defaults: {type:'object'}, command_fields: {type:'object',maxProperties:64,additionalProperties:ref('mcpCommandField')},
   effective_fields: {type:'object',maxProperties:64,additionalProperties:object({argument:text(1,1024),default:text(1,1024)})},
-  agents: mcpAgentOutputs}, ['transport','fields']);
+  permissions: mcpToolPermissions,
+  agents: object({claude: object({permissions: mcpToolPermissions})})}, ['transport','fields']),
+  not: {required: ['permissions', 'agents']}};
 for (const [name, shape] of Object.entries({
   'mcp-integrations-v1': at(['mcp_integrations'], {minProperties:1}),
   'mcp-command-fields-v1': at(['mcp_integrations','@','command_fields'], {minProperties:1}),
   'mcp-effective-fields-v1': at(['mcp_integrations','@','effective_fields'], {minProperties:1}),
   'claude-mcp-permissions-v1': at(['mcp_integrations','@'], has('agents')),
+  'mcp-tool-permissions-v1': at(['mcp_integrations','@'], has('permissions')),
   'codex-executable-prefixes-v1': at(['codex_executable_prefixes'], {minItems:1}),
+  'codex-home-executable-prefixes-v1': at(['codex_executable_prefixes','*','*'], {type:'string', pattern:'^~/'}),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
   'variables-v1': at(['variables'], {minProperties: 1}),
   'docker-context-exec-trust-v1': {
@@ -466,7 +472,7 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1'] : caps;
+  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1', 'codex-home-executable-prefixes-v1'] : caps;
   const base = { schema_version: { const: 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },
     rules: array(ref(pack ? 'packRule' : 'customRule'), 0, false, 500000),
@@ -483,7 +489,10 @@ const document = pack => {
     variables: {type: 'object', maxProperties: 64, propertyNames: variableName, additionalProperties: ref('variableDeclaration')},
     preconditions: array(ref('precondition'), 0, false, 256),
     mcp_integrations: {type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('mcpIntegration')},
-    codex_executable_prefixes: array(array({...text(1, 128), pattern:'^[A-Za-z0-9][A-Za-z0-9_.-]*$'}, 1, true, 1), 0, true, 16),
+    // A basename, or (Shield 0.81) a `~/` path of slash-separated components
+    // with no empty, `.` or `..` segment, backslash, colon or control character.
+    codex_executable_prefixes: array(array({...text(1, 128),
+      pattern:'^(?:[A-Za-z0-9][A-Za-z0-9_.-]*|~(?:/(?!\\.\\.?(?:/|$))[^/\\\\:\\u0000-\\u001f\\u007f]+)+)$'}, 1, true, 1), 0, true, 16),
     invocations:{type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('invocation')},
     command_sets:{type:'object',maxProperties:500000,propertyNames:ref('bindingName'),additionalProperties:ref('commandSet')} } : {};
   return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables','codex_executable_prefixes'].includes(key))]),

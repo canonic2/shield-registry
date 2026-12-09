@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {baselineShieldCommands, baselineShieldPack, baselineShieldReleaseCases, destination, guide, previous} from '../../../src/packs/baseline/build-shield.mjs';
-import {shieldCodexApplyArguments, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldSupersedingProposal, shieldToolCases} from '../../../src/packs/baseline/shield-cases.mjs';
+import {shieldCodexApplyArguments, shieldPatchPrepareToolCase, shieldRecurringProposal, shieldRequestApproval, shieldRestoreToolCase, shieldSessionModeToolCases, shieldSupersedingProposal, shieldToolCases} from '../../../src/packs/baseline/shield-cases.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
@@ -136,8 +136,10 @@ test('Baseline classifies the installed Shield MCP catalog, including first-run 
       }
     }
     const hasSessionModes = Number(parsed[1]) > 0 || Number(parsed[2]) >= 69;
+    // Baseline 0.21.17 classifies Shield 0.81.0's patch_prepare.
+    const hasPatchPrepare = Number(parsed[1]) > 0 || Number(parsed[2]) >= 81;
     const interfaceCases = [...shieldToolCases, ...(hasRestore ? [shieldRestoreToolCase] : []),
-      ...(hasSessionModes ? shieldSessionModeToolCases : [])];
+      ...(hasSessionModes ? shieldSessionModeToolCases : []), ...(hasPatchPrepare ? [shieldPatchPrepareToolCase] : [])];
     if (hasSessionModes) {
       const set = tools.get('session_mode_set');
       assert.deepEqual(set.inputSchema.required, ['mode']);

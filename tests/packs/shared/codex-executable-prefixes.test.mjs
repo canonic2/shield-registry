@@ -11,6 +11,7 @@ const declarations = {
   baseline: ['0.21.16', ['curl', 'env', 'shield'], '0.21.15'],
   aws: ['0.2.3', ['aws'], '0.2.2'],
   gate: ['0.2.20', ['gate'], '0.2.19'],
+  rust: ['0.2.12', ['cargo', '~/.cargo/bin/cargo'], '0.2.11'],
   git: ['0.13.6', ['git'], '0.13.5'],
   github: ['0.11.25', ['gh'], '0.11.24'],
   hub: ['0.1.27', ['hub'], '0.1.26'],
@@ -18,6 +19,7 @@ const declarations = {
   workbench: ['0.4.2', ['workbench']],
 };
 const capability = 'codex-executable-prefixes-v1';
+const homeCapability = 'codex-home-executable-prefixes-v1';
 const json = async url => JSON.parse(await readFile(url));
 
 test('each candidate declares the executable prefixes and keeps its command and MCP policy', async () => {
@@ -32,10 +34,17 @@ test('each candidate declares the executable prefixes and keeps its command and 
     assert.deepEqual(pack.codex_executable_prefixes, executables.map(executable => [executable]), name);
     assert.equal(manifest.packs.filter(path => path === `packs/canonic/${name}/${version}/pack.yml`).length, 1, name);
 
+    // A `~/` prefix needs Shield's home capability, which 0.81.0 introduced.
+    const home = executables.some(executable => executable.startsWith('~/'));
+    assert.equal(pack.capabilities.includes(homeCapability), home, name);
+    if (home) assert.equal(pack.engines.shield, '>=0.81.0, <1.0.0', name);
+
     for (const invalid of [
       {...pack, capabilities: pack.capabilities.filter(item => item !== capability)},
       {...pack, codex_executable_prefixes: [['./acme']]},
+      {...pack, codex_executable_prefixes: [['~/../acme']]},
       {...pack, codex_executable_prefixes: [['acme', '--version']]},
+      ...home ? [{...pack, capabilities: pack.capabilities.filter(item => item !== homeCapability)}] : [],
     ]) assert.equal(validate(invalid), false, name);
 
     if (previous) {
