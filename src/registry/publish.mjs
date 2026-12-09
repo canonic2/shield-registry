@@ -7,9 +7,10 @@ import {changedPaths} from '../../test-support/selection.mjs';
 
 const repository = 'canonic2/shield-registry';
 const workflow = 'publish.yml';
-// Paths a release owns: pack sources and their builders, tests and schemas,
-// the manifest, its documentation and the signed output.
-const releaseScope = /^(?:packs|public|scripts|tests|schemas|docs)\/|^(?:release\.json|README\.md|package\.json|package-lock\.json)$/;
+// Paths a release owns: pack sources and their builders (src/, linked from
+// scripts/), tests and their support code, schemas, the manifest, its
+// documentation and the signed output.
+const releaseScope = /^(?:packs|public|src|scripts|tests|test-support|schemas|docs)\/|^(?:release\.json|README\.md|package\.json|package-lock\.json)$/;
 
 /**
  * Plan the release commit for the changed paths: the tested set, which must

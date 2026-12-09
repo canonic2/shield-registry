@@ -20,7 +20,11 @@ test('A release commit names its new pack versions and refuses files outside the
     'packs/canonic/gate/0.2.16/pack.yml', 'public/catalog.json', 'release.json', 'scripts/hub-policy.mjs', 'tests/hub-pack.test.mjs'];
   assert.deepEqual(releaseCommit(changed), {paths: changed, message: 'Release hub 0.1.19, gate 0.2.16'});
   assert.equal(releaseCommit(['public/catalog.json', 'release.json']).message, 'Update registry release');
+  // Builders and the test runner live in src/ and test-support/ and ship with the packs they build.
+  assert.deepEqual(releaseCommit(['src/packs/aws/build.mjs', 'test-support/runner.mjs']).paths,
+    ['src/packs/aws/build.mjs', 'test-support/runner.mjs']);
   assert.throws(() => releaseCommit([...changed, '.release.local.json', 'notes.txt']), /\.release\.local\.json, notes\.txt/);
+  assert.throws(() => releaseCommit(['.shield/rules.yml']), /\.shield\/rules\.yml/);
 });
 
 test('A release of already committed sources names its versions from the signed output, once each', () => {

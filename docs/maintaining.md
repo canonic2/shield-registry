@@ -38,7 +38,13 @@ and Workbench candidates use the same prefix helper in their existing
 builders. Run `npm run build:pack -- PACK` for each candidate. Shield's
 `codex-executable-prefixes-v1` capability covers CLI invocations with leading
 options while the pack's policy continues to decide each invocation. Codex
-MCP calls use the existing connection and tool policy.
+MCP calls use the existing connection and tool policy. Baseline 0.21.16 builds
+on 0.21.15 and adds the `env` prefix: Shield decides `env NAME=value COMMAND`
+on the command it launches, so Codex passes those requests to Shield instead of
+prompting. AWS 0.2.3 builds on 0.2.2 and adds the `aws` executable prefix, so
+Codex hands every AWS CLI invocation to Shield. Shield omits the narrower 0.2.2
+service prefixes when it publishes, and the pack's rules still decide each
+command.
 Validate the batch with
 `npm test -- --shield /absolute/path/to/shield tests/packs/shared/codex-executable-prefixes.test.mjs`.
 
@@ -350,8 +356,8 @@ Native acceptance runs always evaluate every replay.
 
 After signing, it commits every uncommitted path with a message naming each
 new pack version, from its source or its signed copy. It refuses uncommitted
-paths outside the release's files (`packs/`, `public/`, `scripts/`, `tests/`, `schemas/`,
-`docs/`, `release.json`, `README.md` and the npm manifests) before committing
+paths outside the release's files (`packs/`, `public/`, `src/`, `scripts/`, `tests/`,
+`test-support/`, `schemas/`, `docs/`, `release.json`, `README.md` and the npm manifests) before committing
 anything; commit other work first, and the release pushes it in the same push.
 Don't push `main` separately just before a release. It then pushes local `main`
 without force after confirming `origin/main` is its ancestor, waits for the

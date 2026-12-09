@@ -5,7 +5,14 @@ import {packDirectory} from './build-selector-compaction.mjs';
 
 export const capability = 'codex-executable-prefixes-v1';
 export const successors = {
-  baseline: {previous: '0.21.14', version: '0.21.15', executables: ['curl', 'shield']},
+  // 0.21.16 adds `env`: Shield decides `env NAME=value COMMAND` on the command it
+  // launches, so Codex hands those requests to Shield instead of prompting.
+  baseline: {previous: '0.21.15', version: '0.21.16', executables: ['curl', 'env', 'shield']},
+  // 0.2.3 adds `aws`: Codex still asked for AWS CLI commands Shield allows,
+  // such as `aws cloudformation describe-stack-resources --profile NAME`. The
+  // executable prefix hands every AWS CLI invocation, including leading
+  // options, to Shield; it omits the narrower 0.2.2 service prefixes.
+  aws: {previous: '0.2.2', version: '0.2.3', executables: ['aws']},
   gate: {previous: '0.2.19', version: '0.2.20', executables: ['gate']},
   git: {previous: '0.13.5', version: '0.13.6', executables: ['git']},
   github: {previous: '0.11.24', version: '0.11.25', executables: ['gh']},
@@ -14,7 +21,7 @@ export const successors = {
 
 export function addCodexExecutablePrefixes(pack, executables) {
   pack.engines.shield = '>=0.79.0, <1.0.0';
-  pack.capabilities.push(capability);
+  if (!pack.capabilities.includes(capability)) pack.capabilities.push(capability);
   pack.codex_executable_prefixes = executables.map(executable => [executable]);
   pack.capabilities.sort();
   return pack;

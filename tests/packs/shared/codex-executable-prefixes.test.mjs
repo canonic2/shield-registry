@@ -8,7 +8,8 @@ import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 import {packDirectory} from '../../../src/packs/shared/build-selector-compaction.mjs';
 
 const declarations = {
-  baseline: ['0.21.15', ['curl', 'shield'], '0.21.14'],
+  baseline: ['0.21.16', ['curl', 'env', 'shield'], '0.21.15'],
+  aws: ['0.2.3', ['aws'], '0.2.2'],
   gate: ['0.2.20', ['gate'], '0.2.19'],
   git: ['0.13.6', ['git'], '0.13.5'],
   github: ['0.11.25', ['gh'], '0.11.24'],
