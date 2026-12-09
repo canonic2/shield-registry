@@ -19,7 +19,13 @@ test('Testrun program policy is generated and covers independent consent boundar
   for (const doc of [pack, programCases]) {
     assert.equal(validate(doc), true, JSON.stringify(validate.errors));
   }
-  assert.ok(process.env.SHIELD_BINARY, 'Pass --shield PATH for evaluator validation');
+});
+
+// Local releases supply Shield. CI runs the schema validation above.
+test('production Shield passes every Testrun program case',
+  {skip: !process.env.SHIELD_BINARY}, async () => {
+  const packFile = new URL('pack.yml', destination);
+  const casesFile = new URL((await caseFileNames(destination)).at(-1), destination);
   const result = spawnSync(process.env.SHIELD_BINARY,
     ['__internal', 'test-pack', '--pack', packFile.pathname, '--cases', casesFile.pathname],
     {encoding: 'utf8', timeout: 120_000, maxBuffer: 8 * 1024 * 1024});
