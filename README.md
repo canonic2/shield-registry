@@ -69,6 +69,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/cloudflare](packs/canonic/cloudflare/0.1.1/README.md) | 0.1.1 | Wrangler and cloudflared deployments, storage, secrets, tunnels and Access |
 | [canonic/doppler](packs/canonic/doppler/0.1.1/README.md) | 0.1.1 | CLI and official MCP, with reviewed secret retrieval, injection, edits, tokens and API host overrides |
 | [canonic/go](packs/canonic/go/0.1.0/README.md) | 0.1.0 | Go toolchain, formatting, analysis, tests, coverage and vulnerability tools |
+| [canonic/hcloud](packs/canonic/hcloud/0.1.0/README.md) | 0.1.0 | Hetzner Cloud CLI read-only inspection, reviewed mutations and deletions, approved-path checks on file flags, optional context controls, denied token/password exposure and interactive remote access, and a Codex executable prefix for `hcloud` |
 | [canonic/java](packs/canonic/java/0.1.0/README.md) | 0.1.0 | JVM/JDK tools, Maven and Gradle, including wrappers, signing and packaging |
 | [canonic/opensearch-elasticsearch](packs/canonic/opensearch-elasticsearch/0.1.0/README.md) | 0.1.0 | Search clients, nodes, plugins, credentials and cluster/data operations |
 | [canonic/opentofu](packs/canonic/opentofu/0.1.0/README.md) | 0.1.0 | OpenTofu infrastructure, providers, state, plans and reviewed mutations |
