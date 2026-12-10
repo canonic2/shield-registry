@@ -25,6 +25,7 @@ const recipes = {
   git: [executablePrefixes, 'git'],
   github: [executablePrefixes, 'github'],
   go: ['go/build.mjs'],
+  hcloud: ['hcloud/build.mjs'],
   hub: ['hub/build-tool-permissions.mjs'],
   java: ['java/build.mjs'],
   node: ['node/build-unlisted-review.mjs'],
