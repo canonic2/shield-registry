@@ -40,7 +40,7 @@ const recipes = {
   ssh: ['ssh/build.mjs'],
   supabase: ['supabase/build.mjs'],
   terraform: [iac, 'terraform'],
-  testrun: ['testrun/build-tool-permissions.mjs'],
+  testrun: ['testrun/build-setup-project.mjs'],
   workbench: ['workbench/build-claude-mcp.mjs'],
 };
 
