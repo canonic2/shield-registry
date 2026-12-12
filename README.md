@@ -48,6 +48,10 @@ pending candidates. Older artifacts remain available for pinned installations.
 
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
+| [canonic/serena](packs/canonic/serena/0.1.0/README.md) | 0.1.0 | All Serena CLI and local MCP operations allowed in every profile, with native tool permissions |
+| [canonic/graphify](packs/canonic/graphify/0.1.0/README.md) | 0.1.0 | All Graphify CLI and local MCP operations allowed in every profile, with native tool permissions |
+| [canonic/repomix](packs/canonic/repomix/0.1.0/README.md) | 0.1.0 | All Repomix CLI and local MCP operations allowed in every profile, with native tool permissions |
+| [canonic/codegraphcontext](packs/canonic/codegraphcontext/0.1.0/README.md) | 0.1.0 | All CodeGraphContext CLI and local MCP operations allowed in every profile, with native tool permissions |
 | [canonic/aws](packs/canonic/aws/0.2.4/README.md) | 0.2.4 | AWS CLI and MCP operations, optional required, allowed, blocked and read-only profile lists and region restrictions, reviewed credential and endpoint overrides, and a Codex executable prefix for `aws` |
 | [canonic/baseline](packs/canonic/baseline/0.21.17/README.md) | 0.21.17 | Everyday shell commands, approved paths, parse-only shell syntax checks, jq guidance and verified jq data-file reads, `find` reference-file checks, tar archives, loopback fetches, web searches, Shield CLI and MCP workflows including Codex patch preparation, approval for Shield policy edits, and Codex executable prefixes for `curl`, `env` and `shield` |
 | [canonic/box](packs/canonic/box/0.2.9/README.md) | 0.2.9 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal |

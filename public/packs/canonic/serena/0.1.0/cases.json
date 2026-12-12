@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "cli-serena-loose",
+      "profile": "loose",
+      "argv": [
+        "serena",
+        "project",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-serena-loose",
+      "profile": "loose",
+      "argv": [
+        "/Users/acme/.local/bin/serena",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-serena-loose",
+      "profile": "loose",
+      "argv": [
+        "serena"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-serena-loose",
+      "profile": "loose",
+      "argv": [
+        "serena-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-serena-loose",
+      "profile": "loose",
+      "input": {
+        "kind": "mcp",
+        "server": "serena",
+        "tool": "execute_shell_command",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-serena-execute_shell_command-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_shell_command",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-remove_project-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "remove_project",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-future_operation-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-serena-recommended",
+      "profile": "recommended",
+      "argv": [
+        "serena",
+        "project",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-serena-recommended",
+      "profile": "recommended",
+      "argv": [
+        "/Users/acme/.local/bin/serena",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-serena-recommended",
+      "profile": "recommended",
+      "argv": [
+        "serena"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-serena-recommended",
+      "profile": "recommended",
+      "argv": [
+        "serena-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-serena-recommended",
+      "profile": "recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "serena",
+        "tool": "execute_shell_command",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-serena-execute_shell_command-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_shell_command",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-remove_project-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "remove_project",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-future_operation-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-serena-strict",
+      "profile": "strict",
+      "argv": [
+        "serena",
+        "project",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-serena-strict",
+      "profile": "strict",
+      "argv": [
+        "/Users/acme/.local/bin/serena",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-serena-strict",
+      "profile": "strict",
+      "argv": [
+        "serena"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-serena-strict",
+      "profile": "strict",
+      "argv": [
+        "serena-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-serena-strict",
+      "profile": "strict",
+      "input": {
+        "kind": "mcp",
+        "server": "serena",
+        "tool": "execute_shell_command",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-serena-execute_shell_command-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_shell_command",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-remove_project-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "remove_project",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-serena-future_operation-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "serena",
+            "args": [
+              "start-mcp-server",
+              "--context",
+              "ide"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/serena": "serena"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "command": "echo acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

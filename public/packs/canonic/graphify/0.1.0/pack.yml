@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "pack",
+  "id": "canonic/graphify",
+  "version": "0.1.0",
+  "description": "Allow all Graphify CLI and local MCP operations across every profile.",
+  "license": "MIT",
+  "maintainers": [
+    "Canonic"
+  ],
+  "engines": {
+    "shield": ">=0.82.0, <1.0.0"
+  },
+  "capabilities": [
+    "structured-rules-v1",
+    "argument-rules-v1",
+    "location-v1",
+    "access-paths-v1",
+    "regex-v1",
+    "mcp-integrations-v1",
+    "mcp-tool-permissions-v1",
+    "codex-executable-prefixes-v1"
+  ],
+  "codex_executable_prefixes": [
+    [
+      "graphify"
+    ],
+    [
+      "graphify-mcp"
+    ]
+  ],
+  "mcp_integrations": {
+    "graphify": {
+      "transport": "stdio",
+      "fields": {
+        "/command": {
+          "text": {
+            "regex": "graphify-mcp|/usr/bin/graphify-mcp|/usr/local/bin/graphify-mcp|/opt/homebrew/bin/graphify-mcp|graphify-mcp\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/graphify-mcp|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/graphify-mcp"
+          }
+        }
+      },
+      "defaults": {
+        "type": "stdio",
+        "command": "graphify-mcp",
+        "args": [],
+        "env": {}
+      },
+      "permissions": {
+        "affected": "allow",
+        "get_community": "allow",
+        "get_neighbors": "allow",
+        "get_node": "allow",
+        "get_pr_impact": "allow",
+        "get_section": "allow",
+        "god_nodes": "allow",
+        "graph_stats": "allow",
+        "import_cycles": "allow",
+        "list_prs": "allow",
+        "query_graph": "allow",
+        "shortest_path": "allow",
+        "triage_prs": "allow"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "cli-all",
+      "conditions": {
+        "domain": "argv",
+        "executable": {
+          "regex": "graphify|/usr/bin/graphify|/usr/local/bin/graphify|/opt/homebrew/bin/graphify|graphify\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/graphify|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/graphify|graphify-mcp|/usr/bin/graphify-mcp|/usr/local/bin/graphify-mcp|/opt/homebrew/bin/graphify-mcp|graphify-mcp\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/graphify-mcp|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/graphify-mcp"
+        },
+        "arguments": {
+          "kind": "any"
+        },
+        "cwd": {
+          "within": {
+            "root": "write"
+          }
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Run any Graphify CLI operation with the supplied arguments."
+    },
+    {
+      "id": "mcp-all",
+      "conditions": {
+        "domain": "mcp",
+        "server": "graphify",
+        "tool": {
+          "regex": ".+"
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Allow every tool on the matched Graphify MCP connection."
+    }
+  ]
+}

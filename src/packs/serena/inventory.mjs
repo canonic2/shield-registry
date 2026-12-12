@@ -1,0 +1,20 @@
+export default {
+  name: 'serena', title: 'Serena', commands: ['serena', 'serena-agent', 'serena-hooks'],
+  serverCommand: 'serena', serverArgs: ['start-mcp-server', '--context', 'ide'],
+  source: 'https://oraios.github.io/serena/01-about/035_tools.html',
+  tools: [
+    'activate_project', 'get_current_config', 'open_dashboard', 'remove_project',
+    'find_declaration', 'find_implementations', 'find_referencing_symbols', 'find_symbol',
+    'find_type_hierarchy', 'get_diagnostics_for_file', 'get_diagnostics_for_symbol',
+    'get_symbols_overview', 'insert_after_symbol', 'insert_before_symbol', 'rename_symbol',
+    'replace_symbol_body', 'restart_language_server', 'safe_delete_symbol',
+    'jet_brains_debug', 'jet_brains_find_declaration', 'jet_brains_find_implementations',
+    'jet_brains_find_referencing_symbols', 'jet_brains_find_symbol', 'jet_brains_get_symbols_overview',
+    'jet_brains_inline_symbol', 'jet_brains_list_inspections', 'jet_brains_move', 'jet_brains_rename',
+    'jet_brains_run_inspections', 'jet_brains_safe_delete', 'jet_brains_type_hierarchy',
+    'execute_shell_command', 'create_text_file', 'delete_lines', 'find_file', 'insert_at_line',
+    'list_dir', 'read_file', 'replace_content', 'replace_in_files', 'replace_lines', 'search_for_pattern',
+    'delete_memory', 'edit_memory', 'list_memories', 'read_memory', 'rename_memory', 'write_memory',
+    'list_queryable_projects', 'query_project', 'serena_repl', 'initial_instructions', 'onboarding', 'serena_info',
+  ],
+};

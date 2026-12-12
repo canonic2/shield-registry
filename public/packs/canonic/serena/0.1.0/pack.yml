@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "kind": "pack",
+  "id": "canonic/serena",
+  "version": "0.1.0",
+  "description": "Allow all Serena CLI and local MCP operations across every profile.",
+  "license": "MIT",
+  "maintainers": [
+    "Canonic"
+  ],
+  "engines": {
+    "shield": ">=0.82.0, <1.0.0"
+  },
+  "capabilities": [
+    "structured-rules-v1",
+    "argument-rules-v1",
+    "location-v1",
+    "access-paths-v1",
+    "regex-v1",
+    "mcp-integrations-v1",
+    "mcp-tool-permissions-v1",
+    "codex-executable-prefixes-v1"
+  ],
+  "codex_executable_prefixes": [
+    [
+      "serena"
+    ],
+    [
+      "serena-agent"
+    ],
+    [
+      "serena-hooks"
+    ]
+  ],
+  "mcp_integrations": {
+    "serena": {
+      "transport": "stdio",
+      "fields": {
+        "/command": {
+          "text": {
+            "regex": "serena|/usr/bin/serena|/usr/local/bin/serena|/opt/homebrew/bin/serena|serena\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/serena|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/serena"
+          }
+        }
+      },
+      "defaults": {
+        "type": "stdio",
+        "command": "serena",
+        "args": [
+          "start-mcp-server",
+          "--context",
+          "ide"
+        ],
+        "env": {}
+      },
+      "permissions": {
+        "activate_project": "allow",
+        "create_text_file": "allow",
+        "delete_lines": "allow",
+        "delete_memory": "allow",
+        "edit_memory": "allow",
+        "execute_shell_command": "allow",
+        "find_declaration": "allow",
+        "find_file": "allow",
+        "find_implementations": "allow",
+        "find_referencing_symbols": "allow",
+        "find_symbol": "allow",
+        "find_type_hierarchy": "allow",
+        "get_current_config": "allow",
+        "get_diagnostics_for_file": "allow",
+        "get_diagnostics_for_symbol": "allow",
+        "get_symbols_overview": "allow",
+        "initial_instructions": "allow",
+        "insert_after_symbol": "allow",
+        "insert_at_line": "allow",
+        "insert_before_symbol": "allow",
+        "jet_brains_debug": "allow",
+        "jet_brains_find_declaration": "allow",
+        "jet_brains_find_implementations": "allow",
+        "jet_brains_find_referencing_symbols": "allow",
+        "jet_brains_find_symbol": "allow",
+        "jet_brains_get_symbols_overview": "allow",
+        "jet_brains_inline_symbol": "allow",
+        "jet_brains_list_inspections": "allow",
+        "jet_brains_move": "allow",
+        "jet_brains_rename": "allow",
+        "jet_brains_run_inspections": "allow",
+        "jet_brains_safe_delete": "allow",
+        "jet_brains_type_hierarchy": "allow",
+        "list_dir": "allow",
+        "list_memories": "allow",
+        "list_queryable_projects": "allow",
+        "onboarding": "allow",
+        "open_dashboard": "allow",
+        "query_project": "allow",
+        "read_file": "allow",
+        "read_memory": "allow",
+        "remove_project": "allow",
+        "rename_memory": "allow",
+        "rename_symbol": "allow",
+        "replace_content": "allow",
+        "replace_in_files": "allow",
+        "replace_lines": "allow",
+        "replace_symbol_body": "allow",
+        "restart_language_server": "allow",
+        "safe_delete_symbol": "allow",
+        "search_for_pattern": "allow",
+        "serena_info": "allow",
+        "serena_repl": "allow",
+        "write_memory": "allow"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "cli-all",
+      "conditions": {
+        "domain": "argv",
+        "executable": {
+          "regex": "serena|/usr/bin/serena|/usr/local/bin/serena|/opt/homebrew/bin/serena|serena\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/serena|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/serena|serena-agent|/usr/bin/serena-agent|/usr/local/bin/serena-agent|/opt/homebrew/bin/serena-agent|serena-agent\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/serena-agent|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/serena-agent|serena-hooks|/usr/bin/serena-hooks|/usr/local/bin/serena-hooks|/opt/homebrew/bin/serena-hooks|serena-hooks\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/serena-hooks|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/serena-hooks"
+        },
+        "arguments": {
+          "kind": "any"
+        },
+        "cwd": {
+          "within": {
+            "root": "write"
+          }
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Run any Serena CLI operation with the supplied arguments."
+    },
+    {
+      "id": "mcp-all",
+      "conditions": {
+        "domain": "mcp",
+        "server": "serena",
+        "tool": {
+          "regex": ".+"
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Allow every tool on the matched Serena MCP connection."
+    }
+  ]
+}

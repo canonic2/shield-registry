@@ -53,6 +53,7 @@ Validate the batch with
 
 | Pack | Policy and fixture sources |
 | --- | --- |
+| Serena, Graphify, Repomix, CodeGraphContext | The tool's `src/packs/<name>/inventory.mjs` supplies CLI/MCP identities and native tool names. `src/packs/shared/build-code-tools.mjs` builds the explicitly Allow-all policy for every profile, with independent `code-tool-cases.mjs` decisions. Build each with `npm run build:pack -- <name>`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/code-tools.test.mjs`. Candidates are 0.1.0. |
 | Cloudflare | `src/packs/cloudflare/policy.mjs`, factual `src/packs/cloudflare/inventory.mjs` and independent `src/packs/cloudflare/cases.mjs`; regenerate with `node scripts/build-cloudflare-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/cloudflare-pack.test.mjs`. |
 | SSH / remote transfer | `src/packs/ssh/policy.mjs` and independent `src/packs/ssh/cases.mjs`; regenerate with `node scripts/build-ssh-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/ssh-pack.test.mjs`. |
 | Ansible | `src/packs/ansible/policy.mjs` and independent `src/packs/ansible/cases.mjs`; regenerate with `node scripts/build-ansible-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/ansible-pack.test.mjs`. |

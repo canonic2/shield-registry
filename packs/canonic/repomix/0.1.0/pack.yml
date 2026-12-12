@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "pack",
+  "id": "canonic/repomix",
+  "version": "0.1.0",
+  "description": "Allow all Repomix CLI and local MCP operations across every profile.",
+  "license": "MIT",
+  "maintainers": [
+    "Canonic"
+  ],
+  "engines": {
+    "shield": ">=0.82.0, <1.0.0"
+  },
+  "capabilities": [
+    "structured-rules-v1",
+    "argument-rules-v1",
+    "location-v1",
+    "access-paths-v1",
+    "regex-v1",
+    "mcp-integrations-v1",
+    "mcp-tool-permissions-v1",
+    "codex-executable-prefixes-v1"
+  ],
+  "codex_executable_prefixes": [
+    [
+      "repomix"
+    ]
+  ],
+  "mcp_integrations": {
+    "repomix": {
+      "transport": "stdio",
+      "fields": {
+        "/command": {
+          "text": {
+            "regex": "repomix|/usr/bin/repomix|/usr/local/bin/repomix|/opt/homebrew/bin/repomix|repomix\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/repomix|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/repomix"
+          }
+        }
+      },
+      "defaults": {
+        "type": "stdio",
+        "command": "repomix",
+        "args": [
+          "--mcp"
+        ],
+        "env": {}
+      },
+      "permissions": {
+        "attach_packed_output": "allow",
+        "file_system_read_directory": "allow",
+        "file_system_read_file": "allow",
+        "generate_skill": "allow",
+        "grep_repomix_output": "allow",
+        "pack_codebase": "allow",
+        "pack_remote_repository": "allow",
+        "read_repomix_output": "allow"
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "cli-all",
+      "conditions": {
+        "domain": "argv",
+        "executable": {
+          "regex": "repomix|/usr/bin/repomix|/usr/local/bin/repomix|/opt/homebrew/bin/repomix|repomix\\.exe|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/bin/repomix|/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*/\\.local/share/uv/tools/[^/]+/bin/repomix"
+        },
+        "arguments": {
+          "kind": "any"
+        },
+        "cwd": {
+          "within": {
+            "root": "write"
+          }
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Run any Repomix CLI operation with the supplied arguments."
+    },
+    {
+      "id": "mcp-all",
+      "conditions": {
+        "domain": "mcp",
+        "server": "repomix",
+        "tool": {
+          "regex": ".+"
+        }
+      },
+      "decision": {
+        "loose": "allow",
+        "recommended": "allow",
+        "strict": "allow"
+      },
+      "reason": "Allow every tool on the matched Repomix MCP connection."
+    }
+  ]
+}
