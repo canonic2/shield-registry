@@ -48,6 +48,7 @@ const fields = { type: 'object', minProperties: 1, maxProperties: 256,
   propertyNames: { ...text(0, 1024), pattern: '^(|/(?:[^~]|~[01])*)$' },
   additionalProperties: one([object({ exact: {} }), object({ text: ref('textSelector') }), object({ not: object({exact: {}}) })]) };
 const common = { cwd: ref('pathPredicate'), environment: ref('environment') };
+const fieldPath = {path: ref('pathPredicate'), recursive: {type: 'boolean'}, absolute: {type: 'boolean'}, relative_to: {enum:['cwd','project']}, each: fields.propertyNames};
 const predicates = {
   argv: { arguments: ref('arguments'), targets: ref('targets'), possible_effects: array(enumeration(['repository-write', 'worktree-write', 'data-removal', 'history-rewrite', 'network', 'code-execution', 'daemon-write', 'image-build', 'host-exposure', 'privileged-runtime', 'configuration']), 1, true) },
   shell: { source: ref('textSelector'), dialect_version: one([text(1), object({ exact: text(1) })]) },
@@ -56,7 +57,10 @@ const predicates = {
   mcp: { arguments: jsonObject, fields, connection: fields,
     field_paths: {type: 'object', minProperties: 1, maxProperties: 256,
       propertyNames: fields.propertyNames,
-      additionalProperties: object({path: ref('pathPredicate'), recursive: {type: 'boolean'}, absolute: {type: 'boolean'}, relative_to: {enum:['cwd','project']}, each: fields.propertyNames}, ['path'])} },
+      // Only Gate's project argument can name a verified main checkout.
+      properties: {'/project': {...object({...fieldPath, accept: {const: 'verified_main_checkout'}}, ['path']),
+        if: {required: ['accept']}, then: {not: {anyOf: [{required: ['each']}, {required: ['recursive'], properties: {recursive: {const: true}}}]}}}},
+      additionalProperties: object(fieldPath, ['path'])} },
 };
 predicates.argv.argument_paths = ref('argumentPaths');
 predicates.argv.graphql = ref('graphql');
@@ -225,7 +229,7 @@ caps.push('argument-paths-v1', 'argument-path-file-kind-v1', 'environment-unset-
 caps.push('docker-context-exec-trust-v1');
 caps.push('supabase-test-db-v1');
 caps.push('field-paths-v1');
-caps.push('field-path-arrays-v1');
+caps.push('field-path-arrays-v1', 'field-path-main-checkout-v1');
 caps.push('prefix-leading-v1');
 caps.push('directory-options-v1');
 caps.push('unknown-options-v1', 'option-abbreviations-v1', 'negated-selectors-v1');
@@ -462,6 +466,9 @@ for (const [name, shape] of Object.entries({
   },
   'executable-discovery-v1': at(['variables','@','discover'], {minItems: 1}),
   'executable-path-lists-v1': at(['variables','@'], {allOf: [at(['type'], {const: 'list'}), has('discover')]}),
+  'field-path-main-checkout-v1': any([at(['rules', '*'], eitherPredicate(['field_paths', '/project', 'accept'])),
+    at(['preconditions', '*', 'conditions', 'field_paths', '/project', 'accept']),
+    at(['preconditions', '*', 'requires_any', '*', 'field_paths', '/project', 'accept'])]),
   'preconditions-v1': at(['preconditions'], {minItems: 1}),
   'directory-options-v1': at(['directory_options'], {minItems: 1}),
   'code-variables-v1': at(['code_variables'], {minItems: 1}),

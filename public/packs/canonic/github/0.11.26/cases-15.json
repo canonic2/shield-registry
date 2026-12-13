@@ -1,0 +1,2030 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "search-qualifiers-labels-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0,P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-body-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "327 in:body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-title-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Hub in:title",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-negated-label-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -label:wontfix",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-in-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "timeout in:title,body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-state-and-is-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:open state:open is:issue",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-people-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "author:@me assignee:octocat mentions:hubot",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-review-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "review:approved reviewed-by:octocat is:merged",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-dates-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "created:>=2026-01-01 updated:2026-11-01..2026-12-01",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-missing-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "no:assignee no:milestone",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-with-words-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "required check could not be completed label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-repository-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-organization-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash org:acme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-user-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash user:octocat",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-owner-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "owner:acme crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-negated-repository-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -repo:acme/widgets",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-capitalized-name-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-name-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "REPO:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-qualifier-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash language:rust",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-in-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash in:readme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-is-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:public",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-nested-colon-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-empty-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label: crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-quoted-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:\"good first issue\"",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-or-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 or label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-or-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 OR label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-grouping-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "(label:P0)",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-labels-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0,P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-body-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "327 in:body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-title-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Hub in:title",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-negated-label-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -label:wontfix",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-in-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "timeout in:title,body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-state-and-is-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:open state:open is:issue",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-people-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "author:@me assignee:octocat mentions:hubot",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-review-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "review:approved reviewed-by:octocat is:merged",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-dates-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "created:>=2026-01-01 updated:2026-11-01..2026-12-01",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-missing-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "no:assignee no:milestone",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-with-words-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "required check could not be completed label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-repository-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-organization-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash org:acme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-user-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash user:octocat",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-owner-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "owner:acme crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-negated-repository-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -repo:acme/widgets",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-capitalized-name-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-name-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "REPO:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-qualifier-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash language:rust",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-in-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash in:readme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-is-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:public",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-nested-colon-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-empty-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label: crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-quoted-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:\"good first issue\"",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-or-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 or label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-or-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 OR label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-grouping-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "(label:P0)",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-labels-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0,P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-body-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "327 in:body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-title-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Hub in:title",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-negated-label-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -label:wontfix",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-in-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "timeout in:title,body",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-state-and-is-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:open state:open is:issue",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-people-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "author:@me assignee:octocat mentions:hubot",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-review-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "review:approved reviewed-by:octocat is:merged",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-dates-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "created:>=2026-01-01 updated:2026-11-01..2026-12-01",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-missing-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "no:assignee no:milestone",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-with-words-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "required check could not be completed label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-qualifiers-repository-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-organization-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash org:acme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-user-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash user:octocat",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-owner-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "owner:acme crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-negated-repository-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash -repo:acme/widgets",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-capitalized-name-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "Label:bug",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-name-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "REPO:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-qualifier-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash language:rust",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-in-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "crash in:readme",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-unknown-is-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "is:public",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-nested-colon-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:repo:acme/other",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-empty-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label: crash",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-quoted-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:\"good first issue\"",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-or-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 or label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-uppercase-or-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "label:P0 OR label:P1",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "search-qualifiers-grouping-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--state",
+        "all",
+        "--limit",
+        "200",
+        "--search",
+        "(label:P0)",
+        "--json",
+        "number,title"
+      ],
+      "variables": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    }
+  ]
+}

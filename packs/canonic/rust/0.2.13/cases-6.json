@@ -1,0 +1,977 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "registry-read-search-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--limit",
+        "1",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-info-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=crates-io",
+        "acme-widgets"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-private-registry-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-private-registry-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=acme",
+        "acme-widgets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-similar-registry-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io-mirror"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-private-registry-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-rustup-run-loose",
+      "profile": "loose",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-without-registry-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-registry-url-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--index",
+        "https://registry.example.com/index"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--index=https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-token-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--token",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-credential-provider-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--credential-provider",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry=crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-owner-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "owner",
+        "--list",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-yank-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "yank",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-login-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "login",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-install-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "install",
+        "info",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-rustup-run-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-before-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "--registry",
+        "crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-equals-before-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-registry-before-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-leading-option-publish-loose",
+      "profile": "loose",
+      "argv": [
+        "cargo",
+        "--quiet",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-search-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--limit",
+        "1",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-info-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=crates-io",
+        "acme-widgets"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-private-registry-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-private-registry-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=acme",
+        "acme-widgets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-similar-registry-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io-mirror"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-private-registry-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-rustup-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-without-registry-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "registry-read-registry-url-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--index",
+        "https://registry.example.com/index"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--index=https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-token-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--token",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-credential-provider-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--credential-provider",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry=crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-owner-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "owner",
+        "--list",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-yank-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "yank",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-login-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "login",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-install-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "install",
+        "info",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-rustup-run-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-before-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "--registry",
+        "crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-equals-before-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-registry-before-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-leading-option-publish-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cargo",
+        "--quiet",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-search-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--limit",
+        "1",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-info-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=crates-io",
+        "acme-widgets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-private-registry-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-private-registry-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "--registry=acme",
+        "acme-widgets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-similar-registry-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io-mirror"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-private-registry-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-rustup-run-strict",
+      "profile": "strict",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-without-registry-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-url-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--index",
+        "https://registry.example.com/index"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-index-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--index=https://registry.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-token-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "search",
+        "acme-widgets",
+        "--registry",
+        "crates-io",
+        "--token",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-credential-provider-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "info",
+        "acme-widgets",
+        "--credential-provider",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-publish-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "publish",
+        "--registry=crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-owner-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "owner",
+        "--list",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-yank-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "yank",
+        "acme-widgets@1.2.3",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-login-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "login",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-install-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "install",
+        "info",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-rustup-run-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-before-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "--registry",
+        "crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-registry-equals-before-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-toolchain-registry-before-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "--registry=crates-io",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-read-leading-option-publish-strict",
+      "profile": "strict",
+      "argv": [
+        "cargo",
+        "--quiet",
+        "publish",
+        "--registry",
+        "crates-io"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

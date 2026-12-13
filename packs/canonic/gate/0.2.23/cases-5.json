@@ -1,0 +1,1904 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "gate-rm-working-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-filename-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "--cached"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-repo-value-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--repo=--cached",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-options-out-of-order-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--json",
+        "rm",
+        "docs/old.md",
+        "--repo",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-literal-line-break-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-late-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--cached",
+        "--repo=acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-literal-line-break-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-without-path-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-without-path-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-with-unfamiliar-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-with-malformed-flag-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached=false",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-with-unfamiliar-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-outside-project-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--project=/outside/acme",
+        "rm",
+        "--cached",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-protected-project-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--project=.shield",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-outside-config-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--config=/outside/gate.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-protected-config-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--config=.shield/config.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-help-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-short-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-cached-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-with-path-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-literal-filename-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-fetch-inferred-remote-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-fetch-preview-inferred-remote-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch_preview",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-push-inferred-remote-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-push-preview-inferred-remote-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "squash-merged"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-force-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "unique"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-recover-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-recover-outside-project-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-recover-outside-config-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "gate-mcp-docs-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-retained-docs-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "gate_docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-working-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-filename-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "--cached"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-repo-value-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--repo=--cached",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-options-out-of-order-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--json",
+        "rm",
+        "docs/old.md",
+        "--repo",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-literal-line-break-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-late-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--cached",
+        "--repo=acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-literal-line-break-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-without-path-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-without-path-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-with-unfamiliar-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-with-malformed-flag-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached=false",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-with-unfamiliar-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-outside-project-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--project=/outside/acme",
+        "rm",
+        "--cached",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-protected-project-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--project=.shield",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-outside-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--config=/outside/gate.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-protected-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--config=.shield/config.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-short-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-cached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-with-path-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-literal-filename-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-fetch-inferred-remote-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-fetch-preview-inferred-remote-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch_preview",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-push-inferred-remote-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-push-preview-inferred-remote-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "squash-merged"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-force-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "unique"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-recover-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-recover-outside-project-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-recover-outside-config-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "gate-mcp-docs-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-retained-docs-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "gate_docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-working-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-filename-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "--",
+        "--cached"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-cached-repo-value-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--repo=--cached",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-options-out-of-order-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--json",
+        "rm",
+        "docs/old.md",
+        "--repo",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-working-literal-line-break-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme",
+        "--",
+        "docs/old.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-late-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--cached",
+        "--repo=acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-literal-line-break-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--",
+        "docs/old\nnotes.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-without-path-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-without-path-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "-r",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-cached-with-unfamiliar-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-with-malformed-flag-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached=false",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-with-unfamiliar-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--future-option",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-cached-outside-project-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--project=/outside/acme",
+        "rm",
+        "--cached",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-protected-project-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--project=.shield",
+        "docs/old.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-rm-cached-outside-config-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--config=/outside/gate.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-working-protected-config-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--config=.shield/config.yml",
+        "docs/old.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "gate-rm-help-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-short-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-cached-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--cached",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-with-path-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "docs/old.md",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "gate-rm-help-literal-filename-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "--",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-fetch-inferred-remote-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-fetch-preview-inferred-remote-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "fetch_preview",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "feature"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-push-inferred-remote-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-push-preview-inferred-remote-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push_preview",
+        "arguments": {
+          "repo": "acme",
+          "branch": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "squash-merged"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-branch-remove-force-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "unique"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "gate-mcp-recover-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-recover-outside-project-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "gate-mcp-recover-outside-config-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "recover",
+        "arguments": {
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "gate-mcp-docs-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "gate-mcp-retained-docs-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/gate",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "gate_docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

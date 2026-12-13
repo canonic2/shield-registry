@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 const compact = 'shared/build-selector-compaction.mjs';
 const credentials = 'shared/build-credential-environment-packs.mjs';
 const iac = 'iac/build.mjs';
-const executablePrefixes = 'shared/build-codex-executable-prefixes.mjs';
 
 // Each recipe builds exactly one pack. Historical entry points still expose
 // their original destinations and multi-pack behavior.
@@ -15,31 +14,31 @@ const recipes = {
   apple: ['apple/build.mjs'],
   aws: ['aws/build-read-only-profiles.mjs'],
   'aws-cdk-sam': ['aws-cdk-sam/build.mjs'],
-  baseline: [executablePrefixes, 'baseline'],
+  baseline: ['baseline/build-local-files.mjs'],
   box: [compact, 'box'],
   bun: ['bun/build.mjs'],
-  cloudflare: [compact, 'cloudflare'],
+  cloudflare: ['cloudflare/build-cf.mjs'],
   docker: ['docker/build.mjs'],
   doppler: [credentials, 'doppler'],
-  gate: ['gate/build-tracked-removal.mjs'],
-  git: [executablePrefixes, 'git'],
-  github: [executablePrefixes, 'github'],
+  gate: ['gate/build-main-checkout-reads.mjs'],
+  git: ['git/build-no-index-check.mjs'],
+  github: ['github/build-repository-maintenance.mjs'],
   go: ['go/build.mjs'],
   hcloud: ['hcloud/build.mjs'],
-  hub: ['hub/build-tool-permissions.mjs'],
+  hub: ['hub/build-lint.mjs'],
   serena: ['shared/build-code-tools.mjs', 'serena'],
   graphify: ['shared/build-code-tools.mjs', 'graphify'],
   repomix: ['shared/build-code-tools.mjs', 'repomix'],
   codegraphcontext: ['shared/build-code-tools.mjs', 'codegraphcontext'],
   java: ['java/build.mjs'],
-  node: ['node/build-unlisted-review.mjs'],
+  node: ['node/build-script-paths.mjs'],
   'opensearch-elasticsearch': ['opensearch-elasticsearch/build.mjs'],
   opentofu: [iac, 'opentofu'],
-  php: ['php/build.mjs'],
+  php: ['php/build-focused-tests.mjs'],
   postgresql: ['postgresql/build.mjs'],
   prisma: ['prisma/build.mjs'],
   python: [compact, 'python'],
-  rust: ['rust/build-nextest-inspect.mjs'],
+  rust: ['rust/build-registry-reads.mjs'],
   sqlite: ['sqlite/build.mjs'],
   ssh: ['ssh/build.mjs'],
   supabase: ['supabase/build.mjs'],

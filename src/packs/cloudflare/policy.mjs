@@ -2,11 +2,12 @@ import {executableForms} from '../shared/tool-pack.mjs';
 
 export const version = '0.1.0';
 export const commands = ['wrangler', 'cloudflared', 'npx', 'npm', 'pnpm', 'yarn', 'bunx', 'bun'];
-export const discoveryCommands = ['wrangler', 'cloudflared'];
+// `cloudflare` is the other name of Cloudflare's `cf`, which is also Cloud Foundry's CLI.
+export const discoveryCommands = ['wrangler', 'cloudflared', 'cloudflare'];
 const review = {loose: 'ask', recommended: 'ask', strict: 'deny'};
 const destroy = {loose: 'ask', recommended: 'deny', strict: 'deny'};
-const packageName = {regex: 'wrangler(?:@[A-Za-z0-9][A-Za-z0-9._~^+*-]*)?'};
-const routes = [['wrangler', []], ['npx', [packageName]], ['npm', ['exec', packageName]],
+export const packageName = {regex: 'wrangler(?:@[A-Za-z0-9][A-Za-z0-9._~^+*-]*)?'};
+export const routes = [['wrangler', []], ['npx', [packageName]], ['npm', ['exec', packageName]],
   ['npm', ['exec', '--', packageName]], ['pnpm', [packageName]], ['pnpm', ['exec', packageName]],
   ['pnpm', ['dlx', packageName]], ['yarn', [packageName]], ['yarn', ['exec', packageName]],
   ['yarn', ['dlx', packageName]], ['bunx', [packageName]], ['bun', ['x', packageName]]];

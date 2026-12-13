@@ -71,12 +71,12 @@ test('Fresh native hooks enforce additional read/write paths without executing c
   assert.equal(output.cases.length,507);
 });
 
-test('Ripgrep 15.2.0 visible-tree contract skips hidden files and links without loading ignore files',{
+test('Ripgrep 15.2.0/16.0.0 visible-tree contract skips hidden files and links without loading ignore files',{
   skip:!process.env.RG_BINARY || process.platform==='win32',
 },async t=>{
   const version=spawnSync(process.env.RG_BINARY,['--version'],{encoding:'utf8'});
   assert.equal(version.status,0,version.stderr);
-  assert.match(version.stdout,/^ripgrep 15\.2\.0(\s|$)/);
+  assert.match(version.stdout,/^ripgrep (?:15\.2\.0|16\.0\.0)(\s|$)/);
   const fixture=await mkdtemp(join(tmpdir(),'shield-rg-contract-'));
   t.after(()=>rm(fixture,{recursive:true,force:true}));
   const project=join(fixture,'project'), outside=join(fixture,'outside');
