@@ -407,3 +407,29 @@ rules:
     domain: argv
     executable: node
   trust_execution: true
+- id: registry-recent-files
+  decision: allow
+  reason: Run the repository's reviewed read-only file timestamp tool over src/packs, packs and tests, with at most 100 output rows.
+  conditions:
+    arguments:
+      kind: options
+      flags:
+      - --help
+      operands: false
+      prefix:
+      - one_of:
+        - tools/recent-files.mjs
+        - ./tools/recent-files.mjs
+      values:
+      - match:
+          regex: ^(?:[1-9][0-9]?|100)$
+        name: --limit
+    cwd:
+      exact:
+        root: project
+    domain: argv
+    environment:
+      unset_or_empty:
+      - NODE_OPTIONS
+    executable: node
+  trust_execution: true
