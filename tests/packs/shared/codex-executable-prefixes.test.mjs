@@ -17,6 +17,8 @@ const declarations = {
   hub: ['0.1.27', ['hub'], '0.1.26'],
   testrun: ['0.2.20', ['testrun']],
   workbench: ['0.4.2', ['workbench']],
+  node: ['0.6.13', ['node', ...JSON.parse(await readFile(new URL('../../../packs/canonic/node/0.6.12/commands.json', import.meta.url)))
+    .commands.map(command => command.name).filter(name => name !== 'node').sort()]],
 };
 const capability = 'codex-executable-prefixes-v1';
 const homeCapability = 'codex-home-executable-prefixes-v1';

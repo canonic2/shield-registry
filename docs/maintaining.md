@@ -53,13 +53,14 @@ Validate the batch with
 
 | Pack | Policy and fixture sources |
 | --- | --- |
-| Baseline 0.21.18 (pending) | `src/packs/baseline/build-local-files.mjs` gives `tar --file` the checks of `-f`, and adds gzip commands that write only to standard output and `mktemp` with one template in an approved folder. Independent decisions are in `src/packs/baseline/local-file-cases.mjs`; path checks run in a test-owned project. Regenerate with `npm run build:pack -- baseline`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/baseline/baseline-local-files.test.mjs`. |
+| Baseline 0.21.19 (pending) | `src/packs/baseline/build-tar-prefixes.mjs` adds Codex executable prefixes for every declared Baseline CLI tool and alias. It retains published 0.21.18's rules, inventory and fixtures unchanged. The focused suite independently checks multi-file archive creation, extraction review and denied paths and program options for each tool and its system-path spellings. Regenerate with `npm run build:pack -- baseline`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/baseline/baseline-tar-prefixes.test.mjs`. |
 | Git 0.13.7 (pending) | `src/packs/git/build-no-index-check.mjs` allows `git diff --no-index --check` on approved files, with `/dev/null` as the first file for a new one. Independent decisions are in `src/packs/git/no-index-check-cases.mjs`; path checks run in a test-owned project. Regenerate with `npm run build:pack -- git`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/git/git-no-index-check.test.mjs`. |
 | GitHub 0.11.26 (pending) | `src/packs/github/build-repository-maintenance.mjs` adds scoped search, label and issue-transfer rules, the JSON `Accept` header, the `unlisted_reads` setting and help for every command. Its `changedExpectations` map lists the six retained decisions that change. Independent decisions are in `src/packs/github/repository-maintenance-cases.mjs`. Regenerate with `npm run build:pack -- github`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-repository-maintenance.test.mjs`. |
-| Node 0.6.12 (pending) | `src/packs/node/build-script-paths.mjs` checks package folders by path, checks code and configuration options with preconditions shared by every manager form, and covers Yarn workspace scripts and registry metadata. It requires Shield 0.78.0 and applies `engine-cases.mjs`'s reviewed trusted-shell-chain expectation to the candidate's inherited fixture. Independent decisions are in `src/packs/node/script-paths-cases.mjs`. Regenerate with `npm run build:pack -- node`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/node/node-script-paths.test.mjs`. |
+| Node 0.6.13 (pending) | `src/packs/node/build-absolute-scripts.mjs` extends published 0.6.12 so `node-project-script` checks the resolved script path for relative and absolute spellings. It uses Shield's `argument-path-indices-v1` to check operand 0 without treating script arguments as paths. A bounded execution rule checks an existing script and a clean `NODE_OPTIONS` environment so native shell requests can run it; Strict still asks. Codex executable prefixes for all Node and package-manager CLI tools and aliases delegate sandbox approval to Shield without changing command decisions. Independent decisions are in `src/packs/node/absolute-script-cases.mjs`. Regenerate with `npm run build:pack -- node`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/node/node-absolute-scripts.test.mjs tests/packs/shared/codex-executable-prefixes.test.mjs`. |
 | PHP 0.1.2 (pending) | `src/packs/php/build-focused-tests.mjs` extends 0.1.1 with review of `php artisan test` and focused PHPUnit runs of existing project test files. A Composer runner that resolves to a program outside `vendor/` asks. Independent decisions are in `src/packs/php/focused-test-cases.mjs`; path checks run in a test-owned project. Regenerate with `npm run build:pack -- php`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/php-focused-tests.test.mjs`. |
 | Rust 0.2.13 (pending) | `src/packs/rust/build-registry-reads.mjs` keeps the decision of `cargo search` and `cargo info` with `--registry crates-io`. Independent decisions are in `src/packs/rust/registry-read-cases.mjs`. Regenerate with `npm run build:pack -- rust`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/rust/rust-registry-reads.test.mjs`. |
-| Hub 0.1.29 (pending) | `src/packs/hub/build-lint.mjs` combines offline lint inspection, foreground/background starts and `build-agent-traces.mjs`'s trace reads and retention decisions. Prompt files and project/configuration paths remain checked; cross-project trace reads require review. Independent launch and trace decisions are in `src/packs/hub/foreground-cases.mjs` and `trace-cases.mjs`. Regenerate with `npm run build:pack -- hub`; validate with `npm test -- --shield /absolute/path/to/shield --hub /absolute/path/to/hub tests/packs/hub/hub-lint.test.mjs tests/packs/hub/hub-agent-traces.test.mjs`. |
+| Hub 0.1.30 (pending) | `src/packs/hub/build-report-paths.mjs` extends 0.1.29 with project and configuration path checks for `hub report` and the `report_list` and `report_show` MCP tools, like the trace commands. It also declares the `hub.exe` executable prefix. Reviewed against Hub 0.84.0. Independent decisions are in `src/packs/hub/report-path-cases.mjs`; absolute, protected and linked paths run in a test-owned project. Regenerate with `npm run build:pack -- hub`; validate with `npm test -- --shield /absolute/path/to/shield --hub /absolute/path/to/hub tests/packs/hub/hub-report-paths.test.mjs tests/packs/hub/hub-lint.test.mjs`. |
+| Hub 0.1.29 | `src/packs/hub/build-lint.mjs` combines offline lint inspection, foreground/background starts and `build-agent-traces.mjs`'s trace reads and retention decisions. Prompt files and project/configuration paths remain checked; cross-project trace reads require review. Independent launch and trace decisions are in `src/packs/hub/foreground-cases.mjs` and `trace-cases.mjs`. Regenerate with `node src/packs/hub/build-lint.mjs`; validate with `npm test -- --shield /absolute/path/to/shield --hub /absolute/path/to/hub tests/packs/hub/hub-lint.test.mjs tests/packs/hub/hub-agent-traces.test.mjs`. |
 | Serena, Graphify, Repomix, CodeGraphContext | The tool's `src/packs/<name>/inventory.mjs` supplies CLI/MCP identities and native tool names. `src/packs/shared/build-code-tools.mjs` builds the explicitly Allow-all policy for every profile, with independent `code-tool-cases.mjs` decisions. Build each with `npm run build:pack -- <name>`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/code-tools.test.mjs`. Candidates are 0.1.0. |
 | Cloudflare 0.1.2 (pending) | `src/packs/cloudflare/build-cf.mjs` extends 0.1.1 with Cloudflare's `cf` CLI, also installed as `cloudflare`, and its package runner forms. Independent decisions are in `src/packs/cloudflare/cf-cases.mjs`. Regenerate with `npm run build:pack -- cloudflare`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/cloudflare-cf.test.mjs`. |
 | Cloudflare | `src/packs/cloudflare/policy.mjs`, factual `src/packs/cloudflare/inventory.mjs` and independent `src/packs/cloudflare/cases.mjs`; regenerate with `node scripts/build-cloudflare-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/cloudflare-pack.test.mjs`. |
@@ -201,6 +202,62 @@ and publication. To reproduce a decision, use Shield's
 `__internal test-pack --pack PACK --cases FILE` entry point. Repeat `--cases`
 to replay a batch with Shield 0.79 or later.
 
+
+### Pending CLI prefix coverage
+
+The following candidates use `src/packs/shared/build-cli-prefixes.mjs` and
+keep their published base's policy, settings, inventory and fixtures unchanged.
+Run `npm run build:pack -- PACK` for one candidate. Baseline 0.21.19, Node
+0.6.13 and Hub 0.1.30 extend their existing builders with the same coverage
+helper instead of adding another pending version. `node scripts/audit-codex-prefixes.mjs`
+checks the latest manifest entries. Validate the batch with
+`npm test -- --shield /absolute/path/to/shield tests/packs/shared/cli-prefix-coverage.test.mjs`.
+Docker 0.2.2 needs Shield 0.85.0, the first release whose reviewed-artifact list
+includes its digest. Its declared range starts at 0.84.0-dev.1 and is part of the
+registered bytes, so regenerating it must not change them. Larger declarations and names such as `[` and `:` use
+`codex-executable-prefixes-v2`, which requires Shield 0.85.0 or later.
+
+| Pack | Candidate | Published base |
+| --- | --- | --- |
+| 1password | 0.1.2 | 0.1.1 |
+| android | 0.1.1 | 0.1.0 |
+| ansible | 0.1.1 | 0.1.0 |
+| apple | 0.1.1 | 0.1.0 |
+| aws-cdk-sam | 0.1.1 | 0.1.0 |
+| box | 0.2.10 | 0.2.9 |
+| bun | 0.1.1 | 0.1.0 |
+| cloudflare | 0.1.3 | 0.1.2 |
+| codegraphcontext | 0.1.1 | 0.1.0 |
+| docker | 0.2.2 | 0.2.1 |
+| doppler | 0.1.2 | 0.1.1 |
+| github | 0.11.27 | 0.11.26 |
+| go | 0.1.1 | 0.1.0 |
+| graphify | 0.1.1 | 0.1.0 |
+| hcloud | 0.1.1 | 0.1.0 |
+| java | 0.1.1 | 0.1.0 |
+| opensearch-elasticsearch | 0.1.1 | 0.1.0 |
+| opentofu | 0.1.1 | 0.1.0 |
+| php | 0.1.3 | 0.1.2 |
+| postgresql | 0.1.1 | 0.1.0 |
+| prisma | 0.1.1 | 0.1.0 |
+| python | 0.1.2 | 0.1.1 |
+| repomix | 0.1.1 | 0.1.0 |
+| rust | 0.2.14 | 0.2.13 |
+| serena | 0.1.1 | 0.1.0 |
+| sqlite | 0.1.1 | 0.1.0 |
+| ssh | 0.1.1 | 0.1.0 |
+| supabase | 0.1.4 | 0.1.3 |
+| terraform | 0.1.1 | 0.1.0 |
+| testrun | 0.2.23 | 0.2.22 |
+| workbench | 0.4.4 | 0.4.3 |
+
+Coverage includes literal CLI names and declared launcher aliases. Git's
+subcommands are not executables. Literal names such as `:` and `[` are included
+with the extended prefix capability. Absolute and project-relative
+executable paths retain their host approval behavior; existing reviewed
+`~/` prefixes are preserved. Prefixes do not authorize an operation.
+
+
 ## Source contract
 
 Packs are declarative data. The current `schema_version: 1` contract requires
@@ -226,12 +283,21 @@ pack's rules: Allow runs it, Ask refuses it with a one-time `request_approve`
 (packs with executable prefixes need explicit policy), and Deny refuses it.
 The prefix removes Codex's prompt; it never decides a command.
 
+Declarations allow up to 256 unique single-token prefixes of at most 128 bytes
+each. More than 16 entries or extended literal basenames such as `[` and `:`
+require `codex-executable-prefixes-v2` and Shield 0.85.0. Basenames cannot start
+with a period or tilde or contain whitespace, control characters, slashes,
+backslashes or colons, except for the literal `:`. Home paths still require
+`codex-home-executable-prefixes-v1`.
+
 Declare a prefix for every executable whose commands the pack decides, Allow
 and Ask alike, so its Asks reach the user through Shield rather than a Codex
 prompt. An allowed covered command runs outside Codex's sandbox, so declare a
 prefix only for an executable whose Allow rules are complete enough to be its
 only guard. The shared helper `src/packs/shared/build-codex-executable-prefixes.mjs`
-adds the declaration and its guide text.
+adds the declaration and its guide text. Use
+`src/packs/shared/executable-prefix-coverage.mjs` to complete inventory coverage
+and `node scripts/audit-codex-prefixes.mjs` to check the latest candidates.
 
 ### MCP tool permissions
 

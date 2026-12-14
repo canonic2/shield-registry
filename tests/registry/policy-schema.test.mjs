@@ -81,6 +81,25 @@ test('Decision fixtures admit argv or normalized input and reject ambiguous case
     assert.equal(validate({schema_version: 1, cases: [value]}), false);
   }
 });
+
+test('Positional path indices require their capability and an operand selection', () => {
+  const document = pack({domain: 'argv', executable: 'acme', arguments: {kind: 'any'}, argument_paths: {
+    grammar: {kind: 'options', prefix: [], flags: [], values: [], operands: true},
+    operand_indices: [0], operands: {path: {within: {root: 'project'}}},
+  }}, ['structured-rules-v1', 'argument-rules-v1', 'argument-paths-v1', 'argument-path-indices-v1', 'location-v1']);
+  accepted(document);
+  const missing = structuredClone(document);
+  missing.capabilities = missing.capabilities.filter(name => name !== 'argument-path-indices-v1');
+  rejected(missing);
+  const noSelection = structuredClone(document);
+  delete noSelection.rules[0].conditions.argument_paths.operands;
+  rejected(noSelection);
+  for (const indices of [[], [0, 0], [-1], [256], ['0']]) {
+    const invalid = structuredClone(document);
+    invalid.rules[0].conditions.argument_paths.operand_indices = indices;
+    rejected(invalid);
+  }
+});
 test('Generated schema is reproducible and immutable historical formats stay separate', () => {
   assert.ok(readFileSync(new URL('../../schemas/policy.schema.json', import.meta.url)).length <= 1_048_576,
     'The generated schema must fit the publication artifact bound');

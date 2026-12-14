@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "cli-codegraphcontext-loose",
+      "profile": "loose",
+      "argv": [
+        "cgc",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-codegraphcontext-loose",
+      "profile": "loose",
+      "argv": [
+        "/Users/acme/.local/bin/cgc",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-codegraphcontext-loose",
+      "profile": "loose",
+      "argv": [
+        "cgc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-codegraphcontext-loose",
+      "profile": "loose",
+      "argv": [
+        "cgc-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-codegraphcontext-loose",
+      "profile": "loose",
+      "input": {
+        "kind": "mcp",
+        "server": "codegraphcontext",
+        "tool": "execute_cypher_query",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-codegraphcontext-execute_cypher_query-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_cypher_query",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-delete_repository-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "delete_repository",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-future_operation-loose",
+      "profile": "loose",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-codegraphcontext-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cgc",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-codegraphcontext-recommended",
+      "profile": "recommended",
+      "argv": [
+        "/Users/acme/.local/bin/cgc",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-codegraphcontext-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cgc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-codegraphcontext-recommended",
+      "profile": "recommended",
+      "argv": [
+        "cgc-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-codegraphcontext-recommended",
+      "profile": "recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "codegraphcontext",
+        "tool": "execute_cypher_query",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-codegraphcontext-execute_cypher_query-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_cypher_query",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-delete_repository-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "delete_repository",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-future_operation-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-codegraphcontext-strict",
+      "profile": "strict",
+      "argv": [
+        "cgc",
+        "index",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-codegraphcontext-strict",
+      "profile": "strict",
+      "argv": [
+        "/Users/acme/.local/bin/cgc",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-codegraphcontext-strict",
+      "profile": "strict",
+      "argv": [
+        "cgc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-codegraphcontext-strict",
+      "profile": "strict",
+      "argv": [
+        "cgc-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-codegraphcontext-strict",
+      "profile": "strict",
+      "input": {
+        "kind": "mcp",
+        "server": "codegraphcontext",
+        "tool": "execute_cypher_query",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-codegraphcontext-execute_cypher_query-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "execute_cypher_query",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-delete_repository-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "delete_repository",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-codegraphcontext-future_operation-strict",
+      "profile": "strict",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "cgc",
+            "args": [
+              "--db",
+              "kuzudb",
+              "--path",
+              "/project/db.kuzu",
+              "mcp",
+              "start"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/codegraphcontext": "codegraphcontext"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "cypher_query": "MATCH (n) RETURN n"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

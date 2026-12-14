@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "local-files-gzip-stdin-loose",
+      "profile": "loose",
+      "argv": [
+        "gzip",
+        "-9"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-stdin-expand-loose",
+      "profile": "loose",
+      "argv": [
+        "gzip",
+        "-d",
+        "-c"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gunzip-stdin-loose",
+      "profile": "loose",
+      "argv": [
+        "gunzip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-zcat-stdin-loose",
+      "profile": "loose",
+      "argv": [
+        "zcat"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gzip",
+        "-dc",
+        "/outside/acme.gz"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-recursive-loose",
+      "profile": "loose",
+      "argv": [
+        "gzip",
+        "-cr",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-unknown-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gzip",
+        "-c",
+        "--acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-default-loose",
+      "profile": "loose",
+      "argv": [
+        "mktemp",
+        "-d"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-prefix-loose",
+      "profile": "loose",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-t",
+        "acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-parent-option-loose",
+      "profile": "loose",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-p",
+        "/outside",
+        "acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "mktemp",
+        "-d",
+        "/outside/acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=/outside/acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-remote-loose",
+      "profile": "loose",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=backup.example.com:acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-create-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "tar",
+        "-c",
+        "--file=/outside/acme.tar",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-extract-long-loose",
+      "profile": "loose",
+      "argv": [
+        "tar",
+        "--extract",
+        "--file",
+        "acme.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-gzip-stdin-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gzip",
+        "-9"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-stdin-expand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gzip",
+        "-d",
+        "-c"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gunzip-stdin-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gunzip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-zcat-stdin-recommended",
+      "profile": "recommended",
+      "argv": [
+        "zcat"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gzip",
+        "-dc",
+        "/outside/acme.gz"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-recursive-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gzip",
+        "-cr",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-unknown-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gzip",
+        "-c",
+        "--acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-default-recommended",
+      "profile": "recommended",
+      "argv": [
+        "mktemp",
+        "-d"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-prefix-recommended",
+      "profile": "recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-t",
+        "acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-parent-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-p",
+        "/outside",
+        "acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "/outside/acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=/outside/acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-remote-recommended",
+      "profile": "recommended",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=backup.example.com:acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-create-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "tar",
+        "-c",
+        "--file=/outside/acme.tar",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-extract-long-recommended",
+      "profile": "recommended",
+      "argv": [
+        "tar",
+        "--extract",
+        "--file",
+        "acme.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-gzip-stdin-strict",
+      "profile": "strict",
+      "argv": [
+        "gzip",
+        "-9"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-stdin-expand-strict",
+      "profile": "strict",
+      "argv": [
+        "gzip",
+        "-d",
+        "-c"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gunzip-stdin-strict",
+      "profile": "strict",
+      "argv": [
+        "gunzip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-zcat-stdin-strict",
+      "profile": "strict",
+      "argv": [
+        "zcat"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gzip",
+        "-dc",
+        "/outside/acme.gz"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-recursive-strict",
+      "profile": "strict",
+      "argv": [
+        "gzip",
+        "-cr",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-gzip-unknown-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gzip",
+        "-c",
+        "--acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-default-strict",
+      "profile": "strict",
+      "argv": [
+        "mktemp",
+        "-d"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-prefix-strict",
+      "profile": "strict",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-t",
+        "acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-parent-option-strict",
+      "profile": "strict",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-p",
+        "/outside",
+        "acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-mktemp-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "mktemp",
+        "-d",
+        "/outside/acme.XXXXXX"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=/outside/acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-list-remote-strict",
+      "profile": "strict",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=backup.example.com:acme.tar"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-create-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "tar",
+        "-c",
+        "--file=/outside/acme.tar",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "local-files-tar-extract-long-strict",
+      "profile": "strict",
+      "argv": [
+        "tar",
+        "--extract",
+        "--file",
+        "acme.tar"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

@@ -199,8 +199,10 @@ defs.argumentPaths = object({
   options: {type: 'object', maxProperties: 256, propertyNames: optionName,
     additionalProperties: argumentPath},
   operands: argumentPath,
+  operand_indices: array({type: 'integer', minimum: 0, maximum: 255}, 1, true),
 }, ['grammar']);
 defs.argumentPaths.anyOf = [at(['options'], {minProperties: 1}), has('operands')];
+defs.argumentPaths.dependentRequired = {operand_indices: ['operands']};
 defs.input = one([
   input('argv', { executable: text(1), arguments: array(text()) }),
   input('shell', { source: text(0, 65536), dialect: enumeration(['posix', 'bash', 'powershell', 'cmd']), dialect_version: nullable(text()) }),
@@ -225,7 +227,7 @@ defs.graphql = {...object({carrier:{const:'gh-api'},operation:enumeration(['quer
 }})}, ['carrier','operation']),
   if:{properties:{operation:{const:'mutation'}}},then:{required:['selection','root_fields']},else:{not:{required:['root_fields']}}};
 const caps = ['structured-rules-v1', 'argument-rules-v1', 'graphql-v1', 'glob-v1', 'regex-v1', 'location-v1', 'requirements-v1', 'possible-effects-v1', 'dependencies-v1', 'access-paths-v1', 'fallback-rules-v1', 'invocation-groups-v1', 'command-sets-v1', 'mcp-integrations-v1', 'mcp-connection-facts-v1', 'mcp-command-fields-v1', 'mcp-effective-fields-v1', 'agent-outputs-v1', 'project-node-tests-v1', 'command-environment-v1'];
-caps.push('argument-paths-v1', 'argument-path-file-kind-v1', 'environment-unset-or-empty-v1', 'trust-execution-v1');
+caps.push('argument-paths-v1', 'argument-path-indices-v1', 'argument-path-file-kind-v1', 'environment-unset-or-empty-v1', 'trust-execution-v1', 'codex-executable-prefixes-v2');
 caps.push('docker-context-exec-trust-v1');
 caps.push('supabase-test-db-v1');
 caps.push('field-paths-v1');
@@ -355,6 +357,7 @@ const feature = {
   'graphql-subtree-v1': eitherPredicate(['graphql', 'selection', 'states', '@', 'fields', '@', 'subtree'], {const: true}),
   'prefix-leading-v1': eitherPredicate(['arguments'], {allOf: [at(['kind'], {const: 'prefix'}), has('leading')]}),
   'argument-paths-v1': eitherPredicate(['argument_paths']),
+  'argument-path-indices-v1': eitherPredicate(['argument_paths', 'operand_indices']),
   'argument-path-file-kind-v1': any([
     eitherPredicate(['argument_paths', 'operands', 'kind']),
     eitherPredicate(['argument_paths', 'options', '@', 'kind']),
@@ -458,6 +461,10 @@ for (const [name, shape] of Object.entries({
   'claude-mcp-permissions-v1': at(['mcp_integrations','@'], has('agents')),
   'mcp-tool-permissions-v1': at(['mcp_integrations','@'], has('permissions')),
   'codex-executable-prefixes-v1': at(['codex_executable_prefixes'], {minItems:1}),
+  'codex-executable-prefixes-v2': any([
+    at(['codex_executable_prefixes'], {minItems: 17}),
+    at(['codex_executable_prefixes', '*', '*'], {type: 'string', not: {pattern: '^(?:[A-Za-z0-9][A-Za-z0-9_.-]*|~/.*)$'}}),
+  ]),
   'codex-home-executable-prefixes-v1': at(['codex_executable_prefixes','*','*'], {type:'string', pattern:'^~/'}),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
   'variables-v1': at(['variables'], {minProperties: 1}),
@@ -499,7 +506,7 @@ const document = pack => {
     // A basename, or (Shield 0.81) a `~/` path of slash-separated components
     // with no empty, `.` or `..` segment, backslash, colon or control character.
     codex_executable_prefixes: array(array({...text(1, 128),
-      pattern:'^(?:[A-Za-z0-9][A-Za-z0-9_.-]*|~(?:/(?!\\.\\.?(?:/|$))[^/\\\\:\\u0000-\\u001f\\u007f]+)+)$'}, 1, true, 1), 0, true, 16),
+      pattern:'^(?::|(?![.~])[^/\\\\:\\s\\u0000-\\u001f\\u007f-\\u009f]+|~(?:/(?!\\.\\.?(?:/|$))[^/\\\\:\\u0000-\\u001f\\u007f]+)+)$'}, 1, true, 1), 0, true, 256),
     invocations:{type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('invocation')},
     command_sets:{type:'object',maxProperties:500000,propertyNames:ref('bindingName'),additionalProperties:ref('commandSet')} } : {};
   return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables','codex_executable_prefixes'].includes(key))]),
