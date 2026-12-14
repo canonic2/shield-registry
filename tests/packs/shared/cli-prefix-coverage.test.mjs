@@ -12,6 +12,8 @@ import {packDirectory} from '../../../src/packs/shared/build-selector-compaction
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
+import {digest} from '../../../src/registry/registry-release.mjs';
+import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
 
 const read = (root, name) => readFileSync(new URL(name, root));
 const json = (root, name) => JSON.parse(read(root, name));
@@ -75,7 +77,8 @@ test('inventory traversal excludes subcommands and does not invent aliases from 
 
 test('prefix-only candidates preserve all policy and companion bytes of their published bases', async () => {
   const manifest = json(root, 'release.json');
-  const catalog = json(root, 'public/catalog.json');
+  const catalog = await publishedCatalog();
+  const published = catalog.releases ?? catalog.packs;
   const validate = schemaValidator(schema);
   for (const [name, [previous, version]] of Object.entries(releases)) {
     const source = packDirectory(name, previous), directory = packDirectory(name, version);
@@ -91,7 +94,10 @@ test('prefix-only candidates preserve all policy and companion bytes of their pu
     // Shield 0.84.0 shipped without v2 and rejects packs that declare it.
     assert.ok(minimum && Number(minimum[1]) >= (extended ? 85 : 79), name);
     assert.equal(validate(after), true, `${name}: ${JSON.stringify(validate.errors)}`);
-    assert.equal(catalog.packs.find(pack => pack.id === after.id).version, previous, name);
+    // The base stays in the signed history before and after this version ships.
+    const base = published.find(pack => pack.id === before.id && pack.version === previous);
+    assert.ok(base, `${name} ${previous} must remain in the authenticated catalog history`);
+    assert.equal(digest(read(source, 'pack.yml')), base.sha256, name);
     assert.equal(manifest.packs.filter(path => path === `packs/canonic/${name}/${version}/pack.yml`).length, 1, name);
     assert.deepEqual(await caseFileNames(directory), await caseFileNames(source), name);
     for (const file of readdirSync(source).filter(file => !['README.md', 'pack.yml'].includes(file)))
