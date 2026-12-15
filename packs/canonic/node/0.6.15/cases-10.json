@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "npm-pack-preview: offline local preview",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --json",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "npm-pack-preview: reordered options and attached cache",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --cache=node_modules/.cache/npm-pack --offline --no-workspaces --ignore-scripts --dry-run",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "npm-pack-preview: loose preview",
+      "profile": "loose",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "npm-pack-preview: strict preview",
+      "profile": "strict",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: npm selection",
+      "profile": "recommended",
+      "variables": {
+        "package_manager": "npm"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "npm-pack-preview: pnpm selection",
+      "profile": "recommended",
+      "variables": {
+        "package_manager": "pnpm"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "npm-pack-preview: original dry run",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --json",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: writes tarball",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: runs scripts",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: script override",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --ignore-scripts=false",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: separate boolean override",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts false --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: offline missing",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: offline override",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --no-offline",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: workspace opt-out missing",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: workspace selection",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --workspace=another",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: registry operand",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack @example/another",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: path operand",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack -- ../another",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: cache missing",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: cache value missing",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: cache outside project",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache ../cache",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: repeated cache outside project",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --cache=../cache",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: cache overlaps protected paths",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache .",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: cache inside protected path",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache .shield/npm-cache",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: other npm config",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack --userconfig=example.npmrc",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: node preload",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "NODE_OPTIONS=--require=./preload.cjs npm pack --dry-run --ignore-scripts --offline --no-workspaces --cache node_modules/.cache/npm-pack",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "npm-pack-preview: publish preview",
+      "profile": "recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "npm publish --dry-run --offline --ignore-scripts",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}
