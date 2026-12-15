@@ -10,7 +10,7 @@ const cliPrefixes = 'shared/build-cli-prefixes.mjs';
 // their original destinations and multi-pack behavior.
 const recipes = {
   '1password': [cliPrefixes, '1password'],
-  android: [cliPrefixes, 'android'],
+  android: ['android/build-device-queries.mjs'],
   ansible: [cliPrefixes, 'ansible'],
   apple: [cliPrefixes, 'apple'],
   aws: ['aws/build-read-only-profiles.mjs'],
@@ -32,7 +32,7 @@ const recipes = {
   repomix: [cliPrefixes, 'repomix'],
   codegraphcontext: [cliPrefixes, 'codegraphcontext'],
   java: [cliPrefixes, 'java'],
-  node: ['node/build-absolute-scripts.mjs'],
+  node: ['node/build-install-options.mjs'],
   'opensearch-elasticsearch': [cliPrefixes, 'opensearch-elasticsearch'],
   opentofu: [cliPrefixes, 'opentofu'],
   php: [cliPrefixes, 'php'],
