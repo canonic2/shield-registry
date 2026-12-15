@@ -12,7 +12,7 @@ const recipes = {
   '1password': [cliPrefixes, '1password'],
   android: ['android/build-device-queries.mjs'],
   ansible: [cliPrefixes, 'ansible'],
-  apple: [cliPrefixes, 'apple'],
+  apple: ['apple/build-investigation.mjs'],
   aws: ['aws/build-read-only-profiles.mjs'],
   'aws-cdk-sam': [cliPrefixes, 'aws-cdk-sam'],
   baseline: ['baseline/build-tar-prefixes.mjs'],
