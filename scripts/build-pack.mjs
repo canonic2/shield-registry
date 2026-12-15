@@ -15,7 +15,7 @@ const recipes = {
   apple: ['apple/build-investigation.mjs'],
   aws: ['aws/build-read-only-profiles.mjs'],
   'aws-cdk-sam': [cliPrefixes, 'aws-cdk-sam'],
-  baseline: ['baseline/build-tar-prefixes.mjs'],
+  baseline: ['baseline/build-find-follow-links.mjs'],
   box: [cliPrefixes, 'box'],
   bun: [cliPrefixes, 'bun'],
   cloudflare: [cliPrefixes, 'cloudflare'],
