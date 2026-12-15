@@ -67,7 +67,7 @@ Validate the batch with
 | Cloudflare | `src/packs/cloudflare/policy.mjs`, factual `src/packs/cloudflare/inventory.mjs` and independent `src/packs/cloudflare/cases.mjs`; regenerate with `node scripts/build-cloudflare-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/cloudflare-pack.test.mjs`. |
 | SSH / remote transfer | `src/packs/ssh/policy.mjs` and independent `src/packs/ssh/cases.mjs`; regenerate with `node scripts/build-ssh-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/ssh-pack.test.mjs`. |
 | Ansible | `src/packs/ansible/policy.mjs` and independent `src/packs/ansible/cases.mjs`; regenerate with `node scripts/build-ansible-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/ansible-pack.test.mjs`. |
-| Apple development | `src/packs/apple/policy.mjs` and independent `src/packs/apple/cases.mjs` cover Xcode, devices/simulators, Swift tooling, CocoaPods and signing in one pack. Regenerate with `node scripts/build-apple-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/apple-pack.test.mjs`. |
+| Apple 0.1.2 (pending) | `src/packs/apple/build-investigation.mjs` extends published 0.1.1 with bounded iPhone logging, device metadata, a simulator app loop, result/coverage reads and signature/binary inspection. `investigation-cases.mjs` independently lists new decisions and retained examples that change; `investigation-guide.md` records the full family sweep and review boundaries. Regenerate with `npm run build:pack -- apple`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/apple-investigation.test.mjs`. |
 | Android development | `src/packs/android/policy.mjs` and independent `src/packs/android/cases.mjs` build 0.1.0 with `node scripts/build-android-pack.mjs`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/android-pack.test.mjs`. Android 0.1.2 (pending): `src/packs/android/build-device-queries.mjs` extends published 0.1.1 so Loose and Recommended allow an agent's app test loop: native ADB discovery, installs and file transfers checked against approved paths, logs, plain-word device-shell commands that drive and inspect apps, loopback port forwarding, app resets limited to the `app_packages` setting, and AVD listing and launch. Its `changedExpectations` map lists the retained decisions that change. Independent decisions are in `src/packs/android/device-query-cases.mjs`. Regenerate with `npm run build:pack -- android`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/android-device-queries.test.mjs`. |
 | Go | `src/packs/go/policy.mjs` and independent `src/packs/go/cases.mjs`; regenerate with `node scripts/build-go-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/go-pack.test.mjs`. |
 | PHP / Composer / Laravel | `src/packs/php/policy.mjs` and independent `src/packs/php/cases.mjs`; regenerate with `node scripts/build-php-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/php-pack.test.mjs`. |
@@ -223,7 +223,7 @@ registered bytes, so regenerating it must not change them. Larger declarations a
 | 1password | 0.1.2 | 0.1.1 |
 | android | 0.1.1 | 0.1.0 |
 | ansible | 0.1.1 | 0.1.0 |
-| apple | 0.1.1 | 0.1.0 |
+| apple | 0.1.2 | 0.1.1 |
 | aws-cdk-sam | 0.1.1 | 0.1.0 |
 | box | 0.2.10 | 0.2.9 |
 | bun | 0.1.1 | 0.1.0 |
