@@ -21,7 +21,7 @@ const recipes = {
   cloudflare: [cliPrefixes, 'cloudflare'],
   docker: [cliPrefixes, 'docker'],
   doppler: [cliPrefixes, 'doppler'],
-  gate: ['gate/build-main-checkout-reads.mjs'],
+  gate: ['gate/build-short-project.mjs'],
   git: ['git/build-no-index-check.mjs'],
   github: [cliPrefixes, 'github'],
   go: [cliPrefixes, 'go'],
