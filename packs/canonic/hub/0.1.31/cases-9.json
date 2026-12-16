@@ -1,0 +1,1964 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "cli-report-path-list-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-filters-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--since",
+        "1760000000",
+        "--before",
+        "1770000000",
+        "--task",
+        "0123456789abcdef0123456789abcdef",
+        "--category",
+        "review",
+        "--role",
+        "reviewer",
+        "--skill",
+        "docs",
+        "--agent",
+        "codex",
+        "--model",
+        "acme-1",
+        "--outcome",
+        "completed",
+        "--coverage",
+        "partial",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent=claude"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent",
+        "claude",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-page-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit",
+        "10",
+        "--cursor",
+        "bmV4dA"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-selected-project-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-relative-config-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        "hub.yml",
+        "--agent-config=.hub/config.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-malformed-limit-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project=/outside/acme",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-leading-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "report",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-interleaved-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "--project",
+        "/outside/acme",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-parent-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "../acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-config-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-config-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-agent-config-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent-config",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-preview-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-prune-preview-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "prune"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "prune",
+        "--yes",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-delete-preview-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "report",
+        "prune",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-unsupported-command-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-neighbor-loose",
+      "profile": "loose",
+      "argv": [
+        "hub",
+        "reports",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-all-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-filters-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "since": 1760000000,
+          "before": 1770000000,
+          "task": "0123456789abcdef0123456789abcdef",
+          "category": "review",
+          "role": "reviewer",
+          "skill": "docs",
+          "agent": "codex",
+          "model": "acme-1",
+          "outcome": "completed",
+          "coverage": "partial"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-page-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": 10,
+          "cursor": "bmV4dA"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-server-project-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "."
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_show-path-id-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-malformed-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": "ten"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_show-path-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef",
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_list-path-relative-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "../acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_delete-path-unlisted-loose",
+      "profile": "loose",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_delete",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-filters-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--since",
+        "1760000000",
+        "--before",
+        "1770000000",
+        "--task",
+        "0123456789abcdef0123456789abcdef",
+        "--category",
+        "review",
+        "--role",
+        "reviewer",
+        "--skill",
+        "docs",
+        "--agent",
+        "codex",
+        "--model",
+        "acme-1",
+        "--outcome",
+        "completed",
+        "--coverage",
+        "partial",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent=claude"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent",
+        "claude",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-page-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit",
+        "10",
+        "--cursor",
+        "bmV4dA"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-selected-project-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-relative-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        "hub.yml",
+        "--agent-config=.hub/config.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-malformed-limit-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project=/outside/acme",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-leading-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "report",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-interleaved-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "--project",
+        "/outside/acme",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-parent-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "../acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-agent-config-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent-config",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-preview-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-prune-preview-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "prune"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "prune",
+        "--yes",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-delete-preview-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "report",
+        "prune",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-unsupported-command-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-neighbor-recommended",
+      "profile": "recommended",
+      "argv": [
+        "hub",
+        "reports",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_list-path-all-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-filters-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "since": 1760000000,
+          "before": 1770000000,
+          "task": "0123456789abcdef0123456789abcdef",
+          "category": "review",
+          "role": "reviewer",
+          "skill": "docs",
+          "agent": "codex",
+          "model": "acme-1",
+          "outcome": "completed",
+          "coverage": "partial"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-page-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": 10,
+          "cursor": "bmV4dA"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-server-project-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "."
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_show-path-id-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-malformed-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": "ten"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_show-path-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef",
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_list-path-relative-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "../acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_delete-path-unlisted-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_delete",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-filters-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--since",
+        "1760000000",
+        "--before",
+        "1770000000",
+        "--task",
+        "0123456789abcdef0123456789abcdef",
+        "--category",
+        "review",
+        "--role",
+        "reviewer",
+        "--skill",
+        "docs",
+        "--agent",
+        "codex",
+        "--model",
+        "acme-1",
+        "--outcome",
+        "completed",
+        "--coverage",
+        "partial",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent=claude"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-agent-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent",
+        "claude",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-page-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit",
+        "10",
+        "--cursor",
+        "bmV4dA"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-show-selected-project-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-relative-config-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        "hub.yml",
+        "--agent-config=.hub/config.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-malformed-limit-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-list-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project=/outside/acme",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-leading-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "report",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-outside-interleaved-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "--project",
+        "/outside/acme",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-parent-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--project",
+        "../acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-show-outside-config-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-config-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--config",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-list-protected-agent-config-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent-config",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-preview-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-prune-preview-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "prune"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "prune",
+        "--yes",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-preview-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-delete-confirmed-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-prune-confirmed-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "report",
+        "prune",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-unsupported-command-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-path-neighbor-strict",
+      "profile": "strict",
+      "argv": [
+        "hub",
+        "reports",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_list-path-all-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-filters-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "since": 1760000000,
+          "before": 1770000000,
+          "task": "0123456789abcdef0123456789abcdef",
+          "category": "review",
+          "role": "reviewer",
+          "skill": "docs",
+          "agent": "codex",
+          "model": "acme-1",
+          "outcome": "completed",
+          "coverage": "partial"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-page-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": 10,
+          "cursor": "bmV4dA"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-server-project-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "."
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_show-path-id-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-malformed-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "limit": "ten"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_list-path-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_show-path-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef",
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_list-path-relative-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_list",
+        "arguments": {
+          "project": "../acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_delete-path-unlisted-strict",
+      "profile": "strict",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_delete",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

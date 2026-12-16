@@ -5,6 +5,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {directory, guide, hubLintPack, lintCaseFile, lintCases, previous, version} from '../../../src/packs/hub/build-lint.mjs';
 import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
+import {relayCommand} from '../../../src/packs/hub/build-auth-relay.mjs';
 import {traceCommands, tracePreconditionId, traceRuleIds, traceTools} from '../../../src/packs/hub/build-agent-traces.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
@@ -64,7 +65,7 @@ function inventory(words = []) {
 }
 
 test('installed Hub CLI agrees with the reviewed command inventory when available', {skip: !process.env.HUB_BINARY}, () => {
-  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'],
+  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help'].map(leaf => ['report', leaf]),
     ...traceCommands.map(leaf => ['trace', leaf])].map(words => words.join(' '));
   const actual = inventory();

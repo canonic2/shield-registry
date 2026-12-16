@@ -5,6 +5,7 @@ import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
 import {caseFileNames} from '../../validation/fixture-files.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
+import {completeExecutablePrefixes} from '../shared/executable-prefix-coverage.mjs';
 import {changedDecision, fallbackCases} from './fallback-cases.mjs';
 import {findFollowLinkCases} from './find-follow-link-cases.mjs';
 
@@ -37,7 +38,9 @@ export async function baselineFindFollowLinksPack() {
     {...structuredClone(fallback), id: 'review-unparsed-known', decision: 'ask', reason: 'Baseline could not establish this form\'s effects.',
       guidance: {message: 'Use a supported form of this command, or add a scoped project rule.'},
       conditions: {domain: 'argv', executable: {one_of: knownPrograms(pack)}, arguments: {kind: 'any'}}});
-  return pack;
+  // The review names the interpreters, so Codex hands them to Shield like
+  // Baseline's other declared executables. They still ask.
+  return completeExecutablePrefixes(pack, JSON.parse(await readFile(new URL('commands.json', previous))));
 }
 
 // Any program named like Shield, including a copy such as ./shield or shield-local.
@@ -135,7 +138,8 @@ options of \`sed\`, \`jq\`, \`tar\`, \`curl\`, \`rsync\`, \`sudo\` and the other
 Baseline has rules for. So do shells and interpreters it has no rules for:
 \`dash\`, \`ksh\`, \`fish\`, \`csh\`, \`tcsh\`, \`mksh\`, \`perl\`, \`ruby\`, \`pwsh\` and
 \`osascript\`. Shield's operator commands, and programs named like Shield, are
-still refused.
+still refused. Codex hands those shells and interpreters to Shield through
+executable prefixes, like Baseline's other tools, and Shield still asks.
 
 Requires Shield \`${shield}\`.
 Other behavior follows [0.21.19](../0.21.19/README.md).

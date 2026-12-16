@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {directory, guide, hubToolPermissionsPack, previous, reportCaseFile, version} from '../../../src/packs/hub/build-tool-permissions.mjs';
 import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
 import {traceCommands, traceTools} from '../../../src/packs/hub/build-agent-traces.mjs';
+import {relayCommand} from '../../../src/packs/hub/build-auth-relay.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
@@ -135,7 +136,7 @@ function inventory(words = []) {
 test('installed Hub CLI agrees with the reviewed command inventory when available', {skip: !process.env.HUB_BINARY}, () => {
   // Historical policy remains frozen; compare the executable with the current
   // reviewed inventory, including the additions covered by the next candidate.
-  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'],
+  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help'].map(leaf => ['report', leaf]),
     ...traceCommands.map(leaf => ['trace', leaf])];
   assert.deepEqual(inventory().sort(), commands.map(words => words.join(' ')).sort());

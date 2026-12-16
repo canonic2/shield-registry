@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
-import {baselineFindFollowLinksPack, directory, fallbackDecisions, newCaseFile, previous, retainedCases, shield, version} from '../../../src/packs/baseline/build-find-follow-links.mjs';
+import {baselineFindFollowLinksPack, directory, fallbackDecisions, interpreters, newCaseFile, previous, retainedCases, shield, version} from '../../../src/packs/baseline/build-find-follow-links.mjs';
 import {changedDecision, changedFamilies, fallbackCases} from '../../../src/packs/baseline/fallback-cases.mjs';
 import {findFollowLinkCases} from '../../../src/packs/baseline/find-follow-link-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
@@ -40,7 +40,10 @@ test('Baseline drops link options from the find action review and retains everyt
     const before = old.rules.find(candidate => candidate.id === rule.id);
     Object.assign(rule, {decision: before.decision, reason: before.reason, guidance: before.guidance});
   }
-  assert.deepEqual({...restored, version: old.version, engines: old.engines}, old);
+  // The interpreters the review names gain Codex prefixes, appended in order.
+  assert.deepEqual(restored.codex_executable_prefixes, [...old.codex_executable_prefixes, ...interpreters.map(name => [name])]);
+  assert.deepEqual({...restored, version: old.version, engines: old.engines,
+    codex_executable_prefixes: old.codex_executable_prefixes}, old);
   const retained = await caseFileNames(previous);
   assert.deepEqual(await caseFileNames(directory), [...retained, await newCaseFile()]);
   for (const name of ['LICENSE', 'commands.json']) assert.equal(read(name), read(name, previous), name);

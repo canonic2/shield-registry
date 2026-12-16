@@ -15,7 +15,8 @@ import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 const read = (name, root = directory) => readFile(new URL(name, root), 'utf8');
 const json = async (name, root) => JSON.parse(await read(name, root));
 const path = (name, root = directory) => fileURLToPath(new URL(name, root));
-const unchanged = ['corepack-host-configuration', 'corepack-install', 'node-unlisted', 'version-help'];
+// In pack rule order.
+const unchanged = ['version-help', 'node-unlisted', 'corepack-install', 'corepack-host-configuration'];
 
 test('Node Corepack versions reproduces and changes only Corepack manager tokens', async () => {
   const pack = await json('pack.yml');

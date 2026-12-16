@@ -162,6 +162,282 @@
       "expected": "allow"
     },
     {
+      "name": "cli-autostash-rebase-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "-r",
+        "acme",
+        "origin/main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-onto-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rebase",
+        "--onto",
+        "main",
+        "--autostash",
+        "feature-base"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-json-current-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--json",
+        "-C",
+        ".",
+        "rebase",
+        "origin/main",
+        "--autostash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-dry-run-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--dry-run",
+        "origin/main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-continue-conflict-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--continue"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "rebase",
+        "--autostash",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-project-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--project",
+        "/outside/other",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-onto-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "feature-base",
+          "onto": "main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-dry-run-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-malformed-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": "yes"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-preview-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase_preview",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
       "name": "cli-short-project-status-current-recommended",
       "profile": "recommended",
       "argv": [
@@ -319,6 +595,282 @@
         "feature",
         "main"
       ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "-r",
+        "acme",
+        "origin/main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-onto-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rebase",
+        "--onto",
+        "main",
+        "--autostash",
+        "feature-base"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-json-current-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--json",
+        "-C",
+        ".",
+        "rebase",
+        "origin/main",
+        "--autostash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-dry-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--dry-run",
+        "origin/main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-continue-conflict-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--continue"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "rebase",
+        "--autostash",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-project-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--project",
+        "/outside/other",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-onto-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "feature-base",
+          "onto": "main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-dry-run-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-malformed-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": "yes"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-preview-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase_preview",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
       "expected": "allow"
     },
     {
@@ -480,6 +1032,2745 @@
         "main"
       ],
       "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "-r",
+        "acme",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-onto-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rebase",
+        "--onto",
+        "main",
+        "--autostash",
+        "feature-base"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-json-current-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--json",
+        "-C",
+        ".",
+        "rebase",
+        "origin/main",
+        "--autostash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-dry-run-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--dry-run",
+        "origin/main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-autostash-rebase-continue-conflict-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--continue"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "rebase",
+        "--autostash",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-autostash-rebase-project-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rebase",
+        "--autostash",
+        "--project",
+        "/outside/other",
+        "origin/main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-onto-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "feature-base",
+          "onto": "main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-dry-run-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-autostash-rebase-malformed-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": "yes"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase",
+        "arguments": {
+          "upstream": "origin/main",
+          "autostash": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-autostash-rebase-preview-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "rebase_preview",
+        "arguments": {
+          "repo": "acme",
+          "upstream": "origin/main",
+          "autostash": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "discard",
+        "-r",
+        "acme",
+        "src/app.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-all-current-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--project",
+        ".",
+        "discard",
+        "--all"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-untracked-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        ".",
+        "discard",
+        "--all",
+        "--untracked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "discard",
+        "src/app.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-discard-protected-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--project",
+        ".ssh",
+        "discard",
+        "--all"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-rm-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-rm-repo-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "src/old.js",
+        "src/older.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-rm-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-add-ignored-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "add",
+        "--force",
+        "build"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-add-ignored-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "add",
+        "-f",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-branch-force-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "old",
+        "--force",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-branch-force-short-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-f",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-branch-force-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--force",
+        "old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-session-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-session-remove-outside-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-remove-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-remove-sibling-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-short-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-force-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "--force",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-sibling-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-outside-project-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-remove-branch-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-branch-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-remote-set-url-loose",
+      "profile": "loose",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "src/app.js"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-discard-all-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "untracked": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-discard-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-relative-project-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "all": true,
+          "project": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-dry-run-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-add-ignored-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "build"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-add-ignored-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "paths": [
+            "build"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-branch-force-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branch": "old",
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-branch-force-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "branch": "old",
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-session-remove-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-session-remove-outside-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-worktree-discard-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-worktree-discard-sibling-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": "../acme-feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-worktree-remove-branch-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-worktree-discard-branch-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true,
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-remote-remove-loose",
+      "profile": "loose",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "remote": "origin"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-discard-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "discard",
+        "-r",
+        "acme",
+        "src/app.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-all-current-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--project",
+        ".",
+        "discard",
+        "--all"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-untracked-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        ".",
+        "discard",
+        "--all",
+        "--untracked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-discard-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "discard",
+        "src/app.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-discard-protected-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--project",
+        ".ssh",
+        "discard",
+        "--all"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-rm-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-rm-repo-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "src/old.js",
+        "src/older.js"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-rm-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-add-ignored-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "add",
+        "--force",
+        "build"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-add-ignored-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "add",
+        "-f",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-branch-force-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "old",
+        "--force",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-branch-force-short-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-f",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-branch-force-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--force",
+        "old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-session-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-session-remove-outside-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-remove-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-remove-sibling-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-short-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-force-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "--force",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-sibling-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-outside-project-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-remove-branch-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-worktree-discard-branch-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-local-remote-set-url-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "src/app.js"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-discard-all-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "untracked": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-discard-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-relative-project-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "all": true,
+          "project": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-discard-dry-run-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-add-ignored-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "build"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-add-ignored-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "paths": [
+            "build"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-branch-force-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branch": "old",
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-branch-force-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "branch": "old",
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-session-remove-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-session-remove-outside-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-worktree-discard-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-worktree-discard-sibling-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": "../acme-feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-worktree-remove-branch-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-worktree-discard-branch-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true,
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-remote-remove-recommended",
+      "profile": "recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "remote": "origin"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-discard-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "discard",
+        "-r",
+        "acme",
+        "src/app.js"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-discard-all-current-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--project",
+        ".",
+        "discard",
+        "--all"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-discard-untracked-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        ".",
+        "discard",
+        "--all",
+        "--untracked"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-discard-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "discard",
+        "src/app.js"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-discard-protected-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--project",
+        ".ssh",
+        "discard",
+        "--all"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-rm-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-rm-repo-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "rm",
+        "-r",
+        "acme",
+        "src/old.js",
+        "src/older.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-rm-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "rm",
+        "src/old.js"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-add-ignored-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "add",
+        "--force",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-add-ignored-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "add",
+        "-f",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-branch-force-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "old",
+        "--force",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-branch-force-short-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-f",
+        "old"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-branch-force-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "--project",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--force",
+        "old"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-session-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-session-remove-outside-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "session",
+        "remove",
+        "s1",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-remove-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-remove-sibling-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-discard-short-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-discard-force-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "--force",
+        ".gate/worktrees/feature",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-discard-sibling-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        "../acme-feature",
+        "-f",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-discard-outside-project-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--discard-changes",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-worktree-remove-branch-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-local-worktree-discard-branch-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/feature",
+        "-f",
+        "--remove-branch",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "cli-local-remote-set-url-strict",
+      "profile": "strict",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-discard-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "src/app.js"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-discard-all-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "untracked": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-discard-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-discard-relative-project-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "all": true,
+          "project": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-discard-dry-run-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "discard",
+        "arguments": {
+          "repo": "acme",
+          "all": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-local-add-ignored-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "repo": "acme",
+          "paths": [
+            "build"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-add-ignored-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "add",
+        "arguments": {
+          "paths": [
+            "build"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-branch-force-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branch": "old",
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-branch-force-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "branch": "old",
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-session-remove-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-session-remove-outside-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "session_remove",
+        "arguments": {
+          "session": "s1",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-worktree-discard-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-worktree-discard-sibling-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": "../acme-feature",
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-worktree-remove-branch-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-local-worktree-discard-branch-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/feature",
+          "discard_changes": true,
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-local-remote-remove-strict",
+      "profile": "strict",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "remote": "origin"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
     }
   ]
 }

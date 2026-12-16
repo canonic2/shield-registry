@@ -32,7 +32,8 @@ options of `sed`, `jq`, `tar`, `curl`, `rsync`, `sudo` and the other tools
 Baseline has rules for. So do shells and interpreters it has no rules for:
 `dash`, `ksh`, `fish`, `csh`, `tcsh`, `mksh`, `perl`, `ruby`, `pwsh` and
 `osascript`. Shield's operator commands, and programs named like Shield, are
-still refused.
+still refused. Codex hands those shells and interpreters to Shield through
+executable prefixes, like Baseline's other tools, and Shield still asks.
 
 Requires Shield `>=0.86.0, <1.0.0`.
 Other behavior follows [0.21.19](../0.21.19/README.md).
