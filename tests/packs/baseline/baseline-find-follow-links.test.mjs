@@ -87,9 +87,17 @@ test('link-following find walks list approved folders and keep their boundaries'
   const linked = ['loose', 'recommended', 'strict'].map(profile => ({
     name: `find-links-outside-link-${profile}`, profile, argv: ['find', '-L', 'outside-link', '-name', '*.md'], expected: 'deny',
   }));
+  // With no start folder, find walks the working folder. From this project's
+  // root that walk reaches .ssh and the outside link, so it is refused; from
+  // docs, which holds neither, it lists without asking.
+  const cwdWalk = row => row.name.startsWith('find-links-logical-cwd-');
+  const fromRoot = findFollowLinkCases().map(row => cwdWalk(row) ? {...row, expected: 'deny'} : row);
   const file = join(root, 'cases.json');
-  writeFileSync(file, JSON.stringify({schema_version: 1, cases: [...findFollowLinkCases(), ...linked]}));
+  writeFileSync(file, JSON.stringify({schema_version: 1, cases: [...fromRoot, ...linked]}));
   run(path('pack.yml'), file, root);
+  const docsFile = join(root, 'docs-cases.json');
+  writeFileSync(docsFile, JSON.stringify({schema_version: 1, cases: findFollowLinkCases().filter(cwdWalk)}));
+  run(path('pack.yml'), docsFile, join(root, 'docs'));
 });
 
 test('Shield admits the pack and retains earlier Baseline decisions', {skip: !process.env.SHIELD_BINARY}, async () => {

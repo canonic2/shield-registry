@@ -1,5 +1,7 @@
-// Independent decisions for find walks that follow links. They hold in any
-// project folder; the test also checks an outside link in its own project.
+// Independent decisions for find walks that follow links, decided in a folder
+// that holds no protected path or outside link: a walk with no start folder
+// covers the working folder, so its decision depends on what that holds. The
+// test also checks those boundaries in its own project.
 export function findFollowLinkCases() {
   const invocations = [
     ['follow', ['docs', '-maxdepth', '4', '-name', '*.pro', '-follow'], 'allow'],

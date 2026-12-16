@@ -37,10 +37,24 @@ relationship rather than mixing unrelated updates.
 ## Review the permission boundary
 
 Describe how the operation behaves under Loose, Recommended and Strict.
-An unfamiliar operation is not automatically safe to allow. Keep restrictions on
-credentials, destructive effects, explicit paths and selected repositories or
-projects. Include malformed input, option ordering, separators, unknown-operation
-fallback and scope escapes where they affect the change.
+Decide by effect. Keep restrictions on credentials, destructive effects,
+explicit paths and selected repositories or projects. Include malformed input,
+option ordering, separators, unknown-operation fallback and scope escapes where
+they affect the change.
+
+- Missing coverage is never a reason to deny. Baseline runs a program no
+  installed pack covers in Loose and Recommended and asks in Strict; a form of a
+  covered tool that a pack cannot parse asks. Deny only a known harmful effect
+  or a protected target.
+- A tool doesn't need to be installed, or to run on your platform, to be
+  covered. Write rules from its documentation, such as Windows commands
+  reviewed on macOS, and note the documentation version in the pack guide.
+  Fixtures decide the arguments without running the tool.
+- Links already inside an approved folder are trusted. A walk over that folder
+  doesn't check where its descendant links point; a link named as a path
+  operand is resolved and checked. Don't add rules or fixtures that treat
+  existing project links as escapes. Protected entries reached by a walk, such
+  as `.ssh`, still deny.
 
 Fixtures should express independently reviewed behavior. Do not copy evaluator
 output into expected cases or weaken tests to obtain a passing result. When
