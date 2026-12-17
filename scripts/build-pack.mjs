@@ -44,7 +44,7 @@ const recipes = {
   ssh: [cliPrefixes, 'ssh'],
   supabase: [cliPrefixes, 'supabase'],
   terraform: [cliPrefixes, 'terraform'],
-  testrun: [cliPrefixes, 'testrun'],
+  testrun: ['testrun/build-program-help.mjs'],
   workbench: [cliPrefixes, 'workbench'],
 };
 
