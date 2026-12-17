@@ -16,7 +16,7 @@ this order:
 3. **Ask for known medium-risk forms**, named specifically: publishing,
    pushing, changing global configuration, setting the clock.
 4. **Allow the rest.** A tool's fallback is Allow, so unknown subcommands and
-   options pass. Strict may ask.
+   options pass.
 
 Don't make a fallback Ask and then allowlist routine commands to stop the
 prompts. Make it Allow and name the risky forms. Missing coverage is never a

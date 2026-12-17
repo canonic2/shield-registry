@@ -8,7 +8,7 @@ requests first.
 
 ## Choose the right change
 
-- **Pack policy:** commands, MCP tools, profile decisions, scope and coverage.
+- **Pack policy:** commands, MCP tools, decisions, settings, scope and coverage.
 - **Registry tooling:** source validation, signing, catalogs and publication.
 - **Documentation:** usage, authoring and contributor guidance.
 - **Shield engine or host integration:** use the
@@ -36,7 +36,7 @@ relationship rather than mixing unrelated updates.
 
 ## Review the permission boundary
 
-Describe how the operation behaves under Loose, Recommended and Strict.
+Describe the decision each form of the operation gets, and why.
 Decide by effect. A pack can't know every argument of every CLI, so it doesn't
 try to. It allows safe paths, denies dangerous forms, asks for known
 medium-risk forms, and allows the rest:
@@ -48,7 +48,7 @@ medium-risk forms, and allows the rest:
 3. **Ask for known medium-risk forms**, each named by a rule: publishing,
    pushing, changing global configuration, setting the clock.
 4. **Allow the rest.** A tool's fallback is Allow; unknown subcommands and
-   options pass. Strict may ask.
+   options pass.
 
 Don't turn a fallback into Ask and then allowlist routine commands to stop the
 prompts: make the fallback Allow and name the risky forms instead. Include
@@ -56,7 +56,7 @@ malformed input, option ordering, separators, the fallback and scope escapes
 where they affect the change.
 
 - Missing coverage is never a reason to deny. Baseline runs a program no
-  installed pack covers in Loose and Recommended and asks in Strict. An
+  installed pack covers. An
   unknown form of a covered tool runs the same way, unless the tool can run
   code, write files or reach the network through it, such as `bash` or `curl`;
   then it asks. Deny only a known harmful effect or a protected target.
