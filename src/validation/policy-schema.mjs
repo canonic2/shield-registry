@@ -192,8 +192,11 @@ const defs = {
   ]),
 };
 const input = (kind, properties) => object({ kind: { const: kind }, ...properties, original_input: jsonObject });
-const argumentPath = object({path: ref('pathPredicate'), recursive: {type: 'boolean'}, kind: {const: 'file'}}, ['path']);
-argumentPath.allOf = [{if: has('kind'), then: {not: at(['recursive'], {const: true})}}];
+const argumentPath = object({path: ref('pathPredicate'), recursive: {type: 'boolean'}, kind: {const: 'file'},
+  accept: {const: 'verified_main_checkout'}}, ['path']);
+// A Git directory selection names one repository: never a walk or a plain file.
+argumentPath.allOf = [{if: has('kind'), then: {not: at(['recursive'], {const: true})}},
+  {if: has('accept'), then: {not: {anyOf: [has('kind'), at(['recursive'], {const: true})]}}}];
 defs.argumentPaths = object({
   grammar: {allOf: [ref('arguments'), at(['kind'], {const: 'options'})]},
   options: {type: 'object', maxProperties: 256, propertyNames: optionName,
@@ -227,7 +230,7 @@ defs.graphql = {...object({carrier:{const:'gh-api'},operation:enumeration(['quer
 }})}, ['carrier','operation']),
   if:{properties:{operation:{const:'mutation'}}},then:{required:['selection','root_fields']},else:{not:{required:['root_fields']}}};
 const caps = ['structured-rules-v1', 'argument-rules-v1', 'graphql-v1', 'glob-v1', 'regex-v1', 'location-v1', 'requirements-v1', 'possible-effects-v1', 'dependencies-v1', 'access-paths-v1', 'fallback-rules-v1', 'invocation-groups-v1', 'command-sets-v1', 'mcp-integrations-v1', 'mcp-connection-facts-v1', 'mcp-command-fields-v1', 'mcp-effective-fields-v1', 'agent-outputs-v1', 'project-node-tests-v1', 'command-environment-v1'];
-caps.push('argument-paths-v1', 'argument-path-indices-v1', 'argument-path-file-kind-v1', 'environment-unset-or-empty-v1', 'trust-execution-v1', 'codex-executable-prefixes-v2');
+caps.push('argument-paths-v1', 'argument-path-indices-v1', 'argument-path-file-kind-v1', 'argument-path-git-file-v1', 'environment-unset-or-empty-v1', 'trust-execution-v1', 'codex-executable-prefixes-v2');
 caps.push('docker-context-exec-trust-v1');
 caps.push('supabase-test-db-v1');
 caps.push('field-paths-v1');
@@ -361,6 +364,10 @@ const feature = {
   'argument-path-file-kind-v1': any([
     eitherPredicate(['argument_paths', 'operands', 'kind']),
     eitherPredicate(['argument_paths', 'options', '@', 'kind']),
+  ]),
+  'argument-path-git-file-v1': any([
+    eitherPredicate(['argument_paths', 'operands', 'accept']),
+    eitherPredicate(['argument_paths', 'options', '@', 'accept']),
   ]),
   'environment-unset-or-empty-v1': eitherPredicate(['environment', 'unset_or_empty']),
   'supabase-test-db-v1': at(['requirements'], has('supabase_test_db')),

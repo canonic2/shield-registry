@@ -67,10 +67,13 @@ test('Workbench development commands retain their decisions with the published B
   const catalogUrl = new URL('../../../public/catalog.json', import.meta.url);
   const catalog = JSON.parse(readFileSync(catalogUrl));
   const baseline = catalog.packs.find(entry => entry.id === 'canonic/baseline');
-  // Workbench leaves other executables unmatched; from 0.21.3, Baseline's
-  // unclassified-command fallback refuses them in every profile.
+  // Workbench leaves other executables, lookalikes included, unmatched, so
+  // Baseline's unclassified-command fallback decides them like any program no
+  // pack covers. From 0.21.20 that allows outside Strict and asks in Strict.
+  const fallback = JSON.parse(readFileSync(new URL(baseline.path, catalogUrl))).rules
+    .find(rule => rule.id === 'unclassified-argv').decision;
   const composed = {...packCases, cases: packCases.cases.map(testCase =>
-    testCase.name.startsWith('cli-foreign-') ? {...testCase, expected: 'deny'} : testCase)};
+    testCase.name.startsWith('cli-foreign-') ? {...testCase, expected: fallback[testCase.profile]} : testCase)};
   const owner = mkdtempSync(join(tmpdir(), 'workbench-baseline-'));
   try {
     const path = join(owner, 'cases.json');
