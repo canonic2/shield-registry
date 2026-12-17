@@ -29,11 +29,12 @@ Signing establishes authenticity and integrity. Review a pack's coverage and
 permissions for your project; a signature does not establish that every permitted
 command is appropriate in your environment.
 
-## Profiles and host enforcement
+## Decisions and host enforcement
 
-Loose, Recommended and Strict become progressively restrictive. The exact
-decisions depend on the tool and operation, so use its versioned guide rather
-than assuming one profile grants the same permissions across all packs.
+Each rule in a pack has one decision: Allow, Ask or Deny. Settings adapt a
+pack to a project, such as its package manager or trusted repositories. The
+decisions depend on the tool and operation, so use the pack's versioned guide
+rather than assuming two packs treat similar operations alike.
 
 Packs declare required Shield versions and capabilities. Unsupported capabilities
 are refused rather than silently ignored. Installed packs can also interact with

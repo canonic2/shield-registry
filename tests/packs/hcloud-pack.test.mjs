@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {hcloudCases} from '../../src/packs/hcloud/cases.mjs';
 import {hcloudOperations} from '../../src/packs/hcloud/inventory.mjs';
 import {discoveryCommands, hcloudInventory, hcloudPack, version} from '../../src/packs/hcloud/policy.mjs';
 import {caseFileNames, splitCaseFiles} from '../../src/validation/fixture-files.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
 import {runShieldFixtures} from '../../src/validation/shield-fixtures.mjs';
 import {publishedCatalog} from '../../test-support/published-catalog.mjs';

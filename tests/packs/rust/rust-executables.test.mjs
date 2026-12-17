@@ -1,9 +1,10 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {rustPack, destination} from '../../../src/packs/rust/build-executables.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 test('Rust executable discovery keeps the published operation rules and fixtures', async () => {
   const previous = JSON.parse(readFileSync(new URL('../../../packs/canonic/rust/0.2.0/pack.yml', import.meta.url)));

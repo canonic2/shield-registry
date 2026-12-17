@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {destination, usableGithubPack} from '../../../src/packs/github/build-usable-pack.mjs';
 import {usableGithubCases} from '../../../src/packs/github/build-usable-cases.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(name, destination)));
 test('GitHub usable profile artifacts reproduce and satisfy the authoring schema', () => {

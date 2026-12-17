@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { baselineNpmDirectoryPack, destination, guide, nodeDestination, nodeNpmDirectoryPack, nodePrevious, previous } from '../../../src/packs/baseline/build-npm-directory.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { nodeEngineCasesPath } from '../../../src/packs/node/engine-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const path = (name, root = destination) => fileURLToPath(new URL(name, root));

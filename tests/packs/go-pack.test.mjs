@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {goCases} from '../../src/packs/go/cases.mjs';
 import {directory, guide} from '../../src/packs/go/build.mjs';
 import {splitCaseFiles, caseFileNames} from '../../src/validation/fixture-files.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 
 test('Go source artifacts reproduce with valid schemas, identities and discovery', async () => {
   const pack = goPack();

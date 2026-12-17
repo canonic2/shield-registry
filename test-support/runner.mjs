@@ -1,19 +1,34 @@
 // Each worker runs its files serially and shares schema compilation. Files are
 // spread across workers by their last recorded duration, longest first, and
 // identical passing Shield fixture replays are reused within one run.
+//
+// Shield 0.87.0 reads only pack format 2. A test file whose first line is
+// `formatOneMarker` checks published format 1 releases only: it runs in a
+// worker without SHIELD_BINARY, so its Shield checks skip and its byte, digest
+// and reproducibility checks still run.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isMain } from '../src/main.mjs';
-import { resolveTests } from './discovery.mjs';
+import { discoverTests, resolveTests } from './discovery.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const timingsPath = join(root, '.test-timings.json');
 const replayCache = join(import.meta.dirname, 'shield-replay-cache.mjs');
 const timingReporter = join(import.meta.dirname, 'test-timing-reporter.mjs');
+
+export const formatOneMarker = '// Pack format 1: these releases are checked without Shield, which reads only format 2.';
+export const formatOne = file => readFileSync(join(root, file), 'utf8').startsWith(formatOneMarker);
+
+/** Test files for the given paths; a folder stands for the tests in it. */
+export function testFiles(directory, paths, options) {
+  const suite = discoverTests(directory, options);
+  return [...new Set(resolveTests(directory, paths, options).flatMap(path =>
+    statSync(join(directory, path)).isDirectory() ? suite.filter(file => file.startsWith(`${path.replace(/\/$/, '')}/`)) : [path]))];
+}
 
 function readTimings() {
   try { return JSON.parse(readFileSync(timingsPath, 'utf8')); } catch { return {}; }
@@ -38,7 +53,7 @@ export function balance(files, jobs, timings = {}) {
 export async function runTests(shield, paths, workbench, hub, jobs = 1, {cache = true, native = false} = {}) {
   const rg = spawnSync('which', ['rg'], { encoding: 'utf8' }).stdout?.trim();
   if (!Number.isSafeInteger(jobs) || jobs < 1) throw Error('--jobs must be a positive integer');
-  const files = resolveTests(root, paths, { native });
+  const files = testFiles(root, paths, { native });
   const run = mkdtempSync(join(tmpdir(), 'shield-registry-tests-'));
   const replay = cache && shield ? join(run, 'replays') : undefined;
   // Tests may run Shield with a PATH that has no node, so the stand-in names
@@ -59,18 +74,28 @@ export async function runTests(shield, paths, workbench, hub, jobs = 1, {cache =
     const estimated = Object.fromEntries(files.map(file =>
       [file, previous[file] ?? previous[`tests/${basename(file)}`]]));
     const shards = balance(files, jobs, estimated);
-    const results = await Promise.allSettled(shards.map((shard, index) => new Promise((resolve, reject) => {
+    const { SHIELD_BINARY: _, SHIELD_REPLAY_TARGET: __, SHIELD_REPLAY_CACHE: ___, ...withoutShield } = options.env;
+    // Each shard runs its Shield files, then its format 1 files without Shield.
+    const groups = shards.map(shard => [[shard.filter(file => !formatOne(file)), options],
+      [shard.filter(formatOne), {...options, env: withoutShield}]].filter(([group]) => group.length));
+    const start = (group, workerOptions, name) => new Promise((resolve, reject) => {
       const worker = spawn(process.execPath, ['--test', '--test-isolation=none', '--test-concurrency=1',
         '--test-reporter=spec', '--test-reporter-destination=stdout',
-        `--test-reporter=${pathToFileURL(timingReporter).href}`, `--test-reporter-destination=${join(run, `timings-${index}.json`)}`,
-        ...shard], options);
+        `--test-reporter=${pathToFileURL(timingReporter).href}`, `--test-reporter-destination=${join(run, `timings-${name}.json`)}`,
+        ...group], workerOptions);
       worker.once('error', reject);
       worker.once('close', status => resolve(status ?? 1));
-    })));
+    });
+    const results = await Promise.allSettled(groups.map(async (shard, index) => {
+      let status = 0;
+      for (const [part, [group, workerOptions]] of shard.entries())
+        status = await start(group, workerOptions, `${index}-${part}`) || status;
+      return status;
+    }));
     for (const result of results) if (result.status === 'rejected') throw result.reason;
     const timings = readTimings();
-    for (const index of shards.keys()) {
-      const path = join(run, `timings-${index}.json`);
+    for (const [index, shard] of groups.entries()) for (const part of shard.keys()) {
+      const path = join(run, `timings-${index}-${part}.json`);
       if (existsSync(path)) try { Object.assign(timings, JSON.parse(readFileSync(path, 'utf8'))); } catch {}
     }
     writeFileSync(timingsPath, JSON.stringify(Object.fromEntries(Object.entries(timings).sort()), null, 2) + '\n');

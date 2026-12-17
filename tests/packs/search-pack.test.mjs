@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
@@ -8,7 +9,7 @@ import {directory, guide} from '../../src/packs/opensearch-elasticsearch/build.m
 import {searchPack, searchInventory} from '../../src/packs/opensearch-elasticsearch/policy.mjs';
 import {searchCases} from '../../src/packs/opensearch-elasticsearch/cases.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {splitCaseFiles, caseFileNames} from '../../src/validation/fixture-files.mjs';
 
 test('search pack sources reproduce schema-valid policy and independent fixtures', async () => {

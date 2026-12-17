@@ -16,7 +16,7 @@ const location = {
   marker: { file: 'Cargo.toml', levels_above: 3 },
 };
 const pack = {
-  schema_version: 1, kind: 'pack', id: 'example/location', version: '1.0.0',
+  schema_version: 2, kind: 'pack', id: 'example/location', version: '1.0.0',
   description: 'Check resolved executable locations', license: 'MIT', maintainers: ['Example'],
   engines: { shield: '>=0.73.0' },
   capabilities: ['structured-rules-v1', 'argument-rules-v1', 'executable-location-v1',

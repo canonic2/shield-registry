@@ -78,7 +78,7 @@ if (!filtering && !values['mcp-tools'] && !values.permissions) {
   for (const rule of pack.rules) domains[rule.conditions?.domain] = (domains[rule.conditions?.domain] ?? 0) + 1;
   print({
     id: pack.id, version: pack.version, engines: pack.engines, capabilities: pack.capabilities,
-    rules: pack.rules.length, domains, variables: Object.keys(pack.variables ?? {}),
+    rules: pack.rules.length, domains, settings: Object.keys(pack.settings ?? pack.variables ?? {}),
     mcp_integrations: Object.fromEntries(Object.entries(pack.mcp_integrations ?? {}).map(([integration, entry]) =>
       [integration, {permissions: Object.keys(entry.permissions ?? {}).length}])),
     codex_executable_prefixes: pack.codex_executable_prefixes ?? [],

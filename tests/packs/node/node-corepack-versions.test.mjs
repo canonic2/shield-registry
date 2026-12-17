@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -9,7 +10,7 @@ import {casesFile, directory, inspectionRule, isCorepackRule, nodeCorepackVersio
   from '../../../src/packs/node/build-corepack-versions.mjs';
 import {corepackVersionCases, unversionedRows} from '../../../src/packs/node/corepack-version-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = directory) => readFile(new URL(name, root), 'utf8');

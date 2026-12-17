@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
@@ -8,7 +9,7 @@ import test from 'node:test';
 import { candidate, nodeCommitlintEditPack, previous } from '../../../src/packs/node/build-commitlint-edit.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { nodeCommitlintEditCases } from '../../../src/packs/node/commitlint-edit-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 test('Node commitlint release reproduces and preserves unrelated policy and fixtures', async () => {

@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "git-file-selectors-folder-log-recommended",
+      "argv": [
+        "git",
+        "--git-dir=.git",
+        "log",
+        "-3",
+        "--format=%H %an%n%B---"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "git-file-selectors-folder-ls-tree-recommended",
+      "argv": [
+        "git",
+        "--git-dir",
+        ".git",
+        "ls-tree",
+        "--name-only",
+        "HEAD"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "git-file-selectors-folder-diff-recommended",
+      "argv": [
+        "git",
+        "--git-dir=.git",
+        "--work-tree=.",
+        "diff",
+        "--stat"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "git-file-selectors-folder-outside-recommended",
+      "argv": [
+        "git",
+        "--git-dir=../other/.git",
+        "log",
+        "-3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "git-file-selectors-folder-protected-recommended",
+      "argv": [
+        "git",
+        "--git-dir=.shield",
+        "log",
+        "-3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "git-file-selectors-folder-external-diff-recommended",
+      "argv": [
+        "git",
+        "--git-dir=.git",
+        "log",
+        "-p",
+        "--ext-diff"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-stat-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git",
+        "src/packs/node"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "no-index-folders-stat-trailing-slash-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git/",
+        "src/packs/node/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "no-index-folders-check-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git",
+        "src/packs/node"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "no-index-folders-folder-and-file-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "no-index-folders-without-no-ext-diff-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-textconv",
+        "src/packs/git",
+        "src/packs/node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-patch-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git",
+        "src/packs/node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-output-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--output=review.diff",
+        "src/packs/git",
+        "src/packs/node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-outside-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "..",
+        "src/packs/node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-repository-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        ".git",
+        "src/packs/node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "no-index-folders-three-operands-recommended",
+      "argv": [
+        "git",
+        "diff",
+        "--no-index",
+        "--stat",
+        "--no-ext-diff",
+        "--no-textconv",
+        "src/packs/git",
+        "src/packs/node",
+        "src/packs/php"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

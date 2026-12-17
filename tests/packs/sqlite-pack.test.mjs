@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {commands, sqlitePack, sqliteInventory} from '../../src/packs/sqlite/poli
 import {sqliteCases} from '../../src/packs/sqlite/cases.mjs';
 import {caseFileNames, splitCaseFiles} from '../../src/validation/fixture-files.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 
 test('SQLite artifacts reproduce with valid schema, inventory and release association', async () => {
   const pack = sqlitePack();

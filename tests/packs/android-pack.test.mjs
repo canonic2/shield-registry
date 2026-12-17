@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {join} from 'node:path';
 import {androidPack, androidInventory, commands} from '../../src/packs/android/policy.mjs';
 import {androidCases} from '../../src/packs/android/cases.mjs';
 import {directory, guide} from '../../src/packs/android/build.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
 import {caseFileNames, splitCaseFiles} from '../../src/validation/fixture-files.mjs';
 

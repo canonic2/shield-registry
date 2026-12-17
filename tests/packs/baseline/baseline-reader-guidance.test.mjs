@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {baselinePreviewCasesPath, shieldVersion} from '../../../src/packs/baseli
 import {shieldApprovalArgumentCases, shieldDocsPagingCases} from '../../../src/packs/baseline/shield-cases.mjs';
 import {baselineReaderGuidancePack, companions, destination, guide, previous} from '../../../src/packs/baseline/build-reader-guidance.mjs';
 import {loopbackProxyBypassCases} from '../../../src/packs/baseline/loopback-fetch-cases.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 

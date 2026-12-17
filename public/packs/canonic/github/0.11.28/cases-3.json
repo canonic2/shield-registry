@@ -1,0 +1,3687 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "unscoped-run-view-object-filter-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-object-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-run-view-filter-equals-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq={headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-filter-equals-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq={headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-run-view-leading-short-filter-recommended",
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-q",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-leading-short-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-q",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-run-view-template-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "--repo",
+        "acme/web",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-t",
+        "{{.headSha}}:{{.url}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-template-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "--repo",
+        "acme/web",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-t",
+        "{{.headSha}}:{{.url}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-run-view-environment-filter-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{value:env}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-run-view-environment-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--repo",
+        "acme/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{value:env}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-run-view-leading-environment-filter-recommended",
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-q",
+        "{value:$ENV}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-run-view-leading-environment-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "-q",
+        "{value:$ENV}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-run-view-other-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "-R",
+        "outside/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "-R",
+        "outside/web",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-run-view-missing-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-missing-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-run-view-other-target-recommended",
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "https://github.com/outside/web/actions/runs/123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-other-target-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "https://github.com/outside/web/actions/runs/123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq",
+        "{headSha,url,jobs:[.jobs[]|{name,conclusion}]}"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-run-view-missing-filter-recommended",
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-run-view-missing-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "view",
+        "123",
+        "--json",
+        "headSha,url,jobs",
+        "--jq"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--json",
+        "title,headRefName,baseRefName,state,body"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--json",
+        "title,headRefName,baseRefName,state,body"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-second-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/web-fork/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-second-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/web-fork/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-comments-jq-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--comments",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-comments-jq-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--comments",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-with-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-with-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-diff-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "https://github.com/acme/web/pull/12",
+        "--name-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-diff-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "https://github.com/acme/web/pull/12",
+        "--name-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-pr-checks-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "checks",
+        "https://github.com/acme/web/pull/12",
+        "--required"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-checks-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "checks",
+        "https://github.com/acme/web/pull/12",
+        "--required"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-issue-view-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/web/issues/7",
+        "--comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-issue-view-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/web/issues/7",
+        "--comments"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-environment-filter-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--json",
+        "title",
+        "--jq",
+        "{value:env}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-target-url-pr-view-environment-filter-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--json",
+        "title",
+        "--jq",
+        "{value:env}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-other-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/outside/web/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/outside/web/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-sibling-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web-other/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-sibling-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web-other/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-mixed-owner-and-name-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web-fork/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-mixed-owner-and-name-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web-fork/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-other-host-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.example.com/acme/web/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-other-host-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.example.com/acme/web/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-plain-http-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "http://github.com/acme/web/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-plain-http-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "http://github.com/acme/web/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-issue-url-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/issues/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-issue-url-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/issues/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-two-urls-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "https://github.com/outside/web/pull/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-two-urls-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "https://github.com/outside/web/pull/12"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-other-repository-option-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "-R",
+        "outside/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-other-repository-option-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "-R",
+        "outside/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-target-url-pr-view-web-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-pr-view-web-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/12",
+        "--web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-target-url-issue-comment-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/acme/web/issues/7",
+        "--body",
+        "Thanks"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-target-url-issue-comment-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/acme/web/issues/7",
+        "--body",
+        "Thanks"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-search-words-issue-lowercase-or-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "Gate explain returned an unexpected or repeated path"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-issue-lowercase-or-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "Gate explain returned an unexpected or repeated path"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-words-pr-lowercase-and-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice and tags"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-pr-lowercase-and-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice and tags"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-words-issue-lowercase-not-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login not working"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-issue-lowercase-not-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login not working"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-words-pr-mixed-case-or-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 Or FHA-1527"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-pr-mixed-case-or-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 Or FHA-1527"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-words-issue-uppercase-or-beside-lowercase-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "unexpected or repeated OR missing"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-issue-uppercase-or-beside-lowercase-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "unexpected or repeated OR missing"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-search-words-issue-uppercase-not-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login NOT working"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-issue-uppercase-not-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login NOT working"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-search-words-issue-lowercase-or-qualifier-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug or repo:other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-issue-lowercase-or-qualifier-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug or repo:other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-search-words-pr-lowercase-or-other-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "other/web",
+        "--search",
+        "unexpected or repeated"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-pr-lowercase-or-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "other/web",
+        "--search",
+        "unexpected or repeated"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-search-env-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "Shield env launcher environment assignment"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-search-env-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "Shield env launcher environment assignment"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-search-import-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "import cycle"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-search-import-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "import cycle"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-search-equals-words-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search=checkout copy path"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-search-equals-words-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search=checkout copy path"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-view-include-title-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "7",
+        "--json",
+        "title"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-list-jq-pipeline-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "open",
+        "--limit",
+        "100",
+        "--json",
+        "number,labels",
+        "--jq",
+        ".[] | \"\\(.number)\\t\\([.labels[].name] | join(\", \"))\""
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-list-jq-pipeline-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "open",
+        "--limit",
+        "100",
+        "--json",
+        "number,labels",
+        "--jq",
+        ".[] | \"\\(.number)\\t\\([.labels[].name] | join(\", \"))\""
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-list-template-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--template",
+        "{{range .}}{{.number}}{{end}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-list-template-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--template",
+        "{{range .}}{{.number}}{{end}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-list-jq-env-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--jq",
+        "env.HOME"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-read-values-list-jq-env-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--jq",
+        "env.HOME"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-read-values-list-jq-env-variable-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--jq",
+        "$ENV"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-read-values-list-jq-env-variable-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "--jq",
+        "$ENV"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-read-values-list-jq-env-cluster-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "-qenv.HOME"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-read-values-list-jq-env-cluster-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number",
+        "-qenv.HOME"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-read-values-list-search-qualifier-jq-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "repo:other/web bug",
+        "--jq",
+        ".[].number"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-list-search-qualifier-jq-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "repo:other/web bug",
+        "--jq",
+        ".[].number"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-label-list-recommended",
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "acme/web",
+        "--limit",
+        "100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-label-list-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "acme/web",
+        "--limit",
+        "100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-label-list-jq-recommended",
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "name",
+        "--jq",
+        ".[].name"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-label-list-jq-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "name",
+        "--jq",
+        ".[].name"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-label-list-other-repository-recommended",
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-label-list-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "label",
+        "list",
+        "-R",
+        "other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-label-list-without-repository-recommended",
+      "argv": [
+        "gh",
+        "label",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-label-list-without-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "label",
+        "list"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-read-values-label-create-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "label",
+        "create",
+        "triage",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-release-view-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "acme/v1.2.0",
+        "-R",
+        "acme/web",
+        "--json",
+        "tagName,isDraft,publishedAt,targetCommitish"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-release-view-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "acme/v1.2.0",
+        "-R",
+        "acme/web",
+        "--json",
+        "tagName,isDraft,publishedAt,targetCommitish"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-release-view-other-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.2.0",
+        "-R",
+        "other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-release-view-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.2.0",
+        "-R",
+        "other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-release-view-without-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.2.0"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-release-view-without-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.2.0"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-fork-jq-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/web-fork",
+        "--jq",
+        ".owner.type"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-fork-jq-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/web-fork",
+        "--jq",
+        ".owner.type"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-other-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-other-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-longer-name-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/webhooks"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-longer-name-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/webhooks"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-delete-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-read-values-api-repository-delete-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-options-first-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-options-first-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-values-api-repository-as-value-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web/issues",
+        "--jq",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-values-api-repository-as-value-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web/issues",
+        "--jq",
+        "repos/acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-release-download-system-folder-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-system-folder-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-download-system-output-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "-O",
+        "/etc/acme.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-system-output-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "-O",
+        "/etc/acme.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-download-system-folder-attached-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "-R",
+        "acme/web",
+        "-D/etc",
+        "--pattern",
+        "*.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-system-folder-attached-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "-R",
+        "acme/web",
+        "-D/etc",
+        "--pattern",
+        "*.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-download-other-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "other/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "other/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-release-download-without-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-without-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-release-download-tag-url-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "https://github.com/acme/web/releases/tag/v1.2.0",
+        "-R",
+        "acme/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-tag-url-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "https://github.com/acme/web/releases/tag/v1.2.0",
+        "-R",
+        "acme/web",
+        "--dir",
+        "/etc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-download-unknown-option-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "--unpack"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-unknown-option-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "-R",
+        "acme/web",
+        "--unpack"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-download-two-tags-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "v1.3.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-download-two-tags-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1.2.0",
+        "v1.3.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-issue-label-single-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-single-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-batch-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2",
+        "--remove-label",
+        "needs-triage"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-batch-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2",
+        "--remove-label",
+        "needs-triage"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-batch-options-first-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--repo=acme/web",
+        "--remove-label=needs-triage",
+        "23",
+        "34"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-batch-options-first-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--repo=acme/web",
+        "--remove-label=needs-triage",
+        "23",
+        "34"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-repository-before-command-recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-repository-before-command-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-batch-interleaved-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "--add-label",
+        "P2",
+        "34",
+        "--repo=acme/web",
+        "45"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-batch-interleaved-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "--add-label",
+        "P2",
+        "34",
+        "--repo=acme/web",
+        "45"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-other-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-issue-label-conflicting-repository-attached-value-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--repo=other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-conflicting-repository-attached-value-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--repo=other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-issue-label-conflicting-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--repo",
+        "other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-conflicting-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--repo",
+        "other/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-issue-label-other-repository-url-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "https://github.com/other/web/issues/34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-other-repository-url-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "https://github.com/other/web/issues/34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-issue-label-implicit-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-implicit-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-issue-label-without-label-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-without-label-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-issue-label-other-edits-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2",
+        "--body-file",
+        "body.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-other-edits-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2",
+        "--body-file",
+        "body.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-missing-label-value-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-missing-label-value-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-label-pull-request-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-label-pull-request-recommended",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "example/web-fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "edit",
+        "23",
+        "34",
+        "-R",
+        "acme/web",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codex-tracker-read-issue-view-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "297",
+        "-R",
+        "acme/web",
+        "--json",
+        "title,body,labels,state,url"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "codex-tracker-read-pr-view-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "-R",
+        "acme/web",
+        "23",
+        "--json",
+        "title,body"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "codex-tracker-read-issue-view-unlisted-repo-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "297",
+        "-R",
+        "other/web"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "codex-tracker-read-issue-view-no-repo-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "297"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-long-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--help"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-long-unscoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-issue-edit-short-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "-h"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-short-unscoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-api-long-scoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-long-unscoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-api-short-scoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-h"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-short-unscoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-issue-edit-topic-scoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "issue",
+        "edit"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-topic-unscoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "issue",
+        "edit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-api-topic-scoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "api"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-topic-unscoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-help-issue-edit-operand-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "--help"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-mutation-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "23",
+        "--add-label",
+        "P2"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-other-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--repo",
+        "other/web",
+        "--help"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-method-scoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--help",
+        "--method",
+        "POST"
+      ],
+      "expected": "ask",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-other-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web/issues",
+        "--help"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-api-topic-extra-operand-scoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "api",
+        "repos/other/web/issues"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-topic-extra-flag-scoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "issue",
+        "edit",
+        "--help"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-unknown-topic-scoped-recommended",
+      "argv": [
+        "gh",
+        "help",
+        "acme-extension"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-unknown-command-scoped-recommended",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "--help"
+      ],
+      "expected": "ask",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "local-help-issue-edit-listed-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "--repo",
+        "acme/web",
+        "--help"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      }
+    },
+    {
+      "name": "repository-case-short-exact-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "owner-name/repo-name",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-case-short-mixed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Owner-Name/Repo-Name",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-case-long-exact-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "owner-name/repo-name",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-case-long-mixed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "Owner-Name/Repo-Name",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-case-attached-mixed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo=Owner-Name/Repo-Name",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-case-listed-mixed-exact-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "Another/Repo",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-case-listed-mixed-lowercase-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "another/repo",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-case-different-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "owner-name/another",
+        "--state",
+        "all",
+        "--head",
+        "feat/x",
+        "--json",
+        "number"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "job-logs-get-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Another/Repo/actions/jobs/123/logs"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "job-logs-explicit-get-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Another/Repo/actions/jobs/123/logs",
+        "-X",
+        "GET"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "job-logs-other-repo-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Another/Other/actions/jobs/123/logs"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "job-logs-delete-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Another/Repo/actions/jobs/123/logs",
+        "-X",
+        "DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "owner-name/repo-name",
+          "Another/Repo"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pr-ready-ready-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-ready-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-undo-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "188",
+        "-R",
+        "acme/app",
+        "--undo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-undo-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "188",
+        "-R",
+        "acme/app",
+        "--undo"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-options-first-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "--repo=acme/app-private",
+        "--undo",
+        "188"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-options-first-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "--repo=acme/app-private",
+        "--undo",
+        "188"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-other-repository-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "other/app",
+        "--undo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-other-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "other/app",
+        "--undo"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pr-ready-conflicting-repository-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app",
+        "--repo=other/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-conflicting-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app",
+        "--repo=other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pr-ready-implicit-repository-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "--undo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-implicit-repository-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "--undo"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pr-ready-implicit-pr-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-implicit-pr-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-url-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "https://github.com/other/app/pull/162",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-url-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "https://github.com/other/app/pull/162",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pr-ready-branch-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "feat/update",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-branch-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "feat/update",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-two-prs-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "188",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-two-prs-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "188",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-unknown-option-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app",
+        "--unknown"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-unknown-option-scoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "162",
+        "-R",
+        "acme/app",
+        "--unknown"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-issue-ready-unscoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-issue-ready-scoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-release-ready-unscoped-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-release-ready-scoped-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "ready",
+        "162",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/app-private"
+        ]
+      },
+      "expected": "allow"
+    }
+  ]
+}

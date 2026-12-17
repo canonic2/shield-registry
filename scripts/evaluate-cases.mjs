@@ -2,15 +2,14 @@
 // mismatch, to survey command forms against built packs.
 //
 //   node scripts/evaluate-cases.mjs --shield PATH --pack OWNER/NAME@VERSION
-//     [--with-pack OWNER/NAME@VERSION ...] [--cwd DIR] [--profile NAME]
-//     [--raw] FILE ...
+//     [--with-pack OWNER/NAME@VERSION ...] [--cwd DIR] [--raw] FILE ...
 //
-// A FILE ending in .json is a fixture file. Any other FILE lists shell
-// requests, one per line as `expected<TAB>bash source`, evaluated with
-// --profile (default recommended); blank lines and lines starting with #
-// are skipped. Packs are read from packs/<owner>/<name>/<version>/pack.yml in
-// this checkout. Each row prints name, profile, expected, actual and whether
-// they agree. Shield's fixture report has no rule ids: use policy_evaluate
+// A FILE ending in .json is a pack format 2 fixture file. Any other FILE lists
+// shell requests, one per line as `expected<TAB>bash source`; blank lines and
+// lines starting with # are skipped. Packs are read from
+// packs/<owner>/<name>/<version>/pack.yml in this checkout and must be in
+// pack format 2. Each row prints name, expected, actual and whether they
+// agree. Shield's fixture report has no rule ids: use policy_evaluate
 // for those.
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -20,13 +19,12 @@ import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 
 const usage = 'Usage: node scripts/evaluate-cases.mjs --shield PATH --pack OWNER/NAME@VERSION '
-  + '[--with-pack OWNER/NAME@VERSION ...] [--cwd DIR] [--profile NAME] [--raw] FILE ...';
+  + '[--with-pack OWNER/NAME@VERSION ...] [--cwd DIR] [--raw] FILE ...';
 const {values, positionals} = parseArgs({allowPositionals: true, options: {
   shield: {type: 'string'},
   pack: {type: 'string'},
   'with-pack': {type: 'string', multiple: true, default: []},
   cwd: {type: 'string'},
-  profile: {type: 'string', default: 'recommended'},
   raw: {type: 'boolean', default: false},
 }});
 const reference = /^([a-z0-9][a-z0-9-]*)\/([a-z0-9][a-z0-9-]*)@(\d+\.\d+\.\d+)$/;
@@ -48,11 +46,11 @@ const shellCases = (file, index) => {
   const cases = readFileSync(file, 'utf8').split('\n').filter(line => line.trim() && !line.startsWith('#'))
     .map((line, row) => {
       const [expected, ...source] = line.split('\t');
-      return {name: `${index + 1}.${row + 1} ${source.join('\t')}`, profile: values.profile, expected,
+      return {name: `${index + 1}.${row + 1} ${source.join('\t')}`, expected,
         input: {kind: 'shell', source: source.join('\t'), dialect: 'bash', dialect_version: null, original_input: {}}};
     });
   const path = join(scratch, `cases-${index + 1}.json`);
-  writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
+  writeFileSync(path, JSON.stringify({schema_version: 2, cases}));
   return path;
 };
 try {
@@ -72,7 +70,7 @@ try {
       if (report.error) console.error(JSON.stringify(report.error));
       for (const file of report.files ?? [report])
         for (const row of file.cases ?? [])
-          console.log([row.name, row.profile ?? '', row.expected, row.actual, row.passed ? 'ok' : 'DIFF'].join('\t'));
+          console.log([row.name, row.expected, row.actual, row.passed ? 'ok' : 'DIFF'].join('\t'));
     }
   }
 } finally {

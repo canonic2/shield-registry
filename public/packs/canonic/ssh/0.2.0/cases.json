@@ -1,0 +1,972 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "version-recommended",
+      "argv": [
+        "ssh",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "query-recommended",
+      "argv": [
+        "ssh",
+        "-Q",
+        "cipher"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "query-help-recommended",
+      "argv": [
+        "ssh",
+        "-Q",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "query-config-key-recommended",
+      "argv": [
+        "ssh",
+        "-Q",
+        "HostKeyAlgorithms"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "query-future-recommended",
+      "argv": [
+        "ssh",
+        "-Q",
+        "future-query"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "query-empty-recommended",
+      "argv": [
+        "ssh",
+        "-Q"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "query-extra-recommended",
+      "argv": [
+        "ssh",
+        "-Q",
+        "cipher",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "query-log-recommended",
+      "argv": [
+        "ssh",
+        "-E",
+        "/outside/log",
+        "-Q",
+        "cipher"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "version-extra-recommended",
+      "argv": [
+        "ssh",
+        "-V",
+        "-F",
+        "/outside/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "interactive-recommended",
+      "argv": [
+        "ssh",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "command-recommended",
+      "argv": [
+        "ssh",
+        "user@host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "uri-recommended",
+      "argv": [
+        "ssh",
+        "ssh://user@host.example:2222",
+        "id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "config-dump-recommended",
+      "argv": [
+        "ssh",
+        "-G",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "config-file-recommended",
+      "argv": [
+        "ssh",
+        "-F",
+        "./ssh_config",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "proxy-recommended",
+      "argv": [
+        "ssh",
+        "-oProxyCommand=./proxy-helper",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "known-hosts-helper-recommended",
+      "argv": [
+        "ssh",
+        "-oKnownHostsCommand=./host-helper",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-command-recommended",
+      "argv": [
+        "ssh",
+        "-oPermitLocalCommand=yes",
+        "-oLocalCommand=id",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jump-recommended",
+      "argv": [
+        "ssh",
+        "-J",
+        "jump.example",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-forward-recommended",
+      "argv": [
+        "ssh",
+        "-N",
+        "-L",
+        "0.0.0.0:8080:internal.example:80",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "remote-forward-recommended",
+      "argv": [
+        "ssh",
+        "-N",
+        "-R",
+        "8080:localhost:80",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "dynamic-forward-recommended",
+      "argv": [
+        "ssh",
+        "-N",
+        "-D",
+        "1080",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unix-forward-recommended",
+      "argv": [
+        "ssh",
+        "-L",
+        "/outside/socket:/remote/socket",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stdio-forward-recommended",
+      "argv": [
+        "ssh",
+        "-W",
+        "internal.example:22",
+        "jump.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tunnel-recommended",
+      "argv": [
+        "ssh",
+        "-w",
+        "0:0",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-forward-recommended",
+      "argv": [
+        "ssh",
+        "-A",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "x11-forward-recommended",
+      "argv": [
+        "ssh",
+        "-Y",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "private-key-recommended",
+      "argv": [
+        "ssh",
+        "-i",
+        "/outside/key",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "provider-recommended",
+      "argv": [
+        "ssh",
+        "-I",
+        "./provider.so",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "control-exit-recommended",
+      "argv": [
+        "ssh",
+        "-S",
+        "./control",
+        "-O",
+        "exit",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "control-check-recommended",
+      "argv": [
+        "ssh",
+        "-O",
+        "check",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-upload-recommended",
+      "argv": [
+        "scp",
+        "./a",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-download-recommended",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        "/outside/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-local-recommended",
+      "argv": [
+        "scp",
+        "./a",
+        "./b"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-recursive-recommended",
+      "argv": [
+        "scp",
+        "-r",
+        "./folder",
+        "host.example:/srv/folder"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-remote-remote-recommended",
+      "argv": [
+        "scp",
+        "-3",
+        "one.example:/srv/a",
+        "two.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-uri-recommended",
+      "argv": [
+        "scp",
+        "./a",
+        "scp://user@host.example:2222/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-legacy-recommended",
+      "argv": [
+        "scp",
+        "-O",
+        "./a",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-helper-recommended",
+      "argv": [
+        "scp",
+        "-S",
+        "./ssh-helper",
+        "./a",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-server-recommended",
+      "argv": [
+        "scp",
+        "-D",
+        "./sftp-server",
+        "./a",
+        "./b"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-interactive-recommended",
+      "argv": [
+        "sftp",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-auto-download-recommended",
+      "argv": [
+        "sftp",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-batch-recommended",
+      "argv": [
+        "sftp",
+        "-b",
+        "./commands.sftp",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-stdin-recommended",
+      "argv": [
+        "sftp",
+        "-b",
+        "-",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-server-recommended",
+      "argv": [
+        "sftp",
+        "-D",
+        "./sftp-server"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-version-recommended",
+      "argv": [
+        "rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-help-recommended",
+      "argv": [
+        "rsync",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-info-extra-recommended",
+      "argv": [
+        "rsync",
+        "--help",
+        "--log-file=/outside/log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-local-recommended",
+      "argv": [
+        "rsync",
+        "-av",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-upload-recommended",
+      "argv": [
+        "rsync",
+        "-a",
+        "./source/",
+        "host.example:/srv/destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-download-recommended",
+      "argv": [
+        "rsync",
+        "-a",
+        "host.example:/srv/source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-daemon-recommended",
+      "argv": [
+        "rsync",
+        "host.example::module/file",
+        "./file"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-uri-recommended",
+      "argv": [
+        "rsync",
+        "rsync://host.example/module/file",
+        "./file"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-list-recommended",
+      "argv": [
+        "rsync",
+        "--list-only",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-dry-run-recommended",
+      "argv": [
+        "rsync",
+        "-an",
+        "--delete",
+        "./source/",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-delete-recommended",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-delete-excluded-recommended",
+      "argv": [
+        "rsync",
+        "--delete-excluded",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-remove-source-recommended",
+      "argv": [
+        "rsync",
+        "--remove-source-files",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-symlinks-recommended",
+      "argv": [
+        "rsync",
+        "-aL",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-inplace-recommended",
+      "argv": [
+        "rsync",
+        "--inplace",
+        "./a",
+        "/outside/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-shell-recommended",
+      "argv": [
+        "rsync",
+        "-e",
+        "./ssh-helper",
+        "./a",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-path-recommended",
+      "argv": [
+        "rsync",
+        "--rsync-path=./remote-helper",
+        "./a",
+        "host.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-filter-recommended",
+      "argv": [
+        "rsync",
+        "--filter=merge /outside/filter",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-files-recommended",
+      "argv": [
+        "rsync",
+        "--files-from=/outside/list",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-password-recommended",
+      "argv": [
+        "rsync",
+        "--password-file=/outside/password",
+        "./a",
+        "host.example::module/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-daemon-start-recommended",
+      "argv": [
+        "rsync",
+        "--daemon",
+        "--config=./rsyncd.conf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-default-recommended",
+      "argv": [
+        "ssh-keygen"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-create-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-t",
+        "ed25519",
+        "-f",
+        "./example_key",
+        "-N",
+        ""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-fingerprint-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-l",
+        "-f",
+        "./example_key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-export-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-y",
+        "-f",
+        "/outside/private_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-passphrase-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-p",
+        "-f",
+        "./example_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-cert-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-s",
+        "./ca_key",
+        "-I",
+        "example",
+        "./example_key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-sign-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-Y",
+        "sign",
+        "-f",
+        "./example_key",
+        "-n",
+        "file",
+        "./artifact"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-verify-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-Y",
+        "verify",
+        "-f",
+        "./allowed_signers",
+        "-I",
+        "example",
+        "-n",
+        "file",
+        "-s",
+        "./artifact.sig"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-revoke-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-k",
+        "-f",
+        "./revoked.krl",
+        "./example_key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-find-host-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-F",
+        "host.example",
+        "-f",
+        "./known_hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-remove-host-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-R",
+        "host.example",
+        "-f",
+        "./known_hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-hash-host-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-H",
+        "-f",
+        "./known_hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-provider-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-D",
+        "./provider.so"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "keygen-resident-recommended",
+      "argv": [
+        "ssh-keygen",
+        "-K"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-default-recommended",
+      "argv": [
+        "ssh-add"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-list-recommended",
+      "argv": [
+        "ssh-add",
+        "-l"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-public-list-recommended",
+      "argv": [
+        "ssh-add",
+        "-L"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-add-recommended",
+      "argv": [
+        "ssh-add",
+        "./example_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-remove-recommended",
+      "argv": [
+        "ssh-add",
+        "-d",
+        "./example_key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-remove-all-recommended",
+      "argv": [
+        "ssh-add",
+        "-D"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-lock-recommended",
+      "argv": [
+        "ssh-add",
+        "-x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-unlock-recommended",
+      "argv": [
+        "ssh-add",
+        "-X"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-provider-recommended",
+      "argv": [
+        "ssh-add",
+        "-s",
+        "./provider.so"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-test-recommended",
+      "argv": [
+        "ssh-add",
+        "-T",
+        "./example_key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "agent-constrain-recommended",
+      "argv": [
+        "ssh-add",
+        "-h",
+        "host.example",
+        "-t",
+        "300",
+        "./example_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "absolute-version-recommended",
+      "argv": [
+        "/usr/bin/ssh",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "windows-ssh-recommended",
+      "argv": [
+        "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ssh-unknown-recommended",
+      "argv": [
+        "ssh",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scp-unknown-recommended",
+      "argv": [
+        "scp",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-unknown-recommended",
+      "argv": [
+        "sftp",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-unknown-recommended",
+      "argv": [
+        "rsync",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ssh-keygen-unknown-recommended",
+      "argv": [
+        "ssh-keygen",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ssh-add-unknown-recommended",
+      "argv": [
+        "ssh-add",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sftp-pipe-recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "printf 'rm /srv/example' | sftp -b - host.example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-cli-recommended",
+      "argv": [
+        "ssh-unknown",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "ssh",
+        "tool": "connect",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Structural publication contract. Rust admission remains authoritative for
 // pattern syntax/budgets, native paths, option relationships and resource limits.
 const ref = name => ({ $ref: `#/$defs/${name}` });
@@ -14,15 +15,7 @@ const selector = nonempty => one([text(nonempty ? 1 : 0),
   object({ not: ref(nonempty ? 'identitySelector' : 'textSelector') })]);
 const enumSelector = values => one([enumeration(values), object({ one_of: array(enumeration(values), 1, true) })]);
 const methodName = { ...text(1), pattern: '^[A-Z-]+$' };
-const profiles = ['loose', 'recommended', 'strict'];
 const decisions = ['allow', 'ask', 'deny'];
-const profileDecision = allowed => {
-  const values = [];
-  for (const a of allowed) for (const b of allowed) for (const c of allowed)
-    if (decisions.indexOf(a) <= decisions.indexOf(b) && decisions.indexOf(b) <= decisions.indexOf(c))
-      values.push(Object.fromEntries(profiles.map((p, i) => [p, [a, b, c][i]])));
-  return enumeration(values);
-};
 const optionName = { ...text(2, 128), pattern: '^(-[A-Za-z0-9]|--[A-Za-z0-9-]+)$' };
 const longOption = { ...optionName, pattern: '^--[A-Za-z0-9-]+$' };
 const declaration = name => one([name, object({ name, match: ref('textSelector'), repeat: enumeration(['all', 'forbid', 'last']) }, ['name'])]);
@@ -80,12 +73,12 @@ const at = (path, value = {}) => {
   return { type: 'object', required: [key], properties: { [key]: at(rest, value) } };
 };
 const eitherPredicate = (path, value = {}) => any(['conditions', 'requirements'].map(key => at([key, ...path], value)));
-const allows = at(['decision'], any([{ const: 'allow' }, at(['loose'], { const: 'allow' })]));
+const allows = at(['decision'], { const: 'allow' });
 const identityFields = (domain, pack) => Object.fromEntries(Object.entries(identities[domain]).map(([key, value]) =>
-  [key, pack && ['action', 'dialect'].includes(key) ? any([value, ref('variableReference')]) : value]));
+  [key, pack && ['action', 'dialect'].includes(key) ? any([value, ref('settingReference')]) : value]));
 function rule(pack, domain) {
-  const decision = pack ? one([enumeration(decisions), profileDecision(decisions)]) : enumeration(decisions);
-  const unmet = pack ? one([enumeration(['ask', 'deny']), profileDecision(['ask', 'deny'])]) : enumeration(['ask', 'deny']);
+  const decision = enumeration(decisions);
+  const unmet = enumeration(['ask', 'deny']);
   const rulePredicates = domain === 'argv'
     ? { ...predicates.argv, executable_location: ref('executableLocation') }
     : predicates[domain];
@@ -94,7 +87,7 @@ function rule(pack, domain) {
     : object({ domain: { const: domain }, ...common, ...rulePredicates, ...identityFields(domain, pack) }, ['domain', ...Object.keys(identities[domain])]);
   const props = { id: { ...text(1, 128), pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]*$' }, decision, conditions: condition,
     reason: text(1), guidance: { ...object(guidance, []), minProperties: 1 },
-    ...(pack ? { when: array(ref('variableTest'), 1, false, 16), fallback: { const: true }, ...(domain === 'argv' ? { invocation: ref('bindingName'), command_set: ref('bindingName') } : {}) } : {}),
+    ...(pack ? { when: array(ref('settingTest'), 1, false, 16), fallback: { const: true }, ...(domain === 'argv' ? { invocation: ref('bindingName'), command_set: ref('bindingName') } : {}) } : {}),
     ...(!pack ? { expires_at: { ...text(1), pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$' } } : {}) };
   const checks = [];
   if (pack && domain === 'exact_request') checks.push({not: at(['conditions','input','kind'], {const:'mcp'})});
@@ -104,7 +97,7 @@ function rule(pack, domain) {
   );
   if (domain !== 'exact_request') {
     const argvRequirements = domain === 'argv' ? {
-      supabase_test_db: pack ? one([text(1), ref('variableReference')]) : text(1),
+      supabase_test_db: pack ? one([text(1), ref('settingReference')]) : text(1),
       command_environment: {
         type: 'object', minProperties: 1, maxProperties: 256,
         propertyNames: { type: 'string', pattern: '^[A-Za-z_][A-Za-z0-9_]*$', maxLength: 256 },
@@ -130,7 +123,7 @@ function rule(pack, domain) {
   if (domain === 'argv') checks.push({ if: eitherPredicate(['arguments', 'kind'], { const: 'risk_tokens' }), then: { not: allows } });
   if (domain === 'shell') checks.push({ if: allows, then: { allOf: [
     eitherPredicate(['cwd', 'exact']), eitherPredicate(['environment', 'exact']),
-    ...['conditions', 'requirements'].map(key => ({ if: at([key, 'source']), then: at([key, 'source'], one([text(), object({ exact: text() }), ...(pack ? [ref('variableReference')] : [])])) })),
+    ...['conditions', 'requirements'].map(key => ({ if: at([key, 'source']), then: at([key, 'source'], one([text(), object({ exact: text() }), ...(pack ? [ref('settingReference')] : [])])) })),
   ] } });
   if (domain === 'file' || domain === 'argv') checks.push({ if: allows, then: { allOf: ['conditions', 'requirements'].flatMap(key => [
     { not: at([key, 'sources', 'any']) },
@@ -138,18 +131,18 @@ function rule(pack, domain) {
     { not: at([key, 'targets', '*', 'any']) },
   ]) } });
   const result = { ...object(props, ['id', 'decision', 'conditions']), ...(checks.length ? { allOf: checks } : {}) };
-  return pack ? withVariables(result) : result;
+  return pack ? withSettings(result) : result;
 }
 
 // Pack selectors resolve before evaluation; custom documents keep literal schemas.
 const dynamicDefs = new Set(['textSelector', 'identitySelector', 'pathReference', 'pathPredicate', 'targets', 'environment', 'url', 'arguments', 'argumentPaths', 'graphql', 'graphqlArgument']);
 const packName = name => `pack${name[0].toUpperCase()}${name.slice(1)}`;
-function withVariables(value) {
-  if (Array.isArray(value)) return value.map(withVariables);
+function withSettings(value) {
+  if (Array.isArray(value)) return value.map(withSettings);
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.entries(value).map(([key, child]) => {
     const name = key === '$ref' && child.startsWith('#/$defs/') ? child.slice(8) : undefined;
-    return [key, name && dynamicDefs.has(name) ? `#/$defs/${packName(name)}` : withVariables(child)];
+    return [key, name && dynamicDefs.has(name) ? `#/$defs/${packName(name)}` : withSettings(child)];
   }));
 }
 const defs = {
@@ -267,25 +260,27 @@ defs.directoryOption = {
   then: {required: ['files']},
   else: {not: {required: ['files']}},
 };
-const variableName = {...text(1, 64), pattern: '^[a-z][a-z0-9_]*$'};
+const settingName = {...text(1, 64), pattern: '^[a-z][a-z0-9_]*$'};
 const scalarValue = one([text(1, 1024), {type: 'boolean'}, array(text(1, 1024), 1, true)]);
-defs.variableReference = one([object({var: variableName}), object({var: variableName,
+defs.settingReference = one([object({setting: settingName}), object({setting: settingName,
   split: object({separator: text(1,16), index: {type:'integer',minimum:0,maximum:15}})})]);
-defs.variableTest = one([
-  object({var: variableName, set: {type: 'boolean'}}),
-  object({var: variableName, equals: one([text(1, 1024), {type: 'boolean'}])}),
-  ...['in', 'not_in'].map(key => object({var: variableName, [key]: array(text(1, 1024), 1, true)})),
-  object({var: variableName, contains: text(1, 1024)}),
+defs.settingTest = one([
+  object({setting: settingName, set: {type: 'boolean'}}),
+  object({setting: settingName, equals: one([text(1, 1024), {type: 'boolean'}])}),
+  ...['in', 'not_in'].map(key => object({setting: settingName, [key]: array(text(1, 1024), 1, true)})),
+  object({setting: settingName, contains: text(1, 1024)}),
 ]);
-const tests = array(ref('variableTest'), 1, false, 16);
+const tests = array(ref('settingTest'), 1, false, 16);
 const setup = object({question: text(1, 256), unset: text(1, 64), value: text(1, 64), placeholder: text(1, 128), ask_when: tests}, []);
 const stringConstraints = {match: ref('textSelector'), max_length: {type: 'integer', minimum: 1, maximum: 1024}};
 const choices = array(text(1, 1024), 1, true);
 const fileDiscovery = [object({home: text(1, 1024)}), object({env: {...text(1, 64), pattern: '^[A-Z0-9_]+$'}, path: text(1, 1024)})];
 const pathDiscovery = object({path_search: {...text(1, 128), pattern: '^[A-Za-z0-9][A-Za-z0-9._-]*$'}});
-defs.variableDeclaration = one(['choice', 'string', 'list', 'boolean', 'path'].map(type => {
+defs.settingDeclaration = one(['choice', 'string', 'list', 'boolean', 'path'].map(type => {
   const value = type === 'boolean' ? {type: 'boolean'} : type === 'list' ? array(text(1, 1024), 1, true) : text(1, type === 'path' ? 4096 : 1024);
-  const common = {type: {const: type}, description: text(1, 512), default: value, required: {type: 'boolean'},
+  // A group is a short heading that gathers related settings in setup and inspection.
+  const common = {type: {const: type}, description: text(1, 512),
+    group: {...text(1, 64), pattern: '^(?=.*\\S)[^\\u0000\\n]*$'}, default: value, required: {type: 'boolean'},
     layer: enumeration(['project', 'local']), setup,
     suggest: array(object({file: text(1), value}), 0, false, 16)};
   const specific = type === 'choice' ? {values: choices} : type === 'string' ? {...stringConstraints,
@@ -302,21 +297,21 @@ defs.variableDeclaration = one(['choice', 'string', 'list', 'boolean', 'path'].m
     {if: {allOf: [at(['required'], {const: true}), {not: has('default')}]}, then: {not: any([at(['setup'], has('unset')), at(['setup'], has('ask_when'))])}},
   ]};
 }));
-for (const name of dynamicDefs) defs[packName(name)] = withVariables(defs[name]);
+for (const name of dynamicDefs) defs[packName(name)] = withSettings(defs[name]);
 for (const name of ['textSelector', 'identitySelector', 'pathReference']) {
-  defs[packName(name)].oneOf.push(ref('variableReference'));
+  defs[packName(name)].oneOf.push(ref('settingReference'));
 }
-// variable-prefixes-v1 and variable-exact-parts-v1: literal text and variable parts
-// joined into one literal prefix or exact value. Without a variable part, Rust
+// setting-prefixes-v1 and setting-exact-parts-v1: literal text and setting parts
+// joined into one literal prefix or exact value. Without a setting part, Rust
 // keeps an exact array as a typed literal.
 for (const key of ['prefix', 'exact']) defs[packName('textSelector')].oneOf.push(object({[key]: {
-  ...array(one([text(0), ref('variableReference')]), 1, false, 16), contains: ref('variableReference')}}));
-// Optional variable matches and conditional presence items are limited to options.
+  ...array(one([text(0), ref('settingReference')]), 1, false, 16), contains: ref('settingReference')}}));
+// Optional setting matches and conditional presence items are limited to options.
 const packOptions = defs.packArguments.oneOf.find(branch => branch.properties.kind.const === 'options');
 for (const phase of [packOptions.properties, packOptions.properties.leading.properties]) {
   for (const key of ['values', 'optional_values']) {
     const match = phase[key].items.oneOf[1].properties.match;
-    phase[key].items.oneOf[1].properties.match = one([match, object({var: variableName, unset: {const: 'any'}})]);
+    phase[key].items.oneOf[1].properties.match = one([match, object({setting: settingName, unset: {const: 'any'}})]);
   }
 }
 for (const key of ['require_all', 'require_any', 'forbid']) {
@@ -325,20 +320,14 @@ for (const key of ['require_all', 'require_any', 'forbid']) {
 const domains = [...Object.keys(predicates), 'exact_request'];
 defs.packRule = one(domains.map(domain => rule(true, domain)));
 defs.customRule = one(domains.map(domain => rule(false, domain)));
-defs.precondition = one(Object.keys(predicates).map(domain => withVariables(object({
+defs.precondition = one(Object.keys(predicates).map(domain => withSettings(object({
   id: {...text(1, 128), pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]*$'}, when: tests, reason: text(1),
   conditions: object({domain: {const: domain}, ...common, ...predicates[domain], ...identityFields(domain, true)}, ['domain', ...Object.keys(identities[domain])]),
   requires_any: array({...object({...common, ...predicates[domain], ...identityFields(domain, true)}, []), minProperties: 1}, 1, false, 16),
-  on_unmet: object({decision: one([enumeration(['ask', 'deny']), profileDecision(['ask', 'deny'])]), ...guidance}, ['decision']),
+  on_unmet: object({decision: enumeration(['ask', 'deny']), ...guidance}, ['decision']),
 }, ['id', 'conditions', 'requires_any', 'on_unmet']))));
-const dependencyProfiles = { enum: [] };
-// Profile ordering uses its own ordered vocabulary.
-dependencyProfiles.enum = [];
-for (const a of profiles) for (const b of profiles) for (const c of profiles)
-  if (profiles.indexOf(a) <= profiles.indexOf(b) && profiles.indexOf(b) <= profiles.indexOf(c))
-    dependencyProfiles.enum.push({ loose: a, recommended: b, strict: c });
 defs.dependency = object({ pack: { ...text(1, 128), pattern: '^[a-z0-9-]{1,64}/[a-z0-9-]{1,64}$' }, requirement: text(1),
-  registry: text(1), profiles: dependencyProfiles }, ['pack', 'requirement']);
+  registry: text(1) }, ['pack', 'requirement']);
 // Feature detection traverses only predicate positions, never exact typed JSON.
 const directText = ['executable', 'source', 'query', 'server', 'tool'];
 const argumentText = [['values', '*'], ['prefix', '*'], ['any_of', '*'], ['rest', 'match'], ['operands', 'match'],
@@ -430,17 +419,17 @@ const capabilityChecks = Object.entries(feature).map(([name, shape]) => ({
       at(['preconditions', '*', 'conditions', ...path, 'reaches']),
       at(['preconditions', '*', 'requires_any', '*', ...path, 'reaches']),
     ]) : []),
-    ...(['regex-v1', 'glob-v1'].includes(name) ? ['match', 'items'].map(key => at(['variables', '@', ...(key === 'items' ? ['items'] : []), 'match'], negated(object({[name.split('-')[0]]: text()})))) : []),
+    ...(['regex-v1', 'glob-v1'].includes(name) ? ['match', 'items'].map(key => at(['settings', '@', ...(key === 'items' ? ['items'] : []), 'match'], negated(object({[name.split('-')[0]]: text()})))) : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? [at(['mcp_integrations', '@', 'fields', '@', 'text'], negated(object({[name.split('-')[0]]: text()})))] : []),
-    ...(name === 'negated-selectors-v1' ? [at(['variables', '@', 'match'], object({not: {}})), at(['variables', '@', 'items', 'match'], object({not: {}}))] : []),
+    ...(name === 'negated-selectors-v1' ? [at(['settings', '@', 'match'], object({not: {}})), at(['settings', '@', 'items', 'match'], object({not: {}}))] : []),
     ...(['field-negation-v1', 'negated-selectors-v1'].includes(name)
       ? [at(['mcp_integrations', '@', 'fields', '@'], object({not: object({exact: {}})}))] : []),
   ]),
   then: at(['capabilities'], { contains: { const: name } }),
   // Dynamic source features are counted on Rust's sample-resolved policy,
-  // including variable paths and precondition alternatives. Keep exact static
+  // including setting paths and precondition alternatives. Keep exact static
   // inventories here and leave resolved feature equality to Rust admission.
-  else: {if: {not: any([at(['variables'], {minProperties: 1}), at(['preconditions'], {minItems: 1})])},
+  else: {if: {not: any([at(['settings'], {minProperties: 1}), at(['preconditions'], {minItems: 1})])},
     then: at(['capabilities'], { not: { contains: { const: name } } })},
 }));
 defs.documentCapabilities = { allOf: [...capabilityChecks, {
@@ -453,7 +442,7 @@ defs.mcpCommandField = object({executable: text(1,128), pointer: text(1,1024), e
 const mcpToolPermissions = {
   type: 'object', minProperties: 1, maxProperties: 2048,
   propertyNames: {...text(1, 128), pattern: '^(?!.*__)[A-Za-z0-9_-]+$'},
-  additionalProperties: one([enumeration(decisions), profileDecision(decisions)]),
+  additionalProperties: enumeration(decisions),
 };
 defs.mcpIntegration = {...object({transport: enumeration(['stdio','http']), fields,
   defaults: {type:'object'}, command_fields: {type:'object',maxProperties:64,additionalProperties:ref('mcpCommandField')},
@@ -474,12 +463,12 @@ for (const [name, shape] of Object.entries({
   ]),
   'codex-home-executable-prefixes-v1': at(['codex_executable_prefixes','*','*'], {type:'string', pattern:'^~/'}),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
-  'variables-v1': at(['variables'], {minProperties: 1}),
+  'settings-v1': at(['settings'], {minProperties: 1}),
   'docker-context-exec-trust-v1': {
-    allOf: [at(['id'], {const: 'canonic/docker'}), at(['variables'], has('docker_trusted_exec_contexts'))]
+    allOf: [at(['id'], {const: 'canonic/docker'}), at(['settings'], has('docker_trusted_exec_contexts'))]
   },
-  'executable-discovery-v1': at(['variables','@','discover'], {minItems: 1}),
-  'executable-path-lists-v1': at(['variables','@'], {allOf: [at(['type'], {const: 'list'}), has('discover')]}),
+  'executable-discovery-v1': at(['settings','@','discover'], {minItems: 1}),
+  'executable-path-lists-v1': at(['settings','@'], {allOf: [at(['type'], {const: 'list'}), has('discover')]}),
   'field-path-main-checkout-v1': any([at(['rules', '*'], eitherPredicate(['field_paths', '/project', 'accept'])),
     at(['preconditions', '*', 'conditions', 'field_paths', '/project', 'accept']),
     at(['preconditions', '*', 'requires_any', '*', 'field_paths', '/project', 'accept'])]),
@@ -493,8 +482,9 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'variables-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'variable-parts-v1', 'variable-prefixes-v1', 'variable-exact-parts-v1', 'variable-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1', 'codex-home-executable-prefixes-v1'] : caps;
-  const base = { schema_version: { const: 1 }, kind: { const: pack ? 'pack' : 'custom' },
+  const allowedCaps = pack ? [...caps, 'settings-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'setting-parts-v1', 'setting-prefixes-v1', 'setting-exact-parts-v1', 'setting-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1', 'codex-home-executable-prefixes-v1'] : caps;
+  // Packs are in format 2; custom rule documents keep schema version 1.
+  const base = { schema_version: { const: pack ? 2 : 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },
     rules: array(ref(pack ? 'packRule' : 'customRule'), 0, false, 500000),
     directory_options: array(ref('directoryOption'), 0, false, 1024) };
@@ -507,7 +497,7 @@ const document = pack => {
       name: {...text(1, 256), pattern: '^[A-Za-z_](?:[A-Za-z0-9_]|\\*(?!\\*))*$'},
       reason: {...text(1, 512), pattern: '^[^\\u0000]+$'},
     }, ['name']), 0, true, 256),
-    variables: {type: 'object', maxProperties: 64, propertyNames: variableName, additionalProperties: ref('variableDeclaration')},
+    settings: {type: 'object', maxProperties: 64, propertyNames: settingName, additionalProperties: ref('settingDeclaration')},
     preconditions: array(ref('precondition'), 0, false, 256),
     mcp_integrations: {type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('mcpIntegration')},
     // A basename, or (Shield 0.81) a `~/` path of slash-separated components
@@ -516,19 +506,23 @@ const document = pack => {
       pattern:'^(?::|(?![.~])[^/\\\\:\\s\\u0000-\\u001f\\u007f-\\u009f]+|~(?:/(?!\\.\\.?(?:/|$))[^/\\\\:\\u0000-\\u001f\\u007f]+)+)$'}, 1, true, 1), 0, true, 256),
     invocations:{type:'object',maxProperties:64,propertyNames:ref('bindingName'),additionalProperties:ref('invocation')},
     command_sets:{type:'object',maxProperties:500000,propertyNames:ref('bindingName'),additionalProperties:ref('commandSet')} } : {};
-  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','variables','preconditions','mcp_integrations','code_variables','codex_executable_prefixes'].includes(key))]),
+  return { ...object({ ...base, ...extra }, [...Object.keys(base).filter(key => key !== 'directory_options'), ...Object.keys(extra).filter(key => !['dependencies','invocations','command_sets','settings','preconditions','mcp_integrations','code_variables','codex_executable_prefixes'].includes(key))]),
     allOf: [ref('documentCapabilities')] };
 };
 defs.pack = document(true); defs.custom = document(false);
-const fixture = { name: text(1), profile: enumeration(profiles), expected: enumeration(decisions),
+const fixture = { name: text(1), expected: enumeration(decisions),
   mcp: {type:'object',maxProperties:64,additionalProperties:{type:'object'}},
-  variables: {type: 'object', maxProperties: 64, propertyNames: variableName, additionalProperties: scalarValue} };
-defs.cases = object({ schema_version: { const: 1 }, cases: array(one([
-  object({ ...fixture, argv: array(text(), 1) }, ['name', 'profile', 'expected', 'argv']),
-  object({ ...fixture, input: ref('input') }, ['name', 'profile', 'expected', 'input']),
+  settings: {type: 'object', maxProperties: 64, propertyNames: settingName, additionalProperties: scalarValue} };
+defs.cases = object({ schema_version: { const: 2 }, cases: array(one([
+  object({ ...fixture, argv: array(text(), 1) }, ['name', 'expected', 'argv']),
+  object({ ...fixture, input: ref('input') }, ['name', 'expected', 'input']),
 ]), 1, false, 1024) });
+// Pack format 1 is frozen: its releases and their tests read the schema that
+// was current when they were published.
+export const formatOneSchema = JSON.parse(readFileSync(new URL('../../schemas/policy-format-1.schema.json', import.meta.url)));
+
 export const schema = {
-  $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:shield:structured-policy-v1',
-  title: 'Shield structured v1 policy documents', $comment: 'Structural source admission. Validate every new publication with the current Rust core for semantic and resource acceptance.',
+  $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:shield:structured-policy-v2',
+  title: 'Shield pack format 2 and structured v1 custom policy documents', $comment: 'Structural source admission. Validate every new publication with the current Rust core for semantic and resource acceptance.',
   oneOf: [ref('pack'), ref('custom'), ref('cases')], $defs: defs,
 };

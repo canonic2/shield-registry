@@ -1,304 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
-      "name": "rest-write-review-input-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json",
-        "--jq",
-        "{html_url, state}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-method-first-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "POST",
-        "repos/acme/widgets/pulls/12/reviews",
-        "-f",
-        "event=COMMENT",
-        "-f",
-        "body=Looks good"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-implicit-post-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "-F",
-        "event=REQUEST_CHANGES",
-        "-f",
-        "body=See inline"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-hostname-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "--hostname",
-        "github.com",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method=POST",
-        "--input=review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-header-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json",
-        "-H",
-        "Accept: application/vnd.github+json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-put-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "PUT",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-list-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "rest-write-review-other-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/other/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "rest-write-review-traversal-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/../../../../acme/other/pulls/1/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "rest-write-branch-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-delete-nested-name-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/git/refs/heads/fix/issue-54",
-        "--method",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-delete-silent-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "--silent",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-tag-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/tags/v1.0.0"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-update-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "PATCH",
-        "repos/acme/widgets/git/refs/heads/feature-x",
-        "-f",
-        "sha=abc123",
-        "-F",
-        "force=true"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-read-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/git/refs/heads/main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "rest-write-branch-delete-other-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/other/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
       "name": "rest-write-review-input-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -310,7 +14,7 @@
         "--jq",
         "{html_url, state}"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -319,7 +23,6 @@
     },
     {
       "name": "rest-write-review-method-first-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -331,7 +34,7 @@
         "-f",
         "body=Looks good"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -340,7 +43,6 @@
     },
     {
       "name": "rest-write-review-implicit-post-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -350,7 +52,7 @@
         "-f",
         "body=See inline"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -359,7 +61,6 @@
     },
     {
       "name": "rest-write-review-hostname-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -369,7 +70,7 @@
         "--method=POST",
         "--input=review.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -378,7 +79,6 @@
     },
     {
       "name": "rest-write-review-header-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -390,7 +90,7 @@
         "-H",
         "Accept: application/vnd.github+json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -399,7 +99,6 @@
     },
     {
       "name": "rest-write-review-put-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -409,7 +108,7 @@
         "--input",
         "review.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -418,13 +117,12 @@
     },
     {
       "name": "rest-write-review-list-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/widgets/pulls/12/reviews"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -433,7 +131,6 @@
     },
     {
       "name": "rest-write-review-other-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -443,7 +140,7 @@
         "--input",
         "review.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -452,7 +149,6 @@
     },
     {
       "name": "rest-write-review-traversal-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -462,7 +158,7 @@
         "--input",
         "review.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -471,7 +167,6 @@
     },
     {
       "name": "rest-write-branch-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -479,7 +174,7 @@
         "DELETE",
         "repos/acme/widgets/git/refs/heads/feature-x"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -488,7 +183,6 @@
     },
     {
       "name": "rest-write-branch-delete-nested-name-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -496,7 +190,7 @@
         "--method",
         "DELETE"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -505,7 +199,6 @@
     },
     {
       "name": "rest-write-branch-delete-silent-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -514,7 +207,7 @@
         "DELETE",
         "repos/acme/widgets/git/refs/heads/feature-x"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -523,7 +216,6 @@
     },
     {
       "name": "rest-write-tag-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -531,7 +223,7 @@
         "DELETE",
         "repos/acme/widgets/git/refs/tags/v1.0.0"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -540,7 +232,6 @@
     },
     {
       "name": "rest-write-branch-update-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -552,7 +243,7 @@
         "-F",
         "force=true"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -561,13 +252,12 @@
     },
     {
       "name": "rest-write-branch-read-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/widgets/git/refs/heads/main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -576,7 +266,6 @@
     },
     {
       "name": "rest-write-branch-delete-other-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -584,337 +273,15 @@
         "DELETE",
         "repos/acme/other/git/refs/heads/feature-x"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
       },
       "expected": "deny"
-    },
-    {
-      "name": "rest-write-review-input-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json",
-        "--jq",
-        "{html_url, state}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-method-first-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "POST",
-        "repos/acme/widgets/pulls/12/reviews",
-        "-f",
-        "event=COMMENT",
-        "-f",
-        "body=Looks good"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-implicit-post-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "-F",
-        "event=REQUEST_CHANGES",
-        "-f",
-        "body=See inline"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-hostname-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "--hostname",
-        "github.com",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method=POST",
-        "--input=review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-header-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json",
-        "-H",
-        "Accept: application/vnd.github+json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-put-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "PUT",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-review-list-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "rest-write-review-other-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/other/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "rest-write-review-traversal-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/../../../../acme/other/pulls/1/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "rest-write-branch-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-delete-nested-name-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/git/refs/heads/fix/issue-54",
-        "--method",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-delete-silent-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "--silent",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-tag-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/tags/v1.0.0"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-update-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "PATCH",
-        "repos/acme/widgets/git/refs/heads/feature-x",
-        "-f",
-        "sha=abc123",
-        "-F",
-        "force=true"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-branch-read-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/git/refs/heads/main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "rest-write-branch-delete-other-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/other/git/refs/heads/feature-x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "rest-write-unscoped-review-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-unscoped-branch-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "expected": "ask"
     },
     {
       "name": "rest-write-unscoped-review-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -928,33 +295,6 @@
     },
     {
       "name": "rest-write-unscoped-branch-delete-recommended",
-      "profile": "recommended",
-      "argv": [
-        "gh",
-        "api",
-        "-X",
-        "DELETE",
-        "repos/acme/widgets/git/refs/heads/feature-x"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-unscoped-review-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/widgets/pulls/12/reviews",
-        "--method",
-        "POST",
-        "--input",
-        "review.json"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "rest-write-unscoped-branch-delete-strict",
-      "profile": "strict",
       "argv": [
         "gh",
         "api",

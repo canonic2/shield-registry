@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ import test from 'node:test';
 import {casesFile, directory, nodeAbsoluteScriptsInventory, nodeAbsoluteScriptsPack, previous, version} from '../../../src/packs/node/build-absolute-scripts.mjs';
 import {absoluteScriptCases, casesFor, projectRows} from '../../../src/packs/node/absolute-script-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8');

@@ -1,1475 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
-      "name": "maintenance-scoped-search-code-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--repo",
-        "acme/web",
-        "parse",
-        "--json",
-        "path"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-code-extension-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse config",
-        "-R",
-        "acme/web",
-        "--extension",
-        "rs",
-        "-L",
-        "5"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-issues-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "-R",
-        "acme/web",
-        "--state",
-        "open",
-        "--label",
-        "good first issue"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-prs-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "prs",
-        "--repo=acme/web",
-        "--merged",
-        "--author",
-        "@me"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-commits-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "commits",
-        "fix",
-        "-R",
-        "acme/web",
-        "--author-date",
-        ">2026-01-01"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-two-listed-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "-R",
-        "acme/web",
-        "-R",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-qualifier-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "is:open label:bug",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-negated-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "-R",
-        "acme/web",
-        "--",
-        "crash",
-        "-label:bug"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-unscoped-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-unlisted-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-mixed-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-comma-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web,example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-attached-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "-Rexample/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-owner-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "--owner",
-        "example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-repo-qualifier-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash repo:example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-user-qualifier-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "USER:example",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-qualifier-in-option-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "-R",
-        "acme/web",
-        "--label",
-        "bug org:example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-or-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "OR",
-        "hang",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-open-quote-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash \"",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-scope-after-separator-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--",
-        "parse",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-environment-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "--json",
-        "path",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-raw-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-version-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "--header",
-        "accept:application/vnd.github.v3.raw+json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-json-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-H",
-        "Accept: application/json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-other-type-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: text/html"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-authorization-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Authorization: token example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-and-override-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/json",
-        "-H",
-        "X-HTTP-Method-Override: DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-injection-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/json\r\nX-HTTP-Method-Override: DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-unlisted-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-accept-write-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-X",
-        "DELETE",
-        "-H",
-        "Accept: application/json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-color-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "product: tools",
-        "-R",
-        "acme/web",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-description-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--description",
-        "A defect",
-        "--repo=acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-create-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "create",
-        "bug",
-        "-R",
-        "acme/web",
-        "-c",
-        "ff0000",
-        "--force"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-leading-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "-R",
-        "acme/web",
-        "edit",
-        "bug",
-        "-c",
-        "ff0000"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-rename-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "--name",
-        "defect"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-rename-and-color-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "-c",
-        "ff0000",
-        "-n",
-        "defect"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug",
-        "-R",
-        "acme/web",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-list-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "list",
-        "-R",
-        "acme/web",
-        "--search",
-        "area: hub"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-unlisted-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "example/upstream",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-mixed-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "-R",
-        "example/upstream",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-no-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-delete-no-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-clone-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "clone",
-        "example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-internal",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-leading-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "-R",
-        "acme/web",
-        "461",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-between-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "--repo",
-        "acme/web",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-before-command-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "-R",
-        "acme/web",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-unlisted-destination-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-unlisted-source-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-no-source-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-url-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "https://github.com/example/upstream/issues/1",
-        "acme/web",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-partial-name-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-other",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-space-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/product:%20tools",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-path-plain-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/bug",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-path-read-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/product:%20tools"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-path-dots-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/%2e%2e",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-slash-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%2Fb",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-other-escape-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%3Fb",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-dot-segment-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/..",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-escape-earlier-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/a%20b/labels/bug",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-segment-after-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%20b/..",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-contents-path-space-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/a%20b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-merge-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "12",
-        "-R",
-        "acme/web",
-        "--squash"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-merge-unlisted-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "12",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-merge-url-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "https://github.com/example/upstream/pull/1",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-issue-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "delete",
-        "12",
-        "-R",
-        "acme/web",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-issue-delete-unlisted-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "delete",
-        "12",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-help-search-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-label-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-transfer-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "-h"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-view-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "pr",
-        "view",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-run-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "run",
-        "download",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-release-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "release",
-        "create",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-extension-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "example-extension",
-        "run",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-help-with-operand-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
       "name": "maintenance-scoped-search-code-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1480,7 +13,7 @@
         "--json",
         "path"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1490,7 +23,6 @@
     },
     {
       "name": "maintenance-scoped-search-code-extension-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1503,7 +35,7 @@
         "-L",
         "5"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1513,7 +45,6 @@
     },
     {
       "name": "maintenance-scoped-search-issues-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1526,7 +57,7 @@
         "--label",
         "good first issue"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1536,7 +67,6 @@
     },
     {
       "name": "maintenance-scoped-search-prs-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1546,7 +76,7 @@
         "--author",
         "@me"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1556,7 +86,6 @@
     },
     {
       "name": "maintenance-scoped-search-commits-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1567,7 +96,7 @@
         "--author-date",
         ">2026-01-01"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1577,7 +106,6 @@
     },
     {
       "name": "maintenance-scoped-search-two-listed-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1588,7 +116,7 @@
         "-R",
         "acme/web-internal"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1598,7 +126,6 @@
     },
     {
       "name": "maintenance-scoped-search-qualifier-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1607,7 +134,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1617,7 +144,6 @@
     },
     {
       "name": "maintenance-scoped-search-negated-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1628,7 +154,7 @@
         "crash",
         "-label:bug"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1638,14 +164,13 @@
     },
     {
       "name": "maintenance-scoped-search-unscoped-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
         "code",
         "parse"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1655,7 +180,6 @@
     },
     {
       "name": "maintenance-scoped-search-unlisted-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1664,7 +188,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1674,7 +198,6 @@
     },
     {
       "name": "maintenance-scoped-search-mixed-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1685,7 +208,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1695,7 +218,6 @@
     },
     {
       "name": "maintenance-scoped-search-comma-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1704,7 +226,7 @@
         "-R",
         "acme/web,example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1714,7 +236,6 @@
     },
     {
       "name": "maintenance-scoped-search-attached-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1724,7 +245,7 @@
         "acme/web",
         "-Rexample/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1734,7 +255,6 @@
     },
     {
       "name": "maintenance-scoped-search-owner-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1745,7 +265,7 @@
         "--owner",
         "example"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1755,7 +275,6 @@
     },
     {
       "name": "maintenance-scoped-search-repo-qualifier-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1764,7 +283,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1774,7 +293,6 @@
     },
     {
       "name": "maintenance-scoped-search-user-qualifier-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1784,7 +302,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1794,7 +312,6 @@
     },
     {
       "name": "maintenance-scoped-search-qualifier-in-option-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1804,7 +321,7 @@
         "--label",
         "bug org:example"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1814,7 +331,6 @@
     },
     {
       "name": "maintenance-scoped-search-or-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1825,7 +341,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1835,7 +351,6 @@
     },
     {
       "name": "maintenance-scoped-search-open-quote-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1844,7 +359,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1854,7 +369,6 @@
     },
     {
       "name": "maintenance-scoped-search-scope-after-separator-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1864,7 +378,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1874,7 +388,6 @@
     },
     {
       "name": "maintenance-scoped-search-environment-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -1887,7 +400,7 @@
         "--jq",
         "env"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1897,7 +410,6 @@
     },
     {
       "name": "maintenance-scoped-accept-raw-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1905,7 +417,7 @@
         "-H",
         "Accept: application/vnd.github.raw"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1915,7 +427,6 @@
     },
     {
       "name": "maintenance-scoped-accept-version-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1923,7 +434,7 @@
         "--header",
         "accept:application/vnd.github.v3.raw+json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1933,7 +444,6 @@
     },
     {
       "name": "maintenance-scoped-accept-json-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1941,7 +451,7 @@
         "-H",
         "Accept: application/json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1951,7 +461,6 @@
     },
     {
       "name": "maintenance-scoped-accept-other-type-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1959,7 +468,7 @@
         "-H",
         "Accept: text/html"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1969,7 +478,6 @@
     },
     {
       "name": "maintenance-scoped-authorization-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1977,7 +485,7 @@
         "-H",
         "Authorization: token example"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -1987,7 +495,6 @@
     },
     {
       "name": "maintenance-scoped-accept-and-override-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -1997,7 +504,7 @@
         "-H",
         "X-HTTP-Method-Override: DELETE"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2007,7 +514,6 @@
     },
     {
       "name": "maintenance-scoped-accept-injection-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2015,7 +521,7 @@
         "-H",
         "Accept: application/json\r\nX-HTTP-Method-Override: DELETE"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2025,7 +531,6 @@
     },
     {
       "name": "maintenance-scoped-accept-unlisted-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2033,7 +538,7 @@
         "-H",
         "Accept: application/vnd.github.raw"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2043,7 +548,6 @@
     },
     {
       "name": "maintenance-scoped-accept-write-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2053,7 +557,7 @@
         "-H",
         "Accept: application/json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2063,7 +567,6 @@
     },
     {
       "name": "maintenance-scoped-label-color-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2074,7 +577,7 @@
         "--color",
         "1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2084,7 +587,6 @@
     },
     {
       "name": "maintenance-scoped-label-description-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2094,7 +596,7 @@
         "A defect",
         "--repo=acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2104,7 +606,6 @@
     },
     {
       "name": "maintenance-scoped-label-create-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2116,7 +617,7 @@
         "ff0000",
         "--force"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2126,7 +627,6 @@
     },
     {
       "name": "maintenance-scoped-label-leading-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2137,7 +637,7 @@
         "-c",
         "ff0000"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2147,7 +647,6 @@
     },
     {
       "name": "maintenance-scoped-label-rename-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2158,7 +657,7 @@
         "--name",
         "defect"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2168,7 +667,6 @@
     },
     {
       "name": "maintenance-scoped-label-rename-and-color-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2181,7 +679,7 @@
         "-n",
         "defect"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2191,7 +689,6 @@
     },
     {
       "name": "maintenance-scoped-label-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2201,7 +698,7 @@
         "acme/web",
         "--yes"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2211,7 +708,6 @@
     },
     {
       "name": "maintenance-scoped-label-list-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2221,7 +717,7 @@
         "--search",
         "area: hub"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2231,7 +727,6 @@
     },
     {
       "name": "maintenance-scoped-label-unlisted-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2242,7 +737,7 @@
         "--color",
         "1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2252,7 +747,6 @@
     },
     {
       "name": "maintenance-scoped-label-mixed-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2265,7 +759,7 @@
         "--color",
         "1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2275,7 +769,6 @@
     },
     {
       "name": "maintenance-scoped-label-no-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2284,7 +777,7 @@
         "--color",
         "1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2294,7 +787,6 @@
     },
     {
       "name": "maintenance-scoped-label-delete-no-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2302,7 +794,7 @@
         "bug",
         "--yes"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2312,7 +804,6 @@
     },
     {
       "name": "maintenance-scoped-label-clone-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2321,7 +812,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2331,7 +822,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2341,7 +831,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2351,7 +841,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-leading-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2361,7 +850,7 @@
         "461",
         "acme/web-internal"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2371,7 +860,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-between-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2381,7 +869,7 @@
         "acme/web",
         "acme/web-internal"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2391,7 +879,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-before-command-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "-R",
@@ -2401,7 +888,7 @@
         "461",
         "acme/web-internal"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2411,7 +898,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-unlisted-destination-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2421,7 +907,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2431,7 +917,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-unlisted-source-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2441,7 +926,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2451,7 +936,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-no-source-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2459,7 +943,7 @@
         "461",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2469,7 +953,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-url-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2479,7 +962,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2489,7 +972,6 @@
     },
     {
       "name": "maintenance-scoped-transfer-partial-name-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2499,7 +981,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2509,7 +991,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-space-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2519,7 +1000,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2529,7 +1010,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-plain-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2539,7 +1019,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2549,13 +1029,12 @@
     },
     {
       "name": "maintenance-scoped-label-path-read-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web/labels/product:%20tools"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2565,7 +1044,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-dots-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2575,7 +1053,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2585,7 +1063,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-slash-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2595,7 +1072,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2605,7 +1082,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-other-escape-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2615,7 +1091,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2625,7 +1101,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-dot-segment-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2635,7 +1110,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2645,7 +1120,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-escape-earlier-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2655,7 +1129,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2665,7 +1139,6 @@
     },
     {
       "name": "maintenance-scoped-label-path-segment-after-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -2675,7 +1148,7 @@
         "-f",
         "color=1d76db"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2685,13 +1158,12 @@
     },
     {
       "name": "maintenance-scoped-contents-path-space-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web/contents/a%20b"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2701,7 +1173,6 @@
     },
     {
       "name": "maintenance-scoped-merge-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "pr",
@@ -2711,7 +1182,7 @@
         "acme/web",
         "--squash"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2721,7 +1192,6 @@
     },
     {
       "name": "maintenance-scoped-merge-unlisted-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "pr",
@@ -2730,7 +1200,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2740,7 +1210,6 @@
     },
     {
       "name": "maintenance-scoped-merge-url-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "pr",
@@ -2749,7 +1218,7 @@
         "-R",
         "acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2759,7 +1228,6 @@
     },
     {
       "name": "maintenance-scoped-issue-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2769,7 +1237,7 @@
         "acme/web",
         "--yes"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2779,7 +1247,6 @@
     },
     {
       "name": "maintenance-scoped-issue-delete-unlisted-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -2788,7 +1255,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2798,14 +1265,13 @@
     },
     {
       "name": "maintenance-scoped-help-search-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
         "code",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2815,14 +1281,13 @@
     },
     {
       "name": "maintenance-scoped-help-label-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
         "edit",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2832,14 +1297,13 @@
     },
     {
       "name": "maintenance-scoped-help-transfer-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
         "transfer",
         "-h"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2849,14 +1313,13 @@
     },
     {
       "name": "maintenance-scoped-help-view-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "pr",
         "view",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2866,14 +1329,13 @@
     },
     {
       "name": "maintenance-scoped-help-run-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "run",
         "download",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2883,14 +1345,13 @@
     },
     {
       "name": "maintenance-scoped-help-release-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "release",
         "create",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2900,14 +1361,13 @@
     },
     {
       "name": "maintenance-scoped-help-extension-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "example-extension",
         "run",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -2917,7 +1377,6 @@
     },
     {
       "name": "maintenance-scoped-help-with-operand-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -2925,1838 +1384,7 @@
         "bug",
         "--help"
       ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-code-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--repo",
-        "acme/web",
-        "parse",
-        "--json",
-        "path"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-code-extension-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse config",
-        "-R",
-        "acme/web",
-        "--extension",
-        "rs",
-        "-L",
-        "5"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-issues-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "-R",
-        "acme/web",
-        "--state",
-        "open",
-        "--label",
-        "good first issue"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-prs-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "prs",
-        "--repo=acme/web",
-        "--merged",
-        "--author",
-        "@me"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-commits-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "commits",
-        "fix",
-        "-R",
-        "acme/web",
-        "--author-date",
-        ">2026-01-01"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-two-listed-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "-R",
-        "acme/web",
-        "-R",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-qualifier-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "is:open label:bug",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-negated-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "-R",
-        "acme/web",
-        "--",
-        "crash",
-        "-label:bug"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-search-unscoped-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-unlisted-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-mixed-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-comma-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web,example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-attached-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "-Rexample/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-owner-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "--owner",
-        "example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-repo-qualifier-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash repo:example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-user-qualifier-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "USER:example",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-qualifier-in-option-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "-R",
-        "acme/web",
-        "--label",
-        "bug org:example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-or-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash",
-        "OR",
-        "hang",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-open-quote-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "issues",
-        "crash \"",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-scope-after-separator-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--",
-        "parse",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-search-environment-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse",
-        "-R",
-        "acme/web",
-        "--json",
-        "path",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-raw-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-version-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "--header",
-        "accept:application/vnd.github.v3.raw+json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-json-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-H",
-        "Accept: application/json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-accept-other-type-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: text/html"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-authorization-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Authorization: token example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-and-override-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/json",
-        "-H",
-        "X-HTTP-Method-Override: DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-injection-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-H",
-        "Accept: application/json\r\nX-HTTP-Method-Override: DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-accept-unlisted-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-accept-write-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main",
-        "-X",
-        "DELETE",
-        "-H",
-        "Accept: application/json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-color-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "product: tools",
-        "-R",
-        "acme/web",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-description-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--description",
-        "A defect",
-        "--repo=acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-create-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "create",
-        "bug",
-        "-R",
-        "acme/web",
-        "-c",
-        "ff0000",
-        "--force"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-leading-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "-R",
-        "acme/web",
-        "edit",
-        "bug",
-        "-c",
-        "ff0000"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-rename-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "--name",
-        "defect"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-rename-and-color-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "-c",
-        "ff0000",
-        "-n",
-        "defect"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug",
-        "-R",
-        "acme/web",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-list-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "list",
-        "-R",
-        "acme/web",
-        "--search",
-        "area: hub"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-unlisted-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "example/upstream",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-mixed-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "-R",
-        "acme/web",
-        "-R",
-        "example/upstream",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-no-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-delete-no-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-clone-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "clone",
-        "example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-internal",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-leading-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "-R",
-        "acme/web",
-        "461",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-between-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "--repo",
-        "acme/web",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-before-command-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "-R",
-        "acme/web",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-internal"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-transfer-unlisted-destination-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-unlisted-source-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-no-source-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-url-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "https://github.com/example/upstream/issues/1",
-        "acme/web",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-transfer-partial-name-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "acme/web-other",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-space-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/product:%20tools",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-path-plain-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/bug",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-label-path-read-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/product:%20tools"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-label-path-dots-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/%2e%2e",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-slash-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%2Fb",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-other-escape-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%3Fb",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-dot-segment-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/..",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-escape-earlier-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/a%20b/labels/bug",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-label-path-segment-after-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/labels/a%20b/..",
-        "--method",
-        "PATCH",
-        "-f",
-        "color=1d76db"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-contents-path-space-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/a%20b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-merge-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "12",
-        "-R",
-        "acme/web",
-        "--squash"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-merge-unlisted-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "12",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-merge-url-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "pr",
-        "merge",
-        "https://github.com/example/upstream/pull/1",
-        "-R",
-        "acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-issue-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "delete",
-        "12",
-        "-R",
-        "acme/web",
-        "--yes"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-issue-delete-unlisted-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "delete",
-        "12",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-scoped-help-search-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-label-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-transfer-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "-h"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-view-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "pr",
-        "view",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-run-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "run",
-        "download",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-release-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "release",
-        "create",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-scoped-help-extension-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "example-extension",
-        "run",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-scoped-help-with-operand-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--help"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-contents-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-jq-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        ".[].name",
-        "--hostname",
-        "github.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-method-get-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "GET"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-field-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-f",
-        "a=b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-body-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream",
-        "--input",
-        "body.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-header-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-paginate-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/issues",
-        "--paginate"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-environment-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-other-host-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--hostname",
-        "github.example.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-traversal-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/../../../user"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-placeholder-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/{owner}/{repo}/issues"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-missing-name-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-other-endpoint-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "user/repos"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-two-endpoints-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-graphql-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "graphql",
-        "-f",
-        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-listed-contents-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-listed-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-listed-write-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-X",
-        "PATCH",
-        "-f",
-        "description=x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-issue-view-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "view",
-        "1",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4766,13 +1394,12 @@
     },
     {
       "name": "maintenance-unlisted-contents-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4782,13 +1409,12 @@
     },
     {
       "name": "maintenance-unlisted-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4798,7 +1424,6 @@
     },
     {
       "name": "maintenance-unlisted-jq-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4808,7 +1433,7 @@
         "--hostname",
         "github.com"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4818,7 +1443,6 @@
     },
     {
       "name": "maintenance-unlisted-method-get-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4826,7 +1450,7 @@
         "-X",
         "GET"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4836,7 +1460,6 @@
     },
     {
       "name": "maintenance-unlisted-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4844,7 +1467,7 @@
         "-X",
         "DELETE"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4854,7 +1477,6 @@
     },
     {
       "name": "maintenance-unlisted-field-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4862,7 +1484,7 @@
         "-f",
         "a=b"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4872,7 +1494,6 @@
     },
     {
       "name": "maintenance-unlisted-body-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4880,7 +1501,7 @@
         "--input",
         "body.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4890,7 +1511,6 @@
     },
     {
       "name": "maintenance-unlisted-header-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4898,7 +1518,7 @@
         "-H",
         "Accept: application/vnd.github.raw"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4908,14 +1528,13 @@
     },
     {
       "name": "maintenance-unlisted-paginate-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/issues",
         "--paginate"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4925,7 +1544,6 @@
     },
     {
       "name": "maintenance-unlisted-environment-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4933,7 +1551,7 @@
         "--jq",
         "env"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4943,7 +1561,6 @@
     },
     {
       "name": "maintenance-unlisted-other-host-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -4951,7 +1568,7 @@
         "--hostname",
         "github.example.com"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4961,13 +1578,12 @@
     },
     {
       "name": "maintenance-unlisted-traversal-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/../../../user"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4977,13 +1593,12 @@
     },
     {
       "name": "maintenance-unlisted-placeholder-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/{owner}/{repo}/issues"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -4993,13 +1608,12 @@
     },
     {
       "name": "maintenance-unlisted-missing-name-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5009,13 +1623,12 @@
     },
     {
       "name": "maintenance-unlisted-other-endpoint-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "user/repos"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5025,14 +1638,13 @@
     },
     {
       "name": "maintenance-unlisted-two-endpoints-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main",
         "repos/acme/web/contents/CHANGELOG.md?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5042,7 +1654,6 @@
     },
     {
       "name": "maintenance-unlisted-graphql-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5050,7 +1661,7 @@
         "-f",
         "query={repository(owner:\"example\",name:\"upstream\"){id}}"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5060,13 +1671,12 @@
     },
     {
       "name": "maintenance-unlisted-listed-contents-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web/contents/CHANGELOG.md?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5076,13 +1686,12 @@
     },
     {
       "name": "maintenance-unlisted-listed-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5092,7 +1701,6 @@
     },
     {
       "name": "maintenance-unlisted-listed-write-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5102,7 +1710,7 @@
         "-f",
         "description=x"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5112,7 +1720,6 @@
     },
     {
       "name": "maintenance-unlisted-issue-view-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -5121,774 +1728,22 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
         ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-contents-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-jq-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        ".[].name",
-        "--hostname",
-        "github.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-method-get-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "GET"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-field-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-f",
-        "a=b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-body-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream",
-        "--input",
-        "body.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-header-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-paginate-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/issues",
-        "--paginate"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-environment-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-other-host-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--hostname",
-        "github.example.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-traversal-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/../../../user"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-placeholder-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/{owner}/{repo}/issues"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-missing-name-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-other-endpoint-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "user/repos"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-two-endpoints-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-graphql-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "graphql",
-        "-f",
-        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-listed-contents-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-listed-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-listed-write-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-X",
-        "PATCH",
-        "-f",
-        "description=x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-issue-view-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "view",
-        "1",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-contents-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-jq-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        ".[].name",
-        "--hostname",
-        "github.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-method-get-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "GET"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-field-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-f",
-        "a=b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-body-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream",
-        "--input",
-        "body.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-header-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-paginate-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/issues",
-        "--paginate"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-environment-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-other-host-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--hostname",
-        "github.example.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-traversal-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/../../../user"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-placeholder-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/{owner}/{repo}/issues"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-missing-name-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-other-endpoint-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "user/repos"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-two-endpoints-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-graphql-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "graphql",
-        "-f",
-        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-contents-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-write-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-X",
-        "PATCH",
-        "-f",
-        "description=x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-issue-view-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "view",
-        "1",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
       },
       "expected": "deny"
     },
     {
       "name": "maintenance-unlisted-reads-contents-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5899,13 +1754,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5916,7 +1770,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-jq-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5926,7 +1779,7 @@
         "--hostname",
         "github.com"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5937,7 +1790,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-method-get-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5945,7 +1797,7 @@
         "-X",
         "GET"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5956,7 +1808,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5964,7 +1815,7 @@
         "-X",
         "DELETE"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5975,7 +1826,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-field-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -5983,7 +1833,7 @@
         "-f",
         "a=b"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -5994,7 +1844,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-body-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6002,7 +1851,7 @@
         "--input",
         "body.json"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6013,7 +1862,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-header-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6021,7 +1869,7 @@
         "-H",
         "Accept: application/vnd.github.raw"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6032,14 +1880,13 @@
     },
     {
       "name": "maintenance-unlisted-reads-paginate-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/issues",
         "--paginate"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6050,7 +1897,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-environment-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6058,7 +1904,7 @@
         "--jq",
         "env"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6069,7 +1915,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-other-host-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6077,7 +1922,7 @@
         "--hostname",
         "github.example.com"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6088,13 +1933,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-traversal-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/../../../user"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6105,13 +1949,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-placeholder-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/{owner}/{repo}/issues"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6122,13 +1965,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-missing-name-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6139,13 +1981,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-other-endpoint-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "user/repos"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6156,14 +1997,13 @@
     },
     {
       "name": "maintenance-unlisted-reads-two-endpoints-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main",
         "repos/acme/web/contents/CHANGELOG.md?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6174,7 +2014,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-graphql-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6182,7 +2021,7 @@
         "-f",
         "query={repository(owner:\"example\",name:\"upstream\"){id}}"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6193,13 +2032,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-listed-contents-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web/contents/CHANGELOG.md?ref=main"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6210,13 +2048,12 @@
     },
     {
       "name": "maintenance-unlisted-reads-listed-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/acme/web"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6227,7 +2064,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-listed-write-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
@@ -6237,7 +2073,7 @@
         "-f",
         "description=x"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6248,7 +2084,6 @@
     },
     {
       "name": "maintenance-unlisted-reads-issue-view-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -6257,7 +2092,7 @@
         "-R",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/web",
           "acme/web-internal"
@@ -6265,477 +2100,9 @@
         "unlisted_reads": true
       },
       "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-contents-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-jq-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        ".[].name",
-        "--hostname",
-        "github.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-method-get-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "GET"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-X",
-        "DELETE"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-field-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-f",
-        "a=b"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-body-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream",
-        "--input",
-        "body.json"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-header-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "-H",
-        "Accept: application/vnd.github.raw"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-paginate-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/issues",
-        "--paginate"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-environment-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--jq",
-        "env"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-other-host-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "--hostname",
-        "github.example.com"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-traversal-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/../../../user"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-placeholder-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/{owner}/{repo}/issues"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-missing-name-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-other-endpoint-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "user/repos"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-two-endpoints-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-graphql-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "graphql",
-        "-f",
-        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-contents-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web/contents/CHANGELOG.md?ref=main"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-unlisted-reads-listed-write-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/acme/web",
-        "-X",
-        "PATCH",
-        "-f",
-        "description=x"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-unlisted-reads-issue-view-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "view",
-        "1",
-        "-R",
-        "example/upstream"
-      ],
-      "variables": {
-        "repository": [
-          "acme/web",
-          "acme/web-internal"
-        ],
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-open-label-color-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-label-rename-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--name",
-        "defect"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-label-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-transfer-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-help-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-search-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-api-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "expected": "allow"
     },
     {
       "name": "maintenance-open-label-color-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -6748,7 +2115,6 @@
     },
     {
       "name": "maintenance-open-label-rename-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -6761,7 +2127,6 @@
     },
     {
       "name": "maintenance-open-label-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -6772,7 +2137,6 @@
     },
     {
       "name": "maintenance-open-transfer-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -6784,7 +2148,6 @@
     },
     {
       "name": "maintenance-open-help-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -6795,7 +2158,6 @@
     },
     {
       "name": "maintenance-open-search-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
@@ -6806,200 +2168,15 @@
     },
     {
       "name": "maintenance-open-api-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main"
       ],
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-label-color-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-label-rename-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--name",
-        "defect"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-label-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug"
-      ],
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-open-transfer-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-help-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-search-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-api-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-color-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-rename-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--name",
-        "defect"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-delete-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-transfer-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-help-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-search-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-api-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
       "expected": "allow"
     },
     {
       "name": "maintenance-open-unlisted-reads-label-color-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -7008,14 +2185,13 @@
         "--color",
         "1d76db"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "allow"
     },
     {
       "name": "maintenance-open-unlisted-reads-label-rename-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
@@ -7024,28 +2200,26 @@
         "--name",
         "defect"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "ask"
     },
     {
       "name": "maintenance-open-unlisted-reads-label-delete-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
         "delete",
         "bug"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "ask"
     },
     {
       "name": "maintenance-open-unlisted-reads-transfer-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -7053,153 +2227,48 @@
         "461",
         "example/upstream"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "ask"
     },
     {
       "name": "maintenance-open-unlisted-reads-help-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "label",
         "edit",
         "--help"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "allow"
     },
     {
       "name": "maintenance-open-unlisted-reads-search-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "search",
         "code",
         "parse"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "allow"
     },
     {
       "name": "maintenance-open-unlisted-reads-api-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "api",
         "repos/example/upstream/contents/src?ref=main"
       ],
-      "variables": {
+      "settings": {
         "unlisted_reads": true
       },
       "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-color-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--color",
-        "1d76db"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-rename-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "bug",
-        "--name",
-        "defect"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-label-delete-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "delete",
-        "bug"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-transfer-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "transfer",
-        "461",
-        "example/upstream"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-help-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "label",
-        "edit",
-        "--help"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-search-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "search",
-        "code",
-        "parse"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "maintenance-open-unlisted-reads-api-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "api",
-        "repos/example/upstream/contents/src?ref=main"
-      ],
-      "variables": {
-        "unlisted_reads": true
-      },
-      "expected": "ask"
     }
   ]
 }

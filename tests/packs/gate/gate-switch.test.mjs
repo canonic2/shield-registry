@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync, symlinkSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {gateSwitchPack, gateSwitchCases, gateSwitchDirectory} from '../../../src/packs/gate/build-switch-pack.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 test('Gate engineering revision reproduces and preserves destructive boundaries', async () => {
   const pack = await gateSwitchPack();

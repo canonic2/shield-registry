@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { destination, guide, rustCommandEnvironmentCases, rustCommandEnvironmentPack } from '../../../src/packs/rust/build-command-environment.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 import { rustEnvironmentPreview } from '../../../src/packs/rust/environment-preview.mjs';
 

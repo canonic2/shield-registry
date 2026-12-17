@@ -1,10 +1,11 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {baselinePgrepCases, baselinePgrepCommands, baselinePgrepPack, destination, guide, previous} from '../../../src/packs/baseline/build-pgrep.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
 import {baselinePreviewCasesPath} from '../../../src/packs/baseline/preview.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';

@@ -1,51 +1,49 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const compact = 'shared/build-selector-compaction.mjs';
-const credentials = 'shared/build-credential-environment-packs.mjs';
-const iac = 'iac/build.mjs';
-const cliPrefixes = 'shared/build-cli-prefixes.mjs';
+// Pack format 2 releases of the packs whose latest release is in format 1.
+const format2 = 'shared/build-format-2.mjs';
 
-// Each recipe builds exactly one pack. Historical entry points still expose
-// their original destinations and multi-pack behavior.
+// Each recipe builds exactly one pack, the latest release. Historical entry
+// points still expose their original destinations and multi-pack behavior.
 const recipes = {
-  '1password': [cliPrefixes, '1password'],
-  android: ['android/build-device-queries.mjs'],
-  ansible: [cliPrefixes, 'ansible'],
-  apple: ['apple/build-investigation.mjs'],
-  aws: ['aws/build-read-only-profiles.mjs'],
-  'aws-cdk-sam': [cliPrefixes, 'aws-cdk-sam'],
+  '1password': [format2, '1password'],
+  android: [format2, 'android'],
+  ansible: [format2, 'ansible'],
+  apple: [format2, 'apple'],
+  aws: [format2, 'aws'],
+  'aws-cdk-sam': [format2, 'aws-cdk-sam'],
   baseline: ['baseline/build-tar-listing.mjs'],
-  box: [cliPrefixes, 'box'],
-  bun: [cliPrefixes, 'bun'],
-  cloudflare: [cliPrefixes, 'cloudflare'],
-  docker: [cliPrefixes, 'docker'],
-  doppler: [cliPrefixes, 'doppler'],
-  gate: ['gate/build-short-project.mjs'],
-  git: ['git/build-git-file-selectors.mjs'],
+  box: [format2, 'box'],
+  bun: [format2, 'bun'],
+  cloudflare: [format2, 'cloudflare'],
+  docker: [format2, 'docker'],
+  doppler: [format2, 'doppler'],
+  gate: [format2, 'gate'],
+  git: [format2, 'git'],
   github: ['github/build-allow-by-default.mjs'],
-  go: [cliPrefixes, 'go'],
-  hcloud: [cliPrefixes, 'hcloud'],
-  hub: ['hub/build-auth-relay.mjs'],
-  serena: [cliPrefixes, 'serena'],
-  graphify: [cliPrefixes, 'graphify'],
-  repomix: [cliPrefixes, 'repomix'],
-  codegraphcontext: [cliPrefixes, 'codegraphcontext'],
-  java: [cliPrefixes, 'java'],
-  node: ['node/build-corepack-versions.mjs'],
-  'opensearch-elasticsearch': [cliPrefixes, 'opensearch-elasticsearch'],
-  opentofu: [cliPrefixes, 'opentofu'],
-  php: ['php/build-risk-review.mjs'],
-  postgresql: [cliPrefixes, 'postgresql'],
-  prisma: [cliPrefixes, 'prisma'],
-  python: [cliPrefixes, 'python'],
+  go: [format2, 'go'],
+  hcloud: [format2, 'hcloud'],
+  hub: [format2, 'hub'],
+  serena: [format2, 'serena'],
+  graphify: [format2, 'graphify'],
+  repomix: [format2, 'repomix'],
+  codegraphcontext: [format2, 'codegraphcontext'],
+  java: [format2, 'java'],
+  node: [format2, 'node'],
+  'opensearch-elasticsearch': [format2, 'opensearch-elasticsearch'],
+  opentofu: [format2, 'opentofu'],
+  php: [format2, 'php'],
+  postgresql: [format2, 'postgresql'],
+  prisma: [format2, 'prisma'],
+  python: [format2, 'python'],
   rust: ['rust/build-output-grants.mjs'],
-  sqlite: [cliPrefixes, 'sqlite'],
-  ssh: [cliPrefixes, 'ssh'],
-  supabase: [cliPrefixes, 'supabase'],
-  terraform: [cliPrefixes, 'terraform'],
+  sqlite: [format2, 'sqlite'],
+  ssh: [format2, 'ssh'],
+  supabase: [format2, 'supabase'],
+  terraform: [format2, 'terraform'],
   testrun: ['testrun/build-program-help.mjs'],
-  workbench: [cliPrefixes, 'workbench'],
+  workbench: [format2, 'workbench'],
 };
 
 const args = process.argv.slice(2);

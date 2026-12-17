@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { nodeEngineCasesPath } from '../../../src/packs/node/engine-cases.mjs';
 import { spawnSync } from 'node:child_process';
@@ -10,7 +11,7 @@ import { candidate, casesFile, cwdRuleIds, directoryNames, nodeCommitlintCwdInve
   version } from '../../../src/packs/node/build-commitlint-cwd.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { nodeCommitlintCwdCases } from '../../../src/packs/node/commitlint-cwd-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = candidate) => readFileSync(new URL(name, root));

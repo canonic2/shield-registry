@@ -2,7 +2,7 @@
 
 To install your first pack, start with the [quickstart](../README.md#start-with-a-pack).
 The [pack table](../README.md#available-packs) links to each current coverage
-guide, including profile decisions, supported operations and optional settings.
+guide, including its decisions, supported operations and optional settings.
 
 ## Use and troubleshoot packs
 

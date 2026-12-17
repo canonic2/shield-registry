@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {cloudflareCases} from '../../src/packs/cloudflare/cases.mjs';
 import {directory, guide} from '../../src/packs/cloudflare/build.mjs';
 import {wranglerOperations, wranglerCompatibilityOperations, cloudflaredOperations, cloudflaredCompatibilityOperations} from '../../src/packs/cloudflare/inventory.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {caseFileNames, splitCaseFiles} from '../../src/validation/fixture-files.mjs';
 import {publishedCatalog} from '../../test-support/published-catalog.mjs';
 import {runShieldFixtures} from '../../src/validation/shield-fixtures.mjs';

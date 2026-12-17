@@ -1,8 +1,17 @@
 # Rust permissions 0.2.15
 
-Running a Cargo build output, such as `target/debug/acme`, still asks in every
-profile. The Ask now tells the agent to offer one session grant when it will run
-the same build several times, for example for a QA suite and its cleanup. The
+This release is in pack format 2 and requires Shield `>=0.87.0, <1.0.0`. Each
+rule has one decision: the one it had in the Recommended profile. The Loose and
+Strict profiles are gone, so the pack decides every request as the Recommended
+profile did. The fixtures keep the Recommended cases.
+
+Variables are now settings, with the same names and values: `cargo_executable`,
+`rustc_executable`, `rustdoc_executable`, `rustfmt_executable`,
+`rustup_executable`.
+
+Running a Cargo build output, such as `target/debug/acme`, still asks. The Ask
+now tells the agent to offer one session grant when it will run the same build
+several times, for example for a QA suite and its cleanup. The
 user reviews the whole batch once, and the grant ends with the conversation or
 when it expires. No decision changes from 0.2.14.
 
@@ -150,7 +159,6 @@ rebuilt binary then asks again. This form covers only commands without
 environment assignments, so the commands above, which set `TESTRUN_DATA_ROOT`,
 still ask each time.
 
-Requires Shield `>=0.81.0, <1.0.0`.
 See [0.2.14](../0.2.14/README.md) for the complete tool policy.
 
 Regenerate with `npm run build:pack -- rust`.

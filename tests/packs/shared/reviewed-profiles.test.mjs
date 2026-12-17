@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {gate} from '../../../src/packs/gate/policy.mjs';
 import {box} from '../../../src/packs/box/policy.mjs';
 import {testrun} from '../../../src/packs/testrun/policy.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 const directory = (name, version) => new URL(`../../../packs/canonic/${name}/${version}/`, import.meta.url);
 const read = (name, version, file = 'pack.yml') => JSON.parse(readFileSync(new URL(file, directory(name, version))));

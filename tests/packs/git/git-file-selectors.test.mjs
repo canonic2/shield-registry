@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {acceptingRules, candidate, casesFile, gitFileSelectorsPack, noIndexMessage, previous, removedRules, version} from '../../../src/packs/git/build-git-file-selectors.mjs';
 import {gitFileProjectCases, gitFileSelectorCases, missingGateDirectory, withMissingGateDirectory} from '../../../src/packs/git/git-file-selector-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = candidate) => readFileSync(new URL(name, root));

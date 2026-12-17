@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {candidate, casesFile, previous, rustRegistryReadsInventory, rustRegistry
   from '../../../src/packs/rust/build-registry-reads.mjs';
 import {registryReadCases} from '../../../src/packs/rust/registry-read-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = candidate) => readFileSync(new URL(name, root));

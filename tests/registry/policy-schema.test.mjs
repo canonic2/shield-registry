@@ -6,14 +6,14 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { schemaValidator } from '../../src/validation/schema-validation.mjs';
 import { schema } from '../../src/validation/policy-schema.mjs';
-import { validatorFor, singleEngine } from '../../src/packs/shared/pack-formats.mjs';
+import { validatorFor, singleEngine, formatTwo } from '../../src/packs/shared/pack-formats.mjs';
 
 const validate = schemaValidator(schema);
 const read = path => JSON.parse(readFileSync(new URL(path, new URL('../', import.meta.url))));
-const pack = (conditions = { domain: 'argv', executable: 'acme', arguments: { kind: 'any' } }, capabilities = ['argument-rules-v1', 'structured-rules-v1']) => ({
-  schema_version: 1, kind: 'pack', id: 'acme/inspection', version: '0.1.0', description: 'Acme inspection fixture',
+const pack = (conditions = { domain: 'argv', executable: 'acme', arguments: { kind: 'any' } }, capabilities = ['argument-rules-v1', 'structured-rules-v1'], decision = 'ask') => ({
+  schema_version: 2, kind: 'pack', id: 'acme/inspection', version: '0.1.0', description: 'Acme inspection fixture',
   license: 'MIT', maintainers: ['Acme'], engines: { shield: '*' }, capabilities,
-  rules: [{ id: 'inspect', decision: { loose: 'ask', recommended: 'ask', strict: 'deny' }, conditions }],
+  rules: [{ id: 'inspect', decision, conditions }],
 });
 function core(value) {
   const owner = mkdtempSync(join(tmpdir(), 'shield-schema-'));
@@ -71,15 +71,18 @@ test('Explicit argument paths declare their capability and require a complete gr
   if (process.env.SHIELD_BINARY) assert.equal(core(undeclared), 2);
 });
 test('Decision fixtures admit argv or normalized input and reject ambiguous cases', () => {
-  const common = {name: 'inspect', profile: 'recommended', expected: 'allow'};
+  const common = {name: 'inspect', expected: 'allow'};
   const input = {kind: 'shell', source: 'git status', dialect: 'posix', dialect_version: null, original_input: {}};
   for (const value of [{...common, argv: ['git', 'status']}, {...common, input}]) {
-    assert.equal(validate({schema_version: 1, cases: [value]}), true, JSON.stringify(validate.errors));
+    assert.equal(validate({schema_version: 2, cases: [value]}), true, JSON.stringify(validate.errors));
   }
   for (const value of [common, {...common, argv: []}, {...common, argv: ['git'], input},
-    {...common, input: {...input, unexpected: true}}]) {
-    assert.equal(validate({schema_version: 1, cases: [value]}), false);
+    {...common, input: {...input, unexpected: true}}, {...common, argv: ['git'], profile: 'recommended'},
+    {...common, argv: ['git'], variables: {repository: 'acme/app'}}]) {
+    assert.equal(validate({schema_version: 2, cases: [value]}), false);
   }
+  // Format 1 fixtures named a profile; the current schema refuses them.
+  assert.equal(validate({schema_version: 1, cases: [{...common, profile: 'recommended', argv: ['git']}]}), false);
 });
 
 test('Positional path indices require their capability and an operand selection', () => {
@@ -110,13 +113,16 @@ test('Generated schema is reproducible and immutable historical formats stay sep
     assert.equal(legacy(old), true);
     assert.equal(validate(old), false);
   }
-  // Structured releases for Shield 0.1.12 and earlier keep the single engine field.
+  // Structured releases for Shield 0.1.12 and earlier keep the single engine
+  // field; pack format 1 releases keep their frozen schema.
   const single = schemaValidator(read('../schemas/policy-shield-0.1.12.schema.json'));
+  const formatOne = schemaValidator(read('../schemas/policy-format-1.schema.json'));
   for (const path of read('../release.json').packs) {
     const published = read(`../${path}`);
     if (published.kind !== 'pack') continue;
     assert.equal(validatorFor(published)(published), true, path);
-    assert.equal(singleEngine(published) ? single(published) : validate(published), true, path);
+    assert.equal(singleEngine(published) ? single(published) : formatTwo(published) ? validate(published) : formatOne(published), true, path);
+    if (!formatTwo(published)) assert.equal(validate(published), false, path);
   }
 });
 test('Packs name Shield as the only program whose version they require', () => {
@@ -154,6 +160,11 @@ test('All six domains and structured grammar agree with Rust admission', () => {
   rejected(exactMcp);
   accepted({ schema_version: 1, kind: 'custom', capabilities: exactMcp.capabilities,
     rules: [{ ...exactMcp.rules[0], decision: 'ask' }] });
+  // Format 2 rules and unmet branches take one decision.
+  rejected(pack({ domain: 'argv', executable: 'acme', arguments: { kind: 'any' } }, undefined, { loose: 'ask', recommended: 'ask', strict: 'deny' }));
+  const unmet = structuredClone(required);
+  unmet.rules[0].on_unmet.decision = { loose: 'ask', recommended: 'deny', strict: 'deny' };
+  rejected(unmet);
 });
 test('Typed JSON field negation preserves missing-value and literal-data boundaries', () => {
   const capabilities = ['structured-rules-v1', 'negated-selectors-v1', 'field-negation-v1'];
@@ -199,15 +210,17 @@ test('Capability detection ignores exact typed JSON and accepts unordered comple
   effect.capabilities.push('possible-effects-v1');
   accepted(effect);
   const dependency = pack();
-  dependency.dependencies = [{ pack: 'acme/base', requirement: '^1.0', profiles: { loose: 'recommended', recommended: 'recommended', strict: 'strict' } }];
+  dependency.dependencies = [{ pack: 'acme/base', requirement: '^1.0' }];
   dependency.capabilities.push('dependencies-v1');
   accepted(dependency);
+  // Format 2 dependencies map no profiles.
+  rejected({ ...dependency, dependencies: [{ ...dependency.dependencies[0], profiles: { loose: 'recommended', recommended: 'recommended', strict: 'strict' } }] });
   dependency.dependencies = [];
   accepted(dependency);
   rejected({ ...pack(), dependencies: [] });
 });
 test('Reject old matchers, unknown fields, authority claims and invalid requirement branches', () => {
-  for (const change of [{ kind: 'custom' }, { schema_version: 2 }, { installer: 'unsupported' }, { capabilities: null }])
+  for (const change of [{ kind: 'custom' }, { schema_version: 1 }, { installer: 'unsupported' }, { capabilities: null }])
     rejected({ ...pack(), ...change });
   for (const arguments_ of [{ kind: 'contains', prefix: [], tokens: ['-f'] }, { kind: 'any', extra: true }, null])
     rejected(pack({ domain: 'argv', executable: 'acme', arguments: arguments_ }));
@@ -224,7 +237,7 @@ test('Reject old matchers, unknown fields, authority claims and invalid requirem
   const custom = { schema_version: 1, kind: 'custom', capabilities: value.capabilities,
     rules: [{ ...value.rules[0], decision: 'deny', expires_at: '2099-01-01T00:00:00Z' }] };
   accepted(custom);
-  rejected({ ...custom, rules: [{ ...custom.rules[0], decision: value.rules[0].decision }] });
+  rejected({ ...custom, rules: [{ ...custom.rules[0], decision: { loose: 'deny', recommended: 'deny', strict: 'deny' } }] });
 });
 test('Risk selectors remain restrictions and cannot establish Allow', () => {
   const value = pack({ domain: 'argv', executable: 'git', arguments: { kind: 'risk_tokens', prefix: ['push'], any_of: ['--force', { prefix: '+' }] } });
@@ -239,23 +252,27 @@ test('Rust is required for semantic option checks beyond structural JSON Schema'
   assert.equal(core(value), 2);
 });
 
-test('Pack variables, setup, preconditions and templates agree with Rust admission', () => {
+test('Pack settings, setup, preconditions and templates agree with Rust admission', () => {
   const value = pack();
-  value.capabilities.push('variables-v1', 'preconditions-v1', 'templates-v1');
-  value.variables = {manager: {type: 'choice', description: 'Project manager', values: ['acme', 'other'],
+  value.capabilities.push('settings-v1', 'preconditions-v1', 'templates-v1');
+  value.settings = {manager: {type: 'choice', description: 'Project manager', values: ['acme', 'other'],
     setup: {question: 'Select a manager?', unset: 'Any manager'}, suggest: [{file: 'acme.lock', value: 'acme'}]}};
   value.preconditions = [{id: 'manager', conditions: {domain: 'argv', executable: 'acme'},
-    requires_any: [{executable: {var: 'manager'}}], on_unmet: {decision: 'deny', message: 'Use {{manager}}.'}}];
+    requires_any: [{executable: {setting: 'manager'}}], on_unmet: {decision: 'deny', message: 'Use {{manager}}.'}}];
   accepted(value);
+  // A group heads related settings in setup and inspection.
+  accepted({...value, settings: {manager: {...value.settings.manager, group: 'Package managers'}}});
+  for (const group of [' ', 'a'.repeat(65), 'Two\nlines'])
+    rejected({...value, settings: {manager: {...value.settings.manager, group}}});
   rejected({...value, capabilities: value.capabilities.filter(cap => cap !== 'preconditions-v1')});
-  rejected({...value, variables: {manager: {...value.variables.manager, installer: 'unsupported'}}});
+  rejected({...value, settings: {manager: {...value.settings.manager, installer: 'unsupported'}}});
   rejected({...value, preconditions: [{...value.preconditions[0], on_unmet: {decision: 'allow'}}]});
   rejected({...value, preconditions: [{...value.preconditions[0], fallback: true}]});
   rejected({...value, preconditions: [{...value.preconditions[0], requires_any: []}]});
-  rejected({...value, variables: {manager: {...value.variables.manager, setup: {placeholder: 'acme'}}}});
+  rejected({...value, settings: {manager: {...value.settings.manager, setup: {placeholder: 'acme'}}}});
 });
 
-test('All variable types and pack-only references retain custom-document boundaries', () => {
+test('All setting types and pack-only references retain custom-document boundaries', () => {
   const declarations = {
     choice: {type: 'choice', values: ['acme'], default: 'acme'},
     string: {type: 'string', max_length: 64, setup: {value: 'Only this name', placeholder: 'acme'}},
@@ -264,14 +281,14 @@ test('All variable types and pack-only references retain custom-document boundar
   };
   for (const [name, declaration] of Object.entries(declarations)) {
     const value = pack();
-    value.capabilities.push('variables-v1');
-    value.variables = {setting: {description: 'Acme setting', ...declaration}};
+    value.capabilities.push('settings-v1');
+    value.settings = {setting: {description: 'Acme setting', ...declaration}};
     if (name === 'path') {
-      value.rules[0].conditions.cwd = {within: {var: 'setting'}};
+      value.rules[0].conditions.cwd = {within: {setting: 'setting'}};
       value.capabilities.push('location-v1');
     } else if (name === 'boolean') {
-      value.rules[0].when = [{var: 'setting', equals: true}];
-    } else value.rules[0].conditions.executable = {var: 'setting'};
+      value.rules[0].when = [{setting: 'setting', equals: true}];
+    } else value.rules[0].conditions.executable = {setting: 'setting'};
     accepted(value);
     const custom = {schema_version: 1, kind: 'custom', capabilities: value.capabilities,
       rules: [{...value.rules[0], decision: 'ask'}]};
@@ -287,16 +304,16 @@ test('All variable types and pack-only references retain custom-document boundar
 
 test('Optional option matches and conditional presence resolve in pack grammars only', () => {
   const value = pack();
-  value.capabilities.push('variables-v1');
-  value.variables = {profile: {type: 'string', description: 'Acme profile'}};
+  value.capabilities.push('settings-v1');
+  value.settings = {profile: {type: 'string', description: 'Acme profile'}};
   value.rules[0].conditions.arguments = {kind: 'options', prefix: ['inspect'], flags: [],
-    values: [{name: '--profile', match: {var: 'profile', unset: 'any'}}], operands: false,
-    require_all: [{name: '--profile', when: [{var: 'profile', set: true}]}]};
+    values: [{name: '--profile', match: {setting: 'profile', unset: 'any'}}], operands: false,
+    require_all: [{name: '--profile', when: [{setting: 'profile', set: true}]}]};
   accepted(value);
-  rejected({...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions, executable: {var: 'profile', unset: 'any'}}}]});
-  const fixture = {schema_version: 1, cases: [{name: 'selected', profile: 'recommended', expected: 'deny', argv: ['acme'], variables: {profile: 'acme-read'}}]};
+  rejected({...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions, executable: {setting: 'profile', unset: 'any'}}}]});
+  const fixture = {schema_version: 2, cases: [{name: 'selected', expected: 'deny', argv: ['acme'], settings: {profile: 'acme-read'}}]};
   assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
-  assert.equal(validate({...fixture, cases: [{...fixture.cases[0], variables: {profile: null}}]}), false);
+  assert.equal(validate({...fixture, cases: [{...fixture.cases[0], settings: {profile: null}}]}), false);
 });
 
 test('Selector directory options take one directory value', () => {
@@ -309,40 +326,40 @@ test('Selector directory options take one directory value', () => {
   rejected({...value, directory_options: [{...value.directory_options[0], value: 'file', files: ['acme.json']}]});
 });
 
-test('Joined exact parts need a variable and their capability', () => {
+test('Joined exact parts need a setting and their capability', () => {
   const value = pack();
-  value.capabilities.push('variables-v1', 'variable-exact-parts-v1');
-  value.variables = {repository: {type: 'string', description: 'Acme repository'}};
-  value.rules[0].conditions.arguments = {kind: 'prefix', values: ['api', {exact: ['repos/', {var: 'repository'}]}]};
+  value.capabilities.push('settings-v1', 'setting-exact-parts-v1');
+  value.settings = {repository: {type: 'string', description: 'Acme repository'}};
+  value.rules[0].conditions.arguments = {kind: 'prefix', values: ['api', {exact: ['repos/', {setting: 'repository'}]}]};
   accepted(value);
   rejected({...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions,
     arguments: {kind: 'prefix', values: ['api', {exact: ['repos/', 'acme']}]}}}]});
-  const custom = {schema_version: 1, kind: 'custom', capabilities: value.capabilities.filter(cap => !cap.startsWith('variable')),
+  const custom = {schema_version: 1, kind: 'custom', capabilities: value.capabilities.filter(cap => !cap.startsWith('setting')),
     rules: [{...value.rules[0], decision: 'ask'}]};
   rejected(custom);
   if (process.env.SHIELD_BINARY) {
-    assert.equal(core({...value, capabilities: value.capabilities.filter(cap => cap !== 'variable-exact-parts-v1')}), 2);
+    assert.equal(core({...value, capabilities: value.capabilities.filter(cap => cap !== 'setting-exact-parts-v1')}), 2);
   }
 });
 
 test('Pack identity choices resolve for file and shell domains as well as executables', () => {
-  const file = pack({domain: 'file', action: {var: 'action'}}, ['structured-rules-v1', 'location-v1', 'variables-v1']);
-  file.variables = {action: {type: 'choice', description: 'Acme file action', values: ['read', 'write']}};
+  const file = pack({domain: 'file', action: {setting: 'action'}}, ['structured-rules-v1', 'location-v1', 'settings-v1']);
+  file.settings = {action: {type: 'choice', description: 'Acme file action', values: ['read', 'write']}};
   accepted(file);
-  const shell = pack({domain: 'shell', source: {var: 'source'}, dialect: {var: 'dialect'}}, ['structured-rules-v1', 'variables-v1']);
-  shell.variables = {source: {type: 'string', description: 'Acme command'}, dialect: {type: 'choice', description: 'Acme dialect', values: ['posix', 'bash']}};
+  const shell = pack({domain: 'shell', source: {setting: 'source'}, dialect: {setting: 'dialect'}}, ['structured-rules-v1', 'settings-v1']);
+  shell.settings = {source: {type: 'string', description: 'Acme command'}, dialect: {type: 'choice', description: 'Acme dialect', values: ['posix', 'bash']}};
   accepted(shell);
 });
 
-test('Rust resolves declaration-dependent feature inventories rather than treating variables as literal JSON', {skip: !process.env.SHIELD_BINARY}, () => {
+test('Rust resolves declaration-dependent feature inventories rather than treating settings as literal JSON', {skip: !process.env.SHIELD_BINARY}, () => {
   const value = pack();
-  value.variables = {profile: {type: 'string', description: 'Acme profile'}};
-  value.capabilities.push('variables-v1');
-  value.rules[0].conditions.executable = {var: 'profile'};
+  value.settings = {profile: {type: 'string', description: 'Acme profile'}};
+  value.capabilities.push('settings-v1');
+  value.rules[0].conditions.executable = {setting: 'profile'};
   accepted(value);
   // Structural source validation cannot evaluate an undeclared name or know
-  // whether an extra capability appears after variable resolution.
-  const unknown = {...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions, executable: {var: 'missing'}}}]};
+  // whether an extra capability appears after setting resolution.
+  const unknown = {...value, rules: [{...value.rules[0], conditions: {...value.rules[0].conditions, executable: {setting: 'missing'}}}]};
   assert.equal(validate(unknown), true);
   assert.equal(core(unknown), 2);
   const extra = {...value, capabilities: [...value.capabilities, 'glob-v1']};

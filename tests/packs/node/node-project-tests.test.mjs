@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -7,7 +8,7 @@ import { candidate, previous, nodeProjectTestsRelease } from '../../../src/packs
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { nodeEngineCasesPath } from '../../../src/packs/node/engine-cases.mjs';
 import { nodeProjectTestsCases } from '../../../src/packs/node/project-tests-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const read = async (directory, name) => JSON.parse(await readFile(new URL(name, directory)));

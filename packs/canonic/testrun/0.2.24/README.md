@@ -1,8 +1,14 @@
 # canonic/testrun 0.2.24
 
-Requires Shield `>=0.82.0, <1.0.0`.
+This release is in pack format 2 and requires Shield `>=0.87.0, <1.0.0`. Each
+rule has one decision: the one it had in the Recommended profile. The Loose and
+Strict profiles are gone, so the pack decides every request as the Recommended
+profile did. The fixtures keep the Recommended cases.
 
-Built-in help for the commands that run programs is Allow in every profile.
+Variables are now settings, with the same names and values:
+`windows_executable`, `codex_host_testrun_browser`.
+
+Built-in help for the commands that run programs is Allow.
 `--help` and `-h` print help and exit before the command starts, so
 `testrun suite run --help` no longer asks as if it ran a suite.
 

@@ -1,0 +1,1085 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "empty-recommended",
+      "argv": [
+        "tofu"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-recommended",
+      "argv": [
+        "tofu",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-long-recommended",
+      "argv": [
+        "tofu",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-recommended",
+      "argv": [
+        "tofu",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-json-recommended",
+      "argv": [
+        "tofu",
+        "version",
+        "-json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-flag-recommended",
+      "argv": [
+        "tofu",
+        "-version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-long-recommended",
+      "argv": [
+        "tofu",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-operand-recommended",
+      "argv": [
+        "tofu",
+        "version",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recommended",
+      "argv": [
+        "tofu",
+        "fmt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-file-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-dir-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "modules"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-check-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-check",
+        "-diff"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-booleans-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-list=false",
+        "-write=false",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-recursive-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-implicit-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-false-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive=false",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-recursive-numeric-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive=1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-capital-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive=True"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-short-bool-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-recursive=t"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-multiple-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "main.tf",
+        "modules"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-new-display-option-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-future-display",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-stdin-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-outside-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-parent-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "../main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-mixed-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "main.tf",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-protected-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        ".shield/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-git-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        ".git/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-agent-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        ".codex/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-separator-recommended",
+      "argv": [
+        "tofu",
+        "fmt",
+        "--",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "fmt",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-chdir-operand-outside-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "fmt",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-protected-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.codex",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-escape-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "fmt",
+        "../main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-outside-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=/outside",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-split-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        "modules",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-recommended",
+      "argv": [
+        "tofu",
+        "init"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-backend-recommended",
+      "argv": [
+        "tofu",
+        "init",
+        "-backend-config=/outside/backend.hcl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-migrate-recommended",
+      "argv": [
+        "tofu",
+        "init",
+        "-migrate-state",
+        "-force-copy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "get-recommended",
+      "argv": [
+        "tofu",
+        "get",
+        "-update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "validate-recommended",
+      "argv": [
+        "tofu",
+        "validate",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-recommended",
+      "argv": [
+        "tofu",
+        "plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-out-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-out=/outside/plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-var-file-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-var-file=/outside/prod.tfvars"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-destroy-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-no-refresh-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-refresh=false",
+        "-lock=false"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-invoke-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-invoke=action.example.test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "console-recommended",
+      "argv": [
+        "tofu",
+        "console"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graph-recommended",
+      "argv": [
+        "tofu",
+        "graph",
+        "-plan=/outside/plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-json-recommended",
+      "argv": [
+        "tofu",
+        "output",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-raw-recommended",
+      "argv": [
+        "tofu",
+        "output",
+        "-raw",
+        "password"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "show-recommended",
+      "argv": [
+        "tofu",
+        "show",
+        "-json",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-recommended",
+      "argv": [
+        "tofu",
+        "providers"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-schema-recommended",
+      "argv": [
+        "tofu",
+        "providers",
+        "schema",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-lock-recommended",
+      "argv": [
+        "tofu",
+        "providers",
+        "lock",
+        "-fs-mirror=/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-mirror-recommended",
+      "argv": [
+        "tofu",
+        "providers",
+        "mirror",
+        "/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "metadata-recommended",
+      "argv": [
+        "tofu",
+        "metadata",
+        "functions",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-list-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-show-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "show",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-pull-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "pull"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-list-recommended",
+      "argv": [
+        "tofu",
+        "workspace",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-show-recommended",
+      "argv": [
+        "tofu",
+        "workspace",
+        "show"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-select-recommended",
+      "argv": [
+        "tofu",
+        "workspace",
+        "select",
+        "-or-create",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-new-recommended",
+      "argv": [
+        "tofu",
+        "workspace",
+        "new",
+        "-state=/outside/state",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-recommended",
+      "argv": [
+        "tofu",
+        "apply"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-auto-recommended",
+      "argv": [
+        "tofu",
+        "apply",
+        "-auto-approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-plan-recommended",
+      "argv": [
+        "tofu",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-destroy-recommended",
+      "argv": [
+        "tofu",
+        "apply",
+        "-destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "destroy-recommended",
+      "argv": [
+        "tofu",
+        "destroy",
+        "-auto-approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "test-recommended",
+      "argv": [
+        "tofu",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "test-filter-recommended",
+      "argv": [
+        "tofu",
+        "test",
+        "-filter=tests/main.tftest.hcl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "import-recommended",
+      "argv": [
+        "tofu",
+        "import",
+        "aws_instance.web",
+        "i-example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "refresh-recommended",
+      "argv": [
+        "tofu",
+        "refresh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "taint-recommended",
+      "argv": [
+        "tofu",
+        "taint",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "untaint-recommended",
+      "argv": [
+        "tofu",
+        "untaint",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unlock-recommended",
+      "argv": [
+        "tofu",
+        "force-unlock",
+        "-force",
+        "example-lock"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-mv-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "mv",
+        "aws_instance.old",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-rm-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-push-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "push",
+        "-force",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-replace-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "replace-provider",
+        "example/old",
+        "example/new"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-unknown-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "future-operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-delete-recommended",
+      "argv": [
+        "tofu",
+        "workspace",
+        "delete",
+        "-force",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "login-recommended",
+      "argv": [
+        "tofu",
+        "login",
+        "app.terraform.io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "logout-recommended",
+      "argv": [
+        "tofu",
+        "logout"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "autocomplete-recommended",
+      "argv": [
+        "tofu",
+        "-install-autocomplete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "uninstall-autocomplete-recommended",
+      "argv": [
+        "tofu",
+        "-uninstall-autocomplete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-recommended",
+      "argv": [
+        "tofu",
+        "future-operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "missing-chdir-recommended",
+      "argv": [
+        "tofu",
+        "-chdir"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "repeated-chdir-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=modules",
+        "-chdir=/outside",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mutation-help-recommended",
+      "argv": [
+        "tofu",
+        "destroy",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "test-help-recommended",
+      "argv": [
+        "tofu",
+        "test",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "state-help-recommended",
+      "argv": [
+        "tofu",
+        "state",
+        "rm",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-plus-execution-recommended",
+      "argv": [
+        "tofu",
+        "apply",
+        "-help",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "global-help-mutation-recommended",
+      "argv": [
+        "tofu",
+        "-help",
+        "apply"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "env-list-recommended",
+      "argv": [
+        "tofu",
+        "env",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "env-select-recommended",
+      "argv": [
+        "tofu",
+        "env",
+        "select",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "env-delete-recommended",
+      "argv": [
+        "tofu",
+        "env",
+        "delete",
+        "-force",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tofu-var-recommended",
+      "argv": [
+        "tofu",
+        "plan",
+        "-var-file=values.tofuvars",
+        "-exclude=module.legacy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-apply-saved.plan-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-destroy-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-test-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-state-rm-aws_instance.web-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-workspace-delete-prod-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "workspace",
+        "delete",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-login-recommended",
+      "argv": [
+        "tofu",
+        "-chdir=.",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-apply-saved.plan-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-destroy-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-test-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-state-rm-aws_instance.web-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-workspace-delete-prod-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "workspace",
+        "delete",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-login-recommended",
+      "argv": [
+        "tofu",
+        "-chdir",
+        ".",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "installed--usr-bin--recommended",
+      "argv": [
+        "/usr/bin/tofu",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "installed--usr-local-bin--recommended",
+      "argv": [
+        "/usr/local/bin/tofu",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "installed--opt-homebrew-bin--recommended",
+      "argv": [
+        "/opt/homebrew/bin/tofu",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unmatched-tofu-evil-recommended",
+      "argv": [
+        "tofu-evil",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unmatched--outside-bin-tofu-recommended",
+      "argv": [
+        "/outside/bin/tofu",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unmatched-terraform-recommended",
+      "argv": [
+        "terraform",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unbound-mcp-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "tofu",
+        "tool": "apply",
+        "arguments": {},
+        "original_input": {}
+      }
+    }
+  ]
+}

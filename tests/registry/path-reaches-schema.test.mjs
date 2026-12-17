@@ -11,7 +11,7 @@ const reaches = {root: 'project', path: 'policy/settings.yml'};
 const targets = {action: 'remove', any: {reaches}};
 const capabilities = ['structured-rules-v1', 'location-v1', 'path-reaches-v1'];
 const pack = {
-  schema_version: 1, kind: 'pack', id: 'example/reaches', version: '1.0.0',
+  schema_version: 2, kind: 'pack', id: 'example/reaches', version: '1.0.0',
   description: 'Inspect a named policy file before a change', license: 'MIT', maintainers: ['Example'],
   engines: {shield: '>=0.75.0'}, capabilities,
   rules: [{id: 'inspect-removal', decision: 'ask', conditions: {domain: 'file', action: 'remove', targets}}],

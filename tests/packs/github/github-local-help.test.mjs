@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { destination, githubLocalHelpArtifacts, githubLocalHelpGuide, version } from '../../../src/packs/github/build-local-help.mjs';
 import { githubPack0116 } from '../../../src/packs/github/build-graphql-pack.mjs';
 import { githubRepositoryCaseCases } from '../../../src/packs/github/repository-case-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = destination) => readFileSync(new URL(name, root), 'utf8');

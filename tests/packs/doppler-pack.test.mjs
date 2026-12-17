@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -12,7 +13,7 @@ import {dopplerCases, mcpCase, transport} from '../../src/packs/doppler/cases.mj
 import {mcpMetadata, mcpProtected, mcpReview} from '../../src/packs/doppler/mcp.mjs';
 import {dopplerInventory, dopplerPack} from '../../src/packs/doppler/policy.mjs';
 import {caseFileNames, splitCaseFiles} from '../../src/validation/fixture-files.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
 
 const read = file => readFileSync(new URL(file, directory), 'utf8');

@@ -12,10 +12,12 @@
 //    remote code, deletion, and reads across the account's repositories.
 // 4. Allow every other built-in command; Strict asks. An unknown first word is
 //    an installed extension or alias, which runs its own program, so it asks.
-import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
 import {caseFileNames} from '../../validation/fixture-files.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
+import {conversionText, writeRelease} from '../shared/build-format-2.mjs';
+import {format2CaseFiles, format2Pack} from '../shared/pack-format-2.mjs';
 import {widensSearch} from './build-repository-maintenance.mjs';
 import {allowByDefaultCases, changedDecision} from './allow-by-default-cases.mjs';
 
@@ -104,7 +106,7 @@ export async function githubAllowByDefaultPack() {
   const pack = await read('pack.yml');
   pack.version = version;
   pack.description = 'GitHub CLI and official MCP permissions, allowed by default. Asks before API writes, publishing, credential changes, extensions, deletion and remote code; denies printing tokens. An optional list of OWNER/REPO targets refuses other repositories. Release downloads write into approved folders. Codex host access for tracker reads. actionlint checks of workflow files in approved folders.';
-  pack.variables.repository.description = 'Optional exact OWNER/REPO values for CLI and MCP, such as a fork and its upstream. A CLI request that names another repository, or takes it from the local checkout, is refused. Reads across the whole account and GraphQL roots other than repository(owner, name) ask, and Strict refuses them. Other requests decide as they do without the setting. Listed GraphQL mutations keep their separate target review.';
+  pack.variables.repository.description = 'Optional exact OWNER/REPO values for CLI and MCP, such as a fork and its upstream. A CLI request that names another repository, or takes it from the local checkout, is refused. Reads across the whole account and GraphQL roots other than repository(owner, name) ask. Other requests decide as they do without the setting. Listed GraphQL mutations keep their separate target review.';
   pack.capabilities = [...new Set([...pack.capabilities, 'negated-selectors-v1', 'unknown-options-v1'])].sort();
   for (const id of removedGates) take(pack.preconditions, id);
   pack.preconditions = pack.preconditions.filter(gate => !removedGates.includes(gate.id));
@@ -241,7 +243,8 @@ export async function githubAllowByDefaultPack() {
   rule('cli-unlisted').reason = 'An unknown gh command is an installed extension or alias, which runs its own program.';
   for (const {id, on_unmet} of pack.preconditions)
     if (on_unmet.message?.length > 512) throw Error(`${id} guidance is ${on_unmet.message.length} characters`);
-  return pack;
+  // Pack format 2 for Shield 0.87.0: each rule keeps its Recommended decision.
+  return format2Pack(pack);
 }
 
 export async function githubAllowByDefaultInventory() {
@@ -253,22 +256,22 @@ export async function githubAllowByDefaultInventory() {
   return inventory;
 }
 
-// Retained rows change by intent; every other byte stays as published.
+// Retained rows change by intent; every other row stays as published.
 export async function retainedCases(name) {
-  const source = await readFile(new URL(name, previous), 'utf8');
-  const document = JSON.parse(source);
-  let changed = false;
-  for (const row of document.cases) {
-    const decision = changedDecision(row);
-    if (decision && decision !== row.expected) [row.expected, changed] = [decision, true];
-  }
-  return changed ? JSON.stringify(document, null, 2) + '\n' : source;
+  const document = JSON.parse(await readFile(new URL(name, previous), 'utf8'));
+  for (const row of document.cases) row.expected = changedDecision(row) ?? row.expected;
+  return document;
 }
 
-export const casesFile = async () => `cases-${(await caseFileNames(previous)).length + 1}.json`;
+/** The retained fixtures and the new cases, in format 2. */
+export async function caseFiles() {
+  const retained = await Promise.all((await caseFileNames(previous)).map(retainedCases));
+  return format2CaseFiles([...retained, allowByDefaultCases]);
+}
 
-export const guide = `# canonic/github ${version}
+export const guide = pack => `# canonic/github ${version}
 
+${conversionText(pack)}
 ## Allowed by default
 
 Earlier versions asked about, or with the repository setting refused, every
@@ -284,25 +287,22 @@ CLI requests are now decided in this order:
 3. **Known risks ask.** API writes, request bodies, custom headers and other
    hosts; releases, gists, pull request reviews and workflow runs; new, forked,
    synced and cloned repositories; credentials, keys, secrets, aliases and
-   extensions (Loose allows these); codespaces and other agents; deletion; and
-   \`--jq\` expressions that read the environment.
-4. **Everything else is allowed** in Loose and Recommended. Strict asks, except
-   for the reads it lists and, with the setting, plain REST reads.
+   extensions; codespaces and other agents; deletion; and \`--jq\` expressions
+   that read the environment.
+4. **Everything else is allowed.**
 
 An unknown first word, such as \`gh acme\`, is an installed extension or alias.
 It runs its own program, so it asks.
 
 With the setting, some requests name no repository but can return data from all
 of them: \`gh status\`, \`gh repo list\`, \`gh api user/repos\`, \`search/...\`,
-\`notifications\` and GraphQL roots such as \`viewer\`. These ask, and Strict
-refuses them. Other endpoints, such as \`user\` or \`meta\`, are allowed. This
+\`notifications\` and GraphQL roots such as \`viewer\`. These ask. Other endpoints, such as \`user\` or \`meta\`, are allowed. This
 list of account-wide endpoints is a named one, so an endpoint it misses is
 allowed.
 
 MCP, \`actionlint\`, release download path checks and the other settings are
 unchanged.
 
-Requires Shield \`>=0.79.0, <1.0.0\` with the declared capabilities.
 See [0.11.27](../0.11.27/README.md) for Codex CLI approval and
 [0.11.26](../0.11.26/README.md) for the earlier tool policy.
 
@@ -311,13 +311,9 @@ Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/github
 `;
 
 export async function build() {
-  await mkdir(candidate, {recursive: true});
-  await copyFile(new URL('LICENSE', previous), new URL('LICENSE', candidate));
-  for (const name of await caseFileNames(previous)) await writeFile(new URL(name, candidate), await retainedCases(name));
-  await writeFile(new URL('README.md', candidate), guide);
-  await writeFile(new URL('pack.yml', candidate), JSON.stringify(await githubAllowByDefaultPack()) + '\n');
-  await writeFile(new URL('commands.json', candidate), JSON.stringify(await githubAllowByDefaultInventory()) + '\n');
-  await writeFile(new URL(await casesFile(), candidate), JSON.stringify(allowByDefaultCases, null, 2) + '\n');
+  const pack = await githubAllowByDefaultPack();
+  await writeRelease(candidate, previous, {pack, cases: await caseFiles(), guide: guide(pack),
+    commands: JSON.stringify(await githubAllowByDefaultInventory()) + '\n'});
 }
 
 if (isMain(import.meta.url)) await build();

@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "run-rerun-full-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-failed-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--failed",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-short-repo-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "-R",
+        "acme/app",
+        "123456"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-leading-repo-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "--repo=acme/registry",
+        "rerun",
+        "--failed",
+        "123456"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-implicit-repo-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-other-repo-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--repo",
+        "outside/registry"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-other-host-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "-R",
+        "outside.example/acme/registry"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-repo-override-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "-R",
+        "acme/app",
+        "rerun",
+        "123456",
+        "--repo",
+        "outside/registry"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-repo-override-reversed-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--repo",
+        "outside/registry",
+        "-R",
+        "acme/app"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-missing-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-extra-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "123457",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-zero-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "0",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-url-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "https://github.com/acme/registry/actions/runs/123456",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-job-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--job",
+        "654321",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-debug-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--debug",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-repo-after-separator-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-without-setting-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "123456",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-watch-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "watch",
+        "123456",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-view-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "acme/registry"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "123456",
+        "--repo",
+        "acme/registry"
+      ],
+      "expected": "allow"
+    }
+  ]
+}

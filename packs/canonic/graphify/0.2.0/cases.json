@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-graphify-recommended",
+      "argv": [
+        "graphify",
+        "extract",
+        ".",
+        "--code-only",
+        "--cargo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-home-graphify-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/graphify",
+        "--future-option",
+        "/outside/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-bare-graphify-recommended",
+      "argv": [
+        "graphify"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unrelated-graphify-recommended",
+      "argv": [
+        "graphify-unrelated"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unmatched-graphify-recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "graphify",
+        "tool": "query_graph",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-graphify-query_graph-recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "graphify-mcp",
+            "args": [
+              "--graph",
+              "/project/graph.json"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/graphify": "graphify"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "query_graph",
+        "arguments": {
+          "question": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-graphify-triage_prs-recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "graphify-mcp",
+            "args": [
+              "--graph",
+              "/project/graph.json"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/graphify": "graphify"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "triage_prs",
+        "arguments": {
+          "question": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-graphify-future_operation-recommended",
+      "mcp": {
+        "acme-code": {
+          "transport": {
+            "type": "stdio",
+            "command": "graphify-mcp",
+            "args": [
+              "--graph",
+              "/project/graph.json"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "acme-code",
+            "codex": "acme-code"
+          },
+          "packs": {
+            "canonic/graphify": "graphify"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "acme-code",
+        "tool": "future_operation",
+        "arguments": {
+          "question": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

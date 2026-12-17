@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import test from 'node:test';
 import {diffRepositoryPathRevision, gateStashRevision, gatePublicSelectors, gitGateStashFixtureCases,
   gitGateStashPack} from '../../../src/packs/git/build-allow-by-default.mjs';
 import {caseFileNames, splitCaseFiles} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const directory = version => new URL(`../../../packs/canonic/git/${version}/`, import.meta.url);

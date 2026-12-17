@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -7,7 +8,7 @@ import test from 'node:test';
 import {candidate, previous, casesFile, investigationPack, investigationInventory} from '../../src/packs/apple/build-investigation.mjs';
 import {investigationCases, retainedDecision, changedInvocations} from '../../src/packs/apple/investigation-cases.mjs';
 import {caseFileNames} from '../../src/validation/fixture-files.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
 import {runShieldFixtures} from '../../src/validation/shield-fixtures.mjs';
 const json = (name, root = candidate) => JSON.parse(readFileSync(new URL(name, root)));

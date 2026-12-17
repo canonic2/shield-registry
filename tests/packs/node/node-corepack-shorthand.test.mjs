@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { nodeEngineCasesPath } from '../../../src/packs/node/engine-cases.mjs';
 import { spawnSync } from 'node:child_process';
@@ -8,7 +9,7 @@ import test from 'node:test';
 import { candidate, nodeCorepackShorthandPack, previous, shorthandRule } from '../../../src/packs/node/build-corepack-shorthand.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { nodeCorepackShorthandCases } from '../../../src/packs/node/corepack-shorthand-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const read = (file, root = candidate) => readFile(new URL(file, root));

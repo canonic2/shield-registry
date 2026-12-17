@@ -1,0 +1,1064 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "empty-recommended",
+      "argv": [
+        "terraform"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-recommended",
+      "argv": [
+        "terraform",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-long-recommended",
+      "argv": [
+        "terraform",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-recommended",
+      "argv": [
+        "terraform",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-json-recommended",
+      "argv": [
+        "terraform",
+        "version",
+        "-json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-flag-recommended",
+      "argv": [
+        "terraform",
+        "-version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-long-recommended",
+      "argv": [
+        "terraform",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-operand-recommended",
+      "argv": [
+        "terraform",
+        "version",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recommended",
+      "argv": [
+        "terraform",
+        "fmt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-file-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-dir-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "modules"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-check-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-check",
+        "-diff"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-booleans-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-list=false",
+        "-write=false",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-recursive-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-implicit-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-false-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive=false",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-recursive-numeric-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive=1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-capital-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive=True"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-recursive-short-bool-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-recursive=t"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-multiple-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "main.tf",
+        "modules"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-new-display-option-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-future-display",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-stdin-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-outside-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-parent-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "../main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-mixed-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "main.tf",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-protected-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        ".shield/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-git-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        ".git/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-agent-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        ".codex/config.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-separator-recommended",
+      "argv": [
+        "terraform",
+        "fmt",
+        "--",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "fmt",
+        "main.tf"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fmt-chdir-operand-outside-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "fmt",
+        "/outside/main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-protected-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.codex",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-escape-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "fmt",
+        "../main.tf"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-outside-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=/outside",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fmt-chdir-split-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        "modules",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-recommended",
+      "argv": [
+        "terraform",
+        "init"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-backend-recommended",
+      "argv": [
+        "terraform",
+        "init",
+        "-backend-config=/outside/backend.hcl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-migrate-recommended",
+      "argv": [
+        "terraform",
+        "init",
+        "-migrate-state",
+        "-force-copy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "get-recommended",
+      "argv": [
+        "terraform",
+        "get",
+        "-update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "validate-recommended",
+      "argv": [
+        "terraform",
+        "validate",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-recommended",
+      "argv": [
+        "terraform",
+        "plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-out-recommended",
+      "argv": [
+        "terraform",
+        "plan",
+        "-out=/outside/plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-var-file-recommended",
+      "argv": [
+        "terraform",
+        "plan",
+        "-var-file=/outside/prod.tfvars"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-destroy-recommended",
+      "argv": [
+        "terraform",
+        "plan",
+        "-destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-no-refresh-recommended",
+      "argv": [
+        "terraform",
+        "plan",
+        "-refresh=false",
+        "-lock=false"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "plan-invoke-recommended",
+      "argv": [
+        "terraform",
+        "plan",
+        "-invoke=action.example.test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "console-recommended",
+      "argv": [
+        "terraform",
+        "console"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graph-recommended",
+      "argv": [
+        "terraform",
+        "graph",
+        "-plan=/outside/plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-json-recommended",
+      "argv": [
+        "terraform",
+        "output",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-raw-recommended",
+      "argv": [
+        "terraform",
+        "output",
+        "-raw",
+        "password"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "show-recommended",
+      "argv": [
+        "terraform",
+        "show",
+        "-json",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-recommended",
+      "argv": [
+        "terraform",
+        "providers"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-schema-recommended",
+      "argv": [
+        "terraform",
+        "providers",
+        "schema",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-lock-recommended",
+      "argv": [
+        "terraform",
+        "providers",
+        "lock",
+        "-fs-mirror=/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "providers-mirror-recommended",
+      "argv": [
+        "terraform",
+        "providers",
+        "mirror",
+        "/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "metadata-recommended",
+      "argv": [
+        "terraform",
+        "metadata",
+        "functions",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-list-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-show-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "show",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-pull-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "pull"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-list-recommended",
+      "argv": [
+        "terraform",
+        "workspace",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-show-recommended",
+      "argv": [
+        "terraform",
+        "workspace",
+        "show"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-select-recommended",
+      "argv": [
+        "terraform",
+        "workspace",
+        "select",
+        "-or-create",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-new-recommended",
+      "argv": [
+        "terraform",
+        "workspace",
+        "new",
+        "-state=/outside/state",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-recommended",
+      "argv": [
+        "terraform",
+        "apply"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-auto-recommended",
+      "argv": [
+        "terraform",
+        "apply",
+        "-auto-approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-plan-recommended",
+      "argv": [
+        "terraform",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "apply-destroy-recommended",
+      "argv": [
+        "terraform",
+        "apply",
+        "-destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "destroy-recommended",
+      "argv": [
+        "terraform",
+        "destroy",
+        "-auto-approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "test-recommended",
+      "argv": [
+        "terraform",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "test-filter-recommended",
+      "argv": [
+        "terraform",
+        "test",
+        "-filter=tests/main.tftest.hcl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "import-recommended",
+      "argv": [
+        "terraform",
+        "import",
+        "aws_instance.web",
+        "i-example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "refresh-recommended",
+      "argv": [
+        "terraform",
+        "refresh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "taint-recommended",
+      "argv": [
+        "terraform",
+        "taint",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "untaint-recommended",
+      "argv": [
+        "terraform",
+        "untaint",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unlock-recommended",
+      "argv": [
+        "terraform",
+        "force-unlock",
+        "-force",
+        "example-lock"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-mv-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "mv",
+        "aws_instance.old",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-rm-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-push-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "push",
+        "-force",
+        "/outside/state"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-replace-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "replace-provider",
+        "example/old",
+        "example/new"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "state-unknown-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "future-operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workspace-delete-recommended",
+      "argv": [
+        "terraform",
+        "workspace",
+        "delete",
+        "-force",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "login-recommended",
+      "argv": [
+        "terraform",
+        "login",
+        "app.terraform.io"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "logout-recommended",
+      "argv": [
+        "terraform",
+        "logout"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "autocomplete-recommended",
+      "argv": [
+        "terraform",
+        "-install-autocomplete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "uninstall-autocomplete-recommended",
+      "argv": [
+        "terraform",
+        "-uninstall-autocomplete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-recommended",
+      "argv": [
+        "terraform",
+        "future-operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "missing-chdir-recommended",
+      "argv": [
+        "terraform",
+        "-chdir"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "repeated-chdir-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=modules",
+        "-chdir=/outside",
+        "fmt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mutation-help-recommended",
+      "argv": [
+        "terraform",
+        "destroy",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "test-help-recommended",
+      "argv": [
+        "terraform",
+        "test",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "state-help-recommended",
+      "argv": [
+        "terraform",
+        "state",
+        "rm",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-plus-execution-recommended",
+      "argv": [
+        "terraform",
+        "apply",
+        "-help",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "global-help-mutation-recommended",
+      "argv": [
+        "terraform",
+        "-help",
+        "apply"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "modules-recommended",
+      "argv": [
+        "terraform",
+        "modules",
+        "-json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stacks-recommended",
+      "argv": [
+        "terraform",
+        "stacks",
+        "deployment",
+        "apply"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-apply-saved.plan-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-destroy-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-test-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-state-rm-aws_instance.web-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-workspace-delete-prod-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "workspace",
+        "delete",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-1-login-recommended",
+      "argv": [
+        "terraform",
+        "-chdir=.",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-apply-saved.plan-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "apply",
+        "saved.plan"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-destroy-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "destroy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-test-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-state-rm-aws_instance.web-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "state",
+        "rm",
+        "aws_instance.web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-workspace-delete-prod-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "workspace",
+        "delete",
+        "prod"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "chdir-2-login-recommended",
+      "argv": [
+        "terraform",
+        "-chdir",
+        ".",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "installed--usr-bin--recommended",
+      "argv": [
+        "/usr/bin/terraform",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "installed--usr-local-bin--recommended",
+      "argv": [
+        "/usr/local/bin/terraform",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "installed--opt-homebrew-bin--recommended",
+      "argv": [
+        "/opt/homebrew/bin/terraform",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unmatched-terraform-evil-recommended",
+      "argv": [
+        "terraform-evil",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unmatched--outside-bin-terraform-recommended",
+      "argv": [
+        "/outside/bin/terraform",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unmatched-tofu-recommended",
+      "argv": [
+        "tofu",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unbound-mcp-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "terraform",
+        "tool": "apply",
+        "arguments": {},
+        "original_input": {}
+      }
+    }
+  ]
+}

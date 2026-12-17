@@ -11,7 +11,7 @@ const selection = {absolute: true, accept: 'verified_main_checkout', path: {with
 const capabilities = ['structured-rules-v1', 'location-v1', 'access-paths-v1', 'field-paths-v1', 'requirements-v1',
   'field-path-main-checkout-v1'];
 const pack = (field_paths, caps = capabilities) => ({
-  schema_version: 1, kind: 'pack', id: 'example/main-checkout', version: '1.0.0',
+  schema_version: 2, kind: 'pack', id: 'example/main-checkout', version: '1.0.0',
   description: 'Inspect a verified main checkout', license: 'MIT', maintainers: ['Example'],
   engines: {shield: '>=0.76.0'}, capabilities: caps,
   rules: [{id: 'status', decision: 'allow', conditions: {domain: 'mcp', server: 'gate', tool: 'status'},

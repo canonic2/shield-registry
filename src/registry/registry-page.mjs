@@ -29,7 +29,7 @@ export function registryPage(entries) {
 </head>
 <body>
 <header><h1>Shield Registry</h1><p class="lead">Signed, versioned permission packs for developer tools.</p>
-<p>This is the main registry used by Shield. Each pack defines allow, ask and deny decisions across three protection profiles. Packs are reviewable policy data, with behavioral fixtures and an MIT license.</p></header>
+<p>This is the main registry used by Shield. Each pack decides whether Shield allows, asks about or denies a tool's requests, and settings adapt it to a project. Packs are reviewable policy data, with behavioral fixtures and an MIT license.</p></header>
 <main>
 <h2>Available packs</h2>
 <table><thead><tr><th>Pack</th><th>Latest version</th><th>Coverage</th></tr></thead><tbody>
@@ -37,19 +37,16 @@ ${[...latest.values()].map(entry => `<tr><td><a href="${entry.path.slice(0, entr
 </tbody></table>
 <h2>Use a pack</h2>
 <p>With Shield installed and a project initialized, inspect and add the Git pack:</p>
-<pre><code>shield info main/git
-shield add main/git --profile recommended</code></pre>
+<pre><code>shield pack info main/git
+shield pack add main/git</code></pre>
 <p>Review the proposed permissions before confirming installation. To pin a release, use <code>main/git@${latest.get('canonic/git')?.version ?? 'VERSION'}</code>. Installed packs retain their verified bytes for offline evaluation.</p>
-<h2>Choose a profile</h2>
-<ul><li><strong>Loose:</strong> allows listed inspection, staging and routine local changes; asks before remote and destructive operations.</li>
-<li><strong>Recommended:</strong> allows listed inspection and staging; asks before commits, working-tree changes and remote access; denies destructive operations.</li>
-<li><strong>Strict:</strong> allows listed inspection; asks before staging and routine local changes; denies remote and destructive operations.</li></ul>
-<p>These summaries describe the current Git pack. Unknown commands and unlisted option combinations require review. Git configuration, hooks, environment and executable identity need host enforcement; pack installation alone does not intercept commands.</p>
+<h2>How packs decide</h2>
+<p>Packs check paths against the project's approved folders, deny forms with a known harmful effect, such as destroying data or exposing credentials, and ask before known medium-risk forms, such as publishing or pushing. Other forms are allowed. Each pack's guide lists its rules and settings. Pack installation alone does not intercept commands: Shield's agent integrations do.</p>
 <h2>Verified releases</h2>
 <p>The Ed25519 signature authenticates the exact catalog bytes. Catalog entries identify each immutable release by version, path and SHA-256 digest. Shield verifies the signing root, expiry, sequence and artifact bytes before acquisition.</p>
 <p><a href="catalog.json">Catalog</a> · <a href="catalog.sig">Signature</a> · <a href="catalog-key.pub">Public key</a> · <a href="schemas/policy.schema.json">Policy schema</a></p>
 <h2>Contribute</h2>
-<p>Propose changes with rules, all three profiles, expected decisions and coverage documentation. Rule changes receive a new pack version; published policy bytes are retained. See the <a href="https://github.com/canonic2/shield-registry#contributing">contribution guide</a> for validation and publication.</p>
+<p>Propose changes with rules, expected decisions and coverage documentation. Rule changes receive a new pack version; published policy bytes are retained. See the <a href="https://github.com/canonic2/shield-registry#contributing">contribution guide</a> for validation and publication.</p>
 </main>
 <footer><a href="https://github.com/canonic2/shield-registry">Source and issues</a> · <a href="LICENSE">MIT license</a></footer>
 </body></html>

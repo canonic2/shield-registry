@@ -1,0 +1,336 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "job-log-flagged-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-flag-first-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/actions/jobs/456/logs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-explicit-get-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "-X",
+        "GET"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-method-get-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--method",
+        "GET",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-github-host-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "--hostname",
+        "github.com"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-second-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/fork/actions/jobs/9/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-unflagged-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "job-log-other-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/other/actions/jobs/456/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "job-log-other-host-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "--hostname",
+        "ghe.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-dot-segments-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/../../../../other/x/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "job-log-non-numeric-job-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/latest/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-run-logs-archive-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/runs/123/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-other-endpoint-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/issues",
+        "--allow-escape-sequences"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-post-method-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "-X",
+        "POST"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-request-field-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "-f",
+        "a=b"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-request-body-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-custom-header-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "-H",
+        "Accept: text/plain"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-paginate-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "--paginate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-include-headers-recommended",
+      "settings": {
+        "repository": [
+          "acme/app",
+          "example/fork"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences",
+        "-i"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "job-log-unconfigured-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/jobs/456/logs",
+        "--allow-escape-sequences"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

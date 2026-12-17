@@ -1,464 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
-      "name": "search-words-lowercase-not-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "required check could not be completed",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-lowercase-and-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "build and deploy",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-capitalized-not-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "Not reproducible on main",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-mixed-case-and-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "lint And format",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-short-option-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "-S",
-        "could not be completed",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-pr-list-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "pr",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "does not compile",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-longer-words-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "NOTE android order notice",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-three-letter-words-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "nor NOR ant",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-uppercase-not-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "flaky NOT windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-uppercase-and-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "flaky AND windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-lowercase-or-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux or windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-capitalized-or-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux Or windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "allow"
-    },
-    {
-      "name": "search-words-uppercase-or-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux OR windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-qualifier-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "could not be completed repo:acme/other",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-parentheses-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "not (flaky)",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-quotes-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "\"could not be completed\"",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-unlisted-repository-loose",
-      "profile": "loose",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/other",
-        "--search",
-        "could not be completed",
-        "--json",
-        "number",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
       "name": "search-words-lowercase-not-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -476,7 +20,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -485,7 +29,6 @@
     },
     {
       "name": "search-words-lowercase-and-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -503,7 +46,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -512,7 +55,6 @@
     },
     {
       "name": "search-words-capitalized-not-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -530,7 +72,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -539,7 +81,6 @@
     },
     {
       "name": "search-words-mixed-case-and-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -557,7 +98,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -566,7 +107,6 @@
     },
     {
       "name": "search-words-short-option-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -584,7 +124,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -593,7 +133,6 @@
     },
     {
       "name": "search-words-pr-list-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "pr",
@@ -611,7 +150,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -620,7 +159,6 @@
     },
     {
       "name": "search-words-longer-words-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -638,7 +176,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -647,7 +185,6 @@
     },
     {
       "name": "search-words-three-letter-words-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -665,7 +202,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -674,7 +211,6 @@
     },
     {
       "name": "search-words-uppercase-not-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -692,7 +228,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -701,7 +237,6 @@
     },
     {
       "name": "search-words-uppercase-and-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -719,7 +254,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -728,7 +263,6 @@
     },
     {
       "name": "search-words-lowercase-or-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -746,7 +280,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -755,7 +289,6 @@
     },
     {
       "name": "search-words-capitalized-or-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -773,7 +306,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -782,7 +315,6 @@
     },
     {
       "name": "search-words-uppercase-or-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -800,7 +332,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -809,7 +341,6 @@
     },
     {
       "name": "search-words-qualifier-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -827,7 +358,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -836,7 +367,6 @@
     },
     {
       "name": "search-words-parentheses-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -854,7 +384,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -863,7 +393,6 @@
     },
     {
       "name": "search-words-quotes-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -881,7 +410,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]
@@ -890,7 +419,6 @@
     },
     {
       "name": "search-words-unlisted-repository-recommended",
-      "profile": "recommended",
       "argv": [
         "gh",
         "issue",
@@ -904,462 +432,7 @@
         "--jq",
         ".[] | \"#\\(.number) \\(.state) \\(.title)\""
       ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-lowercase-not-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "required check could not be completed",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-lowercase-and-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "build and deploy",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-capitalized-not-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "Not reproducible on main",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-mixed-case-and-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "lint And format",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-short-option-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "-S",
-        "could not be completed",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-pr-list-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "pr",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "does not compile",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-longer-words-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "NOTE android order notice",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-three-letter-words-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "nor NOR ant",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-uppercase-not-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "flaky NOT windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-uppercase-and-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "flaky AND windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-lowercase-or-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux or windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-capitalized-or-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux Or windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "ask"
-    },
-    {
-      "name": "search-words-uppercase-or-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "linux OR windows",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-qualifier-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "could not be completed repo:acme/other",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-parentheses-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "not (flaky)",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-quotes-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/widgets",
-        "--state",
-        "all",
-        "--limit",
-        "30",
-        "--search",
-        "\"could not be completed\"",
-        "--json",
-        "number,title,state",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
-        "repository": [
-          "acme/widgets"
-        ]
-      },
-      "expected": "deny"
-    },
-    {
-      "name": "search-words-unlisted-repository-strict",
-      "profile": "strict",
-      "argv": [
-        "gh",
-        "issue",
-        "list",
-        "-R",
-        "acme/other",
-        "--search",
-        "could not be completed",
-        "--json",
-        "number",
-        "--jq",
-        ".[] | \"#\\(.number) \\(.state) \\(.title)\""
-      ],
-      "variables": {
+      "settings": {
         "repository": [
           "acme/widgets"
         ]

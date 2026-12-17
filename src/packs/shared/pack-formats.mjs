@@ -1,26 +1,32 @@
 // Each published release keeps the document format it was published in.
 // Releases for Shield 0.1.12 and earlier declare a single `engine` range;
 // later releases declare `engines: {shield: RANGE}`, which Shield 0.1.13 and
-// later require. Older releases were checked with a compatible Shield when
-// they were published, so the current Shield does not evaluate them again.
+// later require. Pack format 1 carried protection profiles and variables;
+// Shield 0.87.0 reads only format 2. Older releases were checked with a
+// compatible Shield when they were published, so the current Shield does not
+// evaluate them again: their bytes, digests and signatures stay checked.
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { schemaValidator } from '../../validation/schema-validation.mjs';
-import { schema } from '../../validation/policy-schema.mjs';
+import { formatOneSchema, schema } from '../../validation/policy-schema.mjs';
 
 const previous = JSON.parse(readFileSync(new URL('../../../schemas/policy-shield-0.1.12.schema.json', import.meta.url)));
+const formatOne = formatOneSchema;
 
 /** Whether a pack uses the format read by Shield 0.1.12 and earlier. */
 export const singleEngine = pack => Object.hasOwn(pack, 'engine');
 
+/** Whether a pack, or a fixture document, is in pack format 2, the only one Shield 0.87.0 reads. */
+export const formatTwo = document => !singleEngine(document) && document.schema_version === 2;
+
 /** The schema validator for the format a pack, or its fixtures, were published in. */
-export const validatorFor = pack => schemaValidator(singleEngine(pack) ? previous : schema);
+export const validatorFor = pack => schemaValidator(singleEngine(pack) ? previous : formatTwo(pack) ? schema : formatOne);
 
 /** The configured Shield binary when it can evaluate this pack; otherwise undefined. */
 export function shieldFor(pack) {
-  if (singleEngine(pack) || !process.env.SHIELD_BINARY) return undefined;
+  if (!formatTwo(pack) || !process.env.SHIELD_BINARY) return undefined;
   const owner = mkdtempSync(join(tmpdir(), 'shield-admission-'));
   try {
     const path = join(owner, 'pack.json');

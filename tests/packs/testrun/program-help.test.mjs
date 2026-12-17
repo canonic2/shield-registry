@@ -5,9 +5,11 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {directory, executables, guide, helpCaseFile, previous, programHelpInventory, programHelpPack, version}
+import {caseFiles, directory, executables, guide, previous, programHelpInventory, programHelpPack, version}
   from '../../../src/packs/testrun/build-program-help.mjs';
 import {helpForms, programHelpCases} from '../../../src/packs/testrun/program-help-cases.mjs';
+import {caseDocuments} from '../../../src/packs/shared/build-format-2.mjs';
+import {format2Cases, format2Pack} from '../../../src/packs/shared/pack-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
@@ -22,11 +24,12 @@ const optionIds = executables.flatMap(id => ['connect', 'act', 'save'].map(name 
 test('the candidate changes only help and keeps every earlier artifact', async () => {
   const pack = json('pack.yml');
   assert.deepEqual(pack, await programHelpPack());
-  const old = json('pack.yml', previous);
+  // Compared in format 2: each 0.2.23 rule with its Recommended decision.
+  const old = format2Pack(json('pack.yml', previous));
   const added = pack.rules.filter(rule => helpIds.includes(rule.id));
   assert.equal(added.length, helpIds.length);
   for (const rule of added) {
-    assert.deepEqual(rule.decision, {loose: 'allow', recommended: 'allow', strict: 'allow'}, rule.id);
+    assert.equal(rule.decision, 'allow', rule.id);
     assert.deepEqual(rule.conditions.arguments.require_any, helpFlags, rule.id);
     const review = old.rules.find(entry => entry.id === rule.id.replace('-help-', '-program-'));
     assert.deepEqual(rule.conditions.executable, review.conditions.executable, rule.id);
@@ -48,13 +51,18 @@ test('the candidate changes only help and keeps every earlier artifact', async (
   for (const command of inventory.commands) command.rule_ids = command.rule_ids.filter(id => !helpIds.includes(id));
   assert.deepEqual(inventory, json('commands.json', previous));
 
-  assert.equal(read('README.md').toString(), guide);
-  const fixtures = await caseFileNames(previous);
-  assert.deepEqual(await caseFileNames(directory), [...fixtures, await helpCaseFile()]);
-  for (const file of ['LICENSE', ...fixtures]) assert.deepEqual(read(file), read(file, previous), file);
-  assert.deepEqual(json(await helpCaseFile()), programHelpCases);
+  assert.equal(read('README.md').toString(), guide(pack));
+  // The fixtures are the Recommended cases of 0.2.23 and the help cases, in order.
+  const files = await caseFiles();
+  assert.deepEqual(await caseFileNames(directory), files.map(([name]) => name));
+  for (const [name, document] of files) assert.deepEqual(json(name), document, name);
+  const recommended = [...await caseDocuments(previous), programHelpCases].flatMap(document => document.cases)
+    .filter(row => row.profile === 'recommended')
+    .map(({profile, variables, ...row}) => ({...row, ...(variables ? {settings: variables} : {})}));
+  assert.deepEqual(files.flatMap(([, document]) => document.cases), recommended);
+  assert.deepEqual(read('LICENSE'), read('LICENSE', previous));
   const validate = schemaValidator(schema);
-  for (const doc of [pack, programHelpCases]) assert.equal(validate(doc), true, JSON.stringify(validate.errors));
+  for (const doc of [pack, ...files.map(([, cases]) => cases)]) assert.equal(validate(doc), true, JSON.stringify(validate.errors));
   const manifest = json('../../../release.json', import.meta.url);
   assert.equal(manifest.packs.filter(entry => entry === `packs/canonic/testrun/${version}/pack.yml`).length, 1);
 });
@@ -88,6 +96,9 @@ test('0.2.23 asked about every help form and decided the rest the same way',
   const cases = join(base, 'cases.json');
   const before = programHelpCases.cases.map(row => row.name.includes('-allow-') ? {...row, expected: 'ask'} : row);
   assert.equal(before.filter((row, index) => row !== programHelpCases.cases[index]).length, helpForms.length * 9);
-  writeFileSync(cases, JSON.stringify({schema_version: 1, cases: before}));
-  await shield(['test-pack', '--pack', path('pack.yml', previous), '--cases', cases]);
+  writeFileSync(cases, JSON.stringify(format2Cases({schema_version: 1, cases: before})));
+  // 0.2.23 in format 2, with its Recommended decisions.
+  const earlier = join(base, 'previous.json');
+  writeFileSync(earlier, JSON.stringify(format2Pack(json('pack.yml', previous))));
+  await shield(['test-pack', '--pack', earlier, '--cases', cases]);
 });

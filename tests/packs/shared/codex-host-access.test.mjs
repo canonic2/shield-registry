@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,7 +10,7 @@ import { casesFile, codexHostInventory, codexHostPack, copyIds, destinationOf, e
   whenOf } from '../../../src/packs/shared/build-codex-host-access.mjs';
 import { codexHostCases, hostCase, profiles, rows, variables } from '../../../src/packs/shared/codex-host-access-cases.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const names = Object.keys(packs);

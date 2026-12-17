@@ -1,10 +1,11 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {gitInspectionPack, gitInspectionCases, inspection, revision, gitMergeTreePack, gitMergeTreeCases, mergeTreeRevision, mergeTreeRule} from '../../../src/packs/git/build-inspection.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 const directory = version => new URL(`../../../packs/canonic/git/${version}/`, import.meta.url);
 const read = (version, file = 'pack.yml') => JSON.parse(readFileSync(new URL(file, directory(version))));

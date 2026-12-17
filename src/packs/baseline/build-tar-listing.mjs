@@ -8,10 +8,15 @@
 // a missing file or a folder, so the rules now check the path alone, like `cat`.
 //
 // `tar --version` also reached the fallback, though it only prints text.
-import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
+//
+// The release is in pack format 2 for Shield 0.87.0: each rule keeps its
+// Recommended decision and the fixtures keep their Recommended cases. Rules
+// Shield recognizes by content keep their content apart from the decision.
+import {readFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
-import {caseFileNames} from '../../validation/fixture-files.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
+import {caseDocuments, conversionText, writeRelease} from '../shared/build-format-2.mjs';
+import {format2CaseFiles, format2Pack} from '../shared/pack-format-2.mjs';
 import {tarListingCases} from './tar-listing-cases.mjs';
 
 export const version = '0.21.22';
@@ -36,15 +41,17 @@ export async function tarListingPack() {
     decision: 'allow',
     reason: 'Print the tar version.',
   });
-  return pack;
+  return format2Pack(pack);
 }
 
-export const casesFile = async () => `cases-${(await caseFileNames(previous)).length + 1}.json`;
+/** The retained fixtures and the new cases, in format 2. */
+export const caseFiles = async () => format2CaseFiles([...await caseDocuments(previous), tarListingCases]);
 
-const guide = `# Baseline permissions ${version}
+export const guide = pack => `# Baseline permissions ${version}
 
-Listing a tar archive in an approved folder is allowed in every profile,
-including in a pipeline or after another command:
+${conversionText(pack)}
+Listing a tar archive in an approved folder is allowed, including in a
+pipeline or after another command:
 
 \`\`\`sh
 tar -tvzf build/acme.tar.gz | head -40
@@ -59,8 +66,8 @@ check is enough: archives outside approved folders, in protected folders such as
 \`.ssh\`, or linked from outside still ask. Extraction still asks, and options
 that run a program are still denied.
 
-\`tar --version\` is allowed in every profile, including for \`gtar\` and
-\`bsdtar\`. It only prints the version.
+\`tar --version\` is allowed, including for \`gtar\` and \`bsdtar\`. It only
+prints the version.
 
 Other behavior follows [0.21.21](../0.21.21/README.md).
 
@@ -69,12 +76,8 @@ Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/baseli
 `;
 
 export async function build() {
-  await mkdir(directory, {recursive: true});
-  for (const name of ['LICENSE', 'commands.json', ...await caseFileNames(previous)])
-    await copyFile(new URL(name, previous), new URL(name, directory));
-  await writeFile(new URL('pack.yml', directory), JSON.stringify(await tarListingPack()) + '\n');
-  await writeFile(new URL(await casesFile(), directory), JSON.stringify(tarListingCases, null, 2) + '\n');
-  await writeFile(new URL('README.md', directory), guide);
+  const pack = await tarListingPack();
+  await writeRelease(directory, previous, {pack, cases: await caseFiles(), guide: guide(pack)});
 }
 
 if (isMain(import.meta.url)) await build();

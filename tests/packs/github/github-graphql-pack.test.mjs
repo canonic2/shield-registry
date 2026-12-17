@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {destination,currentDestination,nextDestination,destination070,destination071,destination080,destination081,destination090,destination0100,destination0110,destination0111,destination0112,destination0113,destination0114,destination0115,githubPack0115,githubGuide0115,searchWidening0113,graphqlGithubPack,currentGithubPack,nextGithubPack,githubPack070,githubPack071,githubPack080,githubPack081,githubPack090,githubPack0100,githubPack0110,githubGuide0110,githubPack0111,githubGuide0111,githubPack0112,githubGuide0112,githubPack0113,githubGuide0113,githubPack0114,githubGuide0114} from '../../../src/packs/github/build-graphql-pack.mjs';
 import {graphqlGithubCases,currentGithubCases,nextGithubCases,githubCases070,githubCases071,githubCases080,githubCases081,githubCases090,githubCases0100,githubCases0110,githubCases0111,githubCases0112,githubCases0113,githubCases0114,githubCases0115,repositoryRoot0114,forkRepositories} from '../../../src/packs/github/build-graphql-cases.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {splitCaseFiles} from '../../../src/validation/fixture-files.mjs';
 import {destination0116, githubPack0116, githubGuide0116} from '../../../src/packs/github/build-graphql-pack.mjs';
 import {githubCases0116} from '../../../src/packs/github/build-graphql-cases.mjs';

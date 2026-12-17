@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {cliValues, workbenchPack} from '../../../src/packs/workbench/policy.mjs'
 import {cliRequests, workbenchCases, requests, profiles, mcpCase} from '../../../src/packs/workbench/cases.mjs';
 import {directory, guide, workbenchCommands} from '../../../src/packs/workbench/build.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 const casesPath = fileURLToPath(new URL('cases.json', directory));
 const packCases = workbenchCases();

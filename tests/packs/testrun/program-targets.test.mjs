@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {destination, programTargetPack} from '../../../src/packs/testrun/build-p
 import {programCases} from '../../../src/packs/testrun/program-cases.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 
 test('Testrun program policy is generated and covers independent consent boundaries', async () => {
   const {pack, inventory} = await programTargetPack();

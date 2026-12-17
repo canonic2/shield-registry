@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, realpathSync, writeFileSync, rmSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {currentToolVersions,currentDirectory,currentToolPack,gateRelaxed,applyGateOneApproval,widenGrammar,gateVersionControlIds} from '../../../src/packs/shared/build-current-tool-packs.mjs';
 import {currentToolCases} from '../../../src/packs/shared/current-tool-cases.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {digest} from '../../../src/registry/registry-release.mjs';
 import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
 import {splitCaseFiles,caseFileNames} from '../../../src/validation/fixture-files.mjs';

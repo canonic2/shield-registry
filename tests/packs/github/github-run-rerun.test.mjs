@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ import test from 'node:test';
 import { destination, githubRunRerunRelease, previous, retainedRerunCases, rerunCasesFile, updatedCaseFiles } from '../../../src/packs/github/build-run-rerun.mjs';
 import { caseFileNames } from '../../../src/validation/fixture-files.mjs';
 import { githubRunRerunCases } from '../../../src/packs/github/run-rerun-cases.mjs';
-import { schema } from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import { schemaValidator } from '../../../src/validation/schema-validation.mjs';
 
 const bytes = (name, root = destination) => readFileSync(new URL(name, root));

@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ import {addedRules, candidate, casesFile, phpFocusedTestsInventory, phpFocusedTe
 import {casesFor, focusedTestCases, projectRows} from '../../src/packs/php/focused-test-cases.mjs';
 import {candidate as baseline} from '../../src/packs/baseline/build-local-files.mjs';
 import {caseFileNames} from '../../src/validation/fixture-files.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
 
 const read = (name, root = candidate) => readFileSync(new URL(name, root));

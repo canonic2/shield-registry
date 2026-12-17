@@ -5,8 +5,10 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
-import {casesFile, directory, listingRules, previous, tarListingPack, version, versionRule} from '../../../src/packs/baseline/build-tar-listing.mjs';
+import {caseFiles, directory, guide, listingRules, previous, tarListingPack, version, versionRule} from '../../../src/packs/baseline/build-tar-listing.mjs';
 import {casesFor, projectRows, tarListingCases} from '../../../src/packs/baseline/tar-listing-cases.mjs';
+import {caseDocuments} from '../../../src/packs/shared/build-format-2.mjs';
+import {format2Cases, format2Pack} from '../../../src/packs/shared/pack-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
@@ -17,8 +19,11 @@ const path = (name, root = directory) => fileURLToPath(new URL(name, root));
 
 test('Baseline changes only the tar listing file check and adds the version rule', async () => {
   const pack = json('pack.yml');
-  const old = json('pack.yml', previous);
+  // Compared in format 2: each 0.21.21 rule with its Recommended decision.
+  const old = format2Pack(json('pack.yml', previous));
   assert.deepEqual(pack, await tarListingPack());
+  assert.equal(pack.schema_version, 2);
+  assert.equal(read('README.md'), guide(pack));
   const restored = structuredClone({...pack, version: old.version});
   for (const [id, option] of Object.entries(listingRules)) {
     const archive = restored.rules.find(rule => rule.id === id).conditions.argument_paths.options[option];
@@ -29,12 +34,17 @@ test('Baseline changes only the tar listing file check and adds the version rule
   const [added] = restored.rules.splice(restored.rules.findIndex(rule => rule.id === versionRule), 1);
   assert.deepEqual(added.conditions.arguments, {kind: 'exact', values: ['--version']});
   assert.deepEqual(restored, old);
-  const retained = await caseFileNames(previous);
-  assert.deepEqual(await caseFileNames(directory), [...retained, await casesFile()]);
-  for (const name of ['LICENSE', 'commands.json', ...retained]) assert.equal(read(name), read(name, previous), name);
-  assert.deepEqual(json(await casesFile()), tarListingCases);
+  // The fixtures are the Recommended cases of 0.21.21's files and the new ones, in order.
+  const files = await caseFiles();
+  assert.deepEqual(await caseFileNames(directory), files.map(([name]) => name));
+  for (const [name, document] of files) assert.deepEqual(json(name), document, name);
+  const recommended = [...await caseDocuments(previous), tarListingCases].flatMap(document => document.cases)
+    .filter(row => row.profile === 'recommended').map(({profile, ...row}) => row);
+  assert.deepEqual(files.flatMap(([, document]) => document.cases), recommended);
+  for (const name of ['LICENSE', 'commands.json']) assert.equal(read(name), read(name, previous), name);
   const validate = schemaValidator(schema);
-  for (const document of [pack, tarListingCases]) assert.equal(validate(document), true, JSON.stringify(validate.errors));
+  for (const document of [pack, ...files.map(([, cases]) => cases)])
+    assert.equal(validate(document), true, JSON.stringify(validate.errors));
   const manifest = json('../../../release.json', import.meta.url);
   assert.equal(manifest.packs.filter(name => name === `packs/canonic/baseline/${version}/pack.yml`).length, 1);
 });
@@ -58,15 +68,17 @@ test('Shield lists approved archives alone and beside other commands', {skip: !p
   symlinkSync('/etc/hosts', join(root, 'linked.tar.gz'));
   const file = join(root, 'cases.json');
   const check = (document, pack) => {
-    writeFileSync(file, JSON.stringify(document));
+    writeFileSync(file, JSON.stringify(format2Cases(document)));
     run(file, root, pack);
   };
   check(tarListingCases);
   check(casesFor(projectRows, root));
-  // 0.21.21 allowed the reported listing alone and asked in a pipeline.
+  // 0.21.21, in format 2, allowed the reported listing alone and asked in a pipeline.
+  const earlier = join(parent, 'previous.json');
+  writeFileSync(earlier, JSON.stringify(format2Pack(json('pack.yml', previous))));
   const reported = (name, expected) => tarListingCases.cases.filter(row => row.name.startsWith(`tar-listing-${name}-`))
     .map(row => ({...row, expected}));
-  check({schema_version: 1, cases: [...reported('bundled', 'allow'), ...reported('head', 'ask')]}, path('pack.yml', previous));
+  check({schema_version: 1, cases: [...reported('bundled', 'allow'), ...reported('head', 'ask')]}, earlier);
 });
 
 test('Shield admits the pack and retains earlier Baseline decisions', {skip: !process.env.SHIELD_BINARY}, async () => {

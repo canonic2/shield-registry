@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ import {authRelayCases} from '../../../src/packs/hub/auth-relay-cases.mjs';
 import {traceCommands} from '../../../src/packs/hub/build-agent-traces.mjs';
 import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root));

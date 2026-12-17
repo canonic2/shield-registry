@@ -1,10 +1,11 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {destination, grepReads, guide, previous, retained, ruleId, version, webSearchRelease} from '../../../src/packs/baseline/build-web-search.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {publishedCatalog} from '../../../test-support/published-catalog.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 

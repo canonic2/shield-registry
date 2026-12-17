@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync, mkdirSync, realpathSync, symlinkSync} from 'node:fs';
@@ -10,7 +11,7 @@ import {currentDirectory, currentToolPack} from '../../src/packs/shared/build-cu
 import {currentToolCases} from '../../src/packs/shared/current-tool-cases.mjs';
 import {previewSources} from '../../src/packs/shared/dry-run-tools.mjs';
 import {schemaValidator} from '../../src/validation/schema-validation.mjs';
-import {schema} from '../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../src/validation/policy-schema.mjs';
 
 test('Box candidate reproduces admitted policy, inventory and independent fixtures', async () => {
   const pack = await currentToolPack('box');

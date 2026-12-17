@@ -1,3 +1,4 @@
+// Pack format 1: these releases are checked without Shield, which reads only format 2.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {join} from 'node:path';
 import {previous, destination, ruleId, metadataPack, metadataCommands, metadataReleaseCases, guide} from '../../../src/packs/baseline/build-rsync-metadata.mjs';
 import {rsyncMetadataCases} from '../../../src/packs/baseline/rsync-metadata-cases.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {schema} from '../../../src/validation/policy-schema.mjs';
+import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 const read = (name, root = destination) => JSON.parse(readFileSync(new URL(name, root)));
 
 test('Baseline rsync source reproduces artifacts and preserves every prior rule and fixture', async () => {

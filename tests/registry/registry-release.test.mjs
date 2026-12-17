@@ -6,6 +6,12 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { build, checkCatalog, checkPending, checkPrevious, checkPublication, digest } from '../../src/registry/registry-release.mjs';
 import { currentFormat } from '../../src/packs/shared/pack-formats.mjs';
+import { format2Cases, format2Pack } from '../../src/packs/shared/pack-format-2.mjs';
+
+// A published release in the format Shield reads, standing in for a new one.
+const asNewRelease = (name, bytes) => Buffer.from(JSON.stringify(name === 'pack.yml'
+  ? {...format2Pack(currentFormat(JSON.parse(bytes))), engines: {shield: '*'}}
+  : format2Cases(JSON.parse(bytes))));
 
 const pair = generateKeyPairSync('ed25519');
 const key = Buffer.from(pair.publicKey.export({ format: 'jwk' }).x, 'base64url').toString('hex');
@@ -75,15 +81,15 @@ async function releaseFixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'shield-registry-build-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const put = async (path, bytes) => { await mkdir(dirname(join(root, path)), { recursive: true }); await writeFile(join(root, path), bytes); };
-  for (const path of ['schemas/policy.schema.json', 'schemas/policy-legacy.schema.json', 'schemas/policy-shield-0.1.12.schema.json', 'LICENSE']) {
+  for (const path of ['schemas/policy.schema.json', 'schemas/policy-legacy.schema.json', 'schemas/policy-shield-0.1.12.schema.json',
+    'schemas/policy-format-1.schema.json', 'LICENSE']) {
     await put(path, await readFile(new URL(`../../${path}`, import.meta.url)));
   }
   for (const version of ['0.2.0', '0.3.0']) for (const name of ['pack.yml', 'cases.json', 'README.md', 'LICENSE', 'commands.json']) {
     const path = `packs/canonic/git/${version}/${name}`;
     // Git 0.3.0 stands in for a new release, so it uses the current format.
-    const bytes = version === '0.3.0' && name === 'pack.yml'
-      ? Buffer.from(JSON.stringify({...currentFormat(JSON.parse(await readFile(new URL(`../../${path}`, import.meta.url)))), engines: {shield: '*'}}))
-      : await readFile(new URL(`../../${path}`, import.meta.url));
+    const source = await readFile(new URL(`../../${path}`, import.meta.url));
+    const bytes = version === '0.3.0' && ['pack.yml', 'cases.json'].includes(name) ? asNewRelease(name, source) : source;
     await put(path, bytes);
     if (version === '0.2.0') await put(`public/${path}`, bytes);
   }
@@ -261,7 +267,7 @@ test('A baseline release retains its inventory and publishes its own coverage', 
   const prefix='packs/canonic/baseline/0.1.0';
   for(const name of ['pack.yml','cases.json','README.md','LICENSE','commands.json']){
     const bytes=await readFile(new URL(`../../${prefix}/${name}`,import.meta.url));
-    await f.put(`${prefix}/${name}`,name==='pack.yml'?JSON.stringify({...currentFormat(JSON.parse(bytes)), engines: {shield: '*'}}):bytes);
+    await f.put(`${prefix}/${name}`,['pack.yml','cases.json'].includes(name)?asNewRelease(name,bytes):bytes);
   }
   f.release.packs.push(`${prefix}/pack.yml`);
   await f.put('release.json',JSON.stringify(f.release));
@@ -279,7 +285,7 @@ test('A structurally valid new rule still requires Rust semantics and every expe
       const path = change === 'pattern' ? 'packs/canonic/git/0.3.0/pack.yml' : 'packs/canonic/git/0.3.0/cases.json';
       const value = JSON.parse(await readFile(join(f.root, path)));
       if (change === 'pattern') { value.rules[0].conditions.executable = { regex: '(' }; value.capabilities.push('regex-v1'); }
-      else value.cases[0].expected = 'allow';
+      else value.cases[0].expected = value.cases[0].expected === 'allow' ? 'deny' : 'allow';
       await f.put(path, JSON.stringify(value));
       const previous = await readFile(join(f.root, 'public/catalog.json'));
       await assert.rejects(build(f.root, join(f.root, 'test-key.pem'), process.env.SHIELD_BINARY), /Shield validation failed/);

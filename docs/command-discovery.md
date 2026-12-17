@@ -26,7 +26,7 @@ In an initialized project, refresh discovery and inspect the proposed pack:
 ```sh
 shield pack search main/
 shield pack info main/canonic/node
-shield pack add main/canonic/node --profile recommended
+shield pack add main/canonic/node
 ```
 
 Review and confirm the proposed permissions. A personal package-manager choice

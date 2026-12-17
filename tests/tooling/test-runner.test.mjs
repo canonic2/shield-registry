@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { discoverTests, resolveTests } from '../../test-support/discovery.mjs';
-import { balance } from '../../test-support/runner.mjs';
+import { balance, formatOne, testFiles } from '../../test-support/runner.mjs';
 import { runShieldFixtures } from '../../src/validation/shield-fixtures.mjs';
 
 const cache = fileURLToPath(new URL('../../test-support/shield-replay-cache.mjs', import.meta.url));
@@ -21,6 +21,15 @@ test('discovery separates native tests and resolves published paths to one test 
   assert.ok(native.every(file => !regular.includes(file)));
   assert.deepEqual(resolveTests(root, ['tests/*.test.mjs']), regular);
   assert.deepEqual(resolveTests(root, ['scripts/node-host-tests.test.mjs', 'tests/node-host-tests.test.mjs', test]), [test]);
+});
+
+test('a folder runs its test files, each sorted by the pack format it checks', () => {
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const files = testFiles(root, ['tests/packs/rust/', 'tests/packs/rust/rust-pack.test.mjs']);
+  assert.deepEqual(files, discoverTests(root).filter(file => file.startsWith('tests/packs/rust/')));
+  // Format 1 tests run without Shield, which reads only format 2.
+  assert.equal(formatOne('tests/packs/rust/rust-pack.test.mjs'), true);
+  assert.equal(formatOne('tests/packs/rust/rust-output-grants.test.mjs'), false);
 });
 
 test('balance spreads files by recorded duration, longest first', () => {

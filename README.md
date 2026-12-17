@@ -6,8 +6,9 @@
 
 This is Shield's main registry of signed, versioned permission packs. A pack
 defines which CLI commands and MCP tools are allowed, need approval, or are
-denied across three protection profiles. Each release includes its policy,
-independent decision fixtures, coverage guide and license.
+denied, with settings that adapt it to a project. Each release includes its
+policy, independent decision fixtures, coverage guide and license. Current
+releases are in pack format 2, which Shield 0.87.0 and later read.
 
 [Browse the registry](https://canonic2.github.io/shield-registry/) ·
 [Documentation](docs/README.md) · [Contribute](CONTRIBUTING.md) ·
@@ -21,7 +22,7 @@ installed and your project initialized:
 ```sh
 shield pack search git
 shield pack info main/git
-shield pack add main/git --profile recommended
+shield pack add main/git
 ```
 
 Inspect the coverage and proposed permissions before confirming. `main` is the
@@ -31,11 +32,11 @@ permissions, not the underlying tool or its interception integration.
 Add Baseline for everyday shell and file operations:
 
 ```sh
-shield pack add main/baseline --profile recommended
+shield pack add main/baseline
 ```
 
 An unversioned addition selects the latest stable release. You can pin an exact
-release with `shield add main/git@0.8.0 --profile recommended`. Publishing a newer
+release with `shield pack add main/git@0.14.0`. Publishing a newer
 pack does not change installed project policy; updates require review. See
 [discovery and updates](docs/command-discovery.md).
 
@@ -48,43 +49,43 @@ pending candidates. Older artifacts remain available for pinned installations.
 
 | Pack | Latest version | Coverage |
 | --- | --- | --- |
-| [canonic/serena](packs/canonic/serena/0.1.1/README.md) | 0.1.1 | All Serena CLI and local MCP operations allowed in every profile, with native tool permissions; Codex CLI handoff |
-| [canonic/graphify](packs/canonic/graphify/0.1.1/README.md) | 0.1.1 | All Graphify CLI and local MCP operations allowed in every profile, with native tool permissions; Codex CLI handoff |
-| [canonic/repomix](packs/canonic/repomix/0.1.1/README.md) | 0.1.1 | All Repomix CLI and local MCP operations allowed in every profile, with native tool permissions; Codex CLI handoff |
-| [canonic/codegraphcontext](packs/canonic/codegraphcontext/0.1.1/README.md) | 0.1.1 | All CodeGraphContext CLI and local MCP operations allowed in every profile, with native tool permissions; Codex CLI handoff |
-| [canonic/aws](packs/canonic/aws/0.2.4/README.md) | 0.2.4 | AWS CLI and MCP operations, optional required, allowed, blocked and read-only profile lists and region restrictions, reviewed credential and endpoint overrides, and a Codex executable prefix for `aws` |
-| [canonic/baseline](packs/canonic/baseline/0.21.22/README.md) | 0.21.22 | Everyday shell commands, approved paths, every `stat` option, unparsed print-only programs allowed outside Strict, review for setting the clock, parse-only shell syntax checks, jq guidance and verified jq data-file reads, `find` reference-file checks and listings through links, tar archives including `--file` and listings in pipelines, gzip to standard output, checked temporary-file templates, loopback fetches, web searches, Shield CLI and MCP workflows including Codex patch preparation, approval for Shield policy edits, and Codex executable prefixes for `curl`, `env`, `shield` and tar tools |
-| [canonic/box](packs/canonic/box/0.2.10/README.md) | 0.2.10 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal; Codex CLI handoff |
-| [canonic/docker](packs/canonic/docker/0.2.2/README.md) | 0.2.2 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal; Codex CLI handoff |
-| [canonic/gate](packs/canonic/gate/0.2.24/README.md) | 0.2.24 | Repository and worktree workflows, the leading `-C` project shorthand, main-checkout reads, tracked removal (`gate rm` review and index-only `--cached` allowance), policy files checked against approved paths, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, support for the default per-user Gate installation, opt-in Codex host access for `gate status` and `gate diff`, a Codex executable prefix for `gate`, and native permissions for every Gate MCP tool in Claude Code and Codex |
-| [canonic/git](packs/canonic/git/0.13.9/README.md) | 0.13.9 | Everyday local commands, verified linked-worktree Git files as `--git-dir`, discarding local work in approved writable folders, network reads, rebase, amends, pushes, merge previews, project-scoped repository selectors, approved archive paths, no-index diff statistics and whitespace checks for approved files, and a Codex executable prefix for `git` |
+| [canonic/serena](packs/canonic/serena/0.2.0/README.md) | 0.2.0 | All Serena CLI and local MCP operations allowed, with native tool permissions; Codex CLI handoff |
+| [canonic/graphify](packs/canonic/graphify/0.2.0/README.md) | 0.2.0 | All Graphify CLI and local MCP operations allowed, with native tool permissions; Codex CLI handoff |
+| [canonic/repomix](packs/canonic/repomix/0.2.0/README.md) | 0.2.0 | All Repomix CLI and local MCP operations allowed, with native tool permissions; Codex CLI handoff |
+| [canonic/codegraphcontext](packs/canonic/codegraphcontext/0.2.0/README.md) | 0.2.0 | All CodeGraphContext CLI and local MCP operations allowed, with native tool permissions; Codex CLI handoff |
+| [canonic/aws](packs/canonic/aws/0.3.0/README.md) | 0.3.0 | AWS CLI and MCP operations, optional required, allowed, blocked and read-only profile lists and region restrictions, reviewed credential and endpoint overrides, and a Codex executable prefix for `aws` |
+| [canonic/baseline](packs/canonic/baseline/0.21.22/README.md) | 0.21.22 | Everyday shell commands, approved paths, every `stat` option, unparsed print-only programs allowed, review for setting the clock, parse-only shell syntax checks, jq guidance and verified jq data-file reads, `find` reference-file checks and listings through links, tar archives including `--file` and listings in pipelines, gzip to standard output, checked temporary-file templates, loopback fetches, web searches, Shield CLI and MCP workflows including Codex patch preparation, approval for Shield policy edits, and Codex executable prefixes for `curl`, `env`, `shield` and tar tools |
+| [canonic/box](packs/canonic/box/0.3.0/README.md) | 0.3.0 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal; Codex CLI handoff |
+| [canonic/docker](packs/canonic/docker/0.3.0/README.md) | 0.3.0 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal; Codex CLI handoff |
+| [canonic/gate](packs/canonic/gate/0.3.0/README.md) | 0.3.0 | Repository and worktree workflows, the leading `-C` project shorthand, main-checkout reads, tracked removal (`gate rm` review and index-only `--cached` allowance), policy files checked against approved paths, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, support for the default per-user Gate installation, opt-in Codex host access for `gate status` and `gate diff`, a Codex executable prefix for `gate`, and native permissions for every Gate MCP tool in Claude Code and Codex |
+| [canonic/git](packs/canonic/git/0.14.0/README.md) | 0.14.0 | Everyday local commands, verified linked-worktree Git files as `--git-dir`, discarding local work in approved writable folders, network reads, rebase, amends, pushes, merge previews, project-scoped repository selectors, approved archive paths, no-index diff statistics and whitespace checks for approved files, and a Codex executable prefix for `git` |
 | [canonic/github](packs/canonic/github/0.11.28/README.md) | 0.11.28 | GitHub CLI and MCP with Codex prefixes, including the executable prefix `gh`, commands and API reads allowed by default with review of writes, publishing, credentials and extensions, scoped search, labels and issue transfers, optional review for unlisted reads, workflow runs, release and workflow artifact downloads into approved folders, reviewed mutations, output expression checks, and optional repository boundaries; Codex CLI handoff |
-| [canonic/hub](packs/canonic/hub/0.1.31/README.md) | 0.1.31 | Workspaces, tasks, offline lint inspection, agent trace reads and retention, project and configuration path checks for run reports, the stdio relay for Hub-held MCP logins, managed agents started in a Shield mode and followed through their milestones, foreground and background agent runs with relayed approvals, agent delegation without anyone present, Compose recipes, development secret grant previews, reviewed MCP publication, agent-scoped MCP catalogs, opt-in Codex host access for workspace and task inspection, opt-in Codex prefixes for named Hub CLI commands, a Codex executable prefix for `hub`, and native Allow permissions for every Hub MCP tool in Claude Code and Codex |
-| [canonic/node](packs/canonic/node/0.6.15/README.md) | 0.6.15 | JavaScript ecosystem, relative and absolute project scripts with checked paths and a clean startup environment, browser QA, package-folder and code/configuration path checks, Yarn workspace scripts, registry metadata, offline npm package previews, option-only pnpm installs, versioned Corepack package managers, approval for unlisted package-manager commands, a Codex executable prefix for `node`, and separate opt-ins for trusted Node tests and Codex host access |
+| [canonic/hub](packs/canonic/hub/0.2.0/README.md) | 0.2.0 | Workspaces, tasks, offline lint inspection, agent trace reads and retention, project and configuration path checks for run reports, the stdio relay for Hub-held MCP logins, managed agents started in a Shield mode and followed through their milestones, foreground and background agent runs with relayed approvals, agent delegation without anyone present, Compose recipes, development secret grant previews, reviewed MCP publication, agent-scoped MCP catalogs, opt-in Codex host access for workspace and task inspection, opt-in Codex prefixes for named Hub CLI commands, a Codex executable prefix for `hub`, and native Allow permissions for every Hub MCP tool in Claude Code and Codex |
+| [canonic/node](packs/canonic/node/0.7.0/README.md) | 0.7.0 | JavaScript ecosystem, relative and absolute project scripts with checked paths and a clean startup environment, browser QA, package-folder and code/configuration path checks, Yarn workspace scripts, registry metadata, offline npm package previews, option-only pnpm installs, versioned Corepack package managers, approval for unlisted package-manager commands, a Codex executable prefix for `node`, and separate opt-ins for trusted Node tests and Codex host access |
 | [canonic/rust](packs/canonic/rust/0.2.15/README.md) | 0.2.15 | Cargo and Nextest workflows, review of Cargo build outputs with one session grant for repeated runs, read-only Nextest version, help and config-version queries, registry metadata reads including explicit `--registry crates-io`, compiler identity queries, bounded Nextest backtrace settings, explicit argument paths, reviewed local executable lists and Codex executable prefixes for `cargo` and `~/.cargo/bin/cargo`; Codex CLI handoff |
 | [canonic/testrun](packs/canonic/testrun/0.2.24/README.md) | 0.2.24 | Testrun CLI and MCP, including per-user installs, with host-file checks for fixtures, profiles, uploads, screenshot output and setup's project folder, review for program targets, suite runs, snapshot acceptance and goal saves but not their built-in help, opt-in Codex host access for browser lifecycle and observation, a Codex executable prefix for `testrun`, and native Allow permissions for every Testrun MCP tool in Claude Code and Codex; Codex CLI handoff |
-| [canonic/workbench](packs/canonic/workbench/0.4.4/README.md) | 0.4.4 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files, opt-in Codex host access for page rendering and capture, native Allow permissions for every Workbench MCP tool in Claude Code and Codex, and a Codex executable prefix for `workbench`; Codex CLI handoff |
-| [canonic/1password](packs/canonic/1password/0.1.2/README.md) | 0.1.2 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing, mutations and connection overrides; Codex CLI handoff |
-| [canonic/android](packs/canonic/android/0.1.2/README.md) | 0.1.2 | Android devices, emulators, SDK tooling, signing and application packages, with the ADB and emulator commands of an app test loop and an `app_packages` setting for app resets; Codex CLI handoff |
-| [canonic/ansible](packs/canonic/ansible/0.1.1/README.md) | 0.1.1 | Nine Ansible CLIs, with reviewed configuration, plugins, remote execution, Galaxy and Vault; Codex CLI handoff |
-| [canonic/apple](packs/canonic/apple/0.1.2/README.md) | 0.1.2 | Xcode, Swift, CocoaPods, simulators, devices, signing and submission, with routine device logging, simulator app loops and investigation reads; Codex CLI handoff |
-| [canonic/aws-cdk-sam](packs/canonic/aws-cdk-sam/0.1.1/README.md) | 0.1.1 | AWS CDK and SAM development, infrastructure, deployment and credentials; Codex CLI handoff |
-| [canonic/bun](packs/canonic/bun/0.1.1/README.md) | 0.1.1 | Bun runtime, package management, builds, tests and bunx launchers; Codex CLI handoff |
-| [canonic/cloudflare](packs/canonic/cloudflare/0.1.3/README.md) | 0.1.3 | Wrangler, cloudflared and Cloudflare's `cf`/`cloudflare` CLI, including package runners, deployments, storage, secrets, tunnels and Access; Codex CLI handoff |
-| [canonic/doppler](packs/canonic/doppler/0.1.2/README.md) | 0.1.2 | CLI and official MCP, with reviewed secret retrieval, injection, edits, tokens and API host overrides; Codex CLI handoff |
-| [canonic/go](packs/canonic/go/0.1.1/README.md) | 0.1.1 | Go toolchain, formatting, analysis, tests, coverage and vulnerability tools; Codex CLI handoff |
-| [canonic/hcloud](packs/canonic/hcloud/0.1.1/README.md) | 0.1.1 | Hetzner Cloud CLI read-only inspection, reviewed mutations and deletions, approved-path checks on file flags, optional context controls, denied token/password exposure and interactive remote access, and a Codex executable prefix for `hcloud`; Codex CLI handoff |
-| [canonic/java](packs/canonic/java/0.1.1/README.md) | 0.1.1 | JVM/JDK tools, Maven and Gradle, including wrappers, signing and packaging; Codex CLI handoff |
-| [canonic/opensearch-elasticsearch](packs/canonic/opensearch-elasticsearch/0.1.1/README.md) | 0.1.1 | Search clients, nodes, plugins, credentials and cluster/data operations; Codex CLI handoff |
-| [canonic/opentofu](packs/canonic/opentofu/0.1.1/README.md) | 0.1.1 | OpenTofu infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
-| [canonic/php](packs/canonic/php/0.1.4/README.md) | 0.1.4 | PHP, Composer, Laravel and ecosystem tests, analysis and formatting, allowed by default with checked project paths and review for global, publishing, code-loading and production forms; Codex CLI handoff |
-| [canonic/postgresql](packs/canonic/postgresql/0.1.1/README.md) | 0.1.1 | PostgreSQL clients, SQL, export/restore, administration and maintenance; Codex CLI handoff |
-| [canonic/prisma](packs/canonic/prisma/0.1.1/README.md) | 0.1.1 | Prisma CLI, package launchers, schema, generation and database operations; Codex CLI handoff |
-| [canonic/python](packs/canonic/python/0.1.2/README.md) | 0.1.2 | Python, package environments, tests, linting, formatting, types and security tools; Codex CLI handoff |
-| [canonic/sqlite](packs/canonic/sqlite/0.1.1/README.md) | 0.1.1 | SQLite shell, SQL, exports, analysis, differences and synchronization; Codex CLI handoff |
-| [canonic/ssh](packs/canonic/ssh/0.1.1/README.md) | 0.1.1 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff |
-| [canonic/supabase](packs/canonic/supabase/0.1.4/README.md) | 0.1.4 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection; Codex CLI handoff |
-| [canonic/terraform](packs/canonic/terraform/0.1.1/README.md) | 0.1.1 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
+| [canonic/workbench](packs/canonic/workbench/0.5.0/README.md) | 0.5.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files, opt-in Codex host access for page rendering and capture, native Allow permissions for every Workbench MCP tool in Claude Code and Codex, and a Codex executable prefix for `workbench`; Codex CLI handoff |
+| [canonic/1password](packs/canonic/1password/0.2.0/README.md) | 0.2.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing, mutations and connection overrides; Codex CLI handoff |
+| [canonic/android](packs/canonic/android/0.2.0/README.md) | 0.2.0 | Android devices, emulators, SDK tooling, signing and application packages, with the ADB and emulator commands of an app test loop and an `app_packages` setting for app resets; Codex CLI handoff |
+| [canonic/ansible](packs/canonic/ansible/0.2.0/README.md) | 0.2.0 | Nine Ansible CLIs, with reviewed configuration, plugins, remote execution, Galaxy and Vault; Codex CLI handoff |
+| [canonic/apple](packs/canonic/apple/0.2.0/README.md) | 0.2.0 | Xcode, Swift, CocoaPods, simulators, devices, signing and submission, with routine device logging, simulator app loops and investigation reads; Codex CLI handoff |
+| [canonic/aws-cdk-sam](packs/canonic/aws-cdk-sam/0.2.0/README.md) | 0.2.0 | AWS CDK and SAM development, infrastructure, deployment and credentials; Codex CLI handoff |
+| [canonic/bun](packs/canonic/bun/0.2.0/README.md) | 0.2.0 | Bun runtime, package management, builds, tests and bunx launchers; Codex CLI handoff |
+| [canonic/cloudflare](packs/canonic/cloudflare/0.2.0/README.md) | 0.2.0 | Wrangler, cloudflared and Cloudflare's `cf`/`cloudflare` CLI, including package runners, deployments, storage, secrets, tunnels and Access; Codex CLI handoff |
+| [canonic/doppler](packs/canonic/doppler/0.2.0/README.md) | 0.2.0 | CLI and official MCP, with reviewed secret retrieval, injection, edits, tokens and API host overrides; Codex CLI handoff |
+| [canonic/go](packs/canonic/go/0.2.0/README.md) | 0.2.0 | Go toolchain, formatting, analysis, tests, coverage and vulnerability tools; Codex CLI handoff |
+| [canonic/hcloud](packs/canonic/hcloud/0.2.0/README.md) | 0.2.0 | Hetzner Cloud CLI read-only inspection, reviewed mutations and deletions, approved-path checks on file flags, optional context controls, denied token/password exposure and interactive remote access, and a Codex executable prefix for `hcloud`; Codex CLI handoff |
+| [canonic/java](packs/canonic/java/0.2.0/README.md) | 0.2.0 | JVM/JDK tools, Maven and Gradle, including wrappers, signing and packaging; Codex CLI handoff |
+| [canonic/opensearch-elasticsearch](packs/canonic/opensearch-elasticsearch/0.2.0/README.md) | 0.2.0 | Search clients, nodes, plugins, credentials and cluster/data operations; Codex CLI handoff |
+| [canonic/opentofu](packs/canonic/opentofu/0.2.0/README.md) | 0.2.0 | OpenTofu infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
+| [canonic/php](packs/canonic/php/0.2.0/README.md) | 0.2.0 | PHP, Composer, Laravel and ecosystem tests, analysis and formatting, allowed by default with checked project paths and review for global, publishing, code-loading and production forms; Codex CLI handoff |
+| [canonic/postgresql](packs/canonic/postgresql/0.2.0/README.md) | 0.2.0 | PostgreSQL clients, SQL, export/restore, administration and maintenance; Codex CLI handoff |
+| [canonic/prisma](packs/canonic/prisma/0.2.0/README.md) | 0.2.0 | Prisma CLI, package launchers, schema, generation and database operations; Codex CLI handoff |
+| [canonic/python](packs/canonic/python/0.2.0/README.md) | 0.2.0 | Python, package environments, tests, linting, formatting, types and security tools; Codex CLI handoff |
+| [canonic/sqlite](packs/canonic/sqlite/0.2.0/README.md) | 0.2.0 | SQLite shell, SQL, exports, analysis, differences and synchronization; Codex CLI handoff |
+| [canonic/ssh](packs/canonic/ssh/0.2.0/README.md) | 0.2.0 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff |
+| [canonic/supabase](packs/canonic/supabase/0.2.0/README.md) | 0.2.0 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection; Codex CLI handoff |
+| [canonic/terraform](packs/canonic/terraform/0.2.0/README.md) | 0.2.0 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
 
 GitHub 0.11.3 allows watching a workflow run by numeric ID and formatting run
 details with `--jq` or `--template`. Expressions that may read environment

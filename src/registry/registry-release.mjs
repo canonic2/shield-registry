@@ -221,6 +221,7 @@ async function buildRelease(root, keyPath, shield, snapshot) {
   artifacts.push([schemaPath, schema],
     ['schemas/policy-legacy.schema.json', await regular(root, 'schemas/policy-legacy.schema.json')],
     ['schemas/policy-shield-0.1.12.schema.json', await regular(root, 'schemas/policy-shield-0.1.12.schema.json')],
+    ['schemas/policy-format-1.schema.json', await regular(root, 'schemas/policy-format-1.schema.json')],
     ['LICENSE', await regular(root, 'LICENSE')]);
   for (const path of release.packs) {
     const current = await regular(root, path);

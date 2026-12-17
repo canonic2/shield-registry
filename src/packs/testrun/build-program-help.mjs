@@ -1,11 +1,14 @@
 // Allow built-in help for the Testrun commands that ask before running
 // programs. Testrun prints help and exits before a command starts; a help
 // flag after `--` is a program argument or goal path, not a request for help.
-import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
+// The release is in pack format 2 for Shield 0.87.0: each rule keeps its
+// Recommended decision and the fixtures keep their Recommended cases.
+import {readFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
-import {caseFileNames} from '../../validation/fixture-files.mjs';
 import {executablePrefixGuide} from '../shared/build-codex-executable-prefixes.mjs';
+import {caseDocuments, conversionText, writeRelease} from '../shared/build-format-2.mjs';
+import {format2CaseFiles, format2Pack} from '../shared/pack-format-2.mjs';
 import {programHelpCases} from './program-help-cases.mjs';
 
 export const previous = packDirectory('testrun', '0.2.23');
@@ -38,7 +41,7 @@ export async function programHelpPack() {
       const review = byId(pack, `${executable}-program-${name}`);
       const rule = structuredClone(review);
       rule.id = `${executable}-help-${name}`;
-      rule.decision = {loose: 'allow', recommended: 'allow', strict: 'allow'};
+      rule.decision = 'allow';
       rule.reason = 'Print built-in help for a command.';
       rule.conditions.arguments = {
         kind: 'options', prefix: [...words], leading: rule.conditions.arguments.leading,
@@ -48,7 +51,7 @@ export async function programHelpPack() {
       pack.rules.splice(pack.rules.indexOf(review) + 1, 0, rule);
     }
   }
-  return pack;
+  return format2Pack(pack);
 }
 
 export async function programHelpInventory() {
@@ -62,11 +65,10 @@ export async function programHelpInventory() {
   return inventory;
 }
 
-export const guide = `# canonic/testrun ${version}
+export const guide = pack => `# canonic/testrun ${version}
 
-Requires Shield \`>=0.82.0, <1.0.0\`.
-
-Built-in help for the commands that run programs is Allow in every profile.
+${conversionText(pack)}
+Built-in help for the commands that run programs is Allow.
 \`--help\` and \`-h\` print help and exit before the command starts, so
 \`testrun suite run --help\` no longer asks as if it ran a suite.
 
@@ -90,16 +92,13 @@ Regenerate with \`npm run build:pack -- testrun\`.
 Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-help.test.mjs\`.
 `;
 
-export const helpCaseFile = async () => `cases-${(await caseFileNames(previous)).length + 1}.json`;
+/** The retained fixtures and the help cases, in format 2. */
+export const caseFiles = async () => format2CaseFiles([...await caseDocuments(previous), programHelpCases]);
 
 export async function build() {
-  await mkdir(directory, {recursive: true});
-  for (const file of ['LICENSE', ...await caseFileNames(previous)])
-    await copyFile(new URL(file, previous), new URL(file, directory));
-  await writeFile(new URL(await helpCaseFile(), directory), JSON.stringify(programHelpCases, null, 2) + '\n');
-  await writeFile(new URL('commands.json', directory), JSON.stringify(await programHelpInventory(), null, 2) + '\n');
-  await writeFile(new URL('pack.yml', directory), JSON.stringify(await programHelpPack()) + '\n');
-  await writeFile(new URL('README.md', directory), guide);
+  const pack = await programHelpPack();
+  await writeRelease(directory, previous, {pack, cases: await caseFiles(), guide: guide(pack),
+    commands: JSON.stringify(await programHelpInventory(), null, 2) + '\n'});
 }
 
 if (isMain(import.meta.url)) await build();
