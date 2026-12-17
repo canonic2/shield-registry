@@ -37,15 +37,29 @@ relationship rather than mixing unrelated updates.
 ## Review the permission boundary
 
 Describe how the operation behaves under Loose, Recommended and Strict.
-Decide by effect. Keep restrictions on credentials, destructive effects,
-explicit paths and selected repositories or projects. Include malformed input,
-option ordering, separators, unknown-operation fallback and scope escapes where
-they affect the change.
+Decide by effect. A pack can't know every argument of every CLI, so it doesn't
+try to. It allows safe paths, denies dangerous forms, asks for known
+medium-risk forms, and allows the rest:
+
+1. **Check paths.** Paths inside approved folders allow; paths outside them,
+   and protected targets, ask or deny.
+2. **Deny dangerous forms**: a known harmful effect such as destroying data,
+   exposing credentials or changing system state.
+3. **Ask for known medium-risk forms**, each named by a rule: publishing,
+   pushing, changing global configuration, setting the clock.
+4. **Allow the rest.** A tool's fallback is Allow; unknown subcommands and
+   options pass. Strict may ask.
+
+Don't turn a fallback into Ask and then allowlist routine commands to stop the
+prompts: make the fallback Allow and name the risky forms instead. Include
+malformed input, option ordering, separators, the fallback and scope escapes
+where they affect the change.
 
 - Missing coverage is never a reason to deny. Baseline runs a program no
-  installed pack covers in Loose and Recommended and asks in Strict; a form of a
-  covered tool that a pack cannot parse asks. Deny only a known harmful effect
-  or a protected target.
+  installed pack covers in Loose and Recommended and asks in Strict. An
+  unknown form of a covered tool runs the same way, unless the tool can run
+  code, write files or reach the network through it, such as `bash` or `curl`;
+  then it asks. Deny only a known harmful effect or a protected target.
 - A tool doesn't need to be installed, or to run on your platform, to be
   covered. Write rules from its documentation, such as Windows commands
   reviewed on macOS, and note the documentation version in the pack guide.

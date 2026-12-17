@@ -142,3 +142,6 @@ placeholders that keep the triggering shape (`<project>/src/app.ts`, `<scratch>/
   **Tool suggestions** (enhancements).
 - What was kept as Ask or Deny, and any supported alternative command or
   workflow observed during the review.
+
+To verify these findings and fix the ones that hold up (loosen packs, add
+project rules, draft Shield issues), the user can run `/apply-shield-review`.

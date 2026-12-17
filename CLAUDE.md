@@ -4,6 +4,25 @@ Permission packs for Shield, signed and published to GitHub Pages. Start with
 [docs/maintaining.md](docs/maintaining.md) for changing, validating and
 publishing packs.
 
+## Allow by default
+
+No pack can know every argument of every CLI. Rules don't try to. Decide in
+this order:
+
+1. **Check paths.** Allow paths inside approved folders. Ask or deny paths
+   outside them and protected targets.
+2. **Deny dangerous forms**, ones with a known harmful effect: destroying
+   data, exposing credentials, changing system state.
+3. **Ask for known medium-risk forms**, named specifically: publishing,
+   pushing, changing global configuration, setting the clock.
+4. **Allow the rest.** A tool's fallback is Allow, so unknown subcommands and
+   options pass. Strict may ask.
+
+Don't make a fallback Ask and then allowlist routine commands to stop the
+prompts. Make it Allow and name the risky forms. Missing coverage is never a
+reason to deny. Unknown forms ask only when the tool itself can run code,
+write files or reach the network through them, such as `bash` or `curl`.
+
 ## One candidate per pack
 
 Batch every unpublished change to a pack into one pending version, its
