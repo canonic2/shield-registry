@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "jq-stdout-recommended",
+      "argv": [
+        "jq",
+        "-c",
+        "del(.a)",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-output-file-recommended",
+      "argv": [
+        "jq",
+        "-c",
+        "del(.a)",
+        "package.json",
+        "--output-file",
+        "out.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-output-file-leading-recommended",
+      "argv": [
+        "jq",
+        "--output-file",
+        "out.json",
+        ".",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-output-file-attached-recommended",
+      "argv": [
+        "jq",
+        ".",
+        "package.json",
+        "--output-file=out.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-output-file-missing-recommended",
+      "argv": [
+        "jq",
+        ".",
+        "--output-file"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-other-unknown-option-recommended",
+      "argv": [
+        "jq",
+        "--unknown-option",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-environment-recommended",
+      "argv": [
+        "jq",
+        "env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-redirect-recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c 'del(.a)' package.json > baseline.json",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-mtime-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-name",
+        "*.md",
+        "-mtime",
+        "-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-newer-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-name",
+        "*.md",
+        "-newer",
+        "package.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-anewer-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-anewer",
+        "package.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-cnewer-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-cnewer",
+        "package.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-newermm-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-newermm",
+        "package.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-outside-reference-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-newer",
+        "../outside.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-protected-reference-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-newer",
+        ".ssh/key"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-missing-argument-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-newer"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "claude-version-recommended",
+      "argv": [
+        "claude",
+        "--version"
+      ],
+      "expected": "allow"
+    }
+  ]
+}

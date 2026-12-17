@@ -1,0 +1,385 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "shield-mcp-supersede-proposal-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "change": {
+            "kind": "rule_add",
+            "rule": {
+              "id": "acme-verify",
+              "decision": "allow",
+              "conditions": {
+                "domain": "argv",
+                "executable": "acme",
+                "cwd": {
+                  "within": {
+                    "root": "project"
+                  }
+                },
+                "arguments": {
+                  "kind": "options",
+                  "prefix": [
+                    "verify"
+                  ],
+                  "flags": [
+                    "--verbose",
+                    "--quiet"
+                  ],
+                  "values": [],
+                  "operands": false
+                }
+              }
+            }
+          },
+          "command_checks": [
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--verbose"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--write"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "ask"
+            }
+          ],
+          "supersedes_proposal_id": "proposal-acme"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-supersede-proposal-malformed-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "change": {
+            "kind": "rule_add",
+            "rule": {
+              "id": "acme-verify",
+              "decision": "allow",
+              "conditions": {
+                "domain": "argv",
+                "executable": "acme",
+                "cwd": {
+                  "within": {
+                    "root": "project"
+                  }
+                },
+                "arguments": {
+                  "kind": "options",
+                  "prefix": [
+                    "verify"
+                  ],
+                  "flags": [
+                    "--verbose",
+                    "--quiet"
+                  ],
+                  "values": [],
+                  "operands": false
+                }
+              }
+            }
+          },
+          "command_checks": [
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--verbose"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--write"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "ask"
+            }
+          ],
+          "supersedes_proposal_id": 42
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-replacement-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": "replacement-acme"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-apply-replacement-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_apply",
+        "arguments": {
+          "change": "Review one exact project rule",
+          "details": "Review the selected command and working directory.",
+          "reference": "0123456789abcdef01234567"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-supersede-proposal-unverified-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "http",
+            "url": "https://shield.example/mcp"
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "change": {
+            "kind": "rule_add",
+            "rule": {
+              "id": "acme-verify",
+              "decision": "allow",
+              "conditions": {
+                "domain": "argv",
+                "executable": "acme",
+                "cwd": {
+                  "within": {
+                    "root": "project"
+                  }
+                },
+                "arguments": {
+                  "kind": "options",
+                  "prefix": [
+                    "verify"
+                  ],
+                  "flags": [
+                    "--verbose",
+                    "--quiet"
+                  ],
+                  "values": [],
+                  "operands": false
+                }
+              }
+            }
+          },
+          "command_checks": [
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--verbose"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "allow"
+            },
+            {
+              "input": {
+                "kind": "argv",
+                "executable": "acme",
+                "arguments": [
+                  "verify",
+                  "--write"
+                ],
+                "original_input": {}
+              },
+              "context": {
+                "cwd": "/project"
+              },
+              "expected": "ask"
+            }
+          ],
+          "supersedes_proposal_id": "proposal-acme"
+        },
+        "original_input": {}
+      }
+    }
+  ]
+}

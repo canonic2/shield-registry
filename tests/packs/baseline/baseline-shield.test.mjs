@@ -139,7 +139,10 @@ test('Baseline classifies the installed Shield MCP catalog, including first-run 
     const hasSessionModes = Number(parsed[1]) > 0 || Number(parsed[2]) >= 69;
     // Baseline 0.21.17 classifies Shield 0.81.0's patch_prepare.
     const hasPatchPrepare = Number(parsed[1]) > 0 || Number(parsed[2]) >= 81;
-    const interfaceCases = [...shieldToolCases, ...(hasRestore ? [shieldRestoreToolCase] : []),
+    // Shield 0.88.0 removed protection_set with its protected-file setting.
+    const hasProtection = Number(parsed[1]) === 0 && Number(parsed[2]) < 88;
+    const currentTools = shieldToolCases.filter(([name]) => hasProtection || name !== 'protection_set');
+    const interfaceCases = [...currentTools, ...(hasRestore ? [shieldRestoreToolCase] : []),
       ...(hasSessionModes ? shieldSessionModeToolCases : []), ...(hasPatchPrepare ? [shieldPatchPrepareToolCase] : [])];
     if (hasSessionModes) {
       const set = tools.get('session_mode_set');
