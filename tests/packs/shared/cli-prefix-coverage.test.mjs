@@ -109,7 +109,7 @@ function shield(args) {
   const result = spawnSync(process.env.SHIELD_BINARY, ['__internal', ...args],
     {encoding: 'utf8', timeout: 300_000, maxBuffer: 32 * 1024 * 1024});
   assert.ifError(result.error);
-  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal(result.status, 0, `${args.join(' ')}: ${result.stdout}${result.stderr}`);
 }
 
 test('Shield admits every latest pack with its executable prefixes', {skip: !process.env.SHIELD_BINARY}, async () => {

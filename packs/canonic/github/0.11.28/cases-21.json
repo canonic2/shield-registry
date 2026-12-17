@@ -1,0 +1,8579 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "default-scoped-rate-limit-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-jq-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-user-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-meta-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-endpoint-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-get-fields-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-help-reference-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-help-group-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-options-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-qualifier-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-status-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-checkout-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-issue-pin-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-issue-comment-url-body-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-run-cancel-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-run-view-job-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-cache-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-secret-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-ruleset-check-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-project-view-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-extension-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-new-subcommand-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-lowercase-or-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-help-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-search-public-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-list-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-cache-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-list-checkout-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-comment-url-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-repo-view-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-repo-view-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-label-clone-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-search-widened-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-case-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-url-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-escaped-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-placeholder-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-listed-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-listed-query-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-graphql-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-viewer-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-graphql-rate-limit-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-account-repos-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-org-repos-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-repository-id-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-search-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-notifications-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-status-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-auth-token-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-show-token-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-git-credential-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-attached-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-cluster-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-after-get-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-unknown-cluster-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-attached-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-input-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-get-file-field-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-header-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-other-host-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-environment-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-cache-environment-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-graphql-unknown-mutation-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-auth-login-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-secret-set-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-alias-set-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-extension-install-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-extension-run-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-copilot-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-codespace-ssh-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-leading-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-download-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-workflow-run-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-gist-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-review-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-merge-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-close-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-rate-limit-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-jq-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-user-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-meta-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-endpoint-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-get-fields-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-help-reference-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-help-group-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-options-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-qualifier-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-checkout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-issue-pin-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-issue-comment-url-body-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-run-cancel-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-run-view-job-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-cache-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-secret-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-ruleset-check-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-project-view-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-extension-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-new-subcommand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-list-lowercase-or-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-search-public-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-list-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-cache-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-list-checkout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-comment-url-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-repo-view-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-repo-view-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-label-clone-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-search-widened-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-case-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-url-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-escaped-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-placeholder-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-listed-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-listed-query-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-graphql-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-viewer-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-graphql-rate-limit-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-account-repos-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-org-repos-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-repository-id-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-search-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-notifications-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-auth-token-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-show-token-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-git-credential-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-attached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-cluster-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-after-get-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-unknown-cluster-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-attached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-input-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-get-file-field-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-header-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-other-host-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-environment-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-cache-environment-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-graphql-unknown-mutation-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-auth-login-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-secret-set-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-alias-set-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-extension-install-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-extension-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-copilot-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-codespace-ssh-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-leading-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-download-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-workflow-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-gist-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-review-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-merge-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-close-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-rate-limit-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-rate-limit-jq-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-user-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-meta-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-endpoint-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-get-fields-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-help-reference-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-help-group-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-list-options-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-list-qualifier-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-pr-status-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-checkout-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-issue-pin-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-issue-comment-url-body-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-run-cancel-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-run-view-job-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-cache-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-secret-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-ruleset-check-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-project-view-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-extension-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-new-subcommand-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-list-lowercase-or-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-help-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-search-public-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-list-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-cache-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-list-checkout-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-comment-url-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-view-url-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-view-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-view-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-label-clone-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-search-widened-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-case-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-unlisted-url-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-climb-escaped-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-placeholder-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-listed-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-api-listed-query-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-graphql-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "default-scoped-graphql-viewer-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-graphql-rate-limit-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-account-repos-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-org-repos-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-repository-id-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-search-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-notifications-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-status-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-repo-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-token-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-show-token-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-auth-git-credential-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-api-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-attached-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-cluster-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-after-get-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-unknown-cluster-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-delete-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-attached-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-field-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-input-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-get-file-field-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-header-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-other-host-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-api-environment-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-cache-environment-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-graphql-unknown-mutation-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-auth-login-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-secret-set-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-alias-set-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-extension-install-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-extension-run-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-copilot-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-codespace-ssh-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-repo-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-create-leading-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-release-download-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-workflow-run-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-gist-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-review-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-merge-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "default-scoped-pr-close-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-scoped-repo-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "variables": {
+        "repository": [
+          "acme/web",
+          "acme/web-internal"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-rate-limit-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-rate-limit-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-rate-limit-jq-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-user-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-meta-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-new-endpoint-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-get-fields-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-help-reference-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-help-group-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-options-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-qualifier-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-status-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-checkout-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-issue-pin-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-issue-comment-url-body-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-run-cancel-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-run-view-job-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-cache-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-secret-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-ruleset-check-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-project-view-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-extension-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-new-subcommand-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-lowercase-or-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-help-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-search-public-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-list-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-cache-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-list-checkout-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-view-url-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-comment-url-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-view-url-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-view-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-view-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-label-clone-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-search-widened-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-case-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-url-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-climb-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-climb-escaped-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-placeholder-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-listed-slash-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-listed-query-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-unlisted-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-viewer-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-rate-limit-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-account-repos-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-org-repos-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-repository-id-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-search-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-notifications-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-status-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-list-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-auth-token-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-show-token-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-git-credential-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-api-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-attached-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-cluster-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-after-get-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-unknown-cluster-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-listed-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-attached-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-equals-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-input-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-get-file-field-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-header-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-other-host-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-environment-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-cache-environment-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-graphql-unknown-mutation-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-auth-login-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-secret-set-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-alias-set-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-extension-install-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-extension-run-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-copilot-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-codespace-ssh-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-leading-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-download-new-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-workflow-run-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-gist-create-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-review-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-merge-option-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-close-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-delete-loose",
+      "profile": "loose",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-rate-limit-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-rate-limit-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-rate-limit-jq-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-user-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-meta-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-new-endpoint-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-get-fields-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-help-reference-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-help-group-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-options-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-qualifier-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-checkout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-issue-pin-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-issue-comment-url-body-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-run-cancel-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-run-view-job-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-cache-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-secret-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-ruleset-check-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-project-view-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-extension-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-new-subcommand-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-list-lowercase-or-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-help-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-search-public-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-list-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-cache-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-list-checkout-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-view-url-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-comment-url-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-view-url-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-view-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-view-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-label-clone-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-search-widened-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-case-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-url-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-climb-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-climb-escaped-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-placeholder-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-listed-slash-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-listed-query-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-unlisted-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-viewer-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-rate-limit-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-account-repos-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-org-repos-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-repository-id-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-search-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-notifications-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-status-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-repo-list-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-auth-token-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-show-token-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-git-credential-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-api-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-attached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-cluster-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-after-get-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-unknown-cluster-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-listed-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-attached-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-equals-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-input-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-get-file-field-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-header-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-other-host-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-environment-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-cache-environment-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-graphql-unknown-mutation-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-auth-login-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-secret-set-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-alias-set-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-extension-install-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-extension-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-copilot-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-codespace-ssh-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-leading-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-download-new-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-workflow-run-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-gist-create-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-review-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-merge-option-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-close-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-delete-recommended",
+      "profile": "recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-rate-limit-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-rate-limit-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/rate_limit"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-rate-limit-jq-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        ".resources.core | {remaining, reset}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-user-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-meta-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "meta",
+        "--cache",
+        "1h"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-new-endpoint-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "acme_future_endpoint/7"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-get-fields-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-f",
+        "featured=true"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-help-reference-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "help",
+        "reference"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-help-group-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-list-options-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "merged",
+        "--author",
+        "@me",
+        "--acme-future",
+        "x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-list-qualifier-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "linked:issue crash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-pr-status-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "status",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-checkout-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "checkout",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-issue-pin-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "pin",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-issue-comment-url-body-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "12",
+        "-R",
+        "acme/web",
+        "--body",
+        "https://example.com/log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-run-cancel-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "run",
+        "cancel",
+        "42",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-run-view-job-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "-R",
+        "acme/web",
+        "--job",
+        "42",
+        "--log-failed"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-cache-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--key",
+        "npm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-secret-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "secret",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-ruleset-check-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "ruleset",
+        "check",
+        "main",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-project-view-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "project",
+        "item-edit",
+        "--id",
+        "x",
+        "--text",
+        "y"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-extension-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-new-subcommand-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "acme-future",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-list-lowercase-or-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "retry or timeout"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-help-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-search-public-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "search",
+        "repos",
+        "parser",
+        "--visibility=public"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-list-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example/upstream",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-cache-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "--repo=example/upstream"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-list-checkout-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-view-url-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/example/upstream/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-comment-url-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "https://github.com/example/upstream/issues/1",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-view-url-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/acme/web/pull/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-view-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-view-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/upstream"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-label-clone-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "example/upstream",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-search-widened-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "crash repo:example/upstream"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-unlisted-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/upstream/issues"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-unlisted-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/upstream/issues",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-unlisted-case-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/example/upstream/issues"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-unlisted-url-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example/upstream"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-climb-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/../repos/example/upstream"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-climb-escaped-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit/%2e%2e/repos/example/upstream"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-placeholder-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-listed-slash-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/issues"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-listed-query-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web?x=1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-graphql-unlisted-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"upstream\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-viewer-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-graphql-rate-limit-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={rateLimit{remaining}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "default-open-api-account-repos-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-org-repos-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "orgs/example/repos",
+        "--paginate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-repository-id-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repositories/42"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-search-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-notifications-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "notifications"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-status-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "status"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-list-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-auth-token-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-show-token-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-auth-git-credential-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "git-credential",
+        "get"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-api-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-attached-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-cluster-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-iXDELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "--method=DELETE",
+        "user/keys/1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-after-get-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-X",
+        "GET",
+        "--method",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-unknown-cluster-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "-zXDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "user/keys/1",
+        "--acme-future",
+        "-X",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-delete-listed-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web",
+        "-XDELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-f",
+        "description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-attached-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "-fdescription=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-field-equals-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--raw-field=description=x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-input-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "gists",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-get-file-field-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "licenses",
+        "-F",
+        "q=@secret.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-header-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-other-host-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--hostname",
+        "github.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-api-environment-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "rate_limit",
+        "--jq",
+        "env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-cache-environment-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "cache",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "id",
+        "--jq",
+        "$ENV.GH_TOKEN"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-graphql-unknown-mutation-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{createIssue(input:{repositoryId:\"x\",title:\"y\"}){issue{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-auth-login-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "auth",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-secret-set-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "TOKEN",
+        "-R",
+        "acme/web",
+        "--body",
+        "x"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-alias-set-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "alias",
+        "set",
+        "x",
+        "!sh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-extension-install-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "extension",
+        "install",
+        "example/gh-acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-extension-run-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "acme-extension",
+        "run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-copilot-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "copilot",
+        "-p",
+        "fix it"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-codespace-ssh-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "codespace",
+        "ssh",
+        "-c",
+        "x",
+        "ls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-repo-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "create",
+        "acme/new",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-create-leading-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-release-download-new-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "release",
+        "download",
+        "v1",
+        "-R",
+        "acme/web",
+        "--acme-future",
+        "--dir",
+        "/example/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-workflow-run-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-gist-create-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "gist",
+        "create",
+        "notes.txt",
+        "--public"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-review-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-merge-option-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--acme-future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "default-open-pr-close-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch",
+        "--acme-future"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "default-open-repo-delete-strict",
+      "profile": "strict",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "deny"
+    }
+  ]
+}
