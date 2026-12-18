@@ -34,6 +34,14 @@ test('A release of already committed sources names its versions from the signed 
     'Release gate 0.2.18');
 });
 
+test('A deleted pack document names a withdrawal, not a release', () => {
+  const removed = new Set(['public/packs/canonic/docker/0.3.0/pack.yml', 'public/packs/canonic/supabase/0.2.0/pack.yml']);
+  const exists = path => !removed.has(path);
+  assert.equal(releaseCommit(['public/catalog.json', ...removed], exists).message, 'Withdraw docker 0.3.0, supabase 0.2.0');
+  assert.equal(releaseCommit(['public/packs/canonic/docker/0.3.2/pack.yml', ...removed], exists).message,
+    'Release docker 0.3.2; Withdraw docker 0.3.0, supabase 0.2.0');
+});
+
 test('A run GitHub never starts stops the release with a way to recover', () => {
   const message = stuckRunMessage('123', 10 * 60 * 1000);
   assert.match(message, /run 123 has had no job for 10 minutes/);

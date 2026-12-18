@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "unknown-child",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shell-child",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context=desktop-linux container exec app sh -c 'acme-unknown'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "no-selection",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker exec app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unselected",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context other exec app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "repeated",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux --context desktop-linux exec app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "host",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux -H unix:///other.sock exec app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-outside",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec --env-file /outside/env app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-protected",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec --env-file .env app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "privileged",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec --privileged app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-option",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec --future app acme-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "host-tail",
+      "settings": {
+        "docker_contexts": [
+          "desktop-linux"
+        ],
+        "docker_trusted_exec_contexts": [
+          "desktop-linux"
+        ]
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "docker --context desktop-linux exec app acme-unknown; acme-host-unknown",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

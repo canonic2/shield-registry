@@ -6,6 +6,8 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import * as docker from '../../../src/packs/docker/trust-execution-cases.mjs';
 import * as supabase from '../../../src/packs/supabase/without-db-verification-cases.mjs';
+import * as dockerGuide from '../../../src/packs/docker/build-complete-guide.mjs';
+import * as supabaseGuide from '../../../src/packs/supabase/build-complete-guide.mjs';
 import {packDirectory} from '../../../src/packs/shared/build-selector-compaction.mjs';
 import {serializeCases, serializePack} from '../../../src/packs/shared/pack-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
@@ -13,10 +15,26 @@ import {runShieldFixtures} from '../../../src/validation/shield-fixtures.mjs';
 import {supports088} from '../../../test-support/shield-088.mjs';
 
 // Docker 0.3.1 and Supabase 0.2.1 are published and their sources withdrawn,
-// so they are checked as released rather than rebuilt.
+// so they are checked as released. Their successors change only the guide.
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const releases = {docker: [packDirectory('docker', '0.3.1'), docker], supabase: [packDirectory('supabase', '0.2.1'), supabase]};
+const successors = {docker: dockerGuide, supabase: supabaseGuide};
 const json = async (name, directory) => JSON.parse(await readFile(new URL(name, directory)));
+
+for (const [name, builder] of Object.entries(successors)) {
+  test(`${name} ${builder.version} reproduces its artifacts and changes only its version and guide`, async () => {
+    const {pack, cases, guide} = await builder.release();
+    assert.equal(await readFile(new URL('pack.yml', builder.directory), 'utf8'), serializePack(pack));
+    assert.equal(await readFile(new URL('README.md', builder.directory), 'utf8'), guide);
+    assert.deepEqual(await caseFileNames(builder.directory), cases.map(([file]) => file));
+    for (const file of [...cases.map(([file]) => file), 'commands.json', 'LICENSE'])
+      assert.equal(await readFile(new URL(file, builder.directory), 'utf8'), await readFile(new URL(file, builder.previous), 'utf8'), file);
+    assert.deepEqual({...pack, version: undefined}, {...await json('pack.yml', builder.previous), version: undefined});
+    // The guide stands alone: it links to no earlier release.
+    assert.doesNotMatch(guide, /\]\(\.\.\//);
+    assert.doesNotMatch(guide, /\b(?:Loose|Strict)\b|supabase_test_db|test_db_container=/);
+  });
+}
 
 for (const [name, [directory, cases]] of Object.entries(releases)) {
   test(`${name} 0.88 release uses only general Shield capabilities`, async () => {

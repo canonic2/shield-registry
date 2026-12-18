@@ -1,6 +1,8 @@
 // Commit, push and confirm a signed release. Pure planning lives in
 // releaseCommit; publish runs Git, gh and the live check.
 import {spawnSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {checkLivePublication} from './live-publication.mjs';
 import {changedPaths} from '../../test-support/selection.mjs';
@@ -16,16 +18,19 @@ const releaseScope = /^(?:packs|public|src|scripts|tests|test-support|schemas|do
  * Plan the release commit for the changed paths: the tested set, which must
  * stay inside the release's scope, and a message naming each new pack version.
  */
-export function releaseCommit(changed) {
+export function releaseCommit(changed, exists = () => true) {
   const outside = changed.filter(path => !releaseScope.test(path));
   if (outside.length) throw Error(`Not release files; commit or remove them first: ${outside.join(', ')}`);
   // Name each version from its source or its signed copy: the source may
-  // already be committed when the release commits the signed output.
-  const versions = [...new Set(changed.flatMap(path => {
+  // already be committed when the release commits the signed output. A
+  // deleted pack document is a withdrawal.
+  const versions = present => [...new Set(changed.flatMap(path => {
     const match = /^(?:public\/)?packs\/canonic\/([^/]+)\/([^/]+)\/pack\.yml$/.exec(path);
-    return match ? [`${match[1]} ${match[2]}`] : [];
+    return match && exists(path) === present ? [`${match[1]} ${match[2]}`] : [];
   }))];
-  return {paths: changed, message: versions.length ? `Release ${versions.join(', ')}` : 'Update registry release'};
+  const parts = [[versions(true), 'Release'], [versions(false), 'Withdraw']]
+    .filter(([names]) => names.length).map(([names, verb]) => `${verb} ${names.join(', ')}`);
+  return {paths: changed, message: parts.length ? parts.join('; ') : 'Update registry release'};
 }
 
 function run(command, args, root, options = {}) {
@@ -45,7 +50,7 @@ export async function publish(root) {
   // local main are pushed with it in one push, so no separate push races it.
   const changed = changedPaths(root, 'HEAD');
   if (changed.length) {
-    const {paths, message} = releaseCommit(changed);
+    const {paths, message} = releaseCommit(changed, path => existsSync(resolve(root, path)));
     git(root, 'add', '-A', '--', ...paths);
     git(root, 'commit', '-m', message);
     console.log(`Committed ${paths.length} release files: ${message}.`);
