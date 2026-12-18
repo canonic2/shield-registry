@@ -25,7 +25,6 @@ export const releases = {
   bun: ['0.1.1', '0.2.0'],
   cloudflare: ['0.1.3', '0.2.0'],
   codegraphcontext: ['0.1.1', '0.2.0'],
-  docker: ['0.2.2', '0.3.0'],
   doppler: ['0.1.2', '0.2.0'],
   gate: ['0.2.24', '0.3.0'],
   git: ['0.13.9', '0.14.0'],
@@ -45,7 +44,6 @@ export const releases = {
   serena: ['0.1.1', '0.2.0'],
   sqlite: ['0.1.1', '0.2.0'],
   ssh: ['0.1.1', '0.2.0'],
-  supabase: ['0.1.4', '0.2.0'],
   terraform: ['0.1.1', '0.2.0'],
   workbench: ['0.4.4', '0.5.0'],
 };
@@ -86,46 +84,11 @@ profile did. The fixtures keep the Recommended cases.
 ${renamed}${notes}`;
 }
 
-/**
- * Fixture rows whose decision Shield 0.87.0 changes, by pack and row name.
- * Shield grants Docker's trusted exec only to the reviewed Docker artifacts it
- * lists by digest, all of them format 1, so a command on a trusted context
- * asks until a Shield release reviews the format 2 artifact.
- */
-export const changedExpectations = {
-  docker: Object.fromEntries(['shell-trusted-exec-recommended', 'shell-trusted-container-exec-recommended',
-    'shell-trusted-shell-recommended', 'shell-trusted-detach-keys-recommended'].map(name => [name, 'ask'])),
-};
-
-const notes = {
-  docker: `
-Shield recognizes reviewed Docker releases by their exact bytes for checked
-container reads and for commands on contexts listed in
-\`docker_trusted_exec_contexts\`. Shield 0.87.0 recognizes only the format 1
-releases, so until a Shield release reviews this one, those commands ask, such
-as \`docker --context acme exec app make test\` with \`acme\` listed. Other
-decisions are unchanged.
-`,
-};
-
-function withChangedExpectations(name, files) {
-  const changes = changedExpectations[name] ?? {};
-  const seen = new Set();
-  const result = files.map(([file, document]) => [file, {...document, cases: document.cases.map(row => {
-    if (!Object.hasOwn(changes, row.name)) return row;
-    seen.add(row.name);
-    return {...row, expected: changes[row.name]};
-  })}]);
-  const missing = Object.keys(changes).filter(row => !seen.has(row));
-  if (missing.length) throw Error(`${name} has no fixture rows ${missing.join(', ')}`);
-  return result;
-}
-
 export async function format2Guide(name, pack) {
   const [from, version] = releases[name];
   return `# ${await guideTitle(source(name))} ${version}
 
-${conversionText(pack, {notes: notes[name]})}
+${conversionText(pack)}
 Rules, settings and coverage otherwise follow [${from}](../${from}/README.md).
 
 Regenerate with \`npm run build:pack -- ${name}\`.
@@ -137,7 +100,7 @@ Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/shared
 export async function format2Release(name) {
   if (!Object.hasOwn(releases, name)) throw Error(`No format 2 release for ${name}`);
   const pack = format2Pack(JSON.parse(await readFile(new URL('pack.yml', source(name)))), {version: releases[name][1]});
-  const cases = withChangedExpectations(name, format2CaseFiles(await caseDocuments(source(name))));
+  const cases = format2CaseFiles(await caseDocuments(source(name)));
   return {pack, cases, guide: await format2Guide(name, pack)};
 }
 

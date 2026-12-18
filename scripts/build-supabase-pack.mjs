@@ -1,1 +1,0 @@
-../src/packs/supabase/build.mjs

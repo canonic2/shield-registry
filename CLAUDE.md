@@ -48,6 +48,7 @@ candidate. Never stack a new version on another unpublished one.
   on the latest published version.
 - Each pack gets at most one candidate, and candidates for different packs
   ship together in one release.
-- Published versions are immutable. A fix to one is a new version.
+- Published versions are immutable. A fix to one is a new version. Only an
+  explicit withdrawal removes one, and a withdrawn version is never reused.
 
 Keep `AGENTS.md` and `CLAUDE.md` identical.

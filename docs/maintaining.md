@@ -74,7 +74,7 @@ files start with the format 1 marker that `test-support/runner.mjs` reads.
 | Bun 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- bun`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | Cloudflare 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.3 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- cloudflare`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | CodeGraphContext 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- codegraphcontext`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
-| Docker 0.3.1 (pending) | `src/packs/docker/build-trust-execution.mjs` extends 0.3.0 for Shield 0.88.0 with `trust-execution-v1` on the two bounded trusted exec rules. Context selection and env-file requirements remain; explicit child Ask/Deny still applies. Independent expectations live in `src/packs/docker/trust-execution-cases.mjs`. Regenerate with `npm run build:pack -- docker`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/shield-088-compatibility.test.mjs`. |
+| Docker 0.3.1 | The only Docker release. It uses `trust-execution-v1` on the two bounded trusted exec rules; context selection and env-file requirements remain, and explicit child Ask/Deny still applies. Earlier releases and their builders were withdrawn, so it is checked as published against independent `src/packs/docker/trust-execution-cases.mjs`. Base the next version on it. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/shield-088-compatibility.test.mjs`. |
 | Doppler 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.2 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- doppler`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | Gate 0.3.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.2.24 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- gate`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | Git 0.14.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.13.9 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- git`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
@@ -94,7 +94,7 @@ files start with the format 1 marker that `test-support/runner.mjs` reads.
 | Serena 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- serena`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | SQLite 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- sqlite`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | SSH 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- ssh`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
-| Supabase 0.2.1 (pending) | `src/packs/supabase/build-without-db-verification.mjs` extends 0.2.0 for Shield 0.88.0 without the unsupported database verifier or `test_db_container` setting. Database tests ask for code execution. Remove the old local setting when updating. Independent expectations live in `src/packs/supabase/without-db-verification-cases.mjs`. Regenerate with `npm run build:pack -- supabase`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/shield-088-compatibility.test.mjs`. |
+| Supabase 0.2.1 | The latest Supabase release, with no database verifier or `test_db_container` setting; database tests ask for code execution. 0.1.2 to 0.2.0 and their builders were withdrawn, so it is checked as published against independent `src/packs/supabase/without-db-verification-cases.mjs`. Base the next version on it. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/shield-088-compatibility.test.mjs`. `fixtures/supabase/read-only-postgres.sql` verifies read-only transaction behavior with `psql -X --file fixtures/supabase/read-only-postgres.sql` as the administrator of a disposable, empty PostgreSQL database; hosted Supabase requires a separate check. |
 | Terraform 0.2.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.1.1 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- terraform`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | Workbench 0.5.0 (pending) | `src/packs/shared/build-format-2.mjs` converts published 0.4.4 to pack format 2 with `src/packs/shared/pack-format-2.mjs`. Each rule keeps its Recommended decision, variables become settings, and the fixtures keep the Recommended cases. Regenerate with `npm run build:pack -- workbench`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/shared/format-2.test.mjs`. |
 | Node 0.6.14 (pending) | `src/packs/node/build-install-options.mjs` extends published 0.6.13 with option-only pnpm installs, including `corepack pnpm install --reporter=append-only`, without enumerating output flags. Package operands, destination/configuration/registry overrides and trust changes keep their review. Independent decisions are in `src/packs/node/install-options-cases.mjs`. Regenerate with `npm run build:pack -- node`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/node/node-install-options.test.mjs`. |
@@ -195,14 +195,12 @@ files start with the format 1 marker that `test-support/runner.mjs` reads.
 | Testrun 0.2.22 | `src/packs/testrun/build-setup-project.mjs` extends 0.2.21 with checks on the `--project` folder of Testrun 0.22's `setup` and `mcp setup`: write roots for applying setup, read roots for `--dry-run`, Ask outside them in every profile, for the bare, Windows-variable and per-user executables. Independent cases are in `src/packs/testrun/setup-cases.mjs`. Regenerate with `npm run build:pack -- testrun` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/testrun/setup-project.test.mjs`. |
 | Testrun 0.2.21 | `src/packs/testrun/build-tool-permissions.mjs` adds an agent-neutral `permissions` Allow for all 81 Testrun MCP tools: the 78 of Testrun 0.22 and the retained `testrun_docs_*` aliases, taken from the pack's own `mcp-unlisted` exclusion list. Neither Claude Code nor Codex prompts, and Shield's per-call policy decides, keeping its Asks for program targets, suites, snapshot acceptance and host files. It retains the 0.2.20 policy and fixtures. Regenerate with `npm run build:pack -- testrun` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/testrun/testrun-tool-permissions.test.mjs`. It requires Shield 0.82.0, the first release that admits more than 64 tool permissions. |
 | Testrun 0.2.20 | `src/packs/testrun/build-program-targets.mjs` extends 0.2.19 with review for Testrun 0.22's command, terminal and MCP program connections and inputs, `suite run`, `snapshot accept` and goal saves, in every profile. Independent cases are in `src/packs/testrun/program-cases.mjs`. Regenerate with `node src/packs/testrun/build-program-targets.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/testrun/program-targets.test.mjs`. |
-| Docker | `src/packs/docker/policy.mjs` and independent `src/packs/docker/cases.mjs`. Regenerate with `node scripts/build-docker-pack.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/docker-pack.test.mjs`. |
 | Java / JVM, Maven and Gradle | `src/packs/java/policy.mjs` and independent `src/packs/java/cases.mjs`; regenerate with `node scripts/build-java-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/java-pack.test.mjs`. |
 | Bun | `src/packs/bun/policy.mjs` and independent `src/packs/bun/cases.mjs`; regenerate with `node scripts/build-bun-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/bun-pack.test.mjs`. |
 | SQLite | `src/packs/sqlite/policy.mjs` and independent `src/packs/sqlite/cases.mjs`; regenerate with `node scripts/build-sqlite-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/sqlite-pack.test.mjs`. |
 | OpenSearch / Elasticsearch | `src/packs/opensearch-elasticsearch/policy.mjs` and independent `src/packs/opensearch-elasticsearch/cases.mjs`; regenerate with `node scripts/build-search-pack.mjs`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/search-pack.test.mjs`. |
 | Doppler | `src/packs/doppler/policy.mjs`, the reviewed MCP inventory in `src/packs/doppler/mcp.mjs` and independent `src/packs/doppler/cases.mjs`; regenerate with `node scripts/build-doppler-pack.mjs` |
 | 1Password | `src/packs/1password/policy.mjs` and independent `src/packs/1password/cases.mjs`; regenerate with `node scripts/build-onepassword-pack.mjs` |
-| Supabase | `src/packs/supabase/policy.mjs` and independent `src/packs/supabase/cases.mjs`. Regenerate with `node scripts/build-supabase-pack.mjs` and validate with `npm test -- --shield /absolute/path/to/shield tests/packs/supabase/supabase-pack.test.mjs tests/packs/supabase/supabase-test-db.test.mjs`. The pgTAP suite uses a simulated local Unix Docker API and requires a Shield fixture runner with `test-pack --request-path`. The `fixtures/supabase/read-only-postgres.sql` fixture verifies read-only transaction behavior with `psql -X --file fixtures/supabase/read-only-postgres.sql` as the administrator of a disposable, empty PostgreSQL database. Hosted Supabase requires a separate check. |
 | Terraform, OpenTofu | `src/packs/iac/policy.mjs` and independent `src/packs/iac/cases.mjs`; regenerate both with `node scripts/build-iac-packs.mjs`, or pass `terraform` or `opentofu` to select one. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/iac-packs.test.mjs`. |
 | Hetzner Cloud (`hcloud`) | `src/packs/hcloud/policy.mjs`, factual `src/packs/hcloud/inventory.mjs` and independent `src/packs/hcloud/cases.mjs`; regenerate with `npm run build:pack -- hcloud`. Validate with `npm test -- --shield /absolute/path/to/shield tests/packs/hcloud-pack.test.mjs`. |
 
@@ -240,12 +238,11 @@ published version.
 Docker 0.3.1 requires Shield 0.88.0 and uses general execution trust without
 a reviewed digest. Reads inside containers follow ordinary program rules;
 Shield does not query Docker or verify container mounts. Preserve the context and env-file requirements
-when extending its trusted exec rules. Historical Docker 0.3.0 and Supabase
-0.2.0 keep their bytes and source reproduction checks; the format 2 suite skips
-their evaluator replay on Shield 0.88.0 because it removed their capabilities.
-Their maintained successors run complete inherited and independent fixtures.
-No CLI or MCP form is retired by these compatibility migrations; existing
-three-feature-release retention decisions remain in force.
+when extending its trusted exec rules. Docker 0.1.0 to 0.3.0 and Supabase
+0.1.2 to 0.2.0 relied on capabilities Shield 0.88.0 removed and were withdrawn
+(see [Withdrawing releases](#withdrawing-releases)). No CLI or MCP form is
+retired by these compatibility migrations; existing three-feature-release
+retention decisions remain in force.
 
 Expected decisions are independent of policy constructors. Do not copy evaluator
 output into fixtures. Compare the tool's actual CLI/MCP interfaces, side effects,
@@ -274,9 +271,7 @@ Run `npm run build:pack -- PACK` for one candidate. Baseline 0.21.19, Node
 helper instead of adding another pending version. `node scripts/audit-codex-prefixes.mjs`
 checks the latest manifest entries. Validate the batch with
 `npm test -- --shield /absolute/path/to/shield tests/packs/shared/cli-prefix-coverage.test.mjs`.
-Docker 0.2.2 needs Shield 0.85.0, the first release whose reviewed-artifact list
-includes its digest. Its declared range starts at 0.84.0-dev.1 and is part of the
-registered bytes, so regenerating it must not change them. Larger declarations and names such as `[` and `:` use
+Larger declarations and names such as `[` and `:` use
 `codex-executable-prefixes-v2`, which requires Shield 0.85.0 or later.
 
 | Pack | Candidate | Published base |
@@ -290,7 +285,6 @@ registered bytes, so regenerating it must not change them. Larger declarations a
 | bun | 0.1.1 | 0.1.0 |
 | cloudflare | 0.1.3 | 0.1.2 |
 | codegraphcontext | 0.1.1 | 0.1.0 |
-| docker | 0.2.2 | 0.2.1 |
 | doppler | 0.1.2 | 0.1.1 |
 | github | 0.11.27 | 0.11.26 |
 | go | 0.1.1 | 0.1.0 |
@@ -308,7 +302,6 @@ registered bytes, so regenerating it must not change them. Larger declarations a
 | serena | 0.1.1 | 0.1.0 |
 | sqlite | 0.1.1 | 0.1.0 |
 | ssh | 0.1.1 | 0.1.0 |
-| supabase | 0.1.4 | 0.1.3 |
 | terraform | 0.1.1 | 0.1.0 |
 | testrun | 0.2.23 | 0.2.22 |
 | workbench | 0.4.4 | 0.4.3 |
@@ -455,7 +448,6 @@ For focused feedback, select the relevant test file:
 npm test -- --shield /absolute/path/to/shield tests/packs/shared/current-tool-packs.test.mjs
 npm test -- --shield /absolute/path/to/shield tests/packs/testrun/testrun-current-pack.test.mjs
 npm test -- --shield /absolute/path/to/shield tests/packs/github/github-graphql-pack.test.mjs
-npm test -- --shield /absolute/path/to/shield tests/packs/supabase/supabase-pack.test.mjs
 npm test -- --shield /absolute/path/to/shield --workbench /absolute/path/to/workbench tests/packs/workbench/workbench-pack.test.mjs
 ```
 
@@ -639,6 +631,24 @@ Each pack's complete history must fit the client query bounds: 4,096 releases,
 128 pages, 8 MiB and depth 16. The builder and publication checker refuse a pack
 exceeding these bounds before signing or accepting output. Discovery has an
 explicit maximum of 4,096 heads, also within its 1 MiB bound.
+
+### Withdrawing releases
+
+Published releases are immutable and the publisher refuses to drop one, with
+one exception: a release that no supported Shield can load, or that is unsafe
+to install, can be withdrawn. Withdrawal removes it from the catalog, its
+history page and `public/`; it never changes another release's bytes.
+
+1. Remove its path from `release.json` `packs` and add `OWNER/NAME@VERSION` to
+   `withdrawn`. The list only grows: a withdrawn version can never be published
+   again, under any bytes, so a fix is always a new version.
+2. Delete its pack directory, and the builders and tests that only produce or
+   check it. A later release built from it is checked as published instead.
+3. Release as usual. The publisher refuses any other dropped release.
+
+Shield keeps installed verified bytes; clients that pinned a withdrawn version
+can no longer fetch it and must move to a current one. A pack keeps at least
+one release.
 
 Upgrade clients to a build supporting catalog v3 before switching the served
 root. Existing flat v1/v2 catalogs remain readable by the new client. Older

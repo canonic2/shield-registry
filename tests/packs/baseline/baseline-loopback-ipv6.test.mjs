@@ -63,40 +63,6 @@ test('Production Shield admits Baseline and checks all decision fixtures',
     }
   });
 
-test('Baseline preserves checked reader forms and composes with the Docker pack',
-  {skip: !process.env.SHIELD_BINARY}, t => {
-    const cwd = mkdtempSync(join(tmpdir(), 'shield-baseline-candidate-'));
-    t.after(() => rmSync(cwd, {recursive: true, force: true}));
-    mkdirSync(join(cwd, 'src'));
-    writeFileSync(join(cwd, 'src', 'first.txt'), 'first\n');
-    writeFileSync(join(cwd, 'src', 'second.txt'), 'second\n');
-    mkdirSync(join(cwd, '.ssh'));
-    writeFileSync(join(cwd, '.ssh', 'id_ed25519'), 'example\n');
-
-    const all = ['allow', 'allow', 'allow'], none = ['deny', 'deny', 'deny'];
-    const commands = [
-      ['docker-read', 'docker --context acme exec app grep -n example /app/README.md',
-        {docker_contexts: ['acme']}, ['allow', 'allow', 'deny']],
-      // Plain -R skips hidden names, so the project's .ssh is never listed.
-      ['ls-recursive', 'ls -R', {}, all],
-      ['ls-recursive-tree', 'ls -lR src', {}, all],
-      ['ls-recursive-hidden', 'ls -Ra', {}, none],
-      ['ls-recursive-almost-all', 'ls -R -A .', {}, none],
-    ];
-    if (process.platform !== 'win32') {
-      commands.push(['reader-glob', 'wc -l src/*.txt', {}, ['allow', 'allow', 'allow']],
-        ['checked-find', 'find src -type f -exec wc -l {} +', {}, ['allow', 'allow', 'allow']]);
-    }
-    const cases = ['loose', 'recommended', 'strict'].flatMap((profile, index) =>
-      commands.map(([name, source, variables, decisions]) => ({name: `${name}-${profile}`, profile,
-        expected: decisions[index], variables, input: {kind: 'shell', source, dialect: 'bash', original_input: {}}})));
-    const path = join(cwd, 'cases.json');
-    writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
-    const docker = fileURLToPath(new URL('../../../public/packs/canonic/docker/0.2.0/pack.yml', import.meta.url));
-    const baseline = fileURLToPath(new URL('pack.yml', ipv6Destination));
-    assertDecisions(['--pack', docker, '--with-pack', baseline, '--cases', path], cases.length, cwd);
-  });
-
 // Baseline 0.21.3 refuses commands no rule classifies. That refusal stands in
 // for the unmatched outcome, so Shield still applies its own models: declared
 // directory options such as `git -C`, and `cd` into a checked folder.

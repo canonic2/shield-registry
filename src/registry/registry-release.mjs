@@ -81,10 +81,21 @@ export function checkCatalog(bytes, signature, key, now = new Date()) {
   return catalog;
 }
 
-export function checkPrevious(previous, next) {
+// Releases removed from the catalog for good, as `id@version`. The list only
+// grows: a withdrawn version is never published again under any bytes.
+export function checkWithdrawn(withdrawn = []) {
+  if (!Array.isArray(withdrawn) || new Set(withdrawn).size !== withdrawn.length
+    || withdrawn.some(release => typeof release !== 'string' || !/^[a-z0-9-]+\/[a-z0-9-]+@\d+\.\d+\.\d+$/.test(release)))
+    throw Error('Withdrawn releases must be unique OWNER/NAME@VERSION strings');
+  return new Set(withdrawn);
+}
+
+export function checkPrevious(previous, next, withdrawn = new Set()) {
   if (next.sequence <= previous.sequence) throw Error('Catalog sequence must increase');
   const indexed=new Map((next.releases??next.packs).map(entry=>[`${entry.id}@${entry.version}`,entry]));
+  for (const release of indexed.keys()) if (withdrawn.has(release)) throw Error(`${release} is withdrawn`);
   for (const entry of previous.releases??previous.packs) {
+    if (withdrawn.has(`${entry.id}@${entry.version}`)) continue;
     const retained = indexed.get(`${entry.id}@${entry.version}`);
     if (!retained || retained.sha256 !== entry.sha256 || retained.path !== entry.path) throw Error('Published releases are immutable');
   }
@@ -200,6 +211,7 @@ async function buildRelease(root, keyPath, shield, snapshot) {
   const manifest = await regular(root, 'release.json');
   const release = document(snapshot ? unchanged('release.json', manifest, snapshot.release) : manifest);
   checkReleaseInventory(release.packs, release.catalog_version);
+  const withdrawn = checkWithdrawn(release.withdrawn);
   const privateKey = createPrivateKey(await readFile(keyPath));
   if (privateKey.asymmetricKeyType !== 'ed25519') throw Error('Ed25519 key required');
   const key = Buffer.from(createPublicKey(privateKey).export({ format: 'jwk' }).x, 'base64url').toString('hex');
@@ -228,6 +240,7 @@ async function buildRelease(root, keyPath, shield, snapshot) {
     const admitted = snapshot?.admitted.get(path);
     const bytes = admitted ? unchanged(path, current, admitted.bytes) : current;
     const pack = document(bytes);
+    if (withdrawn.has(`${pack.id}@${pack.version}`)) throw Error(`${pack.id}@${pack.version} is withdrawn`);
     if (pack.license === 'UNLICENSED') throw Error('Publication license required');
     const retained = (previous?.releases??previous?.packs)?.some(entry => entry.path === path && entry.id === pack.id
       && entry.version === pack.version && entry.sha256 === digest(bytes));
@@ -266,8 +279,12 @@ async function buildRelease(root, keyPath, shield, snapshot) {
   const signature = sign(null, bytes, privateKey).toString('hex');
   checkCatalog(bytes, signature, key);
   if (previous) {
-    checkPrevious(previous, {...catalog,releases:entries});
+    checkPrevious(previous, {...catalog,releases:entries}, withdrawn);
   }
+  // A withdrawn release leaves the published site, not just the catalog.
+  for (const entry of previous?.releases??previous?.packs??[])
+    if (withdrawn.has(`${entry.id}@${entry.version}`))
+      await rm(resolve(output, dirname(entry.path)), {recursive: true, force: true});
   const index = registryPage(catalog.packs);
   artifacts.push(['catalog.json', bytes], ['catalog.sig', Buffer.from(signature + '\n')],
     ['catalog-key.pub', Buffer.from(key + '\n')], ['index.html', Buffer.from(index)]);

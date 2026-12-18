@@ -49,32 +49,3 @@ test('Production Shield evaluates both Baseline interface address fixture files'
       assertDecisions(['--pack', packPath, '--cases', path], json(name).cases.length);
     }
   });
-
-test('Production Shield recognizes the exact Baseline 0.21.2 artifact for checked reads',
-  {skip: !process.env.SHIELD_BINARY}, t => {
-    const cwd = mkdtempSync(join(tmpdir(), 'shield-baseline-candidate-'));
-    t.after(() => rmSync(cwd, {recursive: true, force: true}));
-    mkdirSync(join(cwd, 'src'));
-    writeFileSync(join(cwd, 'src', 'first.txt'), 'first\n');
-    writeFileSync(join(cwd, 'src', 'second.txt'), 'second\n');
-
-    const context = {docker_contexts: ['acme']};
-    const commands = [
-      ['container-grep', 'docker --context acme container exec app grep -n example /app/README.md',
-        context, ['allow', 'allow', 'deny']],
-      ['unreviewed-context', 'docker --context other exec app grep example /app/README.md',
-        context, ['deny', 'deny', 'deny']],
-      ['recursive-container-grep', 'docker --context acme exec app grep -r example /app',
-        context, ['deny', 'deny', 'deny']],
-    ];
-    if (process.platform !== 'win32') {
-      commands.push(['checked-find', 'find src -type f -exec wc -l {} +', {}, ['allow', 'allow', 'allow']]);
-    }
-    const cases = ['loose', 'recommended', 'strict'].flatMap((profile, index) =>
-      commands.map(([name, source, variables, decisions]) => ({name: `${name}-${profile}`, profile,
-        expected: decisions[index], variables, input: {kind: 'shell', source, dialect: 'bash', original_input: {}}})));
-    const path = join(cwd, 'cases.json');
-    writeFileSync(path, JSON.stringify({schema_version: 1, cases}));
-    const docker = fileURLToPath(new URL('../../../public/packs/canonic/docker/0.2.0/pack.yml', import.meta.url));
-    assertDecisions(['--pack', docker, '--with-pack', packPath, '--cases', path], cases.length, cwd);
-  });

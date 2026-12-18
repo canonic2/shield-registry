@@ -107,8 +107,11 @@ async function main(args) {
   const local = await checkPublication(resolve(root,'public'),publicKey);
   const retained = new Set((local.releases??local.packs).map(entry=>entry.path));
   const pending = next.packs.filter(entry=>!retained.has(entry));
-  console.log(`Preflight passed: ${tested.shield}, live sequence ${published.sequence}, pending ${pending.join(', ') || 'none'}.`);
-  if (values.preflight || pending.length === 0) return;
+  const withdrawn = new Set(next.withdrawn ?? []);
+  const withdrawing = (local.releases??local.packs).map(entry=>`${entry.id}@${entry.version}`).filter(release=>withdrawn.has(release));
+  console.log(`Preflight passed: ${tested.shield}, live sequence ${published.sequence}, pending ${pending.join(', ') || 'none'}`
+    + `${withdrawing.length ? `, withdrawing ${withdrawing.join(', ')}` : ''}.`);
+  if (values.preflight || pending.length + withdrawing.length === 0) return;
   // Fail on a missing companion file or an unadmitted pack in seconds, not
   // after the test suite.
   const manifest = Buffer.from(JSON.stringify(next, null, 2) + '\n');

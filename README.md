@@ -131,6 +131,8 @@ Docker 0.3.1 uses Shield 0.88.0 execution trust for bounded direct `docker exec`
 on explicitly selected trusted contexts. Explicit child Ask and Deny decisions
 and env-file path restrictions still apply. Supabase 0.2.1 asks for database
 test code execution; remove `test_db_container` from local settings when updating.
+Earlier Docker releases and Supabase 0.1.2 to 0.2.0 were withdrawn because
+Shield 0.88.0 removed the capabilities they need.
 Hub 0.1.20 is reviewed against Hub 0.75.0 and its agent milestone feed. It
 allows starting agents in workspace checkouts in every profile, including with
 a Shield mode, whose looser forms need the user's confirmation in Shield's
@@ -144,11 +146,6 @@ options. Baseline 0.21.6 allows Shield's
 mode changes only after the user accepts Shield's form.
 Baseline 0.21.7 allows web searches in Loose and Recommended; Strict asks,
 because a query can carry project text.
-Supabase 0.1.2 allows default `migration new` when Shield verifies the write
-destination inside the checkout. A reviewed local Docker database binding allows
-bare `test db` when Shield verifies both database routes and the checkout test
-tree. Opt-in SQL requires a matching Shield connection ID and project-scoped
-hosted read-only URL.
 Testrun 0.2.18 checks browser screenshot output paths against approved write
 roots and multipart files against approved read roots. Workbench 0.4.0 covers
 the CLI and checks caller-named inputs and outputs. Changes to Workbench agent
@@ -176,7 +173,8 @@ or fallback behavior; it does not guarantee a displayed prompt.
 
 Shield authenticates the catalog against a pinned signing root, then verifies
 expiry, sequence, release identity and artifact digest before acquisition.
-Published versions and companion assets are immutable. Installed verified bytes
+Published versions and companion assets are immutable; a release can only be
+withdrawn from the catalog, never changed or republished. Installed verified bytes
 remain available for offline evaluation.
 
 Catalog v3 supports growing history through authenticated per-pack version trees.

@@ -4,7 +4,7 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { build, checkCatalog, checkPending, checkPrevious, checkPublication, digest } from '../../src/registry/registry-release.mjs';
+import { build, checkCatalog, checkPending, checkPrevious, checkPublication, checkWithdrawn, digest } from '../../src/registry/registry-release.mjs';
 import { currentFormat } from '../../src/packs/shared/pack-formats.mjs';
 import { format2Cases, format2Pack } from '../../src/packs/shared/pack-format-2.mjs';
 
@@ -54,6 +54,12 @@ test('Retain immutable releases and require monotonic catalog publication', () =
   assert.throws(() => checkPrevious(catalog, catalog));
   assert.throws(() => checkPrevious(catalog, { ...catalog, sequence: 2, packs: [] }));
   assert.throws(() => checkPrevious(catalog, { ...catalog, sequence: 2, packs: [{ ...entry, sha256: 'b'.repeat(64) }] }));
+  // Only a listed withdrawal may drop a release, and it can never return.
+  const withdrawn = checkWithdrawn(['canonic/git@0.1.0']);
+  assert.doesNotThrow(() => checkPrevious(catalog, { ...catalog, sequence: 2, packs: [] }, withdrawn));
+  assert.throws(() => checkPrevious(catalog, { ...catalog, sequence: 2 }, withdrawn), /canonic\/git@0\.1\.0 is withdrawn/);
+  for (const invalid of [{}, ['canonic/git'], ['canonic/git@0.1.0', 'canonic/git@0.1.0'], [1]])
+    assert.throws(() => checkWithdrawn(invalid), /Withdrawn releases/);
 });
 test('Verify actual publication files and reject changed artifact bytes and links', async t => {
   const root = await mkdtemp(join(tmpdir(), 'shield-registry-check-'));
@@ -116,6 +122,21 @@ test('Current Rust validates a new structured release while authenticated expire
     assert.ok((await readFile(join(f.root, 'public/index.html'), 'utf8')).includes('main/git@0.3.0'));
     assert.deepEqual(await readFile(join(f.root, 'public/packs/canonic/git/0.3.0/commands.json')),
       await readFile(join(f.root, 'packs/canonic/git/0.3.0/commands.json')));
+  });
+test('A withdrawn release leaves the catalog and the site; only a listed withdrawal may drop one',
+  { skip: !process.env.SHIELD_BINARY }, async t => {
+    const f = await releaseFixture(t);
+    const [old, next] = f.release.packs;
+    await f.put('release.json', JSON.stringify({...f.release, packs: [next]}));
+    await assert.rejects(build(f.root, join(f.root, 'test-key.pem'), process.env.SHIELD_BINARY), /immutable/);
+    await f.put('release.json', JSON.stringify({...f.release, packs: [next], withdrawn: ['canonic/git@0.2.0']}));
+    const result = await build(f.root, join(f.root, 'test-key.pem'), process.env.SHIELD_BINARY);
+    assert.deepEqual(result.catalog.packs.map(entry => entry.version), ['0.3.0']);
+    await assert.rejects(readFile(join(f.root, 'public', dirname(old), 'pack.yml')), {code: 'ENOENT'});
+    assert.deepEqual(await checkPublication(join(f.root, 'public'), key), result.catalog);
+    // The withdrawn version can't come back, even with its original bytes.
+    await f.put('release.json', JSON.stringify({...f.release, sequence: 3, withdrawn: ['canonic/git@0.2.0']}));
+    await assert.rejects(build(f.root, join(f.root, 'test-key.pem'), process.env.SHIELD_BINARY), /canonic\/git@0\.2\.0 is withdrawn/);
   });
 test('Signing uses admitted bytes and rejects changes before writing public files',
   { skip: !process.env.SHIELD_BINARY }, async t => {

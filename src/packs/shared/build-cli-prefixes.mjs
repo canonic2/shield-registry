@@ -17,7 +17,6 @@ export const releases = {
   bun: ['0.1.0', '0.1.1'],
   cloudflare: ['0.1.2', '0.1.3'],
   codegraphcontext: ['0.1.0', '0.1.1'],
-  docker: ['0.2.1', '0.2.2'],
   doppler: ['0.1.1', '0.1.2'],
   github: ['0.11.26', '0.11.27'],
   go: ['0.1.0', '0.1.1'],
@@ -35,15 +34,10 @@ export const releases = {
   serena: ['0.1.0', '0.1.1'],
   sqlite: ['0.1.0', '0.1.1'],
   ssh: ['0.1.0', '0.1.1'],
-  supabase: ['0.1.3', '0.1.4'],
   terraform: ['0.1.0', '0.1.1'],
   testrun: ['0.2.22', '0.2.23'],
   workbench: ['0.4.3', '0.4.4'],
 };
-
-const dockerNote = `Use Shield 0.85.0 or later for this version's checked reads and trusted container
-commands. Shield 0.84.0 matches the range but does not recognize this artifact.
-`;
 
 export async function cliPrefixesPack(name) {
   const [previous, version] = releases[name] ?? [];
@@ -53,10 +47,6 @@ export async function cliPrefixesPack(name) {
   const inventory = JSON.parse(await readFile(new URL('commands.json', source)));
   pack.version = version;
   completeExecutablePrefixes(pack, inventory);
-  // Shield recognizes Docker's reviewed container behavior by exact artifact
-  // digest, first registered in 0.85.0. That digest covers this range, so the
-  // range cannot change; the guide names the release that recognizes it.
-  if (name === 'docker') pack.engines.shield = '>=0.84.0-dev.1, <1.0.0';
   return pack;
 }
 
@@ -88,7 +78,7 @@ approval behavior. Command execution still follows the pack's policy, including
 its reviews, refusals and any separate execution-trust settings.
 
 Requires Shield \`${pack.engines.shield}\` with the declared capabilities.
-${name === 'docker' ? dockerNote : ''}See [${previous}](../${previous}/README.md) for the complete tool policy.
+See [${previous}](../${previous}/README.md) for the complete tool policy.
 
 Regenerate with \`npm run build:pack -- ${name}\`.
 Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/shared/cli-prefix-coverage.test.mjs\`.
