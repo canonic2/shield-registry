@@ -13,7 +13,7 @@ const recipes = {
   apple: [format2, 'apple'],
   aws: [format2, 'aws'],
   'aws-cdk-sam': [format2, 'aws-cdk-sam'],
-  baseline: ['baseline/build-retired-protection.mjs'],
+  baseline: ['baseline/build-awk-programs.mjs'],
   box: [format2, 'box'],
   bun: [format2, 'bun'],
   cloudflare: [format2, 'cloudflare'],
