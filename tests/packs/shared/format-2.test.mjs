@@ -8,6 +8,7 @@ import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 import {runShieldFixtures} from '../../../src/validation/shield-fixtures.mjs';
+import {supports088} from '../../../test-support/shield-088.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const read = (name, directory) => readFileSync(new URL(name, directory), 'utf8');
@@ -35,7 +36,7 @@ test('Every pack in the manifest has a latest release in pack format 2', () => {
   for (const [name, version] of latest) {
     const pack = json(`packs/canonic/${name}/${version}/pack.yml`, root);
     assert.equal(pack.schema_version, 2, `${name} ${version}`);
-    assert.equal(pack.engines.shield, SHIELD_RANGE, `${name} ${version}`);
+    assert.equal(pack.engines.shield, ['docker', 'supabase'].includes(name) ? '>=0.88.0, <1.0.0' : SHIELD_RANGE, `${name} ${version}`);
     for (const file of readdirSync(new URL(`packs/canonic/${name}/${version}/`, root)).filter(file => file.startsWith('cases')))
       assert.equal(json(file, new URL(`packs/canonic/${name}/${version}/`, root)).schema_version, 2, `${name} ${version} ${file}`);
   }
@@ -54,7 +55,9 @@ for (const [name, [from, version]] of Object.entries(releases)) {
     assert.equal(read('README.md', directory), release.guide);
     for (const file of ['LICENSE', 'commands.json']) assert.equal(read(file, directory), read(file, source(name)), file);
     assert.equal(manifest.packs.filter(path => path === `packs/canonic/${name}/${version}/pack.yml`).length, 1);
-    assert.match(read('scripts/build-pack.mjs', root), new RegExp(`\\b'?${name}'?: \\[format2, '${name}'\\]`));
+    // These packs have a later candidate with its own recipe.
+    if (!['ansible', 'docker', 'supabase'].includes(name))
+      assert.match(read('scripts/build-pack.mjs', root), new RegExp(`\\b'?${name}'?: \\[format2, '${name}'\\]`));
 
     // The pack: one decision per rule, the Recommended one, and nothing else changed.
     const pack = json('pack.yml', directory);
@@ -106,6 +109,8 @@ test('Docker 0.3.0 changes only trusted exec, which Shield 0.87.0 recognizes in 
 
 test('Shield admits every format 2 release and passes its fixtures', {skip: !process.env.SHIELD_BINARY}, async () => {
   for (const name of Object.keys(releases)) {
+    // Removed capabilities cannot be admitted by 0.88; retain source checks above.
+    if (['docker', 'supabase'].includes(name) && supports088(process.env.SHIELD_BINARY)) continue;
     const directory = destination(name);
     const files = (await caseFileNames(directory)).map(file => fileURLToPath(new URL(file, directory)));
     const {count} = runShieldFixtures(process.env.SHIELD_BINARY, fileURLToPath(new URL('pack.yml', directory)), files,

@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "search-empty-recommended",
+      "input": {
+        "kind": "web",
+        "action": "search",
+        "query": "",
+        "url": null,
+        "method": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-plain-recommended",
+      "input": {
+        "kind": "web",
+        "action": "search",
+        "query": "rust nextest stress count",
+        "url": null,
+        "method": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-project-text-recommended",
+      "input": {
+        "kind": "web",
+        "action": "search",
+        "query": "acme-widget panicked at src/main.rs:42 index out of bounds",
+        "url": null,
+        "method": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-multiline-recommended",
+      "input": {
+        "kind": "web",
+        "action": "search",
+        "query": "error[E0308]: mismatched types\nexpected `u32`, found `i64`",
+        "url": null,
+        "method": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-site-operator-recommended",
+      "input": {
+        "kind": "web",
+        "action": "search",
+        "query": "site:docs.example.com configuration reference",
+        "url": null,
+        "method": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "fetch-remote-recommended",
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "https://docs.example.com/guide",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "client": "agent",
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "fetch-agent-loopback-recommended",
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:3000/",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "client": "agent",
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "fetch-shell-loopback-recommended",
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:3000/",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "client": "shell",
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ const format2 = 'shared/build-format-2.mjs';
 const recipes = {
   '1password': [format2, '1password'],
   android: [format2, 'android'],
-  ansible: [format2, 'ansible'],
+  ansible: ['ansible/build-allow-by-default.mjs'],
   apple: [format2, 'apple'],
   aws: [format2, 'aws'],
   'aws-cdk-sam': [format2, 'aws-cdk-sam'],
@@ -17,7 +17,7 @@ const recipes = {
   box: [format2, 'box'],
   bun: [format2, 'bun'],
   cloudflare: [format2, 'cloudflare'],
-  docker: [format2, 'docker'],
+  docker: ['docker/build-trust-execution.mjs'],
   doppler: [format2, 'doppler'],
   gate: [format2, 'gate'],
   git: [format2, 'git'],
@@ -40,9 +40,9 @@ const recipes = {
   rust: ['rust/build-output-grants.mjs'],
   sqlite: [format2, 'sqlite'],
   ssh: [format2, 'ssh'],
-  supabase: [format2, 'supabase'],
+  supabase: ['supabase/build-without-db-verification.mjs'],
   terraform: [format2, 'terraform'],
-  testrun: ['testrun/build-program-help.mjs'],
+  testrun: ['testrun/build-program-input.mjs'],
   workbench: [format2, 'workbench'],
 };
 

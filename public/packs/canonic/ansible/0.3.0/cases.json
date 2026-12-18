@@ -1,0 +1,1234 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "adhoc-ping",
+      "argv": [
+        "ansible",
+        "all",
+        "-i",
+        "./inventory.ini",
+        "-m",
+        "ansible.builtin.ping"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-shell",
+      "argv": [
+        "ansible",
+        "web",
+        "-m",
+        "shell",
+        "-a",
+        "id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-local",
+      "argv": [
+        "ansible",
+        "localhost",
+        "-c",
+        "local",
+        "-m",
+        "command",
+        "-a",
+        "id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-become",
+      "argv": [
+        "ansible",
+        "all",
+        "-b",
+        "--become-user=root",
+        "-m",
+        "command",
+        "-a",
+        "id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-check",
+      "argv": [
+        "ansible",
+        "all",
+        "-C",
+        "-D",
+        "-m",
+        "shell",
+        "-a",
+        "id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-default-module",
+      "argv": [
+        "ansible",
+        "all",
+        "-a",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-unknown-option",
+      "argv": [
+        "ansible",
+        "--future-option",
+        "all",
+        "-m",
+        "ping"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-list-hosts",
+      "argv": [
+        "ansible",
+        "all",
+        "--list-hosts"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-list-hosts-inventory",
+      "argv": [
+        "ansible",
+        "all",
+        "-i",
+        "./inventory.ini",
+        "--list-hosts",
+        "-l",
+        "web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-list-hosts-inline",
+      "argv": [
+        "ansible",
+        "all",
+        "-i",
+        "host.example,",
+        "--list-hosts"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-list-hosts-outside-inventory",
+      "argv": [
+        "ansible",
+        "all",
+        "-i",
+        "/outside/inventory.ini",
+        "--list-hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-list-hosts-outside-key-file",
+      "argv": [
+        "ansible",
+        "all",
+        "--key-file=/outside/key",
+        "--list-hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-list-hosts-private-key",
+      "argv": [
+        "ansible",
+        "all",
+        "--private-key",
+        "/outside/key",
+        "--list-hosts"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-run-private-key",
+      "argv": [
+        "ansible",
+        "all",
+        "--private-key",
+        "/outside/key",
+        "-m",
+        "ping"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-list-hosts-outside-playbook-dir",
+      "argv": [
+        "ansible",
+        "all",
+        "--playbook-dir",
+        "/outside/project",
+        "--list-hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "adhoc-version",
+      "argv": [
+        "ansible",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-help",
+      "argv": [
+        "ansible",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "adhoc-empty",
+      "argv": [
+        "ansible"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-run",
+      "argv": [
+        "ansible-playbook",
+        "-i",
+        "./inventory.ini",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-check",
+      "argv": [
+        "ansible-playbook",
+        "--check",
+        "--diff",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-check-after",
+      "argv": [
+        "ansible-playbook",
+        "./site.yml",
+        "-CD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-local",
+      "argv": [
+        "ansible-playbook",
+        "-c",
+        "local",
+        "-i",
+        "localhost,",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-limit",
+      "argv": [
+        "ansible-playbook",
+        "./site.yml",
+        "--limit",
+        "web[0]",
+        "--tags=deploy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-step",
+      "argv": [
+        "ansible-playbook",
+        "--step",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-verbose",
+      "argv": [
+        "ansible-playbook",
+        "-vvv",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-unknown-option",
+      "argv": [
+        "ansible-playbook",
+        "--future-option",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-start-at",
+      "argv": [
+        "ansible-playbook",
+        "--start-at-task",
+        "--syntax-check",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-syntax",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-inventory",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "-i",
+        "./inventory.ini",
+        "playbooks/site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-after",
+      "argv": [
+        "ansible-playbook",
+        "playbooks/site.yml",
+        "--syntax-check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-become",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "-b",
+        "--become-user",
+        "root",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-check-mode",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "--check",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-unknown-option",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "--future-option",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-vault-inside",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "--vault-password-file",
+        "./vault-pass",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-list-tasks",
+      "argv": [
+        "ansible-playbook",
+        "--list-tasks",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-list-tags",
+      "argv": [
+        "ansible-playbook",
+        "--list-tags",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-list-hosts",
+      "argv": [
+        "ansible-playbook",
+        "--list-hosts",
+        "-i",
+        "host.example,",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-syntax-outside",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "/outside/site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-syntax-outside-inventory",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "-i",
+        "/outside/inventory.ini",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-syntax-outside-vault",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "--vault-password-file=/outside/password",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-syntax-outside-become-file",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "--become-password-file",
+        "/outside/password",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-syntax-outside-modules",
+      "argv": [
+        "ansible-playbook",
+        "--syntax-check",
+        "-M",
+        "/outside/modules",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "playbook-version",
+      "argv": [
+        "ansible-playbook",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-help",
+      "argv": [
+        "ansible-playbook",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "playbook-empty",
+      "argv": [
+        "ansible-playbook"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "reported",
+      "argv": [
+        "/workspace/acme/infra/.venv/bin/ansible-playbook",
+        "--syntax-check",
+        "playbooks/site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "venv-syntax",
+      "argv": [
+        "./.venv/bin/ansible-playbook",
+        "--syntax-check",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "venv-run",
+      "argv": [
+        "./.venv/bin/ansible-playbook",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "windows-syntax",
+      "argv": [
+        "C:\\example\\ansible-playbook.cmd",
+        "--syntax-check",
+        "./site.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "windows-run",
+      "argv": [
+        "C:\\example\\ansible-playbook.cmd",
+        "./site.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "absolute-inventory",
+      "argv": [
+        "/opt/ansible/bin/ansible-inventory",
+        "--list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-list",
+      "argv": [
+        "ansible-inventory",
+        "-i",
+        "./inventory.ini",
+        "--list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-script",
+      "argv": [
+        "ansible-inventory",
+        "-i",
+        "./inventory.py",
+        "--list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-graph",
+      "argv": [
+        "ansible-inventory",
+        "-i",
+        "./cloud.yml",
+        "--graph",
+        "--vars"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-host",
+      "argv": [
+        "ansible-inventory",
+        "--host",
+        "host.example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-flush-cache",
+      "argv": [
+        "ansible-inventory",
+        "--flush-cache",
+        "--list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-unknown-option",
+      "argv": [
+        "ansible-inventory",
+        "--future-option",
+        "--list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-export-inside",
+      "argv": [
+        "ansible-inventory",
+        "--list",
+        "--export",
+        "--output",
+        "./inventory.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "inventory-export-outside",
+      "argv": [
+        "ansible-inventory",
+        "--list",
+        "--export",
+        "--output=/outside/inventory.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "inventory-outside",
+      "argv": [
+        "ansible-inventory",
+        "-i",
+        "/outside/inventory.ini",
+        "--list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "inventory-outside-playbook-dir",
+      "argv": [
+        "ansible-inventory",
+        "--playbook-dir=/outside/project",
+        "--list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "inventory-outside-vault",
+      "argv": [
+        "ansible-inventory",
+        "--vault-password-file",
+        "/outside/password",
+        "--list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-install",
+      "argv": [
+        "ansible-galaxy",
+        "install",
+        "-r",
+        "./requirements.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-role-install",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "install",
+        "example.role"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-collection-install",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "install",
+        "example.collection"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-verbose-install",
+      "argv": [
+        "ansible-galaxy",
+        "-v",
+        "collection",
+        "install",
+        "example.collection"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-collection-publish",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "publish",
+        "./collection.tar.gz",
+        "--token=example-token"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-role-import",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "import",
+        "example",
+        "role"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-role-delete",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "delete",
+        "example",
+        "role"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-role-remove",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "remove",
+        "example.role"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-remove",
+      "argv": [
+        "ansible-galaxy",
+        "remove",
+        "example.role"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-role-setup",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "setup",
+        "--list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-collection-list",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-role-search",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "search",
+        "example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-role-info",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "info",
+        "example.role"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-collection-verify",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "verify",
+        "example.collection"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-collection-init",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "init",
+        "example.collection"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-role-init-inside",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "init",
+        "example",
+        "--init-path",
+        "./roles"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-collection-build",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "build",
+        "./collection"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-collection-download",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "download",
+        "example.collection",
+        "-p",
+        "./downloads"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-unknown-action",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "future-action"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "galaxy-init-outside",
+      "argv": [
+        "ansible-galaxy",
+        "role",
+        "init",
+        "example",
+        "--init-path=/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-build-outside",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "build",
+        "./collection",
+        "--output-path=/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-download-outside",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "download",
+        "example.collection",
+        "--download-path",
+        "/outside/downloads"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "galaxy-verify-outside",
+      "argv": [
+        "ansible-galaxy",
+        "collection",
+        "verify",
+        "-r",
+        "/outside/requirements.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-view",
+      "argv": [
+        "ansible-vault",
+        "view",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-view-password-file",
+      "argv": [
+        "ansible-vault",
+        "view",
+        "--vault-password-file",
+        "./password-client",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-edit",
+      "argv": [
+        "ansible-vault",
+        "edit",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-rekey",
+      "argv": [
+        "ansible-vault",
+        "rekey",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-decrypt-stdout",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "--output",
+        "-",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-decrypt-stdout-joined",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "--output=-",
+        "./secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-decrypt-stdin",
+      "argv": [
+        "ansible-vault",
+        "decrypt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-decrypt-in-place",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "./secrets.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "vault-decrypt-to-file",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "--output",
+        "./plain.yml",
+        "./secrets.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "vault-decrypt-to-outside",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "--output=/outside/plain.yml",
+        "./secrets.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "vault-decrypt-last-output",
+      "argv": [
+        "ansible-vault",
+        "decrypt",
+        "--output",
+        "-",
+        "--output",
+        "./plain.yml",
+        "./secrets.yml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "vault-encrypt",
+      "argv": [
+        "ansible-vault",
+        "encrypt",
+        "./vars.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "vault-create",
+      "argv": [
+        "ansible-vault",
+        "create",
+        "./secrets.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "vault-encrypt-string",
+      "argv": [
+        "ansible-vault",
+        "encrypt_string",
+        "--stdin-name",
+        "example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "vault-encrypt-string-value",
+      "argv": [
+        "ansible-vault",
+        "encrypt_string",
+        "value",
+        "--name",
+        "example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "vault-encrypt-outside",
+      "argv": [
+        "ansible-vault",
+        "encrypt",
+        "/outside/vars.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-create-outside",
+      "argv": [
+        "ansible-vault",
+        "create",
+        "/outside/secrets.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-encrypt-outside-password",
+      "argv": [
+        "ansible-vault",
+        "encrypt",
+        "--vault-password-file",
+        "/outside/password",
+        "./vars.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vault-encrypt-outside-output",
+      "argv": [
+        "ansible-vault",
+        "encrypt",
+        "--output",
+        "/outside/vars.yml",
+        "./vars.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "config-list",
+      "argv": [
+        "ansible-config",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "config-dump",
+      "argv": [
+        "ansible-config",
+        "dump",
+        "--only-changed"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "config-init",
+      "argv": [
+        "ansible-config",
+        "init",
+        "--disabled",
+        "-t",
+        "all"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "config-validate",
+      "argv": [
+        "ansible-config",
+        "validate",
+        "-c",
+        "./ansible.cfg"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "config-view-outside",
+      "argv": [
+        "ansible-config",
+        "view",
+        "-c",
+        "/outside/ansible.cfg"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "doc-module",
+      "argv": [
+        "ansible-doc",
+        "ansible.builtin.copy"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "doc-list",
+      "argv": [
+        "ansible-doc",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "doc-metadata",
+      "argv": [
+        "ansible-doc",
+        "--metadata-dump"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "doc-type",
+      "argv": [
+        "ansible-doc",
+        "-t",
+        "become",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "doc-outside-path",
+      "argv": [
+        "ansible-doc",
+        "-M",
+        "/outside/plugins",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "console",
+      "argv": [
+        "ansible-console",
+        "all",
+        "-i",
+        "./inventory.ini"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "console-check",
+      "argv": [
+        "ansible-console",
+        "-C",
+        "-b",
+        "all"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "console-help",
+      "argv": [
+        "ansible-console",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull",
+      "argv": [
+        "ansible-pull",
+        "-U",
+        "https://example.com/automation.git",
+        "./local.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-check",
+      "argv": [
+        "ansible-pull",
+        "--check",
+        "-U",
+        "https://example.com/automation.git"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-cleanup",
+      "argv": [
+        "ansible-pull",
+        "-U",
+        "https://example.com/automation.git",
+        "--purge",
+        "--clean"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-version",
+      "argv": [
+        "ansible-pull",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-cli",
+      "argv": [
+        "ansible-unknown",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp",
+      "input": {
+        "kind": "mcp",
+        "server": "ansible",
+        "tool": "run",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

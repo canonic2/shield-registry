@@ -11,7 +11,7 @@ const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8
 const json = (name, root = directory) => JSON.parse(read(name, root));
 const path = (name, root = directory) => fileURLToPath(new URL(name, root));
 
-test('Baseline drops only protection_set from the Shield confirmation rule', async () => {
+test('Baseline retains the exact retired Shield confirmation rule', async () => {
   const pack = json('pack.yml');
   assert.deepEqual(pack, await retiredProtectionPack());
   assert.equal(pack.version, version);
@@ -19,11 +19,10 @@ test('Baseline drops only protection_set from the Shield confirmation rule', asy
   const old = json('pack.yml', previous);
   const tools = rule => rule.rules.find(({id}) => id === confirmationRule).conditions.tool.one_of;
   assert.ok(tools(old).includes(retiredTool));
-  assert.ok(!tools(pack).includes(retiredTool));
-  // Restoring the tool and the version gives back 0.21.22 exactly.
+  assert.ok(tools(pack).includes(retiredTool));
+  // Apart from its version, policy stays byte-for-byte equivalent in structure.
   const restored = structuredClone(pack);
   restored.version = old.version;
-  tools(restored).splice(tools(old).indexOf(retiredTool), 0, retiredTool);
   assert.deepEqual(restored, old);
 });
 
@@ -36,7 +35,7 @@ test('Baseline 0.21.23 keeps every 0.21.22 fixture, including the Ask for protec
   const retained = names.flatMap(name => json(name).cases ?? [])
     .filter(row => row.input?.kind === 'mcp' && row.input.tool === retiredTool);
   assert.ok(retained.length > 0);
-  // Shield tools Baseline does not list ask, so the fixture's decision holds.
+  // Retired clients retain their explicit confirmation boundary.
   for (const row of retained) assert.equal(row.expected?.decision ?? row.expected, 'ask', JSON.stringify(row));
 });
 

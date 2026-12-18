@@ -56,7 +56,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/aws](packs/canonic/aws/0.3.0/README.md) | 0.3.0 | AWS CLI and MCP operations, optional required, allowed, blocked and read-only profile lists and region restrictions, reviewed credential and endpoint overrides, and a Codex executable prefix for `aws` |
 | [canonic/baseline](packs/canonic/baseline/0.21.23/README.md) | 0.21.23 | Everyday shell commands, approved paths, every `stat` option, unparsed print-only programs allowed, review for setting the clock, parse-only shell syntax checks, jq guidance and verified jq data-file reads, `find` reference-file checks and listings through links, tar archives including `--file` and listings in pipelines, gzip to standard output, checked temporary-file templates, loopback fetches, web searches, Shield CLI and MCP workflows including Codex patch preparation, approval for Shield policy edits, and Codex executable prefixes for `curl`, `env`, `shield` and tar tools |
 | [canonic/box](packs/canonic/box/0.3.0/README.md) | 0.3.0 | Workspaces, current setup and documentation tools, read-only previews, paginated inspection, exact current-checkout MCP selection, execution, retained recovery and resource-deleting workspace removal; Codex CLI handoff |
-| [canonic/docker](packs/canonic/docker/0.3.0/README.md) | 0.3.0 | Local Docker and Compose, with opt-in trust for commands on selected daemons and review for host mounts, privileges, secrets, publication and data removal; Codex CLI handoff |
+| [canonic/docker](packs/canonic/docker/0.3.1/README.md) | 0.3.1 | Local Docker and Compose, with bounded execution trust on selected daemons; requires Shield 0.88.0; Codex CLI handoff |
 | [canonic/gate](packs/canonic/gate/0.3.0/README.md) | 0.3.0 | Repository and worktree workflows, the leading `-C` project shorthand, main-checkout reads, tracked removal (`gate rm` review and index-only `--cached` allowance), policy files checked against approved paths, everyday commits, amends and pushes, local merge, rebase and fast-forward, verified remote listings, operation previews, one approval for each MCP or CLI operation that publishes, loses data, switches an entry, accepts policy or writes agent approvals, project refusals that name the next step, support for the default per-user Gate installation, opt-in Codex host access for `gate status` and `gate diff`, a Codex executable prefix for `gate`, and native permissions for every Gate MCP tool in Claude Code and Codex |
 | [canonic/git](packs/canonic/git/0.14.0/README.md) | 0.14.0 | Everyday local commands, verified linked-worktree Git files as `--git-dir`, discarding local work in approved writable folders, network reads, rebase, amends, pushes, merge previews, project-scoped repository selectors, approved archive paths, no-index diff statistics and whitespace checks for approved files, and a Codex executable prefix for `git` |
 | [canonic/github](packs/canonic/github/0.11.28/README.md) | 0.11.28 | GitHub CLI and MCP with Codex prefixes, including the executable prefix `gh`, commands and API reads allowed by default with review of writes, publishing, credentials and extensions, scoped search, labels and issue transfers, optional review for unlisted reads, workflow runs, release and workflow artifact downloads into approved folders, reviewed mutations, output expression checks, and optional repository boundaries; Codex CLI handoff |
@@ -67,7 +67,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/workbench](packs/canonic/workbench/0.5.0/README.md) | 0.5.0 | Workbench CLI and verified MCP connections with approved-path checks for project, capture and image files, opt-in Codex host access for page rendering and capture, native Allow permissions for every Workbench MCP tool in Claude Code and Codex, and a Codex executable prefix for `workbench`; Codex CLI handoff |
 | [canonic/1password](packs/canonic/1password/0.2.0/README.md) | 0.2.0 | Accounts, vaults and items, with reviewed secrets, subprocesses, sharing, mutations and connection overrides; Codex CLI handoff |
 | [canonic/android](packs/canonic/android/0.2.0/README.md) | 0.2.0 | Android devices, emulators, SDK tooling, signing and application packages, with the ADB and emulator commands of an app test loop and an `app_packages` setting for app resets; Codex CLI handoff |
-| [canonic/ansible](packs/canonic/ansible/0.2.0/README.md) | 0.2.0 | Nine Ansible CLIs, with reviewed configuration, plugins, remote execution, Galaxy and Vault; Codex CLI handoff |
+| [canonic/ansible](packs/canonic/ansible/0.3.0/README.md) | 0.3.0 | Nine Ansible CLIs allowed by default, with paths checked; playbook runs, ad-hoc modules, console, pull, Galaxy installs and publication and Vault plaintext ask; Codex CLI handoff |
 | [canonic/apple](packs/canonic/apple/0.2.0/README.md) | 0.2.0 | Xcode, Swift, CocoaPods, simulators, devices, signing and submission, with routine device logging, simulator app loops and investigation reads; Codex CLI handoff |
 | [canonic/aws-cdk-sam](packs/canonic/aws-cdk-sam/0.2.0/README.md) | 0.2.0 | AWS CDK and SAM development, infrastructure, deployment and credentials; Codex CLI handoff |
 | [canonic/bun](packs/canonic/bun/0.2.0/README.md) | 0.2.0 | Bun runtime, package management, builds, tests and bunx launchers; Codex CLI handoff |
@@ -84,7 +84,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/python](packs/canonic/python/0.2.0/README.md) | 0.2.0 | Python, package environments, tests, linting, formatting, types and security tools; Codex CLI handoff |
 | [canonic/sqlite](packs/canonic/sqlite/0.2.0/README.md) | 0.2.0 | SQLite shell, SQL, exports, analysis, differences and synchronization; Codex CLI handoff |
 | [canonic/ssh](packs/canonic/ssh/0.2.0/README.md) | 0.2.0 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff |
-| [canonic/supabase](packs/canonic/supabase/0.2.0/README.md) | 0.2.0 | Checked local migration creation and Supabase MCP with opt-in SQL on a reviewed hosted read-only connection; Codex CLI handoff |
+| [canonic/supabase](packs/canonic/supabase/0.2.1/README.md) | 0.2.1 | Checked local migration creation and Supabase MCP with opt-in hosted read-only SQL; database tests ask; requires Shield 0.88.0; Codex CLI handoff |
 | [canonic/terraform](packs/canonic/terraform/0.2.0/README.md) | 0.2.0 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
 
 GitHub 0.11.3 allows watching a workflow run by numeric ID and formatting run
@@ -127,9 +127,10 @@ Gate's own prompt. Every `*_preview` tool is Allow, and adding a remote no
 longer asks outside Strict.
 Gate 0.2.16 allows `merge`, `rebase` and `branch fast-forward` of a local
 branch outside Strict, with their previews Allow in every profile.
-Docker 0.2.1 keeps opt-in trust for direct `docker exec` on selected daemons in
-Loose and Recommended and requires Shield 0.63.1, which recognizes its digest. Strict still asks. Explicit
-restrictions on the command and child commands Shield can inspect still apply.
+Docker 0.3.1 uses Shield 0.88.0 execution trust for bounded direct `docker exec`
+on explicitly selected trusted contexts. Explicit child Ask and Deny decisions
+and env-file path restrictions still apply. Supabase 0.2.1 asks for database
+test code execution; remove `test_db_container` from local settings when updating.
 Hub 0.1.20 is reviewed against Hub 0.75.0 and its agent milestone feed. It
 allows starting agents in workspace checkouts in every profile, including with
 a Shield mode, whose looser forms need the user's confirmation in Shield's

@@ -464,9 +464,6 @@ for (const [name, shape] of Object.entries({
   'codex-home-executable-prefixes-v1': at(['codex_executable_prefixes','*','*'], {type:'string', pattern:'^~/'}),
   'mcp-connection-facts-v1': any([at(['rules','*'],eitherPredicate(['connection'])),at(['preconditions','*','requires_any','*','connection'])]),
   'settings-v1': at(['settings'], {minProperties: 1}),
-  'docker-context-exec-trust-v1': {
-    allOf: [at(['id'], {const: 'canonic/docker'}), at(['settings'], has('docker_trusted_exec_contexts'))]
-  },
   'executable-discovery-v1': at(['settings','@','discover'], {minItems: 1}),
   'executable-path-lists-v1': at(['settings','@'], {allOf: [at(['type'], {const: 'list'}), has('discover')]}),
   'field-path-main-checkout-v1': any([at(['rules', '*'], eitherPredicate(['field_paths', '/project', 'accept'])),
