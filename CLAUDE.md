@@ -23,6 +23,16 @@ prompts. Make it Allow and name the risky forms. Missing coverage is never a
 reason to deny. Unknown forms ask only when the tool itself can run code,
 write files or reach the network through them, such as `bash` or `curl`.
 
+## Settings default to loose
+
+A pack setting is one onboarding question about one decision people will
+disagree on. Its declared `default` is the value that allows. Its question is
+worded so that "yes" keeps that default, and the stricter value turns on an
+Ask or Deny rule through `when`. Never add level or preset settings, and never
+let a setting relax a Deny or a path check. Packs that cover the same operation
+share setting names. See
+[Settings and onboarding](docs/maintaining.md#settings-and-onboarding).
+
 ## One candidate per pack
 
 Batch every unpublished change to a pack into one pending version, its
