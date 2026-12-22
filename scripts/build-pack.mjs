@@ -42,7 +42,7 @@ const recipes = {
   ssh: [format2, 'ssh'],
   supabase: ['supabase/build-complete-guide.mjs'],
   terraform: [format2, 'terraform'],
-  testrun: ['testrun/build-program-input.mjs'],
+  testrun: ['testrun/build-install-paths.mjs'],
   workbench: [format2, 'workbench'],
 };
 

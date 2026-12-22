@@ -1,0 +1,873 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "host-cli-init-preview-inside-recommended",
+      "argv": [
+        "testrun",
+        "init",
+        "--dry-run",
+        "--root",
+        ".",
+        "--path",
+        "apps/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "host-cli-init-preview-outside-recommended",
+      "argv": [
+        "testrun",
+        "init",
+        "--dry-run",
+        "--config",
+        "/outside/testrun.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "host-cli-docs-host-path-recommended",
+      "argv": [
+        "testrun",
+        "docs",
+        "read",
+        "/outside/private.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "windows-cli-bare-recommended",
+      "argv": [
+        "testrun.exe",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome",
+        "--mode",
+        "headless",
+        "--disposable-profile"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "windows-cli-bare-empty-path-recommended",
+      "argv": [
+        "testrun.exe",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome",
+        "--attachment-ca="
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "windows-cli-unbound-recommended",
+      "argv": [
+        "C:\\Program Files\\Testrun\\testrun.exe",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome",
+        "--mode",
+        "headless",
+        "--disposable-profile"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "windows-cli-bound-recommended",
+      "argv": [
+        "C:\\Program Files\\Testrun\\testrun.exe",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome",
+        "--mode",
+        "headless",
+        "--disposable-profile"
+      ],
+      "expected": "allow",
+      "settings": {
+        "windows_executable": "C:\\Program Files\\Testrun\\testrun.exe"
+      }
+    },
+    {
+      "name": "windows-cli-bound-outside-path-recommended",
+      "argv": [
+        "C:\\Program Files\\Testrun\\testrun.exe",
+        "browser",
+        "fixture-register",
+        "/outside/acme.png"
+      ],
+      "expected": "ask",
+      "settings": {
+        "windows_executable": "C:\\Program Files\\Testrun\\testrun.exe"
+      }
+    },
+    {
+      "name": "windows-cli-bound-inside-path-recommended",
+      "argv": [
+        "C:\\Program Files\\Testrun\\testrun.exe",
+        "browser",
+        "fixture-register",
+        "fixtures/acme.png"
+      ],
+      "expected": "allow",
+      "settings": {
+        "windows_executable": "C:\\Program Files\\Testrun\\testrun.exe"
+      }
+    },
+    {
+      "name": "windows-cli-bound-json-path-recommended",
+      "argv": [
+        "C:\\Program Files\\Testrun\\testrun.exe",
+        "browser",
+        "send",
+        "{\"operation\":\"har_register\",\"path\":\"/outside/acme.har\"}"
+      ],
+      "expected": "ask",
+      "settings": {
+        "windows_executable": "C:\\Program Files\\Testrun\\testrun.exe"
+      }
+    },
+    {
+      "name": "windows-cli-other-path-recommended",
+      "argv": [
+        "C:\\Other\\testrun.exe",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome",
+        "--mode",
+        "headless",
+        "--disposable-profile"
+      ],
+      "expected": "ask",
+      "settings": {
+        "windows_executable": "C:\\Program Files\\Testrun\\testrun.exe"
+      }
+    },
+    {
+      "name": "windows-mcp-connect-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "testrun.exe",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "browser_connect",
+        "arguments": {
+          "engine": "chrome",
+          "mode": "headless",
+          "profile": {
+            "kind": "disposable"
+          }
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "windows-mcp-outside-export-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "testrun.exe",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "browser_send",
+        "arguments": {
+          "targetId": "browser:acme",
+          "request": {
+            "operation": "har_capture_start",
+            "context": {
+              "connectionId": "11111111-1111-4111-8111-111111111111",
+              "generation": "22222222-2222-4222-8222-222222222222",
+              "id": "33333333-3333-4333-8333-333333333333"
+            },
+            "path": "/outside/acme.har"
+          }
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "windows-mcp-future-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "testrun.exe",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "future_tool",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-macos-setup-yes-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "mcp",
+        "setup",
+        "--scope",
+        "user",
+        "--agent",
+        "codex",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-macos-setup-picker-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--tool-permissions"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-macos-app-in-root-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "app",
+        "install",
+        "fixtures/acme.apk"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-macos-app-outside-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "app",
+        "install",
+        "/outside/acme.apk"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-cli-macos-export-in-root-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "diagnostics",
+        "export",
+        "diag-11111111111111111111111111111111",
+        "analysis-33333333333333333333333333333333",
+        "--path",
+        "reports/acme.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-macos-export-outside-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun",
+        "diagnostics",
+        "export",
+        "diag-11111111111111111111111111111111",
+        "analysis-33333333333333333333333333333333",
+        "--path",
+        "/outside/acme.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-cli-other-executable-macos-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/testrun.sh",
+        "mcp",
+        "serve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-mcp-macos-docs-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-macos-retained-docs-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "testrun_docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-macos-future-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "future_tool",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-macos-app-in-root-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "app_install",
+        "arguments": {
+          "path": "fixtures/acme.apk"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-macos-app-outside-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "app_install",
+        "arguments": {
+          "path": "/outside/acme.apk"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "home-mcp-macos-export-in-root-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "diagnostics_export",
+        "arguments": {
+          "investigationId": "diag-11111111111111111111111111111111",
+          "analysisId": "analysis-33333333333333333333333333333333",
+          "path": "reports/acme.json"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-macos-export-outside-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "diagnostics_export",
+        "arguments": {
+          "investigationId": "diag-11111111111111111111111111111111",
+          "analysisId": "analysis-33333333333333333333333333333333",
+          "path": "/outside/acme.json"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "home-cli-linux-setup-yes-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "mcp",
+        "setup",
+        "--scope",
+        "user",
+        "--agent",
+        "codex",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-linux-setup-picker-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--tool-permissions"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-linux-app-in-root-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "app",
+        "install",
+        "fixtures/acme.apk"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-linux-app-outside-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "app",
+        "install",
+        "/outside/acme.apk"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-cli-linux-export-in-root-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "diagnostics",
+        "export",
+        "diag-11111111111111111111111111111111",
+        "analysis-33333333333333333333333333333333",
+        "--path",
+        "reports/acme.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "home-cli-linux-export-outside-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "diagnostics",
+        "export",
+        "diag-11111111111111111111111111111111",
+        "analysis-33333333333333333333333333333333",
+        "--path",
+        "/outside/acme.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-cli-other-executable-linux-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun.sh",
+        "mcp",
+        "serve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "home-mcp-linux-docs-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-linux-retained-docs-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "testrun_docs_read",
+        "arguments": {
+          "path": "cli.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-linux-future-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "future_tool",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-linux-app-in-root-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "app_install",
+        "arguments": {
+          "path": "fixtures/acme.apk"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-linux-app-outside-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "app_install",
+        "arguments": {
+          "path": "/outside/acme.apk"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "home-mcp-linux-export-in-root-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "diagnostics_export",
+        "arguments": {
+          "investigationId": "diag-11111111111111111111111111111111",
+          "analysisId": "analysis-33333333333333333333333333333333",
+          "path": "reports/acme.json"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "home-mcp-linux-export-outside-recommended",
+      "mcp": {
+        "qa": {
+          "transport": {
+            "type": "stdio",
+            "command": "/home/acme/.local/bin/testrun",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "qa"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "qa",
+        "tool": "diagnostics_export",
+        "arguments": {
+          "investigationId": "diag-11111111111111111111111111111111",
+          "analysisId": "analysis-33333333333333333333333333333333",
+          "path": "/outside/acme.json"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

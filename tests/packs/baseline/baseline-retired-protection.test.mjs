@@ -6,6 +6,7 @@ import test from 'node:test';
 import {caseFiles, confirmationRule, directory, guide, previous, retiredProtectionPack, retiredTool, version}
   from '../../../src/packs/baseline/build-retired-protection.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
+import {baselineFixtures} from '../../../test-support/shield-091.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8');
 const json = (name, root = directory) => JSON.parse(read(name, root));
@@ -44,13 +45,13 @@ test('The pending release lists Baseline 0.21.23 once', () => {
   assert.equal(manifest.packs.filter(name => name === `packs/canonic/baseline/${version}/pack.yml`).length, 1);
 });
 
-test('Shield admits the pack and retains every Baseline decision', {skip: !process.env.SHIELD_BINARY}, async () => {
+test('Shield admits the pack and retains every Baseline decision', {skip: !process.env.SHIELD_BINARY}, async t => {
   const admitted = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'validate', '--pack', path('pack.yml')],
     {encoding: 'utf8', timeout: 60_000});
   assert.equal(admitted.status, 0, admitted.stdout + admitted.stderr);
   for (const name of await caseFileNames(directory)) {
     const result = spawnSync(process.env.SHIELD_BINARY,
-      ['__internal', 'test-pack', '--pack', path('pack.yml'), '--cases', path(name)],
+      ['__internal', 'test-pack', '--pack', path('pack.yml'), '--cases', baselineFixtures(t, path(name))],
       {encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024});
     assert.ifError(result.error);
     const report = JSON.parse(result.stdout || '{}');

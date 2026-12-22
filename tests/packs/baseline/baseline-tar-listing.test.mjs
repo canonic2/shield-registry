@@ -12,6 +12,7 @@ import {format2Cases, format2Pack} from '../../../src/packs/shared/pack-format-2
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
+import {baselineFixtures} from '../../../test-support/shield-091.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8');
 const json = (name, root = directory) => JSON.parse(read(name, root));
@@ -81,8 +82,8 @@ test('Shield lists approved archives alone and beside other commands', {skip: !p
   check({schema_version: 1, cases: [...reported('bundled', 'allow'), ...reported('head', 'ask')]}, earlier);
 });
 
-test('Shield admits the pack and retains earlier Baseline decisions', {skip: !process.env.SHIELD_BINARY}, async () => {
+test('Shield admits the pack and retains earlier Baseline decisions', {skip: !process.env.SHIELD_BINARY}, async t => {
   const admitted = spawnSync(process.env.SHIELD_BINARY, ['__internal', 'validate', '--pack', path('pack.yml')], {encoding: 'utf8', timeout: 60_000});
   assert.equal(admitted.status, 0, admitted.stdout + admitted.stderr);
-  for (const name of await caseFileNames(directory)) run(path(name));
+  for (const name of await caseFileNames(directory)) run(baselineFixtures(t, path(name)));
 });
