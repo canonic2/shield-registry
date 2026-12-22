@@ -19,7 +19,7 @@ const recipes = {
   cloudflare: [format2, 'cloudflare'],
   docker: ['docker/build-complete-guide.mjs'],
   doppler: [format2, 'doppler'],
-  gate: [format2, 'gate'],
+  gate: ['gate/build-batch-removal.mjs'],
   git: ['git/build-help.mjs'],
   github: ['github/build-allow-by-default.mjs'],
   go: [format2, 'go'],

@@ -1,0 +1,1120 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-batch-remote-force-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-remote-force-short-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-f",
+        "--repo",
+        "acme",
+        "--remote=origin",
+        "old",
+        "older"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-remote-force-json-recommended",
+      "argv": [
+        "gate",
+        "--json",
+        "branch",
+        "remove",
+        "old",
+        "-r",
+        "acme",
+        "--force",
+        "--remote",
+        "origin"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-remote-force-current-project-recommended",
+      "argv": [
+        "gate",
+        "-C",
+        ".",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-remote-force-git-spelling-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-remote-force-dry-run-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "--dry-run",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-remote-unforced-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-remote-unforced-git-spelling-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "-d",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-local-force-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--force",
+        "old",
+        "older"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-local-force-git-spelling-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-local-force-remote-name-recommended",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--force",
+        "remote"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-worktrees-recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/one",
+        ".gate/worktrees/two",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-worktrees-one-outside-recommended",
+      "argv": [
+        "gate",
+        "worktree",
+        "remove",
+        ".gate/worktrees/one",
+        "/outside/two",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-batch-cherry-pick-recommended",
+      "argv": [
+        "gate",
+        "cherry-pick",
+        "-r",
+        "acme",
+        "--continue"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-batch-cherry-pick-outside-recommended",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "cherry-pick",
+        "-r",
+        "acme",
+        "--abort"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-continue-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {
+          "repo": "acme",
+          "continue": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-abort-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {
+          "repo": "acme",
+          "abort": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-empty-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {
+          "repo": "acme",
+          "abort": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-relative-project-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {
+          "repo": "acme",
+          "abort": true,
+          "project": "../acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-cherry-pick-config-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "cherry_pick",
+        "arguments": {
+          "repo": "acme",
+          "abort": true,
+          "config": "/outside/gate.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-batch-worktrees-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            ".gate/worktrees/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-worktrees-one-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            "/outside/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-one-sibling-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            "../acme-feature",
+            ".gate/worktrees/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-one-protected-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            ".git/worktrees/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-malformed-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": ".gate/worktrees/one"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-malformed-item-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            42
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-both-one-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/one",
+          "paths": [
+            "/outside/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-discard-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            ".gate/worktrees/two"
+          ],
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-worktrees-discard-branch-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            ".gate/worktrees/two"
+          ],
+          "discard_changes": true,
+          "remove_branch": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-worktrees-discard-one-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            "/outside/two"
+          ],
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-outside-project-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one"
+          ],
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktree-single-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": ".gate/worktrees/one"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-worktree-single-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove",
+        "arguments": {
+          "path": "/outside/two"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-preview-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove_preview",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            ".gate/worktrees/two"
+          ],
+          "discard_changes": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-worktrees-preview-one-outside-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove_preview",
+        "arguments": {
+          "paths": [
+            ".gate/worktrees/one",
+            "/outside/two"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-worktrees-preview-malformed-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "worktree_remove_preview",
+        "arguments": {
+          "repo": 42,
+          "paths": "src",
+          "session": null
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-remote-force-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin",
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-remote-force-not-dry-run-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin",
+          "force": true,
+          "dry_run": false
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-batch-remote-force-dry-run-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin",
+          "force": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-remote-force-preview-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove_preview",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin",
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-remote-unforced-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-remote-force-false-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "remote": "origin",
+          "force": false
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-batch-local-force-recommended",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}
