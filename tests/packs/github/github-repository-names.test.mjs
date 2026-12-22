@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {caseFiles, directory, guide, messages, previous, repositoryNamesPack, shieldRange, version}
   from '../../../src/packs/github/build-repository-names.mjs';
 import {nowAllowed, repositoryNameCases} from '../../../src/packs/github/repository-names-cases.mjs';
+import {unlistedReadCases} from '../../../src/packs/github/unlisted-read-cases.mjs';
 import {caseDocuments} from '../../../src/packs/shared/build-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
@@ -27,14 +28,25 @@ const withoutIgnoreCase = value => {
   return value.ignore_case ?? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutIgnoreCase(item)]));
 };
 
-test('0.11.29 changes only name comparisons and refusal text', async () => {
+/** Removes the opt-in read settings. What stays is how the pack decides while both are off. */
+function withoutReadAccess({settings, preconditions, ...pack}) {
+  const {read_repositories: list, read_all_repositories: all, ...kept} = settings;
+  assert.ok(!list.required && list.default === undefined && all.default === false);
+  const off = {read_repositories: {set: false}, read_all_repositories: {equals: false}};
+  const isOff = ({setting, ...value}) => Object.hasOwn(off, setting) && JSON.stringify(value) === JSON.stringify(off[setting]);
+  const active = preconditions.map(({when, ...gate}) => ({...gate, ...when && {when: when.filter(item => !isOff(item))}}))
+    .filter(({when = []}) => !when.some(({setting}) => Object.hasOwn(off, setting)));
+  return {...pack, settings: kept, preconditions: active};
+}
+
+test('0.11.29 changes only name comparisons, refusal text and opt-in reads', async () => {
   const pack = json('pack.yml');
   assert.deepEqual(pack, await repositoryNamesPack());
   assert.ok(exactNames(json('pack.yml', previous)).length > 0);
   assert.deepEqual(exactNames(pack), []);
 
   const old = json('pack.yml', previous);
-  const restored = withoutIgnoreCase(pack);
+  const restored = withoutReadAccess(withoutIgnoreCase(pack));
   for (const gate of restored.preconditions)
     if (Object.hasOwn(messages, gate.id)) gate.on_unmet.message = old.preconditions.find(({id}) => id === gate.id).on_unmet.message;
   restored.settings.repository.description = old.settings.repository.description;
@@ -53,9 +65,9 @@ test('Only letter-case refusals change among the retained cases', async () => {
   const files = await caseFiles();
   assert.deepEqual(await caseFileNames(directory), files.map(([name]) => name));
   for (const [name, document] of files) assert.deepEqual(json(name), document, name);
-  assert.deepEqual(files.at(-1)[1], repositoryNameCases);
+  assert.deepEqual(files.slice(-2).map(([, cases]) => cases), [repositoryNameCases, unlistedReadCases]);
   const before = (await caseDocuments(previous)).flatMap(({cases}) => cases);
-  const after = files.slice(0, -1).flatMap(([, {cases}]) => cases);
+  const after = files.slice(0, -2).flatMap(([, {cases}]) => cases);
   const changed = before.flatMap((row, index) => {
     assert.deepEqual({...after[index], expected: row.expected}, row);
     return after[index].expected === row.expected ? [] : [[row.name, row.expected, after[index].expected]];
