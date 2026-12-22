@@ -1,0 +1,141 @@
+// GitHub 0.11.29: compare the repository setting without letter case, as GitHub
+// does (canonic issue #290), and explain a refusal of another repository
+// instead of advising a spelling change (canonic issue #369).
+//
+// 0.11.28 compared names exactly, so with `acme/web` in the setting it refused
+// `gh pr list -R Acme/Web`, which reads the same repository.
+import {readFile} from 'node:fs/promises';
+import {isMain} from '../../main.mjs';
+import {packDirectory} from '../shared/build-selector-compaction.mjs';
+import {caseDocuments, writeRelease} from '../shared/build-format-2.mjs';
+import {caseFileName} from '../shared/pack-format-2.mjs';
+import {changedDecision, repositoryNameCases} from './repository-names-cases.mjs';
+
+export const previous = packDirectory('github', '0.11.28');
+export const version = '0.11.29';
+export const directory = packDirectory('github', version);
+// The first Shield release with `ignore_case` selectors.
+export const shieldRange = '>=0.92.0, <1.0.0';
+
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+// `{setting: repository}`, with or without `split`. `set` and `equals` tests
+// in `when` compare no name.
+const isName = value => isObject(value) && value.setting === 'repository'
+  && Object.keys(value).every(key => key === 'setting' || key === 'split');
+// Literal text joined with the setting, such as `{prefix: ['repos/', NAME, '/']}`.
+// A command grammar also has a `prefix` list, beside its `kind`.
+const isJoined = value => isObject(value) && Object.keys(value).length === 1
+  && [value.prefix, value.exact].some(parts => Array.isArray(parts) && parts.some(isName));
+
+/** A copy of `value` whose comparisons with the repository setting ignore letter case. */
+export function ignoreRepositoryCase(value) {
+  if (isName(value) || isJoined(value)) return {ignore_case: value};
+  if (Array.isArray(value)) return value.map(ignoreRepositoryCase);
+  if (!isObject(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, ignoreRepositoryCase(item)]));
+}
+
+const setting = "the project's GitHub repository setting";
+const outside = `The repository in this gh api endpoint is not in ${setting}.`;
+const approve = 'the user can approve this one request or add the repository to that setting';
+const another = `To use a repository that isn't listed, ${approve}`;
+const form = `${outside} Put repos/OWNER/REPO of a listed repository right after api. ${another}.`;
+const closed = `${another}, or turn on unlisted_reads to review single reads.`;
+const reviewed = `${another}. Without approval, only a plain GET of one endpoint can be reviewed, without --method, headers, fields, a body or --paginate.`;
+// The repository root's check reads a closed option list, so an option it
+// doesn't know refuses a listed repository too.
+const root = `This gh api request names a repository outside ${setting}, or has an option this check can't read.`;
+const target = `This names a repository outside ${setting}. Pass a number or branch with -R, or put the https://github.com/OWNER/REPO URL of a listed repository right after the command. ${another}.`;
+
+/** The new refusal text of each gate that refuses a repository outside the setting. */
+export const messages = {
+  'cli-repository': `-R or --repo must name a repository listed in ${setting}, as OWNER/REPO without a host or URL. ${another}.`,
+  'cli-other-target': target,
+  'cli-other-target-form': target,
+  'cli-repo-target': `Put a repository listed in ${setting} right after the command, such as gh repo view OWNER/REPO: without one, gh uses the local checkout's repository. ${another}.`,
+  'cli-label-clone-source': `gh label clone reads another repository. Name a source listed in ${setting}, right after clone. ${another}.`,
+  'cli-issue-transfer-scope': `Use gh issue transfer NUMBER DESTINATION -R SOURCE, with DESTINATION and SOURCE both listed as OWNER/REPO in ${setting}. ${another}.`,
+  'cli-graphql-scope': `This GraphQL query names a repository outside ${setting}. Use listed repositories, one per query. ${another}.`,
+  'mcp-repository-scope': `This request names a repository outside ${setting}, or doesn't name one. ${another}.`,
+  'cli-api-target': `${outside} ${closed}`,
+  'cli-api-repository': `${root} ${closed}`,
+  'cli-api-target-unlisted-form': `${outside} ${reviewed}`,
+  'cli-api-repository-unlisted-form': `${root} ${reviewed}`,
+  'cli-api-target-form': form,
+  'cli-api-target-query': form,
+  'cli-api-target-slash': form,
+  'cli-api-repository-slash': form,
+};
+
+const replaceOnce = (text, from, to) => {
+  if (text.split(from).length !== 2) throw Error(`GitHub 0.11.28 text changed: ${from}`);
+  return text.replace(from, to);
+};
+
+export async function repositoryNamesPack() {
+  const pack = JSON.parse(await readFile(new URL('pack.yml', previous)));
+  pack.version = version;
+  pack.engines.shield = shieldRange;
+  pack.capabilities.push('ignore-case-selectors-v1');
+  const {repository} = pack.settings;
+  repository.description = replaceOnce(repository.description, 'Optional exact OWNER/REPO values for CLI and MCP, such as a fork and its upstream.',
+    'Optional OWNER/REPO values for CLI and MCP, such as a fork and its upstream, in any letter case.');
+  pack.preconditions = ignoreRepositoryCase(pack.preconditions);
+  pack.rules = ignoreRepositoryCase(pack.rules);
+  for (const [id, message] of Object.entries(messages)) {
+    const gate = pack.preconditions.find(entry => entry.id === id);
+    if (!gate) throw Error(`GitHub 0.11.28 has no ${id}`);
+    gate.on_unmet.message = message;
+  }
+  return pack;
+}
+
+/** The retained fixtures, with the letter-case refusals now allowed, then the new cases. */
+export async function caseFiles() {
+  const retained = (await caseDocuments(previous)).map(document => ({...document,
+    cases: document.cases.map(row => ({...row, expected: changedDecision(row) ?? row.expected}))}));
+  return [...retained, repositoryNameCases].map((document, index) => [caseFileName(index), document]);
+}
+
+export const guide = () => `# canonic/github ${version}
+
+Requires Shield \`${shieldRange}\`, the first release whose text selectors can
+ignore letter case.
+
+## Repository names in any letter case
+
+GitHub treats \`acme/web\` and \`Acme/Web\` as one repository. The \`repository\`
+setting now does too, wherever a request names a repository: \`-R\` and
+\`--repo\`, GitHub URLs, \`gh repo\` and \`gh label clone\` operands, issue
+transfers, REST paths, GraphQL \`repository(owner, name)\` roots and MCP
+arguments.
+
+| Request, with \`acme/web\` in the setting | 0.11.28 | ${version} |
+| --- | --- | --- |
+| \`gh pr list -R Acme/Web\` | Deny | Allow |
+| \`gh api repos/Acme/Web/issues\` | Deny | Allow |
+| \`gh pr list -R acme/website\` | Deny | Deny |
+| \`gh api Repos/acme/web/issues\` | Deny | Deny |
+
+Only ASCII letters are compared without case. In a GitHub URL, that includes
+\`https://github.com/\`. The rest of a REST path stays exact, and a repository
+outside the setting is still refused.
+
+## Refusals of another repository
+
+Some refusals advised copying the listed spelling, even when the request named a
+different repository, and others only pointed at listed repositories. They now
+also say that the user can approve the one request or add the repository to the
+setting.
+
+Everything else carries forward from [0.11.28](../0.11.28/README.md).
+
+Regenerate with \`npm run build:pack -- github\`.
+Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/github/github-repository-names.test.mjs\`.
+`;
+
+export async function build() {
+  await writeRelease(directory, previous, {pack: await repositoryNamesPack(), cases: await caseFiles(), guide: guide()});
+}
+
+if (isMain(import.meta.url)) await build();
