@@ -1,6 +1,7 @@
 // GitHub 0.11.29: compare the repository setting without letter case, as GitHub
-// does (canonic issue #290), and explain a refusal of another repository
-// instead of advising a spelling change (canonic issue #369).
+// does (canonic issue #290), explain a refusal of another repository instead of
+// advising a spelling change (canonic issue #369), and add opt-in reads of
+// other repositories (canonic issue #329).
 //
 // 0.11.28 compared names exactly, so with `acme/web` in the setting it refused
 // `gh pr list -R Acme/Web`, which reads the same repository.
@@ -10,6 +11,8 @@ import {packDirectory} from '../shared/build-selector-compaction.mjs';
 import {caseDocuments, writeRelease} from '../shared/build-format-2.mjs';
 import {caseFileName} from '../shared/pack-format-2.mjs';
 import {changedDecision, repositoryNameCases} from './repository-names-cases.mjs';
+import {addUnlistedReadAccess} from './unlisted-read-access.mjs';
+import {unlistedReadCases} from './unlisted-read-cases.mjs';
 
 export const previous = packDirectory('github', '0.11.28');
 export const version = '0.11.29';
@@ -40,7 +43,7 @@ const outside = `The repository in this gh api endpoint is not in ${setting}.`;
 const approve = 'the user can approve this one request or add the repository to that setting';
 const another = `To use a repository that isn't listed, ${approve}`;
 const form = `${outside} Put repos/OWNER/REPO of a listed repository right after api. ${another}.`;
-const closed = `${another}, or turn on unlisted_reads to review single reads.`;
+const closed = `${another}. For reads only, the user can list it in read_repositories, or turn on unlisted_reads to review them.`;
 const reviewed = `${another}. Without approval, only a plain GET of one endpoint can be reviewed, without --method, headers, fields, a body or --paginate.`;
 // The repository root's check reads a closed option list, so an option it
 // doesn't know refuses a listed repository too.
@@ -87,6 +90,7 @@ export async function repositoryNamesPack() {
     if (!gate) throw Error(`GitHub 0.11.28 has no ${id}`);
     gate.on_unmet.message = message;
   }
+  addUnlistedReadAccess(pack);
   return pack;
 }
 
@@ -94,7 +98,7 @@ export async function repositoryNamesPack() {
 export async function caseFiles() {
   const retained = (await caseDocuments(previous)).map(document => ({...document,
     cases: document.cases.map(row => ({...row, expected: changedDecision(row) ?? row.expected}))}));
-  return [...retained, repositoryNameCases].map((document, index) => [caseFileName(index), document]);
+  return [...retained, repositoryNameCases, unlistedReadCases].map((document, index) => [caseFileName(index), document]);
 }
 
 export const guide = () => `# canonic/github ${version}
@@ -127,6 +131,40 @@ Some refusals advised copying the listed spelling, even when the request named a
 different repository, and others only pointed at listed repositories. They now
 also say that the user can approve the one request or add the repository to the
 setting.
+
+## Reads of other repositories
+
+With the \`repository\` setting, \`gh api\` can't read a repository outside it.
+Two optional settings open those reads. Both are off by default.
+
+| Setting | Allows without asking |
+| --- | --- |
+| \`read_repositories\` | Reads of up to four listed owners (\`OWNER\`) or repositories (\`OWNER/REPO\`) |
+| \`read_all_repositories\` | Reads of every repository, account-wide reads such as \`search/issues\`, and every GraphQL query |
+
+\`gh\` reads with the signed-in account, and Shield can't tell whether a
+repository is public. A listed owner includes its private repositories that the
+account can open, and \`read_all_repositories\` includes every private repository
+the account can open.
+
+| Request, with \`acme/web\` in \`repository\` | \`read_repositories: [example-org, example/tools]\` | \`read_all_repositories: true\` |
+| --- | --- | --- |
+| \`gh api repos/example-org/api/contents/README.md\` | Allow | Allow |
+| \`gh api 'repos/example/tools/issues?state=all'\` | Allow | Allow |
+| \`gh api repos/example/other\` | Deny | Allow |
+| \`gh api search/issues?q=crash\` | Ask | Allow |
+| \`gh api repos/example-org/api/issues -f title=x\` | Deny | Deny |
+| \`gh issue list -R example-org/api\` | Deny | Deny |
+
+- A REST read is a GET on github.com with one endpoint. Put parameters in the
+  endpoint, not in \`-f\` or \`-F\`. Fields, bodies and custom headers other than
+  \`Accept\` are refused.
+- A GraphQL query of another repository needs its owner listed. An \`OWNER/REPO\`
+  entry covers REST endpoints only.
+- \`unlisted_reads\` still asks about \`repos/OWNER/REPO\` endpoints that aren't
+  listed. With \`read_repositories\` too, that includes \`--paginate\` and the
+  other options of a plain GET.
+- Writes, other \`gh\` commands and MCP tools stay limited to \`repository\`.
 
 Everything else carries forward from [0.11.28](../0.11.28/README.md).
 

@@ -29,6 +29,40 @@ different repository, and others only pointed at listed repositories. They now
 also say that the user can approve the one request or add the repository to the
 setting.
 
+## Reads of other repositories
+
+With the `repository` setting, `gh api` can't read a repository outside it.
+Two optional settings open those reads. Both are off by default.
+
+| Setting | Allows without asking |
+| --- | --- |
+| `read_repositories` | Reads of up to four listed owners (`OWNER`) or repositories (`OWNER/REPO`) |
+| `read_all_repositories` | Reads of every repository, account-wide reads such as `search/issues`, and every GraphQL query |
+
+`gh` reads with the signed-in account, and Shield can't tell whether a
+repository is public. A listed owner includes its private repositories that the
+account can open, and `read_all_repositories` includes every private repository
+the account can open.
+
+| Request, with `acme/web` in `repository` | `read_repositories: [example-org, example/tools]` | `read_all_repositories: true` |
+| --- | --- | --- |
+| `gh api repos/example-org/api/contents/README.md` | Allow | Allow |
+| `gh api 'repos/example/tools/issues?state=all'` | Allow | Allow |
+| `gh api repos/example/other` | Deny | Allow |
+| `gh api search/issues?q=crash` | Ask | Allow |
+| `gh api repos/example-org/api/issues -f title=x` | Deny | Deny |
+| `gh issue list -R example-org/api` | Deny | Deny |
+
+- A REST read is a GET on github.com with one endpoint. Put parameters in the
+  endpoint, not in `-f` or `-F`. Fields, bodies and custom headers other than
+  `Accept` are refused.
+- A GraphQL query of another repository needs its owner listed. An `OWNER/REPO`
+  entry covers REST endpoints only.
+- `unlisted_reads` still asks about `repos/OWNER/REPO` endpoints that aren't
+  listed. With `read_repositories` too, that includes `--paginate` and the
+  other options of a plain GET.
+- Writes, other `gh` commands and MCP tools stay limited to `repository`.
+
 Everything else carries forward from [0.11.28](../0.11.28/README.md).
 
 Regenerate with `npm run build:pack -- github`.
