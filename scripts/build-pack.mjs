@@ -13,7 +13,7 @@ const recipes = {
   apple: [format2, 'apple'],
   aws: [format2, 'aws'],
   'aws-cdk-sam': [format2, 'aws-cdk-sam'],
-  baseline: ['baseline/build-profile-wording.mjs'],
+  baseline: ['baseline/build-shield-inspection.mjs'],
   box: [format2, 'box'],
   bun: [format2, 'bun'],
   cloudflare: [format2, 'cloudflare'],
@@ -43,7 +43,7 @@ const recipes = {
   supabase: ['supabase/build-complete-guide.mjs'],
   terraform: [format2, 'terraform'],
   testrun: ['testrun/build-install-paths.mjs'],
-  workbench: [format2, 'workbench'],
+  workbench: ['workbench/build-project-setup.mjs'],
 };
 
 const args = process.argv.slice(2);

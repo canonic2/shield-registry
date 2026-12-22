@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "find-links-follow-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-maxdepth",
+        "4",
+        "-name",
+        "*.pro",
+        "-follow"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-links-logical-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "docs",
+        "-name",
+        "*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-links-command-line-links-recommended",
+      "argv": [
+        "find",
+        "-H",
+        "docs",
+        "-type",
+        "f"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-links-logical-cwd-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "-maxdepth",
+        "2",
+        "-name",
+        "*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-links-outside-start-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "../outside",
+        "-name",
+        "*.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-links-credentials-recommended",
+      "argv": [
+        "find",
+        "-L",
+        ".ssh",
+        "-name",
+        "id_*"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "find-links-delete-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "docs",
+        "-name",
+        "*.tmp",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-links-exec-recommended",
+      "argv": [
+        "find",
+        "docs",
+        "-follow",
+        "-type",
+        "f",
+        "-exec",
+        "cat",
+        "{}",
+        ";"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-links-output-file-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "docs",
+        "-fprint",
+        "list.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-links-newer-recommended",
+      "argv": [
+        "find",
+        "-L",
+        "docs",
+        "-newer",
+        "package.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "fallback-openssl-inspect-recommended",
+      "argv": [
+        "openssl",
+        "x509",
+        "-inform",
+        "der",
+        "-noout",
+        "-subject",
+        "-in",
+        "certificates/acme-ca.cer"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fallback-unknown-program-recommended",
+      "argv": [
+        "acme-deploy",
+        "--target",
+        "staging"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fallback-unknown-absolute-program-recommended",
+      "argv": [
+        "/opt/acme/bin/acme-report",
+        "summary"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fallback-sed-unparsed-recommended",
+      "argv": [
+        "sed",
+        "--acme-unknown",
+        "s/a/b/",
+        "notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-make-unparsed-recommended",
+      "argv": [
+        "make",
+        "--acme-unknown"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-chmod-unparsed-recommended",
+      "argv": [
+        "chmod",
+        "--acme-unknown",
+        "notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-rsync-unparsed-recommended",
+      "argv": [
+        "rsync",
+        "--acme-unknown",
+        "src/",
+        "backup/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-bash-unparsed-recommended",
+      "argv": [
+        "bash",
+        "--acme-unknown",
+        "build.sh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-sudo-unparsed-recommended",
+      "argv": [
+        "sudo",
+        "--acme-unknown",
+        "make",
+        "install"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-curl-unparsed-recommended",
+      "argv": [
+        "curl",
+        "--acme-unknown",
+        "https://example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-dash-inline-recommended",
+      "argv": [
+        "dash",
+        "-c",
+        "rm -rf build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-perl-inline-recommended",
+      "argv": [
+        "perl",
+        "-e",
+        "unlink \"notes.txt\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "fallback-shield-operator-recommended",
+      "argv": [
+        "shield",
+        "request",
+        "approve",
+        "request-a"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "fallback-shield-copy-recommended",
+      "argv": [
+        "./shield",
+        "request",
+        "approve",
+        "request-a"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "fallback-shield-renamed-recommended",
+      "argv": [
+        "shield-local",
+        "--version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "fallback-cat-credentials-recommended",
+      "argv": [
+        "cat",
+        ".ssh/id_ed25519"
+      ],
+      "expected": "deny"
+    }
+  ]
+}

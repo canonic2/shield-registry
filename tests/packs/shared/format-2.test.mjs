@@ -55,7 +55,7 @@ for (const [name, [from, version]] of Object.entries(releases)) {
     for (const file of ['LICENSE', 'commands.json']) assert.equal(read(file, directory), read(file, source(name)), file);
     assert.equal(manifest.packs.filter(path => path === `packs/canonic/${name}/${version}/pack.yml`).length, 1);
     // These packs have a later candidate with its own recipe.
-    if (!['ansible', 'gate', 'git', 'hub'].includes(name))
+    if (!['ansible', 'gate', 'git', 'hub', 'workbench'].includes(name))
       assert.match(read('scripts/build-pack.mjs', root), new RegExp(`\\b'?${name}'?: \\[format2, '${name}'\\]`));
 
     // The pack: one decision per rule, the Recommended one, and nothing else changed.

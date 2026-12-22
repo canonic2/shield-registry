@@ -1,0 +1,353 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-setup",
+      "argv": [
+        "workbench",
+        "setup"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-project",
+      "argv": [
+        "workbench",
+        "setup",
+        "--project",
+        ".",
+        "--starter"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-page",
+      "argv": [
+        "workbench",
+        "setup",
+        "--page",
+        "index.html",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-no-agents",
+      "argv": [
+        "workbench",
+        "setup",
+        "--no-agents",
+        "--config",
+        ".config/workbench.yaml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-project-scope",
+      "argv": [
+        "workbench",
+        "setup",
+        "--scope",
+        "project"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-unknown-option",
+      "argv": [
+        "workbench",
+        "setup",
+        "--acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-help",
+      "argv": [
+        "workbench",
+        "setup",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-agent-preview",
+      "argv": [
+        "workbench",
+        "setup",
+        "--agent",
+        "codex",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-user-preview",
+      "argv": [
+        "workbench",
+        "setup",
+        "--scope",
+        "user",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-agent",
+      "argv": [
+        "workbench",
+        "setup",
+        "--agent",
+        "codex",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-agent-equals",
+      "argv": [
+        "workbench",
+        "setup",
+        "--agent=codex",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-select",
+      "argv": [
+        "workbench",
+        "setup",
+        "--select"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-user-scope",
+      "argv": [
+        "workbench",
+        "setup",
+        "--scope",
+        "user"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-user-scope-equals",
+      "argv": [
+        "workbench",
+        "setup",
+        "--scope=user"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-remove",
+      "argv": [
+        "workbench",
+        "setup",
+        "--remove"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-tool-permissions",
+      "argv": [
+        "workbench",
+        "setup",
+        "--tool-permissions"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-reset-tool-permissions",
+      "argv": [
+        "workbench",
+        "setup",
+        "--reset-tool-permissions"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-outside-project",
+      "argv": [
+        "workbench",
+        "setup",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-outside-config",
+      "argv": [
+        "workbench",
+        "setup",
+        "--no-agents",
+        "--config",
+        "/outside/workbench.yaml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-product",
+      "argv": [
+        "workbench",
+        "setup",
+        "--product",
+        "./workbench-product"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-runtime-install",
+      "argv": [
+        "workbench",
+        "runtime",
+        "install"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-runtime-install-file",
+      "argv": [
+        "workbench",
+        "runtime",
+        "install",
+        "--file",
+        "downloads/runtime.tar.gz"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-runtime-install-outside-file",
+      "argv": [
+        "workbench",
+        "runtime",
+        "install",
+        "--file",
+        "/outside/runtime.tar.gz"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-runtime-install-outside-file-equals",
+      "argv": [
+        "workbench",
+        "runtime",
+        "install",
+        "--file=/outside/runtime.tar.gz"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-project-setup",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/workbench",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/workbench": "workbench"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "project_setup",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-project-setup-page",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/workbench",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/workbench": "workbench"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "project_setup",
+        "arguments": {
+          "page": "index.html",
+          "dryRun": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-project-setup-malformed",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/workbench",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/workbench": "workbench"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "project_setup",
+        "arguments": {
+          "starter": "yes"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "mcp-page-resolve",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/workbench",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/workbench": "workbench"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "page_resolve",
+        "arguments": {},
+        "original_input": {}
+      }
+    }
+  ]
+}
