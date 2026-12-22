@@ -1,0 +1,639 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "effect-wc-output-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "-L",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-unknown-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "-l",
+          "-r",
+          "src",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-unknown-cluster-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "-lr",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-unknown-outside-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "-r",
+          "../outside.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-protected-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "-L",
+          ".ssh/id_ed25519"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-list-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "--files0-from=list.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-list-abbreviation-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "--files0=-"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-encoder-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "--libxo",
+          "encoder=example",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-wc-encoder-after-terminator-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "wc",
+        "arguments": [
+          "--",
+          "--libxo=encoder=example",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-head-long-count-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "head",
+        "arguments": [
+          "--lines",
+          "2",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-tail-rotating-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tail",
+        "arguments": [
+          "-F",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-tail-rotating-obsolete-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "tail",
+        "arguments": [
+          "+10lF",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-cut-format-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "cut",
+        "arguments": [
+          "--complement",
+          "-f",
+          "1",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-sort-format-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "sort",
+        "arguments": [
+          "--debug",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-sort-output-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "sort",
+        "arguments": [
+          "-no../outside.txt",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-sort-approved-output-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "sort",
+        "arguments": [
+          "-n",
+          "-o",
+          "result.txt",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-sort-protected-output-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "sort",
+        "arguments": [
+          "-o",
+          ".git/config",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-sort-helper-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "sort",
+        "arguments": [
+          "--compress-prog=example",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-uniq-output-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "uniq",
+        "arguments": [
+          "README.md",
+          "../outside.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-xxd-output-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "README.md",
+          "result.bin"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-ls-recursive-outside-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "ls",
+        "arguments": [
+          "-R",
+          "../outside"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-ls-recursive-protected-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "ls",
+        "arguments": [
+          "-R",
+          ".ssh"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-ls-recursive-follow-links-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "ls",
+        "arguments": [
+          "-RL",
+          "src"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-unknown-tool-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "acme-unknown",
+        "arguments": [
+          "--version"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-npm-unknown-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "npm",
+        "arguments": [
+          "acme-unknown"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-curl-unknown-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "curl",
+        "arguments": [
+          "--acme-unknown"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-docker-unknown-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "docker",
+        "arguments": [
+          "acme-unknown"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-ps-unknown-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "ps",
+        "arguments": [
+          "--acme-unknown"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-node-unknown-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "node",
+        "arguments": [
+          "--acme-unknown"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-npm-install-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "npm",
+        "arguments": [
+          "install",
+          "example"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-make-explicit-program-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "make",
+        "arguments": [
+          "-f",
+          "other.mk"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-awk-explicit-program-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-f",
+          "example.awk"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-format-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "shasum",
+        "arguments": [
+          "--algorithm=512",
+          "--tag",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-stdin-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "shasum",
+        "arguments": [
+          "-a256"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-protected-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "shasum",
+        "arguments": [
+          "-a",
+          "256",
+          ".ssh/id_ed25519"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-outside-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "shasum",
+        "arguments": [
+          "-a",
+          "256",
+          "../README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-list-abbreviation-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "shasum",
+        "arguments": [
+          "--che",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-file-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-p",
+          "-l16",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-stdin-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-p",
+          "-l",
+          "512"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-protected-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-p",
+          ".ssh/id_ed25519"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-outside-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-p",
+          "../README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-reverse-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-r",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-lazy-options-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "-pl",
+          "16",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-option-after-file-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "xxd",
+        "arguments": [
+          "README.md",
+          "-p"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-reader-pipeline-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "printf \"a\\n\" | wc -L",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-reader-redirection-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "source": "wc -L README.md > ../outside.txt",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-file-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "shasum -a 256 README.md",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-checksum-perl-override-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "source": "PERL5OPT=-w shasum -a 256 README.md",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "effect-hex-pipeline-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "printf \"example\" | xxd -p -l 512",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    }
+  ]
+}

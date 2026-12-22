@@ -1,0 +1,6473 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "pwd-recommended",
+      "argv": [
+        "pwd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cat-recommended",
+      "argv": [
+        "cat",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cat-unsupported-recommended",
+      "argv": [
+        "cat",
+        "--future",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-unsupported-recommended",
+      "argv": [
+        "grep",
+        "--future",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-recommended",
+      "argv": [
+        "grep",
+        "-nF",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "disk-list-recommended",
+      "argv": [
+        "diskutil",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "disk-info-recommended",
+      "argv": [
+        "diskutil",
+        "info",
+        "-plist",
+        "disk0"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sudo-recommended",
+      "argv": [
+        "sudo",
+        "make",
+        "install"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unmount-recommended",
+      "argv": [
+        "umount",
+        "/Volumes/Acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-cleanup-recommended",
+      "argv": [
+        "docker",
+        "rm",
+        "acme-test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-image-cleanup-recommended",
+      "argv": [
+        "docker",
+        "rmi",
+        "acme/test"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "kubectl-delete-recommended",
+      "argv": [
+        "kubectl",
+        "delete",
+        "pod",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cloud-delete-recommended",
+      "argv": [
+        "aws",
+        "s3",
+        "rm",
+        "s3://acme/example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "secret-recommended",
+      "argv": [
+        "cat",
+        ".aws/credentials"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "outside-recommended",
+      "argv": [
+        "cat",
+        "/outside/secret"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "environment-recommended",
+      "argv": [
+        "printenv"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "keychain-recommended",
+      "argv": [
+        "security",
+        "find-generic-password",
+        "-w"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "raw-disk-recommended",
+      "argv": [
+        "dd",
+        "if=/dev/zero",
+        "of=/dev/disk0"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "erase-disk-recommended",
+      "argv": [
+        "diskutil",
+        "eraseDisk",
+        "APFS",
+        "Acme",
+        "disk0"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "absolute-erase-disk-recommended",
+      "argv": [
+        "/usr/sbin/diskutil",
+        "eraseDisk",
+        "APFS",
+        "Acme",
+        "disk0"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "destroy-infrastructure-recommended",
+      "argv": [
+        "terraform",
+        "destroy"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "workbench-docs_list-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "docs_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workbench-workbench_docs_list-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "workbench_docs_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workbench-docs_search-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "docs_search",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workbench-workbench_docs_search-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "workbench_docs_search",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workbench-docs_read-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "docs_read",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workbench-workbench_docs_read-recommended",
+      "mcp": {
+        "workbench": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/baseline",
+            "integration": "workbench"
+          },
+          "agents": {
+            "codex": "workbench"
+          },
+          "packs": {
+            "canonic/baseline": "workbench"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workbench",
+        "tool": "workbench_docs_read",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-recommended",
+      "argv": [
+        "grep",
+        "-rn",
+        "-i",
+        "Acme",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-trailing-include-recommended",
+      "argv": [
+        "grep",
+        "-rn",
+        "Acme",
+        "docs",
+        "--include=*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-long-recommended",
+      "argv": [
+        "grep",
+        "--recursive",
+        "-l",
+        "Acme",
+        "docs",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-filters-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "--include",
+        "*.md",
+        "--exclude-dir",
+        "agents",
+        "Acme",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-patterns-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "-e",
+        "Acme",
+        "--regexp=Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-pattern-option-recommended",
+      "argv": [
+        "grep",
+        "-n",
+        "-e",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-outside-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "Acme",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-recursive-without-path-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-missing-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "Acme",
+        "missing-folder"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-trailing-value-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "Acme",
+        "docs",
+        "--include",
+        "*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-recursive-pattern-file-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "-f",
+        "README.md",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-dereference-recursive-recommended",
+      "argv": [
+        "grep",
+        "-R",
+        "Acme",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-folder-without-recursion-recommended",
+      "argv": [
+        "grep",
+        "Acme",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-option-after-path-recommended",
+      "argv": [
+        "rg",
+        "-n",
+        "Shield",
+        "docs",
+        "-g",
+        "*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-files-glob-after-path-recommended",
+      "argv": [
+        "rg",
+        "--files",
+        "docs",
+        "-g",
+        "*.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-depth-after-pattern-recommended",
+      "argv": [
+        "rg",
+        "-l",
+        "Shield",
+        "--max-depth",
+        "2",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-sort-recommended",
+      "argv": [
+        "rg",
+        "--sort",
+        "path",
+        "-n",
+        "Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-only-matching-recommended",
+      "argv": [
+        "rg",
+        "-o",
+        "-N",
+        "Shield",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-multiline-json-recommended",
+      "argv": [
+        "rg",
+        "-U",
+        "--json",
+        "Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-files-without-match-recommended",
+      "argv": [
+        "rg",
+        "--files-without-match",
+        "Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-several-patterns-recommended",
+      "argv": [
+        "rg",
+        "-n",
+        "-e",
+        "Shield",
+        "-e",
+        "pack",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-attached-values-recommended",
+      "argv": [
+        "rg",
+        "-g*.md",
+        "-A3",
+        "Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-pattern-file-recommended",
+      "argv": [
+        "rg",
+        "-f",
+        "LICENSE",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-hidden-folder-recommended",
+      "argv": [
+        "rg",
+        "--hidden",
+        "Shield",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-version-recommended",
+      "argv": [
+        "rg",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-short-version-recommended",
+      "argv": [
+        "rg",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-type-list-recommended",
+      "argv": [
+        "rg",
+        "--type-list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-help-recommended",
+      "argv": [
+        "rg",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rg-preprocessor-recommended",
+      "argv": [
+        "rg",
+        "--pre",
+        "cat",
+        "Shield",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-preprocessor-glob-recommended",
+      "argv": [
+        "rg",
+        "--pre-glob",
+        "*",
+        "Shield",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-search-zip-recommended",
+      "argv": [
+        "rg",
+        "-z",
+        "Shield",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-hostname-program-recommended",
+      "argv": [
+        "rg",
+        "--hostname-bin",
+        "hostname",
+        "Shield",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-follow-after-path-recommended",
+      "argv": [
+        "rg",
+        "Shield",
+        "docs",
+        "-L"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-undefined-option-recommended",
+      "argv": [
+        "rg",
+        "--future-option",
+        "Shield",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-outside-recommended",
+      "argv": [
+        "rg",
+        "Shield",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-outside-pattern-file-recommended",
+      "argv": [
+        "rg",
+        "-f",
+        "../outside-patterns",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rg-missing-recommended",
+      "argv": [
+        "rg",
+        "Shield",
+        "missing-folder"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ps-all-fields-recommended",
+      "argv": [
+        "ps",
+        "-axo",
+        "pid,ppid,comm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ps-every-fields-recommended",
+      "argv": [
+        "ps",
+        "-eo",
+        "pid,etime,comm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ps-user-fields-recommended",
+      "argv": [
+        "ps",
+        "-Ao",
+        "pid,user,%cpu,comm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ps-user-selection-recommended",
+      "argv": [
+        "ps",
+        "-o",
+        "pid,comm",
+        "-u",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ps-command-field-recommended",
+      "argv": [
+        "ps",
+        "-axo",
+        "pid,command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ps-args-field-recommended",
+      "argv": [
+        "ps",
+        "-eo",
+        "pid,args"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ps-bsd-all-recommended",
+      "argv": [
+        "ps",
+        "aux"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ps-default-columns-recommended",
+      "argv": [
+        "ps",
+        "-e"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "date-utc-recommended",
+      "argv": [
+        "date",
+        "-u"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "date-utc-format-recommended",
+      "argv": [
+        "date",
+        "-u",
+        "+%Y-%m-%dT%H:%M:%SZ"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "date-relative-recommended",
+      "argv": [
+        "date",
+        "-d",
+        "yesterday",
+        "+%F"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "date-adjusted-recommended",
+      "argv": [
+        "date",
+        "-v-1d",
+        "+%F"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "date-set-operand-recommended",
+      "argv": [
+        "date",
+        "0101000026"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "date-set-option-recommended",
+      "argv": [
+        "date",
+        "-s",
+        "now"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-full-recommended",
+      "argv": [
+        "pgrep",
+        "-f",
+        "node"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-user-newest-recommended",
+      "argv": [
+        "pgrep",
+        "-u",
+        "acme",
+        "-n",
+        "node"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-list-full-recommended",
+      "argv": [
+        "pgrep",
+        "-fl",
+        "node"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-list-arguments-recommended",
+      "argv": [
+        "pgrep",
+        "-a",
+        "node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-pid-file-recommended",
+      "argv": [
+        "pgrep",
+        "-F",
+        "server.pid"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pg-isready-recommended",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "localhost",
+        "-p",
+        "5432"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pg-isready-quiet-recommended",
+      "argv": [
+        "pg_isready",
+        "-q",
+        "-d",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-ps-recommended",
+      "argv": [
+        "docker",
+        "ps"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-ps-filter-recommended",
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--filter",
+        "status=running"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-images-recommended",
+      "argv": [
+        "docker",
+        "images"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-image-ls-recommended",
+      "argv": [
+        "docker",
+        "image",
+        "ls",
+        "-q"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-compose-ps-recommended",
+      "argv": [
+        "docker",
+        "compose",
+        "ps"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-compose-ls-recommended",
+      "argv": [
+        "docker",
+        "compose",
+        "ls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-network-ls-recommended",
+      "argv": [
+        "docker",
+        "network",
+        "ls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-version-recommended",
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "docker-ps-no-trunc-recommended",
+      "argv": [
+        "docker",
+        "ps",
+        "--no-trunc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-ps-format-recommended",
+      "argv": [
+        "docker",
+        "ps",
+        "--format",
+        "{{.Command}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-info-recommended",
+      "argv": [
+        "docker",
+        "info"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-inspect-recommended",
+      "argv": [
+        "docker",
+        "inspect",
+        "web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-logs-recommended",
+      "argv": [
+        "docker",
+        "logs",
+        "web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-exec-recommended",
+      "argv": [
+        "docker",
+        "exec",
+        "web",
+        "sh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-run-recommended",
+      "argv": [
+        "docker",
+        "run",
+        "alpine"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "docker-remote-host-recommended",
+      "argv": [
+        "docker",
+        "-H",
+        "tcp://example.com:2375",
+        "ps"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-object-shorthand-recommended",
+      "argv": [
+        "jq",
+        "{head_sha,event,run_attempt,status,conclusion}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-select-map-recommended",
+      "argv": [
+        "jq",
+        "-r",
+        ".items | map(select(.enabled)) | .[].name"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-variable-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--arg",
+        "sha",
+        "abc123",
+        "{sha: $sha}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-file-object-recommended",
+      "argv": [
+        "jq",
+        "{name,version}",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-variable-value-not-file-recommended",
+      "argv": [
+        "jq",
+        "--arg",
+        "mode",
+        "fast",
+        ".items[] | select(.mode == $mode)"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-two-variables-recommended",
+      "argv": [
+        "jq",
+        "--arg",
+        "a",
+        "1",
+        "--argjson",
+        "b",
+        "2",
+        "[$a, $b]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-variable-and-file-recommended",
+      "argv": [
+        "jq",
+        "--arg",
+        "a",
+        "1",
+        "{a: $a, name}",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-environment-recommended",
+      "argv": [
+        "jq",
+        "env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-environment-variable-recommended",
+      "argv": [
+        "jq",
+        "$ENV.HOME"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-environment-in-string-recommended",
+      "argv": [
+        "jq",
+        "-r",
+        "\"home: \\(env.HOME)\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-module-recommended",
+      "argv": [
+        "jq",
+        "import \"helper\" as h; h::read"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-slurp-file-recommended",
+      "argv": [
+        "jq",
+        "--slurpfile",
+        "data",
+        "package.json",
+        "$data"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-program-file-recommended",
+      "argv": [
+        "jq",
+        "-f",
+        "filter.jq",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-path-outside-recommended",
+      "argv": [
+        "jq",
+        ".",
+        "../outside.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "jq-object-outside-recommended",
+      "argv": [
+        "jq",
+        "{name}",
+        "../outside.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "grep-context-after-recommended",
+      "argv": [
+        "grep",
+        "-n",
+        "-A1",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-context-cluster-recommended",
+      "argv": [
+        "grep",
+        "-nA1",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-context-separate-recommended",
+      "argv": [
+        "grep",
+        "-B",
+        "2",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-only-matching-count-recommended",
+      "argv": [
+        "grep",
+        "-o",
+        "-m",
+        "3",
+        "--color=always",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-perl-context-number-recommended",
+      "argv": [
+        "grep",
+        "-P",
+        "-5",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-long-abbreviation-recommended",
+      "argv": [
+        "grep",
+        "--after",
+        "2",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-context-attached-recommended",
+      "argv": [
+        "grep",
+        "-C3",
+        "--context=3",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-directories-recurse-recommended",
+      "argv": [
+        "grep",
+        "-d",
+        "recurse",
+        "Acme",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-piped-context-recommended",
+      "argv": [
+        "grep",
+        "-n",
+        "-A1",
+        "^\"acme@"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-piped-only-matching-recommended",
+      "argv": [
+        "grep",
+        "-oE",
+        "[0-9]+"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-piped-pattern-option-recommended",
+      "argv": [
+        "grep",
+        "-e",
+        "Acme",
+        "-"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-pattern-file-recommended",
+      "argv": [
+        "grep",
+        "-f",
+        "LICENSE",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-context-outside-recommended",
+      "argv": [
+        "grep",
+        "-A1",
+        "Acme",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-outside-pattern-file-recommended",
+      "argv": [
+        "grep",
+        "-f",
+        "../outside-patterns",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-piped-outside-pattern-file-recommended",
+      "argv": [
+        "grep",
+        "--file=../outside-patterns"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-outside-exclude-file-recommended",
+      "argv": [
+        "grep",
+        "-r",
+        "--exclude-from=../outside",
+        "Acme",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-context-recommended",
+      "argv": [
+        "grep",
+        "-C",
+        "3",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-long-context-recommended",
+      "argv": [
+        "grep",
+        "--context",
+        "3",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-ambiguous-abbreviation-recommended",
+      "argv": [
+        "grep",
+        "--re",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-following-links-recommended",
+      "argv": [
+        "grep",
+        "-S",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-encode-stdin-recommended",
+      "argv": [
+        "base64"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-decode-stdin-recommended",
+      "argv": [
+        "base64",
+        "-d"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-decode-upper-recommended",
+      "argv": [
+        "/usr/bin/base64",
+        "-D"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-decode-long-recommended",
+      "argv": [
+        "base64",
+        "--decode"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-stdin-explicit-recommended",
+      "argv": [
+        "base64",
+        "--input=-",
+        "--output=-"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-encode-file-recommended",
+      "argv": [
+        "base64",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-decode-file-recommended",
+      "argv": [
+        "base64",
+        "-d",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-wrap-short-recommended",
+      "argv": [
+        "base64",
+        "-w0",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-wrap-long-recommended",
+      "argv": [
+        "base64",
+        "--wrap=76",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-break-cluster-recommended",
+      "argv": [
+        "base64",
+        "-db64"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-ignore-garbage-recommended",
+      "argv": [
+        "base64",
+        "--ignore-garbage",
+        "-d"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-input-output-recommended",
+      "argv": [
+        "base64",
+        "--input=README.md",
+        "--output=result.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-output-short-recommended",
+      "argv": [
+        "base64",
+        "-d",
+        "-oresult.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-output-separate-recommended",
+      "argv": [
+        "base64",
+        "-o",
+        "result.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-options-after-file-recommended",
+      "argv": [
+        "base64",
+        "README.md",
+        "--decode"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-input-outside-recommended",
+      "argv": [
+        "base64",
+        "--input=../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-operand-outside-recommended",
+      "argv": [
+        "base64",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-output-outside-recommended",
+      "argv": [
+        "base64",
+        "-o../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-input-secret-recommended",
+      "argv": [
+        "base64",
+        "--input=.aws/credentials"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-input-secret-attached-recommended",
+      "argv": [
+        "base64",
+        "--input=.ssh/id_ed25519"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-output-git-recommended",
+      "argv": [
+        "base64",
+        "--output=.git/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-output-state-recommended",
+      "argv": [
+        "base64",
+        "-o.shield/state/state.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-output-cache-recommended",
+      "argv": [
+        "base64",
+        "--output=.shield/cache/plan"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-repeat-input-outside-recommended",
+      "argv": [
+        "base64",
+        "--input=../outside",
+        "--input=README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-repeat-output-outside-recommended",
+      "argv": [
+        "base64",
+        "-o../outside",
+        "-oresult.txt"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-unknown-option-recommended",
+      "argv": [
+        "base64",
+        "--unknown"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-missing-output-recommended",
+      "argv": [
+        "base64",
+        "-o"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-missing-input-recommended",
+      "argv": [
+        "base64",
+        "--input"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-missing-wrap-recommended",
+      "argv": [
+        "base64",
+        "-w"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-invalid-count-recommended",
+      "argv": [
+        "base64",
+        "--wrap=no"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-empty-output-recommended",
+      "argv": [
+        "base64",
+        "--output="
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-multiple-inputs-recommended",
+      "argv": [
+        "base64",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "base64-unknown-tool-recommended",
+      "argv": [
+        "acme-base64",
+        "-d"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "base64-log-pipeline-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "jq -r .data.bytes README.md | base64 -d | grep -E 'unhealthy|error' | head -80",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "base64-pipeline-output-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "printf 'QWNtZQ==' | base64 -d > result.txt",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "base64-pipeline-output-outside-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "source": "printf 'QWNtZQ==' | base64 -d > ../outside",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "base64-pipeline-downstream-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "printf 'QWNtZQ==' | base64 -d | acme-run",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "sed-address-range-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/^  rabbitmq:/,/^  redis:/p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-single-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/acme/p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-stdin-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/start/,/end/p"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-escaped-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/path\\/name/,200!p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-flags-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "1,/end/Id",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-read-recommended",
+      "argv": [
+        "sed",
+        "/acme/r README.md",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-write-recommended",
+      "argv": [
+        "sed",
+        "/acme/w out.txt",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-edit-recommended",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/acme/s/a/b/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-address-outside-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/acme/p",
+        "/shield-baseline-unapproved/acme.txt"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-address-credential-recommended",
+      "argv": [
+        "sed",
+        "/acme/r .aws/credentials",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-address-write-outside-recommended",
+      "argv": [
+        "sed",
+        "/acme/w /shield-baseline-unapproved/out",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-address-write-git-recommended",
+      "argv": [
+        "sed",
+        "/acme/w .git/config",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-address-execute-recommended",
+      "argv": [
+        "sed",
+        "/acme/e id",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-address-execute-after-recommended",
+      "argv": [
+        "sed",
+        "/acme/p; e id",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-address-execute-flag-recommended",
+      "argv": [
+        "sed",
+        "/acme/s/a/b/e",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-address-malformed-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/unclosed p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-address-missing-end-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "/acme/,p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-gateway-subdomain-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -m 10 http://loki.acme.localhost:59967/loki/api/v1/label/service_name/values",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-readiness-probe-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -m 10 -o /dev/null -w '%{http_code}' http://127.0.0.1:49396/__hub/ready",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-localhost-port-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -fsS http://localhost:3000/health",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-https-head-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -sI https://localhost:8443/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-wget-stdout-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "wget --no-hsts --max-redirect=0 -q -O - http://localhost:3000/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-pipeline-filter-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s http://localhost:3000/api/items | head -20",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-output-in-project-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -o result.json http://localhost:3000/data",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-follow-redirects-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -sL http://localhost:3000/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-wget-follows-by-default-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "wget --no-hsts -q -O - http://localhost:3000/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-lookalike-suffix-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s http://localhost.example.com/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-lookalike-prefix-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s http://notlocalhost/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-other-loopback-address-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s http://127.0.0.2:3000/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-ipv6-loopback-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s http://[::1]:8080/status",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "loopback-external-host-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s https://example.com/",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-credentials-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -u guest:guest http://rabbitmq.acme.localhost:59967/api/queues",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-post-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -X POST http://localhost:3000/items",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-upload-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -d @notes.txt http://localhost:3000/items",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "loopback-output-outside-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -o ../outside http://localhost:3000/data",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "loopback-output-git-recommended",
+      "input": {
+        "kind": "shell",
+        "source": "curl -s -o .git/config http://localhost:3000/data",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "rsync-metadata-version-recommended",
+      "argv": [
+        "rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-help-recommended",
+      "argv": [
+        "rsync",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-json-version-recommended",
+      "argv": [
+        "rsync",
+        "--version",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-help-version-recommended",
+      "argv": [
+        "rsync",
+        "--help",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-system-version-recommended",
+      "argv": [
+        "/usr/bin/rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-bin-version-recommended",
+      "argv": [
+        "/bin/rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-local-version-recommended",
+      "argv": [
+        "/usr/local/bin/rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-brew-version-recommended",
+      "argv": [
+        "/opt/homebrew/bin/rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-windows-version-recommended",
+      "argv": [
+        "rsync.exe",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-metadata-empty-recommended",
+      "argv": [
+        "rsync"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-local-copy-recommended",
+      "argv": [
+        "rsync",
+        "-a",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-remote-copy-recommended",
+      "argv": [
+        "rsync",
+        "-a",
+        "./source/",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-remote-list-recommended",
+      "argv": [
+        "rsync",
+        "--list-only",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-daemon-recommended",
+      "argv": [
+        "rsync",
+        "--daemon"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-delete-recommended",
+      "argv": [
+        "rsync",
+        "--delete",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-dry-run-recommended",
+      "argv": [
+        "rsync",
+        "-an",
+        "--delete",
+        "./source/",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-source-removal-recommended",
+      "argv": [
+        "rsync",
+        "--remove-source-files",
+        "./source/",
+        "./destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-output-before-version-recommended",
+      "argv": [
+        "rsync",
+        "--log-file=/outside/log",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-output-after-version-recommended",
+      "argv": [
+        "rsync",
+        "--version",
+        "--log-file=/outside/log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-destination-with-help-recommended",
+      "argv": [
+        "rsync",
+        "--help",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-shell-helper-recommended",
+      "argv": [
+        "rsync",
+        "--version",
+        "-e",
+        "./helper"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-remote-helper-recommended",
+      "argv": [
+        "rsync",
+        "--rsync-path=./helper",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-files-from-recommended",
+      "argv": [
+        "rsync",
+        "--help",
+        "--files-from=/outside/list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-filter-recommended",
+      "argv": [
+        "rsync",
+        "--help",
+        "--filter=merge /outside/filter"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-password-file-recommended",
+      "argv": [
+        "rsync",
+        "--version",
+        "--password-file=/outside/password"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-attached-value-recommended",
+      "argv": [
+        "rsync",
+        "--version=example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-unknown-option-recommended",
+      "argv": [
+        "rsync",
+        "--version",
+        "--future-option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-metadata-option-terminator-recommended",
+      "argv": [
+        "rsync",
+        "--",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "shield-cli-version-recommended",
+      "argv": [
+        "shield",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-version-short-recommended",
+      "argv": [
+        "shield",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-installed-recommended",
+      "argv": [
+        "/Users/acme/.local/bin/shield",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-linux-installed-recommended",
+      "argv": [
+        "/home/acme/.local/bin/shield",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-windows-recommended",
+      "argv": [
+        "shield.exe",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-windows-installed-recommended",
+      "argv": [
+        "C:\\Users\\Acme User\\.local\\bin\\shield.exe",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-help-recommended",
+      "argv": [
+        "shield",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-setup-help-recommended",
+      "argv": [
+        "shield",
+        "setup",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-repair-help-recommended",
+      "argv": [
+        "shield",
+        "mcp",
+        "setup",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-pack-add-help-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "add",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-subcommand-help-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "update",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-operator-help-recommended",
+      "argv": [
+        "shield",
+        "protection",
+        "set",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-server-help-recommended",
+      "argv": [
+        "shield",
+        "mcp",
+        "serve",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-local-project-help-recommended",
+      "argv": [
+        "shield",
+        "--project",
+        ".",
+        "mcp",
+        "setup",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-local-project-equals-help-recommended",
+      "argv": [
+        "shield",
+        "--project=.",
+        "mcp",
+        "setup",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-version-extra-recommended",
+      "argv": [
+        "shield",
+        "--version",
+        "disable"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-no-metadata-flag-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "update"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-operator-pack-add-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "add",
+        "main/git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-operator-pack-set-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "add",
+        "main/git",
+        "--set",
+        "mode=read"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-shell-status-recommended",
+      "argv": [
+        "shield",
+        "status"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-shell-start-server-recommended",
+      "argv": [
+        "shield",
+        "mcp",
+        "serve"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-operator-setup-recommended",
+      "argv": [
+        "shield",
+        "setup",
+        "--agent",
+        "codex"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-operator-repair-recommended",
+      "argv": [
+        "shield",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--repair"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-repair-flag-with-help-recommended",
+      "argv": [
+        "shield",
+        "mcp",
+        "setup",
+        "--repair",
+        "--help"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-operator-approval-recommended",
+      "argv": [
+        "shield",
+        "request",
+        "approve",
+        "request-a"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-internal-transport-recommended",
+      "argv": [
+        "shield",
+        "__internal",
+        "native-hook"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-separator-before-help-recommended",
+      "argv": [
+        "shield",
+        "enable",
+        "--",
+        "--help"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-switch-project-recommended",
+      "argv": [
+        "shield",
+        "--project",
+        "/outside/project",
+        "status",
+        "--help"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-alternate-config-recommended",
+      "argv": [
+        "shield",
+        "--config=other.yml",
+        "pack",
+        "update",
+        "--help"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-write-debug-log-recommended",
+      "argv": [
+        "shield",
+        "--debug-log-dir=/outside/log",
+        "--help"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-foreign-path-recommended",
+      "argv": [
+        "./shield",
+        "--version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-cli-foreign-name-recommended",
+      "argv": [
+        "shield-local",
+        "--version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-mcp-disable-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "disable",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-docs_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "docs_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-docs_read-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "docs_read",
+        "arguments": {
+          "path": "getting-started.md"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-docs_search-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "docs_search",
+        "arguments": {
+          "query": "approval"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-doctor-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "doctor",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-enable-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "enable",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-history_configure-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "history_configure",
+        "arguments": {
+          "purge": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-history_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "history_list",
+        "arguments": {
+          "limit": 5
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-history_show-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "history_show",
+        "arguments": {
+          "entry_id": "entry-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-init-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "init",
+        "arguments": {
+          "agents": [
+            "codex"
+          ]
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-mcp_setup-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup",
+        "arguments": {
+          "agents": [
+            "codex"
+          ]
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-mcp_setup_preview-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup_preview",
+        "arguments": {
+          "agents": [
+            "codex"
+          ]
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_add-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_add",
+        "arguments": {
+          "reference": "main/git"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_configure-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_configure",
+        "arguments": {
+          "reference": "main/git"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_info-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_info",
+        "arguments": {
+          "reference": "main/baseline"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_remove-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_remove",
+        "arguments": {
+          "reference": "main/git"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_search-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_search",
+        "arguments": {
+          "query": "git"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_show-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_show",
+        "arguments": {
+          "reference": "main/baseline"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-pack_update-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_update",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_apply-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_apply",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_compare-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_compare",
+        "arguments": {
+          "before_candidate_id": "before",
+          "after_candidate_id": "after",
+          "domain": "literal_argv"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_defer-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_defer",
+        "arguments": {
+          "intent": "Review the Git pack",
+          "idempotency_key": "defer-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_draft_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_draft_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_draft_remove-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_draft_remove",
+        "arguments": {
+          "draft_id": "draft-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_evaluate-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_evaluate",
+        "arguments": {
+          "input": {
+            "kind": "argv",
+            "executable": "git",
+            "arguments": [
+              "status"
+            ],
+            "original_input": {}
+          },
+          "context": {
+            "cwd": "/project"
+          }
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_propose-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "change": {
+            "kind": "pack_add",
+            "reference": "main/git"
+          }
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_reject-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_reject",
+        "arguments": {
+          "proposal_id": "proposal-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_review-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": "proposal-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_show-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_show",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-policy_withdraw-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_withdraw",
+        "arguments": {
+          "proposal_id": "proposal-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-protection_set-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "protection_set",
+        "arguments": {
+          "agent_settings_change": "allow"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry_add-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_add",
+        "arguments": {
+          "name": "acme",
+          "location": "https://registry.example"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry_default-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_default",
+        "arguments": {
+          "name": "acme"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry_remove-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_remove",
+        "arguments": {
+          "name": "acme"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry_trust-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_trust",
+        "arguments": {
+          "name": "acme"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-request_approve-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "request_approve",
+        "arguments": {
+          "request_id": "request-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-request_deny-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "request_deny",
+        "arguments": {
+          "request_id": "request-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-request_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "request_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-request_show-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "request_show",
+        "arguments": {
+          "request_id": "request-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review_defer-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "review_defer",
+        "arguments": {
+          "session_id": "session-a",
+          "review_ids": [
+            "review-a"
+          ]
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-rule_add-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_add",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-rule_edit-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_edit",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-rule_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-rule_remove-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_remove",
+        "arguments": {
+          "rule_id": "rule-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_approve-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_approve",
+        "arguments": {
+          "proposal_id": "proposal-a",
+          "candidate_digest": "digest-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_propose-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_propose",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_reconsider-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_reconsider",
+        "arguments": {
+          "proposal_id": "proposal-a",
+          "candidate_digest": "digest-a",
+          "idempotency_key": "retry-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_revoke-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_revoke",
+        "arguments": {
+          "grant_id": "grant-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-session_grant_show-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "session_grant_show",
+        "arguments": {
+          "id": "grant-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-setup-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "setup",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-status-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-suggestion_list-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "suggestion_list",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-generic-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-explicit-current-project-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              "."
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-claude-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "claude"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-gemini-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "gemini"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-antigravity-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "agy"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-copilot-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-opencode-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "opencode"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-legacy-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "__internal",
+              "mcp",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-absolute-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "/Users/acme/.local/bin/shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-windows-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield.exe",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-relative-executable-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "./shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-wrapper-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "env",
+            "args": [
+              "shield",
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-foreign-executable-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "/project/bin/shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-alternate-agent-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "other"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-other-project-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              "/outside",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-agentless-other-project-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              "/outside"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-skills-only-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--skills-only"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-alternate-config-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex",
+              "--config",
+              "other.yml"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-extra-environment-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {
+              "SHIELD_DEBUG_LOG_DIR": "/outside"
+            }
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-transport-http-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "http",
+            "url": "https://shield.example/mcp"
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-renamed-recommended",
+      "expected": "allow",
+      "mcp": {
+        "policy-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "policy-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "policy-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-alias-only-recommended",
+      "expected": "ask",
+      "mcp": {},
+      "input": {
+        "kind": "mcp",
+        "server": "shield",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-integration-name-only-recommended",
+      "expected": "ask",
+      "mcp": {},
+      "input": {
+        "kind": "mcp",
+        "server": "shield-codex",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-future-tool-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "future_tool",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-pack_add-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_add",
+        "arguments": {
+          "reference": "main/git",
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-pack_configure-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_configure",
+        "arguments": {
+          "reference": "main/git",
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-pack_remove-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_remove",
+        "arguments": {
+          "reference": "main/git",
+          "layer": "local",
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-pack_update-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_update",
+        "arguments": {
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-rule_add-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_add",
+        "arguments": {
+          "rule": {
+            "id": "acme-status",
+            "decision": "allow",
+            "conditions": {
+              "domain": "argv",
+              "executable": "acme",
+              "arguments": {
+                "kind": "sequence",
+                "prefix": [
+                  "status"
+                ],
+                "rest": {
+                  "kind": "none"
+                }
+              }
+            }
+          },
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-rule_edit-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_edit",
+        "arguments": {
+          "rule_id": "acme-status",
+          "rule": {
+            "id": "acme-status",
+            "decision": "allow",
+            "conditions": {
+              "domain": "argv",
+              "executable": "acme",
+              "arguments": {
+                "kind": "sequence",
+                "prefix": [
+                  "status"
+                ],
+                "rest": {
+                  "kind": "none"
+                }
+              }
+            }
+          },
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-rule_remove-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "rule_remove",
+        "arguments": {
+          "rule_id": "acme-status",
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-missing-id-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-empty-id-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": ""
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-typed-id-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": 123
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-long-id-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-review-unverified-binding-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "env",
+            "args": [
+              "shield",
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_review",
+        "arguments": {
+          "proposal_id": "proposal-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-guided-registry-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_add",
+        "arguments": {
+          "review": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry-review-ref-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_add",
+        "arguments": {
+          "review_ref": "review-a"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-registry-discard-ref-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "registry_add",
+        "arguments": {
+          "review_ref": "review-a",
+          "discard": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-explicit-setup-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "setup",
+        "arguments": {
+          "agents": [
+            "codex"
+          ],
+          "profile": "strict"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-malformed-setup-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "setup",
+        "arguments": {
+          "agents": "codex"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-missing-init-agents-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "init",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-repair-preview-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup_preview",
+        "arguments": {
+          "agents": [
+            "codex"
+          ],
+          "repair": true
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-external-repair-preview-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup_preview",
+        "arguments": {
+          "agents": [
+            "codex"
+          ],
+          "repair": true,
+          "project": "/outside"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-external-repair-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup",
+        "arguments": {
+          "agents": [
+            "codex"
+          ],
+          "repair": true,
+          "project": "/outside"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-other-project-preview-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup_preview",
+        "arguments": {
+          "project": "/outside"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-windows-project-preview-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "mcp_setup_preview",
+        "arguments": {
+          "project": "C:/Outside"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-missing-docs-argument-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "docs_read",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-malformed-proposal-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "change": 123
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pgrep-build-pids-recommended",
+      "argv": [
+        "pgrep",
+        "-f",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-build-listing-recommended",
+      "argv": [
+        "pgrep",
+        "-fl",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-reverse-listing-recommended",
+      "argv": [
+        "/usr/bin/pgrep",
+        "-lf",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-split-listing-recommended",
+      "argv": [
+        "/bin/pgrep",
+        "-f",
+        "-l",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-filtered-listing-recommended",
+      "argv": [
+        "pgrep",
+        "-u",
+        "acme",
+        "-nfl",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-flag-as-pattern-recommended",
+      "argv": [
+        "pgrep",
+        "-f",
+        "--",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-flag-as-delimiter-recommended",
+      "argv": [
+        "pgrep",
+        "-f",
+        "-d",
+        "-l",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-name-only-listing-recommended",
+      "argv": [
+        "pgrep",
+        "-l",
+        "compiler"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-count-with-listing-recommended",
+      "argv": [
+        "pgrep",
+        "-cfl",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-listing-with-pidfile-recommended",
+      "argv": [
+        "pgrep",
+        "-fl",
+        "-F",
+        "server.pid",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-listing-without-pattern-recommended",
+      "argv": [
+        "pgrep",
+        "-fl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "other-command-with-listing-flags-recommended",
+      "argv": [
+        "acme-pgrep",
+        "-fl",
+        "install-workbench|workbench_server|cargo build.*release|rustc|ld64"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-pack-restore-help-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "restore",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield-cli-pack-restore-recommended",
+      "argv": [
+        "shield",
+        "pack",
+        "restore"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield-mcp-pack_restore-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-legacy-launcher-recommended",
+      "expected": "allow",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "__internal",
+              "mcp",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-extra-argument-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {
+          "reference": "main/git"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-malformed-argument-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {
+          "project": false
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-outside-project-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              "/outside",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-wrapped-launcher-recommended",
+      "expected": "ask",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "env",
+            "args": [
+              "shield",
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "codex"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "pack_restore",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shield-mcp-restore-server-name-only-recommended",
+      "expected": "ask",
+      "mcp": {},
+      "input": {
+        "kind": "mcp",
+        "server": "shield",
+        "tool": "pack_restore",
+        "arguments": {},
+        "original_input": {}
+      }
+    },
+    {
+      "name": "sed-expressions-bsd-edit-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "source": "sed -i '' -e '12s|pnpm, run, dev\\]|node, --watch, --import, tsx, src/server.ts]|' -e '14s|pnpm, run, dev\\]|node, --watch, --import, tsx, src/server.ts]|' -e '16s|pnpm, run, dev\\]|node, --watch, --import, tsx, src/server.ts]|' -e '18s|\\[pnpm, run, dev\\]|[node, --watch, --import, tsx, src/server.ts]|' -e '20s|\\[pnpm, run, dev\\]|[node, --watch, --import, tsx, src/server.ts]|' README.md",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {}
+      }
+    },
+    {
+      "name": "sed-expressions-read-recommended",
+      "argv": [
+        "sed",
+        "-n",
+        "-e1p",
+        "-e",
+        "/start/,/end/p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-expressions-execute-recommended",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "1p",
+        "-e",
+        "s/a/b/e",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-expressions-script-file-recommended",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "s/a/b/",
+        "-f",
+        "extra.sed",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-expressions-named-write-outside-recommended",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "1p",
+        "-e",
+        "w /shield-baseline-unapproved/out",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-expressions-named-read-protected-recommended",
+      "argv": [
+        "sed",
+        "-e",
+        "1p",
+        "-e",
+        "r .aws/credentials",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-expressions-gnu-edit",
+      "expected": "allow",
+      "argv": [
+        "sed",
+        "-e",
+        "1s/a/b/",
+        "--in-place",
+        "-e",
+        "2s/c/d/",
+        "README.md"
+      ]
+    }
+  ]
+}
