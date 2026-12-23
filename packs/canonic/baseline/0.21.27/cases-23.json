@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "sort-output-short",
+      "argv": [
+        "sort",
+        "-o",
+        "result.txt",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sort-output-attached",
+      "argv": [
+        "sort",
+        "-oresult.txt",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sort-output-long",
+      "argv": [
+        "sort",
+        "--output=result.txt",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sort-output-unique",
+      "argv": [
+        "sort",
+        "-u",
+        "-o",
+        "result.txt",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sort-output-outside",
+      "argv": [
+        "sort",
+        "-o",
+        "/outside/result.txt",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-parent",
+      "argv": [
+        "sort",
+        "-o",
+        "../outside.txt",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-outside-input",
+      "argv": [
+        "sort",
+        "-o",
+        "result.txt",
+        "/outside/input.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-git",
+      "argv": [
+        "sort",
+        "-o",
+        ".git/config",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-shield",
+      "argv": [
+        "sort",
+        "-o",
+        ".shield/config.yml",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-credentials",
+      "argv": [
+        "sort",
+        "-o",
+        "result.txt",
+        ".aws/credentials"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-temporary-folder",
+      "argv": [
+        "sort",
+        "-T",
+        "/outside",
+        "-o",
+        "result.txt",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sort-output-compress-program",
+      "argv": [
+        "sort",
+        "--compress-program=acme",
+        "-o",
+        "result.txt",
+        "README.md"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

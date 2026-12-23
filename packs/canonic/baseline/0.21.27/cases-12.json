@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "jq-data-slurp-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--slurpfile",
+        "data",
+        "package.json",
+        "$data"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-data-raw-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--rawfile",
+        "text",
+        "README.md",
+        "$text"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-data-multiple-recommended",
+      "argv": [
+        "jq",
+        "--slurpfile",
+        "data",
+        "package.json",
+        "--rawfile",
+        "text",
+        "README.md",
+        "$data",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-data-outside-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--rawfile",
+        "text",
+        "../outside.txt",
+        "$text"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-protected-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--slurpfile",
+        "data",
+        ".aws/credentials",
+        "$data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-protected-operand-recommended",
+      "argv": [
+        "jq",
+        "--rawfile",
+        "text",
+        "README.md",
+        ".",
+        ".ssh/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-directory-recommended",
+      "argv": [
+        "jq",
+        "-n",
+        "--rawfile",
+        "text",
+        "docs",
+        "$text"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-missing-value-recommended",
+      "argv": [
+        "jq",
+        "--rawfile",
+        "text"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-environment-recommended",
+      "argv": [
+        "jq",
+        "--slurpfile",
+        "data",
+        "package.json",
+        "$ENV"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-input-builtin-recommended",
+      "argv": [
+        "jq",
+        "--rawfile",
+        "text",
+        "README.md",
+        "inputs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-module-recommended",
+      "argv": [
+        "jq",
+        "--slurpfile",
+        "data",
+        "package.json",
+        "include \"helper\"; ."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-program-file-recommended",
+      "argv": [
+        "jq",
+        "-f",
+        "program.jq",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-from-file-recommended",
+      "argv": [
+        "jq",
+        "--from-file",
+        "program.jq",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-data-shell-recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {},
+        "source": "jq -n --rawfile text README.md '$text'"
+      },
+      "expected": "allow"
+    }
+  ]
+}
