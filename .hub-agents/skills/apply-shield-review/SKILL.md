@@ -26,7 +26,8 @@ what is true.
 ## 1. Collect the findings
 
 Take the review from the argument or from this conversation. If neither has
-one, run `/review-shield-rules` first. For each finding, note:
+one, ask the user to paste the Shield decisions and check them with
+`/review-shield-rules` first. For each finding, note:
 
 - the exact command as it ran;
 - the reported decision, with the rule id and pack;
