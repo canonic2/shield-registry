@@ -21,7 +21,7 @@ const recipes = {
   doppler: [format2, 'doppler'],
   gate: ['gate/build-batch-removal.mjs'],
   git: ['git/build-help.mjs'],
-  github: ['github/build-repository-names.mjs'],
+  github: ['github/build-action-settings.mjs'],
   go: [format2, 'go'],
   hcloud: [format2, 'hcloud'],
   hub: ['hub/build-agent-turns.mjs'],

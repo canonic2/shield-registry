@@ -119,7 +119,8 @@ files start with the format 1 marker that `test-support/runner.mjs` reads.
 | Git 0.13.7 (pending) | `src/packs/git/build-no-index-check.mjs` allows `git diff --no-index --check` on approved files, with `/dev/null` as the first file for a new one. Independent decisions are in `src/packs/git/no-index-check-cases.mjs`; path checks run in a test-owned project. Regenerate with `npm run build:pack -- git`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/git/git-no-index-check.test.mjs`. |
 | Git 0.13.9 (pending) | `src/packs/git/build-git-file-selectors.mjs` extends published 0.13.8 so `--git-dir` naming a linked worktree's Git file, such as `.gate/repos/public/.git` in a Hub-made Gate checkout, decides like a Git folder in the project. `log`, `ls-tree`, `diff` and the Gate `stash apply` form set `accept: verified_main_checkout` on `--git-dir` (Shield 0.83.0, `argument-path-git-file-v1`): the administrative folder must link back to the Git file, and every repository folder must be in the project or the Hub-verified main checkout. The four `*-gitfile` rules that asked for every Git file are removed; a Git file pointing elsewhere keeps its review. A missing `--git-dir` now asks, since there is nothing to verify: the 15 retained `gate-stash-*` and `tree-repository-paths-gate-*` cases, which run where `.gate/repos/public/.git` does not exist, change from Allow to Ask in Loose and Recommended (`missingGateDirectory`). The 15 `no-index-stat-files-*` gates also accept two folders for `--stat` and `--check` with `--no-ext-diff --no-textconv`, through a recursive path check over each tree; Git compares links inside them as links. A folder outside the read roots, or a walk covering protected entries such as the project root, keeps the review. Independent decisions are in `src/packs/git/git-file-selector-cases.mjs`; Git-file layouts run in a test-owned project. Regenerate with `npm run build:pack -- git`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/git/git-file-selectors.test.mjs`. |
 | Git 0.13.8 | `src/packs/git/build-local-changes.mjs` allows, in Loose and Recommended, operations whose only risk is losing local work when Git runs in an approved writable folder: hard resets, worktree `restore`, forced checkout and switch, `clean` without `-x`/`-X`, forced `rm` and `mv`, branch and tag deletion, stash drop and clear, worktree prune and removal of a writable worktree. Otherwise the 0.13.7 decision applies, and Strict keeps it. Token scans that cannot allow become option grammars, with the scan kept as a precondition. Independent decisions and the reviewed retained changes are in `src/packs/git/local-change-cases.mjs`. Regenerate with `npm run build:pack -- git`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/git/git-local-changes.test.mjs`. |
-| GitHub 0.11.29 (pending) | `src/packs/github/build-repository-names.mjs` extends published 0.11.28 so the `repository` setting matches names in any letter case, as GitHub does. `ignoreRepositoryCase` wraps every comparison with the setting in `ignore_case`, which needs Shield 0.92.0 and `ignore-case-selectors-v1`. The gates in `messages` refuse a repository outside the setting; some advised copying the listed spelling even for a different one. They now also say that the user can approve the one request or add the repository to the setting. Five retained letter-case refusals become Allow (`nowAllowed`), two retained workflow starts become Allow (`runsNowAllowed`), other retained fixtures are unchanged, and three case files are added. `src/packs/github/workflow-runs.mjs` puts the review of `gh workflow run` behind the `workflow_runs` setting, `allow` by default or `ask`. `review-workflow-switches` keeps asking about `enable` and `disable`, and the `cli-workflow-run-file` gate about an input that sends a local file (`name=@path`), with either value. `src/packs/github/unlisted-read-access.mjs` adds the opt-in `read_repositories` and `read_all_repositories` settings for `gh api` reads outside the setting. Both are off by default. A gate that refers to an unset setting is inactive, so each scope gate keeps its checks while they are off and has `-read-list` and `-read-all` copies for when they are on. The list holds four entries because a repository root needs two branches for each, beside the eight of `repository`, and a gate accepts 16. An `OWNER/REPO` entry doesn't cover GraphQL: `split` refuses a list that also holds a bare owner. Independent decisions are in `src/packs/github/repository-names-cases.mjs`, `src/packs/github/unlisted-read-cases.mjs` and `src/packs/github/workflow-run-cases.mjs`. Regenerate with `npm run build:pack -- github`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-repository-names.test.mjs`. |
+| GitHub 0.11.30 (pending) | `src/packs/github/build-action-settings.mjs` extends published 0.11.29 with `src/packs/github/action-settings.mjs`, which adds the `pull_request_merges`, `pull_request_reviews` and `releases` settings, each `allow` by default or `ask`. The `cli-pr-merge-admin` and `cli-release-clobber` gates ask about `--admin` and `--clobber` with either value; `cli-pull-request-file`, `cli-release-files` and `cli-release-label` ask about local files outside the approved read folders. Other API writes and unmatched MCP tools ask, so `api-pull-review` and `mcp-merge_pull_request` allow those forms by default. The release review now covers `gh release new`. `run-download`, whose destination was already checked, becomes Allow, and text naming the old profiles is removed. 58 retained merges, reviews, releases and artifact downloads become Allow (`actionsNowAllowed`); other retained fixtures are unchanged, and one case file is added. Independent decisions are in `src/packs/github/action-setting-cases.mjs`. Regenerate with `npm run build:pack -- github`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-action-settings.test.mjs`. |
+| GitHub 0.11.29 | `src/packs/github/build-repository-names.mjs` extends published 0.11.28 so the `repository` setting matches names in any letter case, as GitHub does. `ignoreRepositoryCase` wraps every comparison with the setting in `ignore_case`, which needs Shield 0.92.0 and `ignore-case-selectors-v1`. The gates in `messages` refuse a repository outside the setting; some advised copying the listed spelling even for a different one. They now also say that the user can approve the one request or add the repository to the setting. Five retained letter-case refusals become Allow (`nowAllowed`), two retained workflow starts become Allow (`runsNowAllowed`), other retained fixtures are unchanged, and three case files are added. `src/packs/github/workflow-runs.mjs` puts the review of `gh workflow run` behind the `workflow_runs` setting, `allow` by default or `ask`. `review-workflow-switches` keeps asking about `enable` and `disable`, and the `cli-workflow-run-file` gate about an input that sends a local file (`name=@path`), with either value. `src/packs/github/unlisted-read-access.mjs` adds the opt-in `read_repositories` and `read_all_repositories` settings for `gh api` reads outside the setting. Both are off by default. A gate that refers to an unset setting is inactive, so each scope gate keeps its checks while they are off and has `-read-list` and `-read-all` copies for when they are on. The list holds four entries because a repository root needs two branches for each, beside the eight of `repository`, and a gate accepts 16. An `OWNER/REPO` entry doesn't cover GraphQL: `split` refuses a list that also holds a bare owner. Independent decisions are in `src/packs/github/repository-names-cases.mjs`, `src/packs/github/unlisted-read-cases.mjs` and `src/packs/github/workflow-run-cases.mjs`. Regenerate with `npm run build:pack -- github`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-repository-names.test.mjs`. |
 | GitHub 0.11.28 | `src/packs/github/build-allow-by-default.mjs` extends published 0.11.27 to allow the GitHub CLI by default. The 12 `removedGates`, which refused every form they didn't list with the repository setting, are gone. Their repository checks are in `cli-repository`, `cli-repository-required`, `cli-other-target`, `cli-repo-target`, `cli-list-search`, `cli-api-indirect`, the `cli-api-target-*` gates and `cli-graphql-scope`. Named rules (`reviewed`) ask for known risks, `review-api` asks for what `api-read*` doesn't match, and `cli-default` allows the remaining built-in commands; an unknown first word is an extension or alias and asks. Reads across the account ask with the setting. In a gate, `unknown_options: skip` needs `operands: true`, so target checks come in pairs: one reads commands whose options are known, the other scans every word. Retained decisions change by reviewed family, listed with `families` in `src/packs/github/allow-by-default-cases.mjs`, which also holds the independent decisions. MCP and actionlint rules are unchanged. The release is in pack format 2: each rule keeps its Recommended decision and the fixtures keep the Recommended cases. Regenerate with `node src/packs/github/build-allow-by-default.mjs`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-allow-by-default.test.mjs`. |
 | GitHub 0.11.26 | `src/packs/github/build-repository-maintenance.mjs` adds scoped search, label and issue-transfer rules, the JSON `Accept` header, the `unlisted_reads` setting and help for every command. Its `changedExpectations` map lists the six retained decisions that change. Independent decisions are in `src/packs/github/repository-maintenance-cases.mjs`. Regenerate with `npm run build:pack -- github`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/github/github-repository-maintenance.test.mjs`. |
 | Node 0.6.13 (pending) | `src/packs/node/build-absolute-scripts.mjs` extends published 0.6.12 so `node-project-script` checks the resolved script path for relative and absolute spellings. It uses Shield's `argument-path-indices-v1` to check operand 0 without treating script arguments as paths. A bounded execution rule checks an existing script and a clean `NODE_OPTIONS` environment so native shell requests can run it; Strict still asks. Codex executable prefixes for all Node and package-manager CLI tools and aliases delegate sandbox approval to Shield without changing command decisions. Independent decisions are in `src/packs/node/absolute-script-cases.mjs`. Regenerate with `npm run build:pack -- node`; validate with `npm test -- --shield /absolute/path/to/shield tests/packs/node/node-absolute-scripts.test.mjs tests/packs/shared/codex-executable-prefixes.test.mjs`. |
@@ -367,7 +368,8 @@ project should treat the same way is a plain rule, not a setting.
 - **Put the stricter rule behind the setting.** Keep the Ask or Deny rule and
   add `when: [{setting: NAME, equals: ask}]`. The default value then matches no
   rule and the request falls through to Allow. Don't add an Allow rule just to
-  hold the default.
+  hold the default, unless a broader Ask would catch the request: see
+  [Add settings to a pack](#add-settings-to-a-pack).
 - **Settings don't override safety.** Dangerous forms stay Deny and path checks
   stay in place whatever the answers are. A setting never allows destroying
   data, exposing credentials or leaving approved folders. Check that the
@@ -389,6 +391,68 @@ project should treat the same way is a plain rule, not a setting.
   0.2.25's `program_input` is a worked example.
 - **Document it.** The release guide lists each setting with its values,
   default and effect, and says what still asks with any answer.
+
+### Add settings to a pack
+
+Use these steps when a pack asks about something a project wants to allow, or
+to review a whole pack. GitHub 0.11.30 is the worked example:
+`src/packs/github/action-settings.mjs` holds the rules,
+`src/packs/github/action-setting-cases.mjs` the expected decisions and
+`tests/packs/github/github-action-settings.test.mjs` the tests.
+
+**1. List what still asks.** For each pack rule and gate (an entry in
+`preconditions`) that asks or denies, note its `when`. Preview the reported
+command too: another pack, or the agent's own permission check, may be what
+asked.
+
+**2. Sort each one.**
+
+| The request | Do this | GitHub example |
+| --- | --- | --- |
+| Is a routine action some projects want to review | Add a setting | Merging, reviewing, publishing a release |
+| Is already covered by a path or scope check | Make it a plain Allow | `gh run download` into an approved folder |
+| Destroys data, changes access or runs other code | Keep the Ask or Deny | Deleting a repository, secrets, extensions |
+| Has a target Shield can't verify | Keep the Ask | A GraphQL merge, which names a node ID |
+| Is also covered by another pack | Add the setting to both packs, or neither | Pushing files, which Git covers too |
+
+Name a setting after the action, such as `pull_request_merges`, not after a
+command or a risk level. Prefer a few settings people will recognize over one
+for each subcommand.
+
+**3. Find every way to do the action.** One answer should cover them all: each
+rule that matches the command, aliases (`gh release new` is `create`), MCP
+tools, and options placed before the subcommand. Read the tool's `--help`. If
+a route stays outside the setting, say so in its `description`.
+
+**4. Check what the Ask was protecting.** Once the default is Allow, nobody
+sees the rest of the command. Add a gate for each risky form, so it asks with
+either value:
+
+- **Bypasses and data loss:** `--admin` skips branch protection, and
+  `--clobber` deletes the existing assets first.
+- **Local files sent elsewhere:** check attachments, `--body-file` and
+  `--input` against the approved read folders, and exclude credential files and
+  agent settings. Include spellings that hide the path, such as `FILE#LABEL`,
+  `name=@path` and quoted wildcards.
+
+Use a gate rather than another rule: it applies whichever rule allows the
+request.
+
+**5. Check that the default allows.** Adding `when` to the Ask is enough only if
+the request then reaches the tool's fallback Allow. A broader Ask can catch it
+first: in GitHub, `review-api` asks about every other API write, and an MCP tool
+that no rule matches asks. There, add a narrow Allow with
+`when: [{setting: NAME, equals: allow}]`.
+
+**6. Test it.** Besides every value of the setting:
+
+- Run the cases with and without the pack's scope setting, such as
+  `repository`. Targets outside the scope stay refused with either value.
+- Run them with Baseline installed, which has its own rules for many tools.
+- List by name the retained cases that become Allow, and review each one. An
+  unexpected name means the change reaches too far.
+- Compare the pack with the previous version, so the test fails if any other
+  rule changed.
 
 ### Codex executable prefixes
 

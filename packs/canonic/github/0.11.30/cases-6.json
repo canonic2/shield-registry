@@ -1,0 +1,501 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "unscoped-delete-label-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mixed-with-routine-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"PRRT_a\"}) { thread { id } } deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-malformed-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-missing-id-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{clientMutationId:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-extra-input-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\", name:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-unlisted-payload-field-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { label { id } } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-unlisted-mutation-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mixed-with-unlisted-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-delete-label-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mixed-with-routine-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"PRRT_a\"}) { thread { id } } deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-malformed-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-missing-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{clientMutationId:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-extra-input-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\", name:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-unlisted-payload-field-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { label { id } } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-unlisted-mutation-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mixed-with-unlisted-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-delete-label-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-mixed-with-routine-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"PRRT_a\"}) { thread { id } } deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-malformed-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-missing-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{clientMutationId:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-extra-input-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\", name:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-unlisted-payload-field-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { label { id } } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-unlisted-mutation-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-ask-mixed-with-unlisted-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "ask"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-delete-label-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-mixed-with-routine-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"PRRT_a\"}) { thread { id } } deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-malformed-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-missing-id-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{clientMutationId:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-extra-input-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\", name:\"claim\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-unlisted-payload-field-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { label { id } } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-unlisted-mutation-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-profile-mixed-with-unlisted-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "repository_writes": "profile"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { deleteLabel(input:{id:\"LA_x\"}) { clientMutationId } deleteRepository(input:{id:\"R_x\"}) { clientMutationId } }"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

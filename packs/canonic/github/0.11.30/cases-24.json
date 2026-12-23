@@ -1,0 +1,2006 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "workflow-runs-unset-open-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-open-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-open-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-other",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-runs-unset-scoped-run-checkout",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-runs-allow-open-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-open-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-open-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "settings": {
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-other",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-runs-allow-scoped-run-checkout",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-runs-ask-open-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-open-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-ask-open-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-ask-open-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "settings": {
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-ref",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--ref",
+        "main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-deploy",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "deploy.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-between",
+      "argv": [
+        "gh",
+        "workflow",
+        "-R",
+        "acme/web",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-typed-input",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-input-address",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-f",
+        "notify=dev@example.com"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-file",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-file-attached",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-Fnotes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-file-long",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "--field=notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-file-second",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "acme/web",
+        "-F",
+        "level=debug",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-file-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-F",
+        "notes=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-enable",
+      "argv": [
+        "gh",
+        "workflow",
+        "enable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-disable",
+      "argv": [
+        "gh",
+        "workflow",
+        "disable",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-disable-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "workflow",
+        "disable",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-list",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-view",
+      "argv": [
+        "gh",
+        "workflow",
+        "view",
+        "ci.yml",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-api-dispatch",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/actions/workflows/ci.yml/dispatches",
+        "-f",
+        "ref=main"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-other",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-runs-ask-scoped-run-checkout",
+      "argv": [
+        "gh",
+        "workflow",
+        "run",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "workflow_runs": "ask"
+      },
+      "expected": "deny"
+    }
+  ]
+}
