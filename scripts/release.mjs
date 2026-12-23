@@ -1,7 +1,7 @@
 // One-step maintainer release: update release.json, admit the pending packs,
 // run the affected tests against a real Shield, then sign and verify public/.
 // With --publish it also commits, pushes and confirms the deployment.
-// Usage: npm run release -- ID@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]
+// Usage: npm run release -- ID@VERSION [--key PATH] [--ml-dsa-key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]
 //        npm run release -- --publish   (finish a signed release)
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
@@ -11,7 +11,8 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import {createPrivateKey, createPublicKey} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import { checkPending, checkPublication, checkReleaseInventory } from '../src/registry/registry-release.mjs';
+import { checkPending, checkPublication, checkReleaseInventory, reviewedPin } from '../src/registry/registry-release.mjs';
+import { catalogSigner } from '../src/registry/catalog-signature.mjs';
 import {checkLivePublication} from '../src/registry/live-publication.mjs';
 import {publish} from '../src/registry/publish.mjs';
 import { runTests } from '../test-support/runner.mjs';
@@ -63,7 +64,7 @@ async function ask(prompt, given, remembered) {
 
 async function main(args) {
   const { values, positionals: [reference] } = parseArgs({ args, allowPositionals: true,
-    options: { key: { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
+    options: { key: { type: 'string' }, 'ml-dsa-key': { type: 'string' }, shield: { type: 'string' }, hub: { type: 'string' },
       preflight:{type:'boolean'}, 'check-live':{type:'boolean'}, full:{type:'boolean'}, publish:{type:'boolean'},
       jobs: {type:'string', default:String(availableParallelism())} } });
   const jobs = Number(values.jobs);
@@ -81,7 +82,7 @@ async function main(args) {
     return;
   }
   const match = /^(canonic\/[a-z0-9-]+)@(\d+\.\d+\.\d+)$/.exec(reference ?? '');
-  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]');
+  if (!match) throw Error('Usage: npm run release -- canonic/PACK@VERSION [--key PATH] [--ml-dsa-key PATH] [--shield PATH] [--hub PATH] [--jobs N] [--full] [--publish]');
   const path = `packs/${match[1]}/${match[2]}/pack.yml`;
   await access(resolve(root, path)).catch(() => { throw Error(`Missing ${path}; generate the pack first`); });
 
@@ -96,6 +97,9 @@ async function main(args) {
   if (privateKey.asymmetricKeyType !== 'ed25519'
     || publicKey !== (await readFile(resolve(root,'keys/main.pub'),'utf8')).trim())
     throw Error('Private key does not match the reviewed Ed25519 public root');
+  const pin = await reviewedPin(root);
+  const pqPath = values['ml-dsa-key'] && expand(values['ml-dsa-key']);
+  if (pin || pqPath) await catalogSigner(pin, pqPath);
   const tested = { shield: reportedVersion(shield, 'Shield'), ...(hub ? { hub: reportedVersion(hub, 'Hub') } : {}) };
   const published = await checkLivePublication(root).catch(error => {
     throw Error(`${error.message}. To finish a signed release, run npm run release -- --publish`);
@@ -140,7 +144,7 @@ async function main(args) {
   }
   if (selection.full) await save(true);
 
-  const { catalog } = await sign(key);
+  const { catalog } = await sign(key, pqPath);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());
   const entry = (verified.releases??catalog.packs).find(pack => pack.path === path);
   console.log(`Signed ${reference} (sha256 ${entry.sha256}) in public/.`);

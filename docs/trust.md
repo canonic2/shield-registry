@@ -1,5 +1,29 @@
 # Trust and versioning
 
+## Optional second catalog signature
+
+Use Node 24.6 or later with ML-DSA-65 support. Keep its signing key outside
+the checkout and review the corresponding public SPKI PEM independently.
+On a clean, verified publication, run
+`node scripts/registry-release.mjs enroll-ml-dsa . PRIVATE_KEY PUBLIC_PEM`.
+This adds `keys/main.ml-dsa-65.pub` and `public/catalog.ml-dsa-65.sig`.
+Review both files together. The printed public SPKI hex is the pin for
+clients. Distribute it independently of the catalog after deployment.
+Commit and review both enrollment files in one pull request before the next
+pack release. The ordinary release command excludes key changes. If enrollment
+is interrupted, restore the clean reviewed publication before retrying.
+The pin is singular. Replacing it requires a coordinated client rollout.
+
+The new file contains a lowercase hexadecimal ML-DSA-65 signature of the
+same exact bytes as `catalog.sig`. The original Ed25519 signature stays in
+place. After enrollment, pass `--ml-dsa-key PATH` on each signing release.
+Publication checks require both files and the live check compares both
+signatures with the reviewed publication. Keep the old signing keys available
+until replacement pins have been distributed and recovery tested.
+
+Run `node test-support/catalog-vector.mjs` to produce a disposable public test
+vector. It never writes the private key.
+
 A permission pack is a reviewed policy for a tool. Installing it gives Shield
 rules for deciding which operations can proceed, need approval, or are denied.
 The registry distributes those rules; the Shield client and agent integration
