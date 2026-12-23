@@ -33,6 +33,11 @@ let a setting relax a Deny or a path check. Packs that cover the same operation
 share setting names. See
 [Settings and onboarding](docs/maintaining.md#settings-and-onboarding).
 
+When a routine action asks and projects will disagree about it, add a setting
+instead of a project rule. Before its default allows, gate the forms the Ask was
+protecting against, such as bypass options and local files sent elsewhere. Follow
+[Add settings to a pack](docs/maintaining.md#add-settings-to-a-pack).
+
 ## One candidate per pack
 
 Batch every unpublished change to a pack into one pending version, its
