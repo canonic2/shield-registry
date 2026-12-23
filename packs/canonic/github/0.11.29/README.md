@@ -63,6 +63,26 @@ the account can open.
   other options of a plain GET.
 - Writes, other `gh` commands and MCP tools stay limited to `repository`.
 
+## Starting workflows
+
+`gh workflow run` follows the new `workflow_runs` setting. It is `allow` by
+default, so starting a workflow no longer asks. A started workflow can publish
+or deploy, whatever its name: choose `ask` to review each start, as 0.11.28
+did.
+
+| Request | `allow` (default) | `ask` |
+| --- | --- | --- |
+| `gh workflow run ci.yml -R acme/web --ref main` | Allow | Ask |
+| `gh workflow run deploy.yml -R acme/web` | Allow | Ask |
+| `gh workflow run ci.yml -R acme/web -F notes=@notes.txt` | Ask | Ask |
+| `gh workflow enable ci.yml -R acme/web` | Ask | Ask |
+| `gh workflow disable ci.yml -R acme/web` | Ask | Ask |
+
+An input written as `name=@path` sends a local file's content to the workflow,
+so it asks with either value. Starting a workflow through `gh api` is still an
+API write, which asks. With the `repository` setting, runs in other
+repositories are still refused.
+
 Everything else carries forward from [0.11.28](../0.11.28/README.md).
 
 Regenerate with `npm run build:pack -- github`.

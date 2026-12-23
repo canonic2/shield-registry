@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "schema-check-validate",
+      "argv": [
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-schema",
+      "argv": [
+        "npx",
+        "prisma",
+        "validate",
+        "--schema",
+        "prisma/schema.prisma"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-schema-equals",
+      "argv": [
+        "npx",
+        "prisma",
+        "validate",
+        "--schema=prisma/schema.prisma"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-runner-flag",
+      "argv": [
+        "npx",
+        "-y",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-npm",
+      "argv": [
+        "npm",
+        "exec",
+        "--",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-pnpm",
+      "argv": [
+        "pnpm",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-pnpm-exec",
+      "argv": [
+        "pnpm",
+        "exec",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-yarn",
+      "argv": [
+        "yarn",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-bunx",
+      "argv": [
+        "bunx",
+        "prisma",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-bun",
+      "argv": [
+        "bun",
+        "x",
+        "prisma7",
+        "validate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-validate-outside",
+      "argv": [
+        "npx",
+        "prisma",
+        "validate",
+        "--schema",
+        "/outside/schema.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-credentials",
+      "argv": [
+        "npx",
+        "prisma",
+        "validate",
+        "--schema",
+        ".aws/credentials"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-config",
+      "argv": [
+        "npx",
+        "prisma",
+        "validate",
+        "--config",
+        "other.config.ts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-version",
+      "argv": [
+        "npx",
+        "prisma@7.10.1",
+        "validate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-dlx",
+      "argv": [
+        "pnpm",
+        "dlx",
+        "prisma",
+        "validate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-other-package",
+      "argv": [
+        "npx",
+        "prisma-evil",
+        "validate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-validate-package-option",
+      "argv": [
+        "npx",
+        "--package",
+        "acme",
+        "prisma",
+        "validate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff",
+      "argv": [
+        "npx",
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--script"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-diff-exit-code",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--exit-code"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-diff-from-empty",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-empty",
+        "--to-schema",
+        "b.prisma",
+        "--script"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-diff-datamodel",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema-datamodel",
+        "a.prisma",
+        "--to-schema-datamodel",
+        "b.prisma",
+        "--script"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-diff-output",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--script",
+        "--output",
+        "change.sql"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-diff-output-git",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--script",
+        "-o",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-output-shield",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--script",
+        "--output=.shield/config.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-output-outside",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--script",
+        "-o",
+        "/outside/change.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-outside",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "/outside/a.prisma",
+        "--to-schema",
+        "b.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-from-url",
+      "argv": [
+        "npx",
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-url",
+        "postgresql://example.com/example",
+        "--to-schema",
+        "b.prisma",
+        "--script"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-to-url",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-url",
+        "postgresql://example.com/example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-migrations",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-migrations",
+        "prisma/migrations",
+        "--to-schema",
+        "b.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-shadow",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma",
+        "--shadow-database-url",
+        "postgresql://example.com/shadow"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-datasource",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-schema-datasource",
+        "a.prisma",
+        "--to-schema",
+        "b.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-diff-config-datasource",
+      "argv": [
+        "prisma",
+        "migrate",
+        "diff",
+        "--from-config-datasource",
+        "--to-schema",
+        "b.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-generate",
+      "argv": [
+        "npx",
+        "prisma",
+        "generate",
+        "--schema",
+        "draft/schema.prisma"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-generate-named",
+      "argv": [
+        "npx",
+        "prisma",
+        "generate",
+        "--schema",
+        "draft/schema.prisma",
+        "--generator",
+        "client"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-check-generate-outside",
+      "argv": [
+        "npx",
+        "prisma",
+        "generate",
+        "--schema",
+        "/outside/schema.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-generate-default",
+      "argv": [
+        "npx",
+        "prisma",
+        "generate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-generate-sql",
+      "argv": [
+        "npx",
+        "prisma",
+        "generate",
+        "--schema",
+        "draft/schema.prisma",
+        "--sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-deploy",
+      "argv": [
+        "npx",
+        "prisma",
+        "migrate",
+        "deploy",
+        "--schema",
+        "prisma/schema.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-push",
+      "argv": [
+        "npx",
+        "prisma",
+        "db",
+        "push",
+        "--schema",
+        "prisma/schema.prisma"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "schema-check-reset",
+      "argv": [
+        "npx",
+        "prisma",
+        "migrate",
+        "reset",
+        "--schema",
+        "prisma/schema.prisma"
+      ],
+      "expected": "deny"
+    }
+  ]
+}

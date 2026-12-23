@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {caseFiles, directory, guide, messages, previous, repositoryNamesPack, shieldRange, version}
+import {caseFiles, commandIndex, directory, guide, messages, previous, repositoryNamesPack, shieldRange, version}
   from '../../../src/packs/github/build-repository-names.mjs';
 import {nowAllowed, repositoryNameCases} from '../../../src/packs/github/repository-names-cases.mjs';
 import {unlistedReadCases} from '../../../src/packs/github/unlisted-read-cases.mjs';
+import {runsNowAllowed, workflowRunCases} from '../../../src/packs/github/workflow-run-cases.mjs';
 import {caseDocuments} from '../../../src/packs/shared/build-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
@@ -39,14 +40,32 @@ function withoutReadAccess({settings, preconditions, ...pack}) {
   return {...pack, settings: kept, preconditions: active};
 }
 
-test('0.11.29 changes only name comparisons, refusal text and opt-in reads', async () => {
+/** Joins the two workflow reviews again and removes the setting and its file check. */
+function withoutWorkflowRuns({settings, preconditions, rules, ...pack}) {
+  const {workflow_runs: runs, ...kept} = settings;
+  assert.deepEqual([runs.values, runs.default], [['allow', 'ask'], 'allow']);
+  const review = rules.find(({id}) => id === 'review-workflows');
+  const switches = rules.find(({id}) => id === 'review-workflow-switches');
+  assert.deepEqual(review.when, [{setting: 'workflow_runs', equals: 'ask'}]);
+  assert.equal(switches.when, undefined);
+  assert.deepEqual([review.decision, switches.decision], ['ask', 'ask']);
+  assert.deepEqual(review.conditions.arguments.values, ['workflow', 'run']);
+  assert.deepEqual(switches.conditions.arguments.values, ['workflow', {one_of: ['enable', 'disable']}]);
+  const {when, ...joined} = structuredClone(review);
+  joined.conditions.arguments.values = ['workflow', {one_of: ['run', 'enable', 'disable']}];
+  joined.reason = 'Review starting or switching a workflow, which can deploy.';
+  return {...pack, settings: kept, preconditions: preconditions.filter(({id}) => id !== 'cli-workflow-run-file'),
+    rules: rules.filter(rule => rule !== switches).map(rule => rule === review ? joined : rule)};
+}
+
+test('0.11.29 changes only name comparisons, refusal text, opt-in reads and workflow runs', async () => {
   const pack = json('pack.yml');
   assert.deepEqual(pack, await repositoryNamesPack());
   assert.ok(exactNames(json('pack.yml', previous)).length > 0);
   assert.deepEqual(exactNames(pack), []);
 
   const old = json('pack.yml', previous);
-  const restored = withoutReadAccess(withoutIgnoreCase(pack));
+  const restored = withoutWorkflowRuns(withoutReadAccess(withoutIgnoreCase(pack)));
   for (const gate of restored.preconditions)
     if (Object.hasOwn(messages, gate.id)) gate.on_unmet.message = old.preconditions.find(({id}) => id === gate.id).on_unmet.message;
   restored.settings.repository.description = old.settings.repository.description;
@@ -57,22 +76,24 @@ test('0.11.29 changes only name comparisons, refusal text and opt-in reads', asy
   assert.doesNotMatch(JSON.stringify(pack), /including letter case|exact OWNER\/REPO/);
   for (const {id, on_unmet} of pack.preconditions) assert.ok(Buffer.byteLength(on_unmet.message ?? '') <= 512, id);
   assert.equal(read('README.md').toString(), guide());
-  for (const name of ['LICENSE', 'commands.json']) assert.deepEqual(read(name), read(name, previous), name);
+  assert.deepEqual(read('LICENSE'), read('LICENSE', previous));
+  assert.deepEqual(json('commands.json'), await commandIndex());
   assert.equal(json('release.json', root).packs.filter(entry => entry === `packs/canonic/github/${version}/pack.yml`).length, 1);
 });
 
-test('Only letter-case refusals change among the retained cases', async () => {
+test('Only letter-case refusals and workflow runs change among the retained cases', async () => {
   const files = await caseFiles();
   assert.deepEqual(await caseFileNames(directory), files.map(([name]) => name));
   for (const [name, document] of files) assert.deepEqual(json(name), document, name);
-  assert.deepEqual(files.slice(-2).map(([, cases]) => cases), [repositoryNameCases, unlistedReadCases]);
+  assert.deepEqual(files.slice(-3).map(([, cases]) => cases), [repositoryNameCases, unlistedReadCases, workflowRunCases]);
   const before = (await caseDocuments(previous)).flatMap(({cases}) => cases);
-  const after = files.slice(0, -2).flatMap(([, {cases}]) => cases);
+  const after = files.slice(0, -3).flatMap(([, {cases}]) => cases);
   const changed = before.flatMap((row, index) => {
     assert.deepEqual({...after[index], expected: row.expected}, row);
     return after[index].expected === row.expected ? [] : [[row.name, row.expected, after[index].expected]];
   });
-  assert.deepEqual(changed.sort(), nowAllowed.map(name => [name, 'deny', 'allow']).sort());
+  assert.deepEqual(changed.sort(), [...nowAllowed.map(name => [name, 'deny', 'allow']),
+    ...runsNowAllowed.map(name => [name, 'ask', 'allow'])].sort());
   const validate = schemaValidator(schema);
   for (const document of [json('pack.yml'), ...files.map(([, cases]) => cases)])
     assert.equal(validate(document), true, JSON.stringify(validate.errors));

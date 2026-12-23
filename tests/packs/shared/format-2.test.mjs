@@ -33,7 +33,7 @@ test('Every pack in the manifest has a latest release in pack format 2', () => {
     if (!known || version.localeCompare(known, undefined, {numeric: true}) > 0) latest.set(name, version);
   }
   // Packs that use a capability from a later Shield release.
-  const laterRanges = {docker: '>=0.88.0, <1.0.0', github: '>=0.92.0, <1.0.0', supabase: '>=0.88.0, <1.0.0'};
+  const laterRanges = {docker: '>=0.88.0, <1.0.0', github: '>=0.92.0, <1.0.0', node: '>=0.92.0, <1.0.0', supabase: '>=0.88.0, <1.0.0'};
   for (const [name, version] of latest) {
     const pack = json(`packs/canonic/${name}/${version}/pack.yml`, root);
     assert.equal(pack.schema_version, 2, `${name} ${version}`);
@@ -57,7 +57,7 @@ for (const [name, [from, version]] of Object.entries(releases)) {
     for (const file of ['LICENSE', 'commands.json']) assert.equal(read(file, directory), read(file, source(name)), file);
     assert.equal(manifest.packs.filter(path => path === `packs/canonic/${name}/${version}/pack.yml`).length, 1);
     // These packs have a later candidate with its own recipe.
-    if (!['ansible', 'gate', 'git', 'hub', 'workbench'].includes(name))
+    if (!['ansible', 'gate', 'git', 'hub', 'node', 'prisma', 'workbench'].includes(name))
       assert.match(read('scripts/build-pack.mjs', root), new RegExp(`\\b'?${name}'?: \\[format2, '${name}'\\]`));
 
     // The pack: one decision per rule, the Recommended one, and nothing else changed.
