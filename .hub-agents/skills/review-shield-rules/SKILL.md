@@ -94,13 +94,13 @@ File it with
 
 ## 6. Answer
 
-Answer in this form, and nothing else:
+Answer in this form, as plain text and never in a quote block, and nothing else:
 
-> **<Update the pack | Update Shield | Do nothing | Something else>.** <Why, in
-> one or two plain sentences.>
->
-> <The change, in one sentence, and "Want me to do it?" Leave this out for "Do
-> nothing".>
+**<Update the pack | Update Shield | Do nothing | Something else>.** <Why, in
+one or two plain sentences.>
+
+<The change, in one sentence, and "Want me to do it?" Leave this out for "Do
+nothing".>
 
 - Give one answer per pasted decision. If both the pack and Shield need a
   change, name both in the same answer.
@@ -112,8 +112,8 @@ Answer in this form, and nothing else:
 
 For example:
 
-> **Update the pack.** `git stash list` only reads, but the Git pack asks
-> because it treats every `stash` command as a change.
->
-> I'd allow `stash list` and `stash show` and keep asking for `stash drop`.
-> Want me to do it?
+**Update the pack.** `git stash list` only reads, but the Git pack asks
+because it treats every `stash` command as a change.
+
+I'd allow `stash list` and `stash show` and keep asking for `stash drop`.
+Want me to do it?
