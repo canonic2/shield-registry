@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-auth-relay-address-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-json-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-leading-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "mcp",
+        "auth",
+        "relay",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-interleaved-config-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "--config",
+        "hub.yml",
+        "auth",
+        "relay",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-missing-address-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-remote-address-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "https://mcp.example.com/mcp"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-unknown-option-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "--port",
+        "4852",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-help-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-help-short-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relay",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-headers-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "headers"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-manager-status-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-relay-neighbor-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "relays",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-auth-relay-unknown-auth-command-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "forward",
+        "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-agent_stop-terminal-execution-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_stop",
+        "arguments": {
+          "agent": "exec-0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_stop-agent-id-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_stop",
+        "arguments": {
+          "agent": "a1",
+          "workspace": "acme-feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-auth_relay-unlisted-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "auth_relay",
+        "arguments": {
+          "address": "http://127.0.0.1:4851/mcp/3f9c2a7e-5b1d-4e8a-9c64-0d2f71b8a913/slack"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

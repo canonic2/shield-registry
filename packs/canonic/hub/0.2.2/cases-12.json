@@ -1,0 +1,494 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-agent-turn-read-rendered",
+      "argv": [
+        "hub",
+        "agent",
+        "read",
+        "0123456789abcdef0123456789abcdef",
+        "--rendered"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-read-tail",
+      "argv": [
+        "hub",
+        "agent",
+        "read",
+        "0123456789abcdef0123456789abcdef",
+        "--tail",
+        "100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-read-page",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "agent",
+        "read",
+        "0123456789abcdef0123456789abcdef",
+        "--json",
+        "--cursor",
+        "opaque",
+        "--limit",
+        "4096"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-read-help",
+      "argv": [
+        "hub",
+        "agent",
+        "read",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-interrupt",
+      "argv": [
+        "hub",
+        "agent",
+        "interrupt",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-interrupt-json",
+      "argv": [
+        "hub",
+        "--json",
+        "agent",
+        "interrupt",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-interrupt-help",
+      "argv": [
+        "hub",
+        "agent",
+        "interrupt",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-answer",
+      "argv": [
+        "hub",
+        "agent",
+        "answer",
+        "0123456789abcdef0123456789abcdef",
+        "--question",
+        "3f9c2b7a10d4e685",
+        "--option",
+        "JSON Lines"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-answer-help",
+      "argv": [
+        "hub",
+        "agent",
+        "answer",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-read-malformed",
+      "argv": [
+        "hub",
+        "agent",
+        "read",
+        "--tail",
+        "all"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-answer-malformed",
+      "argv": [
+        "hub",
+        "agent",
+        "answer",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-start-resume",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background",
+        "--resume",
+        "0123456789abcdef0123456789abcdef",
+        "--prompt",
+        "Now add the tests"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-start-end-on-done",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background",
+        "--end-on-done",
+        "--prompt",
+        "Review Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-start-resume-protected-prompt",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--resume",
+        "0123456789abcdef0123456789abcdef",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-turn-exec-cwd",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--cwd",
+        "packages/api",
+        "--",
+        "pnpm",
+        "test"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-attach",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-message",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "0123456789abcdef0123456789abcdef",
+        "--prompt",
+        "Continue"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-turn-unlisted-command",
+      "argv": [
+        "hub",
+        "agent",
+        "publish",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-agent_interrupt-turn-execution",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_interrupt",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_interrupt-turn-malformed",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_interrupt",
+        "arguments": {
+          "execution": []
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_answer-turn-option",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_answer",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef",
+          "question": "3f9c2b7a10d4e685",
+          "option": "JSON Lines"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_answer-turn-malformed",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_answer",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_terminal_read-turn-rendered",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_terminal_read",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef",
+          "rendered": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_terminal_read-turn-tail",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_terminal_read",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef",
+          "tail": 100
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_start-turn-resume",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_start",
+        "arguments": {
+          "kind": "claude",
+          "resume": "0123456789abcdef0123456789abcdef",
+          "end_on_done": true,
+          "prompt": "Now add the tests"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-process_exec-turn-cwd",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_exec",
+        "arguments": {
+          "command": [
+            "pnpm",
+            "test"
+          ],
+          "cwd": "packages/api"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-agent_attach-turn-unlisted",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_attach",
+        "arguments": {
+          "execution": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}
