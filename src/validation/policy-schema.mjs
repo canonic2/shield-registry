@@ -11,6 +11,9 @@ const enumeration = values => ({ enum: values });
 const selector = nonempty => one([text(nonempty ? 1 : 0),
   ...['exact', 'prefix', 'glob', 'regex'].map(key => object({ [key]: text(nonempty || key === 'prefix' ? 1 : 0) })),
   object({ one_of: array(text(nonempty ? 1 : 0), 1, true) }),
+  // Literal text compared without the case of ASCII letters.
+  object({ ignore_case: one([text(nonempty ? 1 : 0), object({ exact: text(nonempty ? 1 : 0) }), object({ prefix: text(1) }),
+    object({ one_of: array(text(nonempty ? 1 : 0), 1, true) })]) }),
   // A present value the inner selector does not match; Rust refuses nesting.
   object({ not: ref(nonempty ? 'identitySelector' : 'textSelector') })]);
 const enumSelector = values => one([enumeration(values), object({ one_of: array(enumeration(values), 1, true) })]);
@@ -236,6 +239,7 @@ caps.push('graphql-subtree-v1');
 caps.push('url-subdomains-v1');
 caps.push('executable-location-v1', 'path-reaches-v1');
 caps.push('claude-mcp-permissions-v1', 'mcp-tool-permissions-v1');
+caps.push('ignore-case-selectors-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -301,8 +305,10 @@ for (const name of ['textSelector', 'identitySelector', 'pathReference']) {
 // setting-prefixes-v1 and setting-exact-parts-v1: literal text and setting parts
 // joined into one literal prefix or exact value. Without a setting part, Rust
 // keeps an exact array as a typed literal.
-for (const key of ['prefix', 'exact']) defs[packName('textSelector')].oneOf.push(object({[key]: {
+const joinedParts = ['prefix', 'exact'].map(key => object({[key]: {
   ...array(one([text(0), ref('settingReference')]), 1, false, 16), contains: ref('settingReference')}}));
+defs[packName('textSelector')].oneOf.push(...joinedParts, object({ignore_case: one([ref('settingReference'), ...joinedParts])}));
+defs[packName('identitySelector')].oneOf.push(object({ignore_case: ref('settingReference')}));
 // Optional setting matches and conditional presence items are limited to options.
 const packOptions = defs.packArguments.oneOf.find(branch => branch.properties.kind.const === 'options');
 for (const phase of [packOptions.properties, packOptions.properties.leading.properties]) {
@@ -394,9 +400,13 @@ feature['option-abbreviations-v1'] = any([
 ]);
 // A pattern inside a negation still needs its own capability.
 const negated = shape => any([shape, object({ not: shape })]);
-for (const operator of ['glob', 'regex', 'not']) {
-  const shape = operator === 'not' ? object({ not: {} }) : negated(object({ [operator]: text() }));
-  feature[operator === 'not' ? 'negated-selectors-v1' : `${operator}-v1`] = any([
+const ignoresCase = negated(object({ ignore_case: {} }));
+for (const [name, shape] of [
+  ...['glob', 'regex'].map(operator => [`${operator}-v1`, negated(object({ [operator]: text() }))]),
+  ['negated-selectors-v1', object({ not: {} })],
+  ['ignore-case-selectors-v1', ignoresCase],
+]) {
+  feature[name] = any([
     ...textPaths.map(path => eitherPredicate(path, shape)),
     ...argumentText.map(path => ({ allOf: [at(['conditions', 'domain'], { const: 'argv' }), eitherPredicate(['arguments', ...path], shape)] })),
     ...argumentText.map(path => eitherPredicate(['arguments', 'except_options', '*', ...path], shape)),
@@ -418,6 +428,8 @@ const capabilityChecks = Object.entries(feature).map(([name, shape]) => ({
     ...(['regex-v1', 'glob-v1'].includes(name) ? ['match', 'items'].map(key => at(['settings', '@', ...(key === 'items' ? ['items'] : []), 'match'], negated(object({[name.split('-')[0]]: text()})))) : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? [at(['mcp_integrations', '@', 'fields', '@', 'text'], negated(object({[name.split('-')[0]]: text()})))] : []),
     ...(name === 'negated-selectors-v1' ? [at(['settings', '@', 'match'], object({not: {}})), at(['settings', '@', 'items', 'match'], object({not: {}}))] : []),
+    ...(name === 'ignore-case-selectors-v1' ? [at(['settings', '@', 'match'], ignoresCase), at(['settings', '@', 'items', 'match'], ignoresCase),
+      at(['mcp_integrations', '@', 'fields', '@', 'text'], ignoresCase)] : []),
     ...(['field-negation-v1', 'negated-selectors-v1'].includes(name)
       ? [at(['mcp_integrations', '@', 'fields', '@'], object({not: object({exact: {}})}))] : []),
   ]),

@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "issue-comment-body-file-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "-R",
+        "acme/widgets",
+        "--body-file",
+        "/tmp/comment.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-body-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "--repo",
+        "acme/widgets",
+        "--body",
+        "Fixed in 0.11.17."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-repo-equals-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "--repo=acme/widgets",
+        "7",
+        "--body-file",
+        "comment.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-edit-last-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "-R",
+        "acme/widgets",
+        "--edit-last",
+        "--body",
+        "Updated."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-unlisted-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "-R",
+        "acme/other",
+        "--body-file",
+        "/tmp/comment.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "issue-comment-missing-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "--body-file",
+        "/tmp/comment.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "issue-comment-repository-case-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "-R",
+        "Acme/Widgets",
+        "--body",
+        "x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-pr-comment-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "12",
+        "-R",
+        "acme/widgets",
+        "--body",
+        "Looks good."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-issue-close-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "close",
+        "123",
+        "-R",
+        "acme/widgets",
+        "--comment",
+        "Done."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-comment-unscoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "123",
+        "-R",
+        "acme/widgets",
+        "--body",
+        "Thanks."
+      ],
+      "expected": "allow"
+    }
+  ]
+}
