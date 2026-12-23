@@ -1,0 +1,493 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "stat-options-reported-recommended",
+      "argv": [
+        "stat",
+        "-f",
+        "%N | modified=%Sm | bytes=%z",
+        "-t",
+        "%Y-%m-%dT%H:%M:%S%z",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-several-files-recommended",
+      "argv": [
+        "stat",
+        "-f",
+        "%Sm %N",
+        "-t",
+        "%H:%M:%S",
+        ".hub/receipts.json",
+        ".claude/settings.json",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-time-first-recommended",
+      "argv": [
+        "stat",
+        "-t",
+        "%Y",
+        "-f",
+        "%Sm",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-bsd-raw-format-recommended",
+      "argv": [
+        "stat",
+        "-F",
+        "-f",
+        "%N",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-gnu-filesystem-recommended",
+      "argv": [
+        "stat",
+        "--terse",
+        "--file-system",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-gnu-cached-recommended",
+      "argv": [
+        "stat",
+        "--cached=never",
+        "-c",
+        "%s",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-system-path-recommended",
+      "argv": [
+        "/usr/bin/stat",
+        "-t",
+        "%F",
+        "-f",
+        "%Sm",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stat-options-listed-recommended",
+      "argv": [
+        "stat",
+        "-f",
+        "%z",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-reported-recommended",
+      "argv": [
+        "date",
+        "-r",
+        "1797469278"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-gnu-reference-recommended",
+      "argv": [
+        "date",
+        "--reference=package.json",
+        "+%s"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-system-path-recommended",
+      "argv": [
+        "/bin/date",
+        "-r",
+        "0"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-uname-unparsed-recommended",
+      "argv": [
+        "uname",
+        "-o"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-seq-unparsed-recommended",
+      "argv": [
+        "seq",
+        "--acme-unknown",
+        "10"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-sleep-unparsed-recommended",
+      "argv": [
+        "sleep",
+        "--acme-unknown",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-parsed-still-allowed-recommended",
+      "argv": [
+        "date",
+        "-u"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unparsed-set-option-recommended",
+      "argv": [
+        "date",
+        "-r",
+        "0",
+        "-s",
+        "now"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-set-first-recommended",
+      "argv": [
+        "date",
+        "0101000026"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-set-long-recommended",
+      "argv": [
+        "date",
+        "-u",
+        "--set=2026-01-01"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-bash-unparsed-recommended",
+      "argv": [
+        "bash",
+        "--acme-unknown",
+        "build.sh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-curl-unparsed-recommended",
+      "argv": [
+        "curl",
+        "--acme-unknown",
+        "https://example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-digest-unparsed-recommended",
+      "argv": [
+        "shasum",
+        "--acme-unknown",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-ipconfig-set-recommended",
+      "argv": [
+        "ipconfig",
+        "set",
+        "en0",
+        "DHCP"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unparsed-pgrep-command-lines-recommended",
+      "argv": [
+        "pgrep",
+        "-a",
+        "node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-cat-show-all-recommended",
+      "argv": [
+        "cat",
+        "--show-all",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-head-long-count-recommended",
+      "argv": [
+        "head",
+        "--lines=5",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-tail-long-recommended",
+      "argv": [
+        "tail",
+        "--lines=20",
+        "--quiet",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-sort-long-recommended",
+      "argv": [
+        "sort",
+        "--version-sort",
+        "--field-separator=,",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-sort-pipeline-recommended",
+      "argv": [
+        "sort",
+        "--version-sort"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-wc-long-recommended",
+      "argv": [
+        "wc",
+        "--lines",
+        ".hub/receipts.json",
+        ".claude/settings.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-cut-long-recommended",
+      "argv": [
+        "cut",
+        "--fields=1",
+        "--delimiter=:",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-diff-unified-recommended",
+      "argv": [
+        "diff",
+        "--unified=3",
+        "--color=never",
+        "package.json",
+        ".claude/settings.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-cmp-long-recommended",
+      "argv": [
+        "cmp",
+        "--print-bytes",
+        "package.json",
+        ".claude/settings.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-comm-long-recommended",
+      "argv": [
+        "comm",
+        "--nocheck-order",
+        "-12",
+        "package.json",
+        ".claude/settings.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-paste-long-recommended",
+      "argv": [
+        "paste",
+        "--serial",
+        "--delimiters=,",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-column-long-recommended",
+      "argv": [
+        "column",
+        "--table",
+        "--separator",
+        ",",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-nl-long-recommended",
+      "argv": [
+        "nl",
+        "--body-numbering=a",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-tr-long-recommended",
+      "argv": [
+        "tr",
+        "--delete",
+        "--complement",
+        "a-z"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-df-long-recommended",
+      "argv": [
+        "df",
+        "--output=source,avail",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-du-apparent-recommended",
+      "argv": [
+        "du",
+        "--apparent-size",
+        "-sh",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-file-extension-recommended",
+      "argv": [
+        "file",
+        "--extension",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-tree-json-recommended",
+      "argv": [
+        "tree",
+        "-J",
+        "--prune",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-tee-output-error-recommended",
+      "argv": [
+        "tee",
+        "--output-error=warn",
+        "notes.txt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-cat-outside-recommended",
+      "argv": [
+        "cat",
+        "--show-all",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-diff-value-outside-recommended",
+      "argv": [
+        "diff",
+        "--unlisted",
+        "/etc/hosts",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-tee-outside-recommended",
+      "argv": [
+        "tee",
+        "--output-error=warn",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-sort-output-recommended",
+      "argv": [
+        "sort",
+        "-o",
+        "sorted.txt",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-options-sort-compress-program-recommended",
+      "argv": [
+        "sort",
+        "--compress-program=gzip",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-diff-to-file-recommended",
+      "argv": [
+        "diff",
+        "--to-file=/etc/hosts",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-file-compile-recommended",
+      "argv": [
+        "file",
+        "-C",
+        "-m",
+        "magic"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-options-tree-output-recommended",
+      "argv": [
+        "tree",
+        "-o",
+        "tree.txt",
+        "."
+      ],
+      "expected": "ask"
+    }
+  ]
+}
