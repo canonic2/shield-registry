@@ -10,6 +10,7 @@ import {casesFor, projectRows, tarListingCases} from '../../../src/packs/baselin
 import {caseDocuments} from '../../../src/packs/shared/build-format-2.mjs';
 import {format2Cases, format2Pack} from '../../../src/packs/shared/pack-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
+import {shieldVersion} from '../../../src/packs/baseline/preview.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
 import {baselineFixtures} from '../../../test-support/shield-091.mjs';
@@ -74,12 +75,16 @@ test('Shield lists approved archives alone and beside other commands', {skip: !p
   };
   check(tarListingCases);
   check(casesFor(projectRows, root));
-  // 0.21.21, in format 2, allowed the reported listing alone and asked in a pipeline.
+  // 0.21.21, in format 2, allowed the reported listing alone. Before
+  // Shield 0.92.0 it asked in a pipeline; since then a tar listing counts as
+  // read-only, so its file check also holds beside other commands that only read.
+  const [major, minor] = shieldVersion().split('.').map(Number);
+  const piped = major === 0 && minor < 92 ? 'ask' : 'allow';
   const earlier = join(parent, 'previous.json');
   writeFileSync(earlier, JSON.stringify(format2Pack(json('pack.yml', previous))));
   const reported = (name, expected) => tarListingCases.cases.filter(row => row.name.startsWith(`tar-listing-${name}-`))
     .map(row => ({...row, expected}));
-  check({schema_version: 1, cases: [...reported('bundled', 'allow'), ...reported('head', 'ask')]}, earlier);
+  check({schema_version: 1, cases: [...reported('bundled', 'allow'), ...reported('head', piped)]}, earlier);
 });
 
 test('Shield admits the pack and retains earlier Baseline decisions', {skip: !process.env.SHIELD_BINARY}, async t => {

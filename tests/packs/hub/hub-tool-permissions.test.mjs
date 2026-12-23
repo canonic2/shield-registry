@@ -11,6 +11,7 @@ import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-i
 import {traceCommands, traceTools} from '../../../src/packs/hub/build-agent-traces.mjs';
 import {relayCommand} from '../../../src/packs/hub/build-auth-relay.mjs';
 import {commands as reportCommands, tools as reportTools} from '../../../src/packs/hub/build-report-analysis.mjs';
+import {helpCommands as turnCommands, tools as turnTools} from '../../../src/packs/hub/build-agent-turns.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
@@ -140,7 +141,7 @@ test('installed Hub CLI agrees with the reviewed command inventory when availabl
   // reviewed inventory, including the additions covered by the next candidate.
   const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help', ...reportCommands].map(leaf => ['report', leaf]),
-    ...traceCommands.map(leaf => ['trace', leaf])];
+    ...traceCommands.map(leaf => ['trace', leaf]), ...turnCommands.map(leaf => ['agent', leaf])];
   assert.deepEqual(inventory().sort(), commands.map(words => words.join(' ')).sort());
 });
 
@@ -155,7 +156,7 @@ test('installed Hub catalog agrees with the reviewed inventory when available', 
   // agent_run_relay, so a released Hub with either name agrees with it.
   const {tools} = JSON.parse(result.stdout);
   const agentRun = tools.includes('agent_run_relay') ? 'agent_run_relay' : 'agent_run';
-  const catalog = current.filter(tool => tool !== 'agent_run').concat(agentRun, 'lint', ...traceTools, ...reportTools).sort();
+  const catalog = current.filter(tool => tool !== 'agent_run').concat(agentRun, 'lint', ...traceTools, ...reportTools, ...turnTools).sort();
   assert.deepEqual([...tools].sort(), catalog);
 });
 
