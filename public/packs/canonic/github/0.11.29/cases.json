@@ -1,0 +1,5570 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "unscoped-version-recommended",
+      "argv": [
+        "gh",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-read-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-create-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "acme/web",
+        "--title",
+        "Bug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-close-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-merge-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-leading-recommended",
+      "argv": [
+        "gh",
+        "-Racme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-interleaved-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "--repo=acme/web",
+        "merge",
+        "12",
+        "--merge"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-admin-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--admin",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-auto-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-current-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-branch-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-future-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-delete-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-merge-delete-short-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "-Racme/web",
+        "merge",
+        "12",
+        "-d",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-close-delete-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "-d"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-issue-delete-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "delete",
+        "12",
+        "-R",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-repo-delete-recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-release-delete-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "--repo=acme/web",
+        "delete",
+        "v1",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-repo-rename-recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "rename",
+        "new",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-secret-set-recommended",
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "EXAMPLE",
+        "--body",
+        "example",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-auth-status-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-auth-token-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-auth-token-interleaved-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "-Racme/web",
+        "token",
+        "--hostname",
+        "github.com"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-auth-status-token-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-auth-status-token-extra-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--future",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-unknown-recommended",
+      "argv": [
+        "gh",
+        "future",
+        "--option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-read-unknown-option-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-api-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-outside-merge-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "outside/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-repeated-target-recommended",
+      "argv": [
+        "gh",
+        "-Routside/web",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-read-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-hosted-comment-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-hosted-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-push-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-project-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-project-change-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-unknown-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-hosted-outside-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-local-comment-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-local-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-push-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-project-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-project-change-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-unknown-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-outside-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-read-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-comment-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-push-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-project-delete-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-project-change-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-unknown-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mcp-local-read-only-outside-merge-recommended",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-version-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--json",
+        "number"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-create-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "acme/web",
+        "--title",
+        "Bug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-close-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-leading-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "-Racme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-interleaved-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "--repo=acme/web",
+        "merge",
+        "12",
+        "--merge"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-admin-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--admin",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-auto-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-current-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "--squash"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-merge-branch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-future-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-merge-delete-short-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "-Racme/web",
+        "merge",
+        "12",
+        "-d",
+        "--squash"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-close-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "-d"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-issue-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "delete",
+        "12",
+        "-R",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-repo-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "repo",
+        "delete",
+        "acme/web",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-release-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "release",
+        "--repo=acme/web",
+        "delete",
+        "v1",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-repo-rename-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "repo",
+        "rename",
+        "new",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-secret-set-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "secret",
+        "set",
+        "EXAMPLE",
+        "--body",
+        "example",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-auth-status-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "auth",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-auth-token-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-auth-token-interleaved-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "auth",
+        "-Racme/web",
+        "token",
+        "--hostname",
+        "github.com"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-auth-status-token-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-auth-status-token-extra-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--future",
+        "--show-token"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-unknown-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "future",
+        "--option"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-read-unknown-option-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-api-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-outside-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "outside/web",
+        "--squash"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-repeated-target-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "-Routside/web",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-hosted-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-hosted-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-hosted-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-hosted-push-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-hosted-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-hosted-project-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-hosted-project-change-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-hosted-unknown-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-hosted-outside-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-local-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-local-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-push-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-project-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-project-change-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-unknown-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-outside-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "add_issue_comment",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "issue_number": 12,
+          "body": "Reviewed"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-push-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "branch": "main",
+          "files": []
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "delete_file",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web",
+          "path": "old.txt"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-project-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "delete_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-project-change-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "projects_write",
+        "arguments": {
+          "owner": "acme",
+          "project_number": 7,
+          "method": "create_project"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-unknown-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "future_tool",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-mcp-local-read-only-outside-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "local-read-only"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "local-read-only"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "outside",
+          "repo": "web",
+          "pullNumber": 12
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-graphql-review-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state commit { oid } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-read-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-escaped-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"a\\u0063me\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-variables-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$owner,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-paginate-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$owner,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-named-read-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read { repository(owner:\"acme\",name:\"web\") { nameWithOwner } } mutation Write { field }",
+        "-f",
+        "operationName=Read"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-named-write-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read { repository(owner:\"acme\",name:\"web\") { nameWithOwner } } mutation Write { field }",
+        "-f",
+        "operationName=Write"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-fragment-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { ...R } } fragment R on Repository { nameWithOwner }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-outside-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"other\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-sibling-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } other:repository(owner:\"other\",name:\"web\"){nameWithOwner} }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-parent-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){parent{nameWithOwner}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-head-repository-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){headRepository{nameWithOwner}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-actor-escape-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){author{... on User {repositories(first:1){nodes{nameWithOwner}}}}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-alias-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository:viewer{login}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-opaque-node-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={node(id:\"example\"){id}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-mutation-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"example\"}){thread{id}} }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-duplicate-argument-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",owner:\"other\",name:\"web\"){nameWithOwner}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-cycle-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={...A} fragment A on Query {...A}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-missing-fragment-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={...Missing}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-unknown-directive-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer @future {login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-conditional-escape-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){parent @skip(if:true){nameWithOwner}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-cursor-escape-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$endCursor,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }",
+        "--paginate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-duplicate-query-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-file-input-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--input",
+        "request.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-other-host-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--hostname",
+        "example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-output-expression-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--jq",
+        ".data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-review-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state commit { oid } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-escaped-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"a\\u0063me\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-variables-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$owner,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-paginate-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$owner,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-named-read-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read { repository(owner:\"acme\",name:\"web\") { nameWithOwner } } mutation Write { field }",
+        "-f",
+        "operationName=Read"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-named-write-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read { repository(owner:\"acme\",name:\"web\") { nameWithOwner } } mutation Write { field }",
+        "-f",
+        "operationName=Write"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-fragment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { ...R } } fragment R on Repository { nameWithOwner }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-outside-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"other\",name:\"web\") { nameWithOwner } }"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-graphql-sibling-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } other:repository(owner:\"other\",name:\"web\"){nameWithOwner} }"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-graphql-parent-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){parent{nameWithOwner}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-head-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){headRepository{nameWithOwner}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-actor-escape-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){author{... on User {repositories(first:1){nodes{nameWithOwner}}}}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-alias-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository:viewer{login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-opaque-node-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={node(id:\"example\"){id}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-mutation-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input:{threadId:\"example\"}){thread{id}} }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-duplicate-argument-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",owner:\"other\",name:\"web\"){nameWithOwner}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-cycle-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={...A} fragment A on Query {...A}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-missing-fragment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={...Missing}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-unknown-directive-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer @future {login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-conditional-escape-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){parent @skip(if:true){nameWithOwner}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-cursor-escape-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read($owner:String!=\"acme\",$endCursor:String) { repository(owner:$endCursor,name:\"web\") { issues(first:10,after:$endCursor) { pageInfo { hasNextPage endCursor } nodes { title } } } }",
+        "--paginate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-duplicate-query-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-file-input-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--input",
+        "request.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-other-host-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--hostname",
+        "example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-output-expression-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={ repository(owner:\"acme\",name:\"web\") { nameWithOwner } }",
+        "--jq",
+        ".data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-paginate-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "graphql",
+        "-f",
+        "query=query($endCursor: String) { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100, after:$endCursor) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-paginate-undeclared-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-unlisted-field-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path isMinimized line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-comment-repository-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk repository { nameWithOwner } path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-other-owner-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"other\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-other-name-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"site\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-review-lines-mutation-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:\"example\",body:\"ok\"}){comment{id}} }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-thread-original-line-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){reviewThreads(first:10){nodes{originalLine originalStartLine}}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-graphql-input-only-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--input",
+        "query.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-rest-pull-comments-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/comments",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-pull-reviews-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-issue-comments-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues/12/comments",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-explicit-get-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-method-equals-get-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--method=GET",
+        "repos/acme/web/pulls/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-query-and-suffix-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--include",
+        "repos/acme/web/pulls/12.diff?per_page=100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-leading-slash-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/pulls/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-repository-root-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-sibling-name-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web-other/pulls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-dot-segments-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/../../other/web/pulls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-percent-escape-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/%2e%2e/%2e%2e/other/web/pulls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-inner-placeholder-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/compare/{branch}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-two-endpoints-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls",
+        "repos/other/web/pulls"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-jq-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls",
+        "--jq",
+        ".[].title"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-method-post-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/acme/web/pulls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-rest-field-post-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues/12/comments",
+        "-f",
+        "body=ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-rest-get-with-field-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/acme/web/pulls",
+        "-f",
+        "state=open"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-method-patch-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PATCH",
+        "repos/acme/web/pulls/12",
+        "-f",
+        "state=closed"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-rest-other-repository-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-placeholders-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-full-url-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-header-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-rest-hostname-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "example.com",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-rest-input-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/comments",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-api-bare-recommended",
+      "argv": [
+        "gh",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-review-lines-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-review-lines-paginate-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "graphql",
+        "-f",
+        "query=query($endCursor: String) { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100, after:$endCursor) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-review-lines-paginate-undeclared-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-review-lines-unlisted-field-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path isMinimized line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-review-lines-comment-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk repository { nameWithOwner } path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-review-lines-other-owner-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"other\", name:\"web\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-graphql-review-lines-other-name-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query { repository(owner:\"acme\", name:\"site\") { pullRequest(number:12) {\n  reviewThreads(first:100) { pageInfo { hasNextPage endCursor } nodes {\n    id isResolved isOutdated path line originalLine startLine originalStartLine diffSide comments(first:100) {\n      pageInfo { hasNextPage endCursor } nodes { id databaseId url author { login } body diffHunk path line originalLine\n        startLine originalStartLine createdAt originalCommit { oid } }\n    }\n  } }\n  reviews(first:100) { pageInfo { hasNextPage endCursor } nodes { id author { login } body state submittedAt\n    comments(first:100) { nodes { id body diffHunk path originalLine } } } }\n  comments(first:100) { pageInfo { hasNextPage endCursor } nodes { id url author { login } body createdAt } }\n} } }"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-graphql-review-lines-mutation-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:\"example\",body:\"ok\"}){comment{id}} }"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-graphql-thread-original-line-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){pullRequest(number:12){reviewThreads(first:10){nodes{originalLine originalStartLine}}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-graphql-input-only-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--input",
+        "query.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-rest-pull-comments-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/comments",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-pull-reviews-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-issue-comments-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues/12/comments",
+        "--paginate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-explicit-get-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-method-equals-get-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--method=GET",
+        "repos/acme/web/pulls/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-query-and-suffix-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--include",
+        "repos/acme/web/pulls/12.diff?per_page=100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-leading-slash-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "/repos/acme/web/pulls/12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-repository-root-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-sibling-name-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web-other/pulls"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-dot-segments-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/../../other/web/pulls"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-percent-escape-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/%2e%2e/%2e%2e/other/web/pulls"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-inner-placeholder-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/compare/{branch}"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-two-endpoints-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls",
+        "repos/other/web/pulls"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-jq-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls",
+        "--jq",
+        ".[].title"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-method-post-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/acme/web/pulls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-rest-field-post-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues/12/comments",
+        "-f",
+        "body=ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-rest-get-with-field-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/acme/web/pulls",
+        "-f",
+        "state=open"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-method-patch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PATCH",
+        "repos/acme/web/pulls/12",
+        "-f",
+        "state=closed"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-rest-other-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/other/web/pulls/12/comments"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-placeholders-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/pulls/12/comments"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-full-url-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-header-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-rest-hostname-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "example.com",
+        "repos/acme/web/pulls/12/comments"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-rest-input-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/comments",
+        "--input",
+        "body.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-api-bare-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-ticket-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-words-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-short-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login bug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-operator-prefixes-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "ORACLE ANDROID NOTES or-gate",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-or-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 OR FHA-1527",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-lowercase-or-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 or FHA-1527",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-and-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice AND tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-not-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice NOT tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-parentheses-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "(invoice)",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-quoted-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "\"invoice tags\"",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-repo-qualifier-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "repo:other/web",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-org-qualifier-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug org:other",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-negated-qualifier-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug -repo:acme/web",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-short-qualifier-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "repo:other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-search-other-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "other/web",
+        "--search",
+        "FHA-1524"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-branch-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "codex/FHA-1524-invoice-tags",
+        "-R",
+        "acme/web",
+        "--json",
+        "number,state,mergedAt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-branch-comments-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix-tags",
+        "--comments",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-number-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "12",
+        "-R",
+        "acme/web",
+        "--json",
+        "number"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-diff-branch-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "codex/fix",
+        "-R",
+        "acme/web",
+        "--name-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-checks-branch-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "checks",
+        "release/1.2",
+        "-R",
+        "acme/web",
+        "--required"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-branch-other-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "-R",
+        "other/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-url-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/other/web/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-diff-url-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "https://github.com/other/web/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-fork-head-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:fix",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-hash-number-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "#12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-two-selectors-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-branch-web-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "--web",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-view-branch-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "fix",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-issue-view-number-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-pr-view-missing-repository-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-ticket-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-words-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-short-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "login bug"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-operator-prefixes-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "ORACLE ANDROID NOTES or-gate",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-or-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 OR FHA-1527",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-lowercase-or-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "FHA-1524 or FHA-1527",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-search-and-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice AND tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-not-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "invoice NOT tags",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-parentheses-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "(invoice)",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-quoted-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "\"invoice tags\"",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-repo-qualifier-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "repo:other/web",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-org-qualifier-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug org:other",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-negated-qualifier-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "--state",
+        "all",
+        "--search",
+        "bug -repo:acme/web",
+        "--json",
+        "number,headRefName,state"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-short-qualifier-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "acme/web",
+        "-S",
+        "repo:other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-search-other-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "other/web",
+        "--search",
+        "FHA-1524"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-pr-view-branch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "codex/FHA-1524-invoice-tags",
+        "-R",
+        "acme/web",
+        "--json",
+        "number,state,mergedAt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-branch-comments-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix-tags",
+        "--comments",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-number-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "12",
+        "-R",
+        "acme/web",
+        "--json",
+        "number"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-diff-branch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "codex/fix",
+        "-R",
+        "acme/web",
+        "--name-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-checks-branch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "checks",
+        "release/1.2",
+        "-R",
+        "acme/web",
+        "--required"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-branch-other-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "-R",
+        "other/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-pr-view-url-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/other/web/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-pr-diff-url-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "https://github.com/other/web/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-pr-view-fork-head-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:fix",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-hash-number-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "#12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-two-selectors-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-branch-web-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix",
+        "--web",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-view-branch-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "fix",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-issue-view-number-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "12",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-pr-view-missing-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "fix"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "unscoped-mutation-resolve-threads-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{a:resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} b:resolveReviewThread(input:{threadId:\"PRRT_b\"}){thread{id isResolved}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-unresolve-variable-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($id:ID!){unresolveReviewThread(input:{threadId:$id}){thread{id}}}",
+        "-f",
+        "id=PRRT_a"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-thread-reply-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:\"PRRT_a\",body:\"Fixed.\"}){comment{id url}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-add-comment-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addComment(input:{subjectId:\"PR_example\",body:\"Thanks\"}){commentEdge{node{id url}}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-edit-comment-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{updateIssueComment(input:{id:\"IC_example\",body:\"Edited\"}){issueComment{id body}}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-merge-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-auto-merge-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{enablePullRequestAutoMerge(input:{pullRequestId:\"PR_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-delete-comment-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-resolve-and-merge-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-resolve-and-delete-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-skipped-merge-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($skip:Boolean=true){resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} mergePullRequest(input:{pullRequestId:\"PR_example\"}) @skip(if:$skip){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-fragment-delete-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{...D} fragment D on Mutation{deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-alias-disguise-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread:mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-selected-operation-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read{repository(owner:\"acme\",name:\"web\"){nameWithOwner}} mutation Write{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}}}",
+        "-f",
+        "operationName=Write"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unscoped-mutation-unlisted-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-listed-and-unlisted-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} addStar(input:{starrableId:\"R_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-undeclared-input-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\",extra:\"x\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-missing-input-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{clientMutationId:\"c\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-duplicate-input-key-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\",threadId:\"PRRT_b\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-list-input-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:[\"PRRT_a\"]}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-object-variable-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($input:ResolveReviewThreadInput!){resolveReviewThread(input:$input){thread{id}}}",
+        "-f",
+        "input=PRRT_a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-payload-repository-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id pullRequest{repository{nameWithOwner}}}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unscoped-mutation-paginate-recommended",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}}}",
+        "--paginate"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-resolve-threads-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{a:resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} b:resolveReviewThread(input:{threadId:\"PRRT_b\"}){thread{id isResolved}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-unresolve-variable-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($id:ID!){unresolveReviewThread(input:{threadId:$id}){thread{id}}}",
+        "-f",
+        "id=PRRT_a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-thread-reply-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:\"PRRT_a\",body:\"Fixed.\"}){comment{id url}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-add-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addComment(input:{subjectId:\"PR_example\",body:\"Thanks\"}){commentEdge{node{id url}}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-edit-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{updateIssueComment(input:{id:\"IC_example\",body:\"Edited\"}){issueComment{id body}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-auto-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{enablePullRequestAutoMerge(input:{pullRequestId:\"PR_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-delete-comment-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-resolve-and-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-resolve-and-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-skipped-merge-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($skip:Boolean=true){resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} mergePullRequest(input:{pullRequestId:\"PR_example\"}) @skip(if:$skip){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-fragment-delete-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{...D} fragment D on Mutation{deleteIssueComment(input:{id:\"IC_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-alias-disguise-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread:mergePullRequest(input:{pullRequestId:\"PR_example\",mergeMethod:SQUASH}){pullRequest{id merged}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-selected-operation-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query Read{repository(owner:\"acme\",name:\"web\"){nameWithOwner}} mutation Write{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}}}",
+        "-f",
+        "operationName=Write"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-unlisted-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-listed-and-unlisted-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}} addStar(input:{starrableId:\"R_example\"}){clientMutationId}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-undeclared-input-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\",extra:\"x\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-missing-input-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{clientMutationId:\"c\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-duplicate-input-key-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\",threadId:\"PRRT_b\"}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-list-input-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:[\"PRRT_a\"]}){thread{id}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-object-variable-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($input:ResolveReviewThreadInput!){resolveReviewThread(input:$input){thread{id}}}",
+        "-f",
+        "input=PRRT_a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-payload-repository-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id pullRequest{repository{nameWithOwner}}}}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-mutation-paginate-recommended",
+      "settings": {
+        "repository": "acme/web"
+      },
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{resolveReviewThread(input:{threadId:\"PRRT_a\"}){thread{id isResolved}}}",
+        "--paginate"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

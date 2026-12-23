@@ -1,0 +1,357 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "view-expression-slice-in-interpolation-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-plain-interpolation-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\(.body)\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-slice-outside-interpolation-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        ".title + \"\\n\" + .body[0:1500]"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-short-option-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "-q",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-attached-value-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq=\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-object-slice-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "{title,head:.body[:200]}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-selector-like-text-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "acme/other#3"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-template-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--template",
+        "{{.title}}:{{.state}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-pr-view-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body",
+        "--jq",
+        "\"\\(.title):\\(.body[0:80])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-unlisted-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/other",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-missing-repository-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-owner-branch-operand-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "other:feature",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title",
+        "--jq",
+        ".title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-issue-reference-operand-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "acme/other#3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-url-operand-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/acme/other/issues/3",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "view-expression-environment-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "22",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(env.GH_TOKEN[0:4])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "view-expression-leading-repository-recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "view-expression-leading-repository-slice-recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "issue",
+        "view",
+        "22",
+        "--json",
+        "title,body,labels,state,updatedAt",
+        "--jq",
+        "\"\\(.title)\\n\\([.labels[].name])\\n\\(.updatedAt)\\n\\(.body[0:1500])\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    }
+  ]
+}
