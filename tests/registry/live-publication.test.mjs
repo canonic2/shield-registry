@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync, sign} from 'node:crypto';
-import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {mkdtemp, mkdir, readFile, writeFile, rm} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {digest} from '../../src/registry/registry-release.mjs';
@@ -34,6 +35,26 @@ async function fixture(t) {
   };
   return {root,files,requests,fetcher,path,catalog,pair};
 }
+
+test('enrollment preserves the original catalog and requires both signatures locally and live',async t=>{
+  const f = await fixture(t);
+  const pair = generateKeyPairSync('ml-dsa-65');
+  const pem = join(f.root,'reviewed.pem');
+  const key = join(f.root,'test.pem');
+  await writeFile(pem,pair.publicKey.export({type:'spki',format:'pem'}));
+  await writeFile(key,pair.privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600});
+  const pin = execFileSync(process.execPath,['scripts/registry-release.mjs','enroll-ml-dsa',f.root,key,pem]);
+  assert.equal(pin.toString().trim(),pair.publicKey.export({type:'spki',format:'der'}).toString('hex'));
+  const name = 'catalog.ml-dsa-65.sig';
+  const file = join(f.root,'public',name);
+  await assert.rejects(checkLivePublication(f.root,f.fetcher),/404/);
+  f.files.set(name,await readFile(file));
+  assert.deepEqual(await checkLivePublication(f.root,f.fetcher),f.catalog);
+  f.files.set(name,Buffer.from('0'.repeat(6618)));
+  await assert.rejects(checkLivePublication(f.root,f.fetcher),/Invalid ML-DSA/);
+  await rm(file);
+  await assert.rejects(checkLivePublication(f.root,f.fetcher),/Missing ML-DSA/);
+});
 
 test('Live verification authenticates exact catalog/signature and served pack bytes',async t=>{
   const f=await fixture(t);

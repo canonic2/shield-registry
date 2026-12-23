@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {checkCatalog, checkPublication, digest} from './registry-release.mjs';
+import {checkCatalog, checkPublication, digest, reviewedPin} from './registry-release.mjs';
+import {checkSecondSignature, sidecar} from './catalog-signature.mjs';
 
 const registryUrl = 'https://canonic2.github.io/shield-registry/';
 
@@ -26,6 +27,13 @@ export async function checkLivePublication(root, fetcher = fetch) {
   const bytes = await download('catalog.json',fetcher);
   const signature = await download('catalog.sig',fetcher);
   const catalog = checkCatalog(bytes,signature.toString().trim(),key);
+  const pin = await reviewedPin(root);
+  if (pin) {
+    const second = await download(sidecar, fetcher);
+    checkSecondSignature(bytes, second, pin);
+    if (!second.equals(await readFile(resolve(root, 'public', sidecar))))
+      throw Error('Live ML-DSA-65 signature differs from the reviewed publication');
+  }
   if (!bytes.equals(await readFile(resolve(root,'public/catalog.json')))
     || !signature.equals(await readFile(resolve(root,'public/catalog.sig'))))
     throw Error(`Live registry sequence ${catalog.sequence} does not match local sequence ${local.sequence}; finish or reconcile the existing deployment before releasing`);
