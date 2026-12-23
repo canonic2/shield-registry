@@ -1,7 +1,8 @@
 // GitHub 0.11.29: compare the repository setting without letter case, as GitHub
 // does (canonic issue #290), explain a refusal of another repository instead of
-// advising a spelling change (canonic issue #369), and add opt-in reads of
-// other repositories (canonic issue #329).
+// advising a spelling change (canonic issue #369), add opt-in reads of other
+// repositories (canonic issue #329), and let the `workflow_runs` setting decide
+// whether starting a workflow asks.
 //
 // 0.11.28 compared names exactly, so with `acme/web` in the setting it refused
 // `gh pr list -R Acme/Web`, which reads the same repository.
@@ -13,6 +14,8 @@ import {caseFileName} from '../shared/pack-format-2.mjs';
 import {changedDecision, repositoryNameCases} from './repository-names-cases.mjs';
 import {addUnlistedReadAccess} from './unlisted-read-access.mjs';
 import {unlistedReadCases} from './unlisted-read-cases.mjs';
+import {runsNowAllowed, workflowRunCases} from './workflow-run-cases.mjs';
+import {addWorkflowRuns, workflowRunsInventory} from './workflow-runs.mjs';
 
 export const previous = packDirectory('github', '0.11.28');
 export const version = '0.11.29';
@@ -91,14 +94,19 @@ export async function repositoryNamesPack() {
     gate.on_unmet.message = message;
   }
   addUnlistedReadAccess(pack);
+  addWorkflowRuns(pack);
   return pack;
 }
 
-/** The retained fixtures, with the letter-case refusals now allowed, then the new cases. */
+export const commandIndex = async () =>
+  workflowRunsInventory(JSON.parse(await readFile(new URL('commands.json', previous))));
+
+/** The retained fixtures, with the letter-case refusals and workflow runs now allowed, then the new cases. */
 export async function caseFiles() {
+  const decision = row => runsNowAllowed.includes(row.name) ? 'allow' : changedDecision(row) ?? row.expected;
   const retained = (await caseDocuments(previous)).map(document => ({...document,
-    cases: document.cases.map(row => ({...row, expected: changedDecision(row) ?? row.expected}))}));
-  return [...retained, repositoryNameCases, unlistedReadCases].map((document, index) => [caseFileName(index), document]);
+    cases: document.cases.map(row => ({...row, expected: decision(row)}))}));
+  return [...retained, repositoryNameCases, unlistedReadCases, workflowRunCases].map((document, index) => [caseFileName(index), document]);
 }
 
 export const guide = () => `# canonic/github ${version}
@@ -166,6 +174,26 @@ the account can open.
   other options of a plain GET.
 - Writes, other \`gh\` commands and MCP tools stay limited to \`repository\`.
 
+## Starting workflows
+
+\`gh workflow run\` follows the new \`workflow_runs\` setting. It is \`allow\` by
+default, so starting a workflow no longer asks. A started workflow can publish
+or deploy, whatever its name: choose \`ask\` to review each start, as 0.11.28
+did.
+
+| Request | \`allow\` (default) | \`ask\` |
+| --- | --- | --- |
+| \`gh workflow run ci.yml -R acme/web --ref main\` | Allow | Ask |
+| \`gh workflow run deploy.yml -R acme/web\` | Allow | Ask |
+| \`gh workflow run ci.yml -R acme/web -F notes=@notes.txt\` | Ask | Ask |
+| \`gh workflow enable ci.yml -R acme/web\` | Ask | Ask |
+| \`gh workflow disable ci.yml -R acme/web\` | Ask | Ask |
+
+An input written as \`name=@path\` sends a local file's content to the workflow,
+so it asks with either value. Starting a workflow through \`gh api\` is still an
+API write, which asks. With the \`repository\` setting, runs in other
+repositories are still refused.
+
 Everything else carries forward from [0.11.28](../0.11.28/README.md).
 
 Regenerate with \`npm run build:pack -- github\`.
@@ -173,7 +201,8 @@ Validate with \`npm test -- --shield /absolute/path/to/shield tests/packs/github
 `;
 
 export async function build() {
-  await writeRelease(directory, previous, {pack: await repositoryNamesPack(), cases: await caseFiles(), guide: guide()});
+  await writeRelease(directory, previous, {pack: await repositoryNamesPack(), cases: await caseFiles(), guide: guide(),
+    commands: JSON.stringify(await commandIndex()) + '\n'});
 }
 
 if (isMain(import.meta.url)) await build();
