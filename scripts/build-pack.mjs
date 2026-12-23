@@ -24,7 +24,7 @@ const recipes = {
   github: ['github/build-repository-names.mjs'],
   go: [format2, 'go'],
   hcloud: [format2, 'hcloud'],
-  hub: ['hub/build-report-analysis.mjs'],
+  hub: ['hub/build-agent-turns.mjs'],
   serena: [format2, 'serena'],
   graphify: [format2, 'graphify'],
   repomix: [format2, 'repomix'],
