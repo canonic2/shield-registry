@@ -99,7 +99,7 @@ async function main(args) {
     throw Error('Private key does not match the reviewed Ed25519 public root');
   const pin = await reviewedPin(root);
   const pqPath = values['ml-dsa-key'] && expand(values['ml-dsa-key']);
-  if (pin || pqPath) await catalogSigner(pin, pqPath);
+  const pqKey = await catalogSigner(pin, pqPath, process.env);
   const tested = { shield: reportedVersion(shield, 'Shield'), ...(hub ? { hub: reportedVersion(hub, 'Hub') } : {}) };
   const published = await checkLivePublication(root).catch(error => {
     throw Error(`${error.message}. To finish a signed release, run npm run release -- --publish`);
@@ -144,7 +144,7 @@ async function main(args) {
   }
   if (selection.full) await save(true);
 
-  const { catalog } = await sign(key, pqPath);
+  const { catalog } = await sign(key, pqKey);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());
   const entry = (verified.releases??catalog.packs).find(pack => pack.path === path);
   console.log(`Signed ${reference} (sha256 ${entry.sha256}) in public/.`);

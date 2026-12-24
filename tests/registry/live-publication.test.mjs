@@ -43,7 +43,8 @@ test('enrollment preserves the original catalog and requires both signatures loc
   const key = join(f.root,'test.pem');
   await writeFile(pem,pair.publicKey.export({type:'spki',format:'pem'}));
   await writeFile(key,pair.privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600});
-  const pin = execFileSync(process.execPath,['scripts/registry-release.mjs','enroll-ml-dsa',f.root,key,pem]);
+  const pin = execFileSync(process.execPath,['scripts/registry-release.mjs','enroll-ml-dsa',f.root,key,pem],
+    {env: {...process.env, CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF: ''}});
   assert.equal(pin.toString().trim(),pair.publicKey.export({type:'spki',format:'der'}).toString('hex'));
   const name = 'catalog.ml-dsa-65.sig';
   const file = join(f.root,'public',name);
@@ -55,6 +56,33 @@ test('enrollment preserves the original catalog and requires both signatures loc
   await rm(file);
   await assert.rejects(checkLivePublication(f.root,f.fetcher),/Missing ML-DSA/);
 });
+
+test('enrollment uses only the catalog document and writes nothing on retrieval failure',
+  {skip:process.platform==='win32'}, async t=>{
+    const f = await fixture(t);
+    const pair = generateKeyPairSync('ml-dsa-65');
+    const pem = join(f.root,'reviewed.pem');
+    const op = join(f.root,'op');
+    await writeFile(pem,pair.publicKey.export({type:'spki',format:'pem'}));
+    await writeFile(join(f.root,'fixture.pem'),pair.privateKey.export({type:'pkcs8',format:'pem'}),{mode:0o600});
+    const file = join(f.root,'.env');
+    await writeFile(file,'CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF=op://Vault/catalog/key.pem\nCANONIC_ML_DSA_OP_ACCOUNT=acme\n');
+    const enroll = () => execFileSync(process.execPath, ['--env-file='+file,'scripts/registry-release.mjs',
+      'enroll-ml-dsa', f.root, pem], {env:{PATH:f.root},stdio:'pipe'});
+    await writeFile(op,'#!/bin/sh\necho private-fixture >&2\nexit 1\n',{mode:0o755});
+    assert.throws(enroll,error=>{
+      assert.match(error.message,/Cannot read the catalog signing key/);
+      assert.doesNotMatch(error.message,/private-fixture|op:\/\//);
+      return true;
+    });
+    await assert.rejects(readFile(join(f.root,'keys/main.ml-dsa-65.pub')),{code:'ENOENT'});
+    const name = 'catalog.ml-dsa-65.sig';
+    await assert.rejects(readFile(join(f.root,'public',name)),{code:'ENOENT'});
+    await writeFile(op,'#!/bin/sh\n[ "$*" = "read --account acme op://Vault/catalog/key.pem" ] || exit 1\n/bin/cat "${0%/*}/fixture.pem"\n');
+    assert.equal(enroll().toString().trim(),pair.publicKey.export({type:'spki',format:'der'}).toString('hex'));
+    f.files.set(name,await readFile(join(f.root,'public',name)));
+    assert.deepEqual(await checkLivePublication(f.root,f.fetcher),f.catalog);
+  });
 
 test('Live verification authenticates exact catalog/signature and served pack bytes',async t=>{
   const f=await fixture(t);
