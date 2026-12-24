@@ -35,7 +35,7 @@ const recipes = {
   opentofu: ['iac/build-action-settings.mjs', 'opentofu'],
   php: ['php/build-action-settings.mjs'],
   postgresql: [format2, 'postgresql'],
-  prisma: ['prisma/build-schema-checks.mjs'],
+  prisma: ['prisma/build-action-settings.mjs'],
   python: ['python/build-action-settings.mjs'],
   rust: ['rust/build-action-settings.mjs'],
   sqlite: ['sqlite/build-action-settings.mjs'],
