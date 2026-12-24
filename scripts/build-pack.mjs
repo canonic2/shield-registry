@@ -38,7 +38,7 @@ const recipes = {
   prisma: ['prisma/build-schema-checks.mjs'],
   python: ['python/build-action-settings.mjs'],
   rust: ['rust/build-action-settings.mjs'],
-  sqlite: [format2, 'sqlite'],
+  sqlite: ['sqlite/build-action-settings.mjs'],
   ssh: [format2, 'ssh'],
   supabase: ['supabase/build-complete-guide.mjs'],
   terraform: [format2, 'terraform'],
