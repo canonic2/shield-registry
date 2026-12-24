@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "nextest-inspect-version-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-version-short-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-help-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-help-short-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-leading-version-recommended",
+      "argv": [
+        "cargo",
+        "--locked",
+        "nextest",
+        "-V"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-toolchain-version-recommended",
+      "argv": [
+        "cargo",
+        "+stable",
+        "nextest",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-rustup-version-recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-local-version-recommended",
+      "argv": [
+        "/acme/.cargo/bin/cargo",
+        "nextest",
+        "--version"
+      ],
+      "expected": "allow",
+      "settings": {
+        "cargo_executable": [
+          "/acme/.cargo/bin/cargo"
+        ]
+      }
+    },
+    {
+      "name": "nextest-inspect-local-rustup-version-recommended",
+      "argv": [
+        "/acme/.cargo/bin/rustup",
+        "run",
+        "stable",
+        "cargo",
+        "nextest",
+        "-V"
+      ],
+      "expected": "allow",
+      "settings": {
+        "rustup_executable": [
+          "/acme/.cargo/bin/rustup"
+        ]
+      }
+    },
+    {
+      "name": "nextest-inspect-version-protected-manifest-recommended",
+      "argv": [
+        "cargo",
+        "--manifest-path",
+        ".shield/Cargo.toml",
+        "nextest",
+        "--version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-inspect-version-with-subcommand-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version",
+        "self",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-version-with-compiler-override-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version",
+        "--config",
+        "build.rustc=\"other\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-self-update-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "self",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-show-config-version-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-show-config-version-options-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "version",
+        "-P",
+        "ci",
+        "--no-pager",
+        "--color=never",
+        "--override-version-check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-show-config-project-file-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "--config-file",
+        ".config/nextest.toml",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-toolchain-show-config-recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "nextest",
+        "show-config",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-show-config-outside-file-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "--config-file",
+        "/outside/nextest.toml",
+        "version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-inspect-show-config-protected-file-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "--user-config-file=.shield/nextest.toml",
+        "version"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-inspect-show-config-tool-file-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "--tool-config-file",
+        "acme:/acme/nextest.toml",
+        "version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-show-config-test-groups-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config",
+        "test-groups"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-show-config-no-command-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "show-config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-inspect-list-unchanged-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--locked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-inspect-run-unchanged-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "-p",
+        "acme"
+      ],
+      "expected": "allow"
+    }
+  ]
+}

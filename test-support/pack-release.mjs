@@ -38,12 +38,14 @@ export async function assertShieldFixtures(directory) {
   assert.ok(!validation.error, JSON.stringify(validation));
   // Three at a time: a fixture file can take a minute on a debug build.
   const files = await caseFileNames(directory);
+  const reports = [];
   await Promise.all([0, 1, 2].map(async worker => {
-    for (const file of files.filter((_, index) => index % 3 === worker)) {
-      const report = await shield(['test-pack', '--pack', path('pack.yml'), '--cases', path(file)]);
-      assert.deepEqual(report.cases?.filter(row => !row.passed)
-        .map(row => `${row.name}: expected ${row.expected}, got ${row.actual}`) ?? report, [], file);
-      assert.equal(report.cases.length, json(file, directory).cases.length, file);
-    }
+    for (const file of files.filter((_, index) => index % 3 === worker))
+      reports.push([file, await shield(['test-pack', '--pack', path('pack.yml'), '--cases', path(file)])]);
   }));
+  // Report the failures of every file at once.
+  const failures = reports.flatMap(([file, report]) => report.cases?.filter(row => !row.passed)
+    .map(row => `${file}: ${row.name}: expected ${row.expected}, got ${row.actual}`) ?? [`${file}: ${JSON.stringify(report)}`]);
+  assert.equal(failures.join('\n'), '');
+  for (const [file, report] of reports) assert.equal(report.cases.length, json(file, directory).cases.length, file);
 }

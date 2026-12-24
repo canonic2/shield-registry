@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "local-files-gzip-stdin-recommended",
+      "argv": [
+        "gzip",
+        "-9"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-stdin-expand-recommended",
+      "argv": [
+        "gzip",
+        "-d",
+        "-c"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gunzip-stdin-recommended",
+      "argv": [
+        "gunzip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-zcat-stdin-recommended",
+      "argv": [
+        "zcat"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-files-gzip-outside-recommended",
+      "argv": [
+        "gzip",
+        "-dc",
+        "/outside/acme.gz"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-gzip-recursive-recommended",
+      "argv": [
+        "gzip",
+        "-cr",
+        "docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-gzip-unknown-option-recommended",
+      "argv": [
+        "gzip",
+        "-c",
+        "--acme",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-mktemp-default-recommended",
+      "argv": [
+        "mktemp",
+        "-d"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-mktemp-prefix-recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-t",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-mktemp-parent-option-recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "-p",
+        "/outside",
+        "acme.XXXXXX"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-mktemp-outside-recommended",
+      "argv": [
+        "mktemp",
+        "-d",
+        "/outside/acme.XXXXXX"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-tar-list-outside-recommended",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=/outside/acme.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-tar-list-remote-recommended",
+      "argv": [
+        "tar",
+        "--list",
+        "--file=backup.example.com:acme.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-tar-create-outside-recommended",
+      "argv": [
+        "tar",
+        "-c",
+        "--file=/outside/acme.tar",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-files-tar-extract-long-recommended",
+      "argv": [
+        "tar",
+        "--extract",
+        "--file",
+        "acme.tar"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

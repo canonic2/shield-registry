@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "working-script-project",
+      "argv": [
+        "node",
+        "tools/check.mjs",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "working-script-project-dot",
+      "argv": [
+        "node",
+        "./tools/check.mjs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "working-script-outside",
+      "argv": [
+        "node",
+        "/outside/check.mjs",
+        "status"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "working-script-parent",
+      "argv": [
+        "node",
+        "../outside/check.mjs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "working-script-inline",
+      "argv": [
+        "node",
+        "-e",
+        "1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "working-script-preload",
+      "argv": [
+        "node",
+        "--import",
+        "/outside/preload.mjs",
+        "tools/check.mjs"
+      ],
+      "expected": "ask"
+    }
+  ]
+}
