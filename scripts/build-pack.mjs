@@ -29,7 +29,7 @@ const recipes = {
   graphify: [format2, 'graphify'],
   repomix: [format2, 'repomix'],
   codegraphcontext: [format2, 'codegraphcontext'],
-  java: [format2, 'java'],
+  java: ['java/build-action-settings.mjs'],
   node: ['node/build-action-settings.mjs'],
   'opensearch-elasticsearch': [format2, 'opensearch-elasticsearch'],
   opentofu: [format2, 'opentofu'],
