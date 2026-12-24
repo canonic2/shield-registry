@@ -7,7 +7,7 @@
 // used to catch.
 import {readFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
-import {allows, findEntry, retainedCases, reviewWhen} from '../shared/action-settings.mjs';
+import {allows, findEntry, retainedCases} from '../shared/action-settings.mjs';
 import {contains, option, outsideValue, regex, readable, rule, wordCheck, writable} from '../shared/allow-by-default.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
 import {writeRelease} from '../shared/build-format-2.mjs';
@@ -116,7 +116,7 @@ const reviewRules = rules => routes.flatMap(([route, before]) => {
 
 export const changedRules = [...installs, ...cleans, ...unlisted, ...helpTopics];
 export const changedGates = [];
-export const addedRules = [...installs.map(id => `${id}-allowed`), ...dryRuns.map(publishId),
+export const addedRules = [...dryRuns.map(publishId),
   ...routes.map(([route]) => `${route}cargo-program`), ...routes.flatMap(reviewIds)];
 export const addedGates = [];
 export const addedCapabilities = ['unknown-options-v1'];
@@ -133,8 +133,10 @@ export async function buildPack() {
   pack.capabilities.push(...addedCapabilities);
   const {rules} = pack;
   const added = [];
-  for (const id of installs) added.push({...structuredClone(findEntry(rules, id)), id: `${id}-allowed`,
-    when: allows('tool_installs'), decision: 'allow', reason: 'Install Cargo tools for this user account.'});
+  // With `ask`, the `install-form` review has the same rank and Ask wins. One rule
+  // keeps its path refusals with either value, and the pack below Shield's 1 MiB.
+  for (const id of installs) Object.assign(findEntry(rules, id),
+    {decision: 'allow', reason: 'Install Cargo tools for this user account.'});
   for (const id of dryRuns) {
     const rule = structuredClone(findEntry(rules, id));
     rule.conditions.arguments = withoutDryRun(rule.conditions.arguments);
@@ -145,7 +147,6 @@ export async function buildPack() {
   }
   for (const id of cleans) Object.assign(findEntry(rules, id),
     {decision: 'allow', reason: 'Delete build output in the project\'s target directory.'});
-  reviewWhen(rules, 'tool_installs', installs);
   for (const [route, before] of routes) {
     const all = findEntry(rules, `${route}cargo-unlisted`);
     const {conditions} = all;
@@ -162,8 +163,7 @@ export async function commandIndex() {
   const index = JSON.parse(await readFile(new URL('commands.json', previous)));
   for (const command of index.commands) {
     const own = new Set(command.rule_ids);
-    command.rule_ids.push(...installs.filter(id => own.has(id)).map(id => `${id}-allowed`),
-      ...dryRuns.filter(id => own.has(id)).map(publishId),
+    command.rule_ids.push(...dryRuns.filter(id => own.has(id)).map(publishId),
       ...routes.filter(([route]) => own.has(`${route}cargo-unlisted`)).flatMap(addedTo));
   }
   return `${JSON.stringify(index, null, 2)}\n`;
