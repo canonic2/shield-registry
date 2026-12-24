@@ -16,7 +16,7 @@ const recipes = {
   baseline: ['baseline/build-docker-reviews.mjs'],
   box: [format2, 'box'],
   bun: ['bun/build-action-settings.mjs'],
-  cloudflare: [format2, 'cloudflare'],
+  cloudflare: ['cloudflare/build-action-settings.mjs'],
   docker: ['docker/build-action-settings.mjs'],
   doppler: [format2, 'doppler'],
   gate: ['gate/build-action-settings.mjs'],
