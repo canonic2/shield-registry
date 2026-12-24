@@ -16,12 +16,13 @@ The pin is singular. Replacing it requires a coordinated client rollout.
 
 For a 1Password Document, set `CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF`
 to `op://Vault/item-id/catalog.pem` and optionally set
-`CANONIC_ML_DSA_OP_ACCOUNT`. Keep the operator file outside this repository.
-Use Node's `--env-file` to load references without expanding them into key
-material. For example, enroll with
-`node --env-file=/path/to/operator.env scripts/registry-release.mjs enroll-ml-dsa . PUBLIC_PEM`.
+`CANONIC_ML_DSA_OP_ACCOUNT`. Put both in `.env` at the repository root, which
+Git ignores and `npm run release` loads. It holds references only, never key
+material. Other commands load it with Node's `--env-file`. For example, enroll
+with
+`node --env-file=.env scripts/registry-release.mjs enroll-ml-dsa . PUBLIC_PEM`.
 For subsequent releases use
-`node --env-file=/path/to/operator.env scripts/release.mjs canonic/PACK@VERSION --key ED25519_KEY --shield SHIELD`.
+`npm run release -- canonic/PACK@VERSION --key ED25519_KEY --shield SHIELD`.
 The signer uses `op read` in memory only when the reviewed pin is present.
 
 The new file contains a lowercase hexadecimal ML-DSA-65 signature of the
