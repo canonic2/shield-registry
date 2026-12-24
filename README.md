@@ -83,7 +83,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/prisma](packs/canonic/prisma/0.3.0/README.md) | 0.3.0 | Prisma CLI, package launchers, schema checks, offline schema diffs and generation from approved folders, and database operations; Codex CLI handoff |
 | [canonic/python](packs/canonic/python/0.3.0/README.md) | 0.3.0 | Python, package environments, tests, linting, formatting, types and security tools; Codex CLI handoff; allowed by default, with settings for adding, installing, running and publishing packages |
 | [canonic/sqlite](packs/canonic/sqlite/0.3.0/README.md) | 0.3.0 | SQLite shell, SQL, exports, analysis, differences and synchronization; Codex CLI handoff; SQL on project databases allowed by default, with a setting for data changes |
-| [canonic/ssh](packs/canonic/ssh/0.2.0/README.md) | 0.2.0 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff |
+| [canonic/ssh](packs/canonic/ssh/0.3.0/README.md) | 0.3.0 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff; local copies allowed by default, with a setting for the hosts agents may copy to and from |
 | [canonic/supabase](packs/canonic/supabase/0.2.2/README.md) | 0.2.2 | Checked local migration creation and Supabase MCP with opt-in hosted read-only SQL; database tests ask; requires Shield 0.88.0; Codex CLI handoff |
 | [canonic/terraform](packs/canonic/terraform/0.2.0/README.md) | 0.2.0 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
 

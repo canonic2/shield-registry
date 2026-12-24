@@ -39,7 +39,7 @@ const recipes = {
   python: ['python/build-action-settings.mjs'],
   rust: ['rust/build-action-settings.mjs'],
   sqlite: ['sqlite/build-action-settings.mjs'],
-  ssh: [format2, 'ssh'],
+  ssh: ['ssh/build-action-settings.mjs'],
   supabase: ['supabase/build-complete-guide.mjs'],
   terraform: [format2, 'terraform'],
   testrun: ['testrun/build-action-settings.mjs'],

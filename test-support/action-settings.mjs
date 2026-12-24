@@ -1,5 +1,6 @@
 // Checks shared by candidates that add `allow | ask` settings. Each builder
-// names every rule and gate it changes, adds or removes.
+// names every rule and gate it changes, adds or removes. `listSettings` holds
+// other settings, such as a list of hosts, that allow only what they name.
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -33,7 +34,7 @@ export function testActionSettings(builder) {
     if (builder.commandIndex)
       assert.equal(readFileSync(new URL('commands.json', directory), 'utf8'), await builder.commandIndex());
 
-    assert.deepEqual(pack.settings, {...old.settings, ...settings});
+    assert.deepEqual(pack.settings, {...old.settings, ...settings, ...builder.listSettings});
     for (const [name, {type, values, default: fallback, setup}] of Object.entries(settings))
       assert.deepEqual([type, values, fallback, /^Let the agent .+\?$/.test(setup.question)], ['choice', ['allow', 'ask'], 'allow', true], name);
     assertEntries(old.rules, pack.rules, {changed: builder.changedRules, added: builder.addedRules, removed: builder.removedRules});

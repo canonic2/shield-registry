@@ -1,0 +1,3123 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "hosts-listed-scp-upload",
+      "argv": [
+        "scp",
+        "dist/acme.tar.gz",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload",
+      "argv": [
+        "scp",
+        "dist/acme.tar.gz",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-upload-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/acme.tar.gz host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/acme.tar.gz host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-upload-port",
+      "argv": [
+        "scp",
+        "-P",
+        "2222",
+        "dist/acme.tar.gz",
+        "deploy@app.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload-port",
+      "argv": [
+        "scp",
+        "-P",
+        "2222",
+        "dist/acme.tar.gz",
+        "deploy@app.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-upload-port-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -P 2222 dist/acme.tar.gz deploy@app.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload-port-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -P 2222 dist/acme.tar.gz deploy@app.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-upload-two",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "dist/b.txt",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload-two",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "dist/b.txt",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-upload-two-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt dist/b.txt host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-upload-two-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt dist/b.txt host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-download",
+      "argv": [
+        "scp",
+        "-r",
+        "host.example:/srv/acme/logs",
+        "build/logs"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-download",
+      "argv": [
+        "scp",
+        "-r",
+        "host.example:/srv/acme/logs",
+        "build/logs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-scp-download-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -r host.example:/srv/acme/logs build/logs",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-scp-download-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -r host.example:/srv/acme/logs build/logs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-upload",
+      "argv": [
+        "rsync",
+        "-avz",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-upload",
+      "argv": [
+        "rsync",
+        "-avz",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-upload-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avz dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-upload-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avz dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-upload-exclude",
+      "argv": [
+        "rsync",
+        "-avz",
+        "--exclude",
+        "node_modules",
+        "--progress",
+        "./",
+        "deploy@app.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-upload-exclude",
+      "argv": [
+        "rsync",
+        "-avz",
+        "--exclude",
+        "node_modules",
+        "--progress",
+        "./",
+        "deploy@app.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-upload-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avz --exclude node_modules --progress ./ deploy@app.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-upload-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avz --exclude node_modules --progress ./ deploy@app.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-dry-run",
+      "argv": [
+        "rsync",
+        "-avn",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-dry-run",
+      "argv": [
+        "rsync",
+        "-avn",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-dry-run-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avn dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-dry-run-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -avn dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-download",
+      "argv": [
+        "rsync",
+        "-a",
+        "host.example:/srv/acme/logs/",
+        "build/logs/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-download",
+      "argv": [
+        "rsync",
+        "-a",
+        "host.example:/srv/acme/logs/",
+        "build/logs/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-listed-rsync-download-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a host.example:/srv/acme/logs/ build/logs/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-unset-rsync-download-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a host.example:/srv/acme/logs/ build/logs/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-command",
+      "argv": [
+        "ssh",
+        "host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-command",
+      "argv": [
+        "ssh",
+        "host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-command-user",
+      "argv": [
+        "ssh",
+        "deploy@app.example",
+        "docker",
+        "compose",
+        "ps"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-command-user",
+      "argv": [
+        "ssh",
+        "deploy@app.example",
+        "docker",
+        "compose",
+        "ps"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-command-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh deploy@app.example docker compose ps",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-command-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh deploy@app.example docker compose ps",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-host",
+      "argv": [
+        "ssh",
+        "other.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-host",
+      "argv": [
+        "ssh",
+        "other.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh other.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh other.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-user",
+      "argv": [
+        "ssh",
+        "root@host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-user",
+      "argv": [
+        "ssh",
+        "root@host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh root@host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh root@host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-interactive",
+      "argv": [
+        "ssh",
+        "host.example"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-interactive",
+      "argv": [
+        "ssh",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-interactive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-interactive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-proxy",
+      "argv": [
+        "ssh",
+        "-o",
+        "ProxyCommand=./helper",
+        "host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-proxy",
+      "argv": [
+        "ssh",
+        "-o",
+        "ProxyCommand=./helper",
+        "host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-proxy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -o ProxyCommand=./helper host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-proxy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -o ProxyCommand=./helper host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-forward",
+      "argv": [
+        "ssh",
+        "-N",
+        "-L",
+        "8080:localhost:80",
+        "host.example"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-forward",
+      "argv": [
+        "ssh",
+        "-N",
+        "-L",
+        "8080:localhost:80",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-forward-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -N -L 8080:localhost:80 host.example",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-forward-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -N -L 8080:localhost:80 host.example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-forward",
+      "argv": [
+        "ssh",
+        "-A",
+        "host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-forward",
+      "argv": [
+        "ssh",
+        "-A",
+        "host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-forward-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -A host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-forward-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -A host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-host-key-check",
+      "argv": [
+        "ssh",
+        "-o",
+        "StrictHostKeyChecking=no",
+        "host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-host-key-check",
+      "argv": [
+        "ssh",
+        "-o",
+        "StrictHostKeyChecking=no",
+        "host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-host-key-check-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -o StrictHostKeyChecking=no host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-host-key-check-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh -o StrictHostKeyChecking=no host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-other",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "other.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-other",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "other.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt other.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt other.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-other-user",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "root@host.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-other-user",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "root@host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-other-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt root@host.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-other-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt root@host.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-secret",
+      "argv": [
+        "scp",
+        ".env",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-secret",
+      "argv": [
+        "scp",
+        ".env",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-secret-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp .env host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-secret-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp .env host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-secret-second",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        ".env",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-secret-second",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        ".env",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-secret-second-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt .env host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-secret-second-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt .env host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-outside",
+      "argv": [
+        "scp",
+        "/outside/a.txt",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-outside",
+      "argv": [
+        "scp",
+        "/outside/a.txt",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp /outside/a.txt host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp /outside/a.txt host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-download-outside",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        "/outside/a"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-download-outside",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        "/outside/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-download-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a /outside/a",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-download-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a /outside/a",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-download-hidden",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        ".git/config"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-download-hidden",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-download-hidden-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a .git/config",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-download-hidden-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a .git/config",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-between",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        "other.example:/srv/a"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-between",
+      "argv": [
+        "scp",
+        "host.example:/srv/a",
+        "other.example:/srv/a"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-between-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a other.example:/srv/a",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-between-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp host.example:/srv/a other.example:/srv/a",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-helper",
+      "argv": [
+        "scp",
+        "-S",
+        "./helper",
+        "dist/a.txt",
+        "host.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-helper",
+      "argv": [
+        "scp",
+        "-S",
+        "./helper",
+        "dist/a.txt",
+        "host.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-helper-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -S ./helper dist/a.txt host.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-helper-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -S ./helper dist/a.txt host.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-local-outside",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "/outside/a.txt"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-local-outside",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "/outside/a.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-local-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt /outside/a.txt",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-local-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt /outside/a.txt",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other-exclude",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude",
+        "host.example:x",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other-exclude",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude",
+        "host.example:x",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude host.example:x dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude host.example:x dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other-exclude-attached",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude=host.example:x",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other-exclude-attached",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude=host.example:x",
+        "dist/",
+        "other.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-other-exclude-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude=host.example:x dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-other-exclude-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude=host.example:x dist/ other.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-host-suffix",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "host.example.evil.example:/srv/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-host-suffix",
+      "argv": [
+        "scp",
+        "dist/a.txt",
+        "host.example.evil.example:/srv/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-scp-host-suffix-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt host.example.evil.example:/srv/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-scp-host-suffix-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp dist/a.txt host.example.evil.example:/srv/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-daemon-other",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "other.example::acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-daemon-other",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "other.example::acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-daemon-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ other.example::acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-daemon-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ other.example::acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-uri",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "rsync://other.example/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-uri",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "rsync://other.example/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-uri-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ rsync://other.example/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-uri-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ rsync://other.example/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-delete",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-delete",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --delete dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --delete dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-delete-local",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "dist/",
+        "build/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-delete-local",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "dist/",
+        "build/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-delete-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --delete dist/ build/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-delete-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --delete dist/ build/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-remove-source",
+      "argv": [
+        "rsync",
+        "-a",
+        "--remove-source-files",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-remove-source",
+      "argv": [
+        "rsync",
+        "-a",
+        "--remove-source-files",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-remove-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --remove-source-files dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-remove-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --remove-source-files dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-shell",
+      "argv": [
+        "rsync",
+        "-e",
+        "./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-shell",
+      "argv": [
+        "rsync",
+        "-e",
+        "./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-shell-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -e ./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-shell-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -e ./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-shell-attached",
+      "argv": [
+        "rsync",
+        "-ave./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-shell-attached",
+      "argv": [
+        "rsync",
+        "-ave./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-shell-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -ave./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-shell-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -ave./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-path",
+      "argv": [
+        "rsync",
+        "--rsync-path=./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-path",
+      "argv": [
+        "rsync",
+        "--rsync-path=./helper",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync --rsync-path=./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync --rsync-path=./helper dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-links",
+      "argv": [
+        "rsync",
+        "-aL",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-links",
+      "argv": [
+        "rsync",
+        "-aL",
+        "dist/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -aL dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -aL dist/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "/outside/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "/outside/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a /outside/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a /outside/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-outside-exclude",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude",
+        "node_modules",
+        "/outside/",
+        "host.example:/srv/acme/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-outside-exclude",
+      "argv": [
+        "rsync",
+        "-a",
+        "--exclude",
+        "node_modules",
+        "/outside/",
+        "host.example:/srv/acme/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-outside-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude node_modules /outside/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-outside-exclude-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --exclude node_modules /outside/ host.example:/srv/acme/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-download-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "host.example:/srv/",
+        "/outside/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-download-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "host.example:/srv/",
+        "/outside/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-download-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a host.example:/srv/ /outside/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-download-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a host.example:/srv/ /outside/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-local-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "/outside/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-local-outside",
+      "argv": [
+        "rsync",
+        "-a",
+        "dist/",
+        "/outside/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-rsync-local-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ /outside/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-rsync-local-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a dist/ /outside/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-sftp",
+      "argv": [
+        "sftp",
+        "host.example"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-sftp",
+      "argv": [
+        "sftp",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-sftp-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sftp host.example",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-sftp-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sftp host.example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-create",
+      "argv": [
+        "ssh-keygen",
+        "-t",
+        "ed25519",
+        "-f",
+        "deploy_key"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-create",
+      "argv": [
+        "ssh-keygen",
+        "-t",
+        "ed25519",
+        "-f",
+        "deploy_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-create-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -t ed25519 -f deploy_key",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-create-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -t ed25519 -f deploy_key",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-fingerprint-outside",
+      "argv": [
+        "ssh-keygen",
+        "-lf",
+        "/outside/key.pub"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-fingerprint-outside",
+      "argv": [
+        "ssh-keygen",
+        "-lf",
+        "/outside/key.pub"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-fingerprint-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -lf /outside/key.pub",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-fingerprint-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -lf /outside/key.pub",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-public",
+      "argv": [
+        "ssh-keygen",
+        "-y",
+        "-f",
+        "deploy_key"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-public",
+      "argv": [
+        "ssh-keygen",
+        "-y",
+        "-f",
+        "deploy_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-key-public-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -y -f deploy_key",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-key-public-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -y -f deploy_key",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-known-host-remove",
+      "argv": [
+        "ssh-keygen",
+        "-R",
+        "host.example"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-known-host-remove",
+      "argv": [
+        "ssh-keygen",
+        "-R",
+        "host.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-known-host-remove-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -R host.example",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-known-host-remove-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -R host.example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-add",
+      "argv": [
+        "ssh-add",
+        "deploy_key"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-add",
+      "argv": [
+        "ssh-add",
+        "deploy_key"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-add-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add deploy_key",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-add-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add deploy_key",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-clear",
+      "argv": [
+        "ssh-add",
+        "-D"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-clear",
+      "argv": [
+        "ssh-add",
+        "-D"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-agent-clear-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add -D",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-agent-clear-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add -D",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-program",
+      "argv": [
+        "/outside/bin/ssh",
+        "host.example",
+        "uptime"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-program",
+      "argv": [
+        "/outside/bin/ssh",
+        "host.example",
+        "uptime"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-other-program-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/outside/bin/ssh host.example uptime",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-other-program-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/outside/bin/ssh host.example uptime",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-chained-remove",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example 'cd /srv/acme && rm -rf data'",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-chained-remove",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example 'cd /srv/acme && rm -rf data'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-chained-sudo",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example \"cd /srv/acme; sudo reboot\"",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-always-unset-chained-sudo",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh host.example \"cd /srv/acme; sudo reboot\"",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "hosts-free-scp-local",
+      "argv": [
+        "scp",
+        "-r",
+        "fixtures/a",
+        "build/a"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-scp-local",
+      "argv": [
+        "scp",
+        "-r",
+        "fixtures/a",
+        "build/a"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-scp-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -r fixtures/a build/a",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-scp-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "scp -r fixtures/a build/a",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-rsync-local",
+      "argv": [
+        "rsync",
+        "-av",
+        "--exclude=node_modules",
+        "src/",
+        "build/src/"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-rsync-local",
+      "argv": [
+        "rsync",
+        "-av",
+        "--exclude=node_modules",
+        "src/",
+        "build/src/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-rsync-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -av --exclude=node_modules src/ build/src/",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-rsync-local-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -av --exclude=node_modules src/ build/src/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-fingerprint",
+      "argv": [
+        "ssh-keygen",
+        "-lf",
+        "deploy_key.pub"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-fingerprint",
+      "argv": [
+        "ssh-keygen",
+        "-lf",
+        "deploy_key.pub"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-fingerprint-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -lf deploy_key.pub",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-fingerprint-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -lf deploy_key.pub",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-known-host",
+      "argv": [
+        "ssh-keygen",
+        "-F",
+        "host.example"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-known-host",
+      "argv": [
+        "ssh-keygen",
+        "-F",
+        "host.example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-known-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -F host.example",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-known-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-keygen -F host.example",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-agent-list",
+      "argv": [
+        "ssh-add",
+        "-l"
+      ],
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-agent-list",
+      "argv": [
+        "ssh-add",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-agent-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add -l",
+        "original_input": {}
+      },
+      "settings": {
+        "ssh_hosts": [
+          "host.example",
+          "deploy@app.example"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "hosts-free-unset-agent-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ssh-add -l",
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}
