@@ -8,7 +8,7 @@ const format2 = 'shared/build-format-2.mjs';
 // points still expose their original destinations and multi-pack behavior.
 const recipes = {
   '1password': [format2, '1password'],
-  android: [format2, 'android'],
+  android: ['android/build-action-settings.mjs'],
   ansible: ['ansible/build-allow-by-default.mjs'],
   apple: ['apple/build-action-settings.mjs'],
   aws: [format2, 'aws'],

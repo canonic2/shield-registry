@@ -1,4 +1,5 @@
-// Settings the Apple and Android packs share. Change them in both together.
+// Settings for app development. Apple and Android share `device_changes`; change it
+// in both together. Only Apple has a command that uploads builds.
 import {actionSetting} from './action-settings.mjs';
 
 export const deviceSettings = {
