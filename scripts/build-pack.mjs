@@ -23,7 +23,7 @@ const recipes = {
   git: ['git/build-action-settings.mjs'],
   github: ['github/build-action-settings.mjs'],
   go: ['go/build-action-settings.mjs'],
-  hcloud: [format2, 'hcloud'],
+  hcloud: ['hcloud/build-action-settings.mjs'],
   hub: ['hub/build-action-settings.mjs'],
   serena: [format2, 'serena'],
   graphify: [format2, 'graphify'],
