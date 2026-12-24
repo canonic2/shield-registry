@@ -77,7 +77,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/hcloud](packs/canonic/hcloud/0.2.0/README.md) | 0.2.0 | Hetzner Cloud CLI read-only inspection, reviewed mutations and deletions, approved-path checks on file flags, optional context controls, denied token/password exposure and interactive remote access, and a Codex executable prefix for `hcloud`; Codex CLI handoff |
 | [canonic/java](packs/canonic/java/0.3.0/README.md) | 0.3.0 | JVM/JDK tools, Maven and Gradle, including wrappers, signing and packaging; Codex CLI handoff; builds and tests allowed by default, with settings for publishing and remote Maven plugins |
 | [canonic/opensearch-elasticsearch](packs/canonic/opensearch-elasticsearch/0.2.0/README.md) | 0.2.0 | Search clients, nodes, plugins, credentials and cluster/data operations; Codex CLI handoff |
-| [canonic/opentofu](packs/canonic/opentofu/0.2.0/README.md) | 0.2.0 | OpenTofu infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
+| [canonic/opentofu](packs/canonic/opentofu/0.3.0/README.md) | 0.3.0 | OpenTofu infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff; planning and inspection allowed by default, with a setting for infrastructure changes that asks by default |
 | [canonic/php](packs/canonic/php/0.3.0/README.md) | 0.3.0 | PHP, Composer, Laravel and ecosystem tests, analysis and formatting, allowed by default with checked project paths and review for global, publishing, code-loading and production forms; Codex CLI handoff; settings for adding packages, Tinker and public sharing |
 | [canonic/postgresql](packs/canonic/postgresql/0.2.0/README.md) | 0.2.0 | PostgreSQL clients, SQL, export/restore, administration and maintenance; Codex CLI handoff |
 | [canonic/prisma](packs/canonic/prisma/0.3.0/README.md) | 0.3.0 | Prisma CLI, package launchers, schema checks, offline schema diffs and generation from approved folders, and database operations; Codex CLI handoff |
@@ -85,7 +85,7 @@ pending candidates. Older artifacts remain available for pinned installations.
 | [canonic/sqlite](packs/canonic/sqlite/0.3.0/README.md) | 0.3.0 | SQLite shell, SQL, exports, analysis, differences and synchronization; Codex CLI handoff; SQL on project databases allowed by default, with a setting for data changes |
 | [canonic/ssh](packs/canonic/ssh/0.3.0/README.md) | 0.3.0 | SSH, SCP, SFTP, rsync, keys and agent operations; Codex CLI handoff; local copies allowed by default, with a setting for the hosts agents may copy to and from |
 | [canonic/supabase](packs/canonic/supabase/0.2.2/README.md) | 0.2.2 | Checked local migration creation and Supabase MCP with opt-in hosted read-only SQL; database tests ask; requires Shield 0.88.0; Codex CLI handoff |
-| [canonic/terraform](packs/canonic/terraform/0.2.0/README.md) | 0.2.0 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff |
+| [canonic/terraform](packs/canonic/terraform/0.3.0/README.md) | 0.3.0 | Terraform infrastructure, providers, state, plans and reviewed mutations; Codex CLI handoff; planning and inspection allowed by default, with a setting for infrastructure changes that asks by default |
 
 GitHub 0.11.3 allows watching a workflow run by numeric ID and formatting run
 details with `--jq` or `--template`. Expressions that may read environment

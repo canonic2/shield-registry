@@ -51,13 +51,13 @@ export async function retainedCases(previous, nowAllowed) {
 /**
  * Cases for settings. `follows` rows are [name, request, setting]: they ask only
  * with `ask`. `always` rows are [name, request, decision] and hold with every
- * setting at `allow` and at `ask`.
+ * setting at `allow` and at `ask`. `fallback` is what the settings default to.
  */
-export function settingCases(prefix, names, {follows, always}) {
+export function settingCases(prefix, names, {follows, always, fallback = 'allow'}) {
   const every = value => Object.fromEntries(names.map(name => [name, value]));
   return {schema_version: 2, cases: [
     ...follows.flatMap(([name, request, setting]) => [
-      {name: `${prefix}-default-${name}`, ...request, expected: 'allow'},
+      {name: `${prefix}-default-${name}`, ...request, expected: fallback},
       {name: `${prefix}-allow-${name}`, ...request, settings: {[setting]: 'allow'}, expected: 'allow'},
       {name: `${prefix}-ask-${name}`, ...request, settings: {[setting]: 'ask'}, expected: 'ask'},
       // The other settings do not affect it.

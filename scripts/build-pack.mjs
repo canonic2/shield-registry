@@ -32,7 +32,7 @@ const recipes = {
   java: ['java/build-action-settings.mjs'],
   node: ['node/build-action-settings.mjs'],
   'opensearch-elasticsearch': [format2, 'opensearch-elasticsearch'],
-  opentofu: [format2, 'opentofu'],
+  opentofu: ['iac/build-action-settings.mjs', 'opentofu'],
   php: ['php/build-action-settings.mjs'],
   postgresql: [format2, 'postgresql'],
   prisma: ['prisma/build-schema-checks.mjs'],
@@ -41,7 +41,7 @@ const recipes = {
   sqlite: ['sqlite/build-action-settings.mjs'],
   ssh: ['ssh/build-action-settings.mjs'],
   supabase: ['supabase/build-complete-guide.mjs'],
-  terraform: [format2, 'terraform'],
+  terraform: ['iac/build-action-settings.mjs', 'terraform'],
   testrun: ['testrun/build-action-settings.mjs'],
   workbench: ['workbench/build-project-setup.mjs'],
 };

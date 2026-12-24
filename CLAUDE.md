@@ -33,6 +33,11 @@ let a setting relax a Deny or a path check. Packs that cover the same operation
 share setting names. See
 [Settings and onboarding](docs/maintaining.md#settings-and-onboarding).
 
+Settings that change remote infrastructure or data are the exception: they
+default to `ask`, because a mistake there reaches systems the project cannot
+restore from Git. Take them from `src/packs/shared/remote-settings.mjs`.
+Reading stays allowed, except commands that show secrets.
+
 When a routine action asks and projects will disagree about it, add a setting
 instead of a project rule. Before its default allows, gate the forms the Ask was
 protecting against, such as bypass options and local files sent elsewhere. Follow

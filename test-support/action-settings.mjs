@@ -1,6 +1,7 @@
 // Checks shared by candidates that add `allow | ask` settings. Each builder
 // names every rule and gate it changes, adds or removes. `listSettings` holds
 // other settings, such as a list of hosts, that allow only what they name.
+// `askByDefault` names settings for remote systems, which default to `ask`.
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -36,7 +37,7 @@ export function testActionSettings(builder) {
 
     assert.deepEqual(pack.settings, {...old.settings, ...settings, ...builder.listSettings});
     for (const [name, {type, values, default: fallback, setup}] of Object.entries(settings))
-      assert.deepEqual([type, values, fallback, /^Let the agent .+\?$/.test(setup.question)], ['choice', ['allow', 'ask'], 'allow', true], name);
+      assert.deepEqual([type, values, fallback, /^Let the agent .+\?$/.test(setup.question)], ['choice', ['allow', 'ask'], builder.askByDefault?.includes(name) ? 'ask' : 'allow', true], name);
     assertEntries(old.rules, pack.rules, {changed: builder.changedRules, added: builder.addedRules, removed: builder.removedRules});
     assertEntries(old.preconditions ?? [], pack.preconditions ?? [], {changed: builder.changedGates, added: builder.addedGates});
     for (const {id, on_unmet} of pack.preconditions ?? []) assert.ok(Buffer.byteLength(on_unmet.message ?? '') <= 512, id);
