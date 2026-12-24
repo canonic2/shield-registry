@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -62,8 +63,9 @@ test('Retain immutable releases and require monotonic catalog publication', () =
     assert.throws(() => checkWithdrawn(invalid), /Withdrawn releases/);
 });
 test('Verify actual publication files and reject changed artifact bytes and links', async t => {
-  const root = await mkdtemp(join(tmpdir(), 'shield-registry-check-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
+  const project = await mkdtemp(join(tmpdir(), 'shield-registry-check-'));
+  t.after(() => rm(project, { recursive: true, force: true }));
+  const root = join(project, 'public');
   const bytes = Buffer.from(JSON.stringify({ id: entry.id, version: entry.version }));
   const complete = { ...catalog, packs: [{ ...entry, sha256: digest(bytes) }] };
   const [metadata, signature] = signed(complete);
@@ -122,6 +124,33 @@ test('Current Rust validates a new structured release while authenticated expire
     assert.ok((await readFile(join(f.root, 'public/index.html'), 'utf8')).includes('main/git@0.3.0'));
     assert.deepEqual(await readFile(join(f.root, 'public/packs/canonic/git/0.3.0/commands.json')),
       await readFile(join(f.root, 'packs/canonic/git/0.3.0/commands.json')));
+  });
+test('Build signs an enrolled catalog with one 1Password read and verifies the new publication',
+  { skip: !process.env.SHIELD_BINARY || process.platform === 'win32' }, async t => {
+    const f = await releaseFixture(t);
+    const { publicKey, privateKey } = generateKeyPairSync('ml-dsa-65');
+    await f.put('keys/main.ml-dsa-65.pub', publicKey.export({type:'spki', format:'pem'}));
+    const old = await readFile(join(f.root, 'public/catalog.json'));
+    await f.put('public/catalog.ml-dsa-65.sig', sign(null, old, privateKey).toString('hex') + '\n');
+    await writeFile(join(f.root, 'fixture.pem'), privateKey.export({type:'pkcs8', format:'pem'}), {mode:0o600});
+    await writeFile(join(f.root, 'op'), [
+      '#!/bin/sh',
+      '[ "$*" = "read op://Vault/catalog/key.pem" ] || exit 1',
+      'echo read >> "${0%/*}/calls"',
+      '/bin/cat "${0%/*}/fixture.pem"',
+    ].join('\n'), {mode:0o755});
+    execFileSync(process.execPath, ['scripts/registry-release.mjs', 'build', f.root,
+      join(f.root, 'test-key.pem'), process.env.SHIELD_BINARY], {
+      env: {
+        PATH: f.root + ':' + dirname(process.execPath),
+        SHIELD_REPLAY_TARGET: process.env.SHIELD_REPLAY_TARGET,
+        SHIELD_REPLAY_CACHE: process.env.SHIELD_REPLAY_CACHE,
+        CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF: 'op://Vault/catalog/key.pem',
+      },
+      stdio:'pipe',
+    });
+    assert.equal(await readFile(join(f.root, 'calls'), 'utf8'), 'read\n');
+    assert.equal((await checkPublication(join(f.root, 'public'), key)).sequence, 2);
   });
 test('A withdrawn release leaves the catalog and the site; only a listed withdrawal may drop one',
   { skip: !process.env.SHIELD_BINARY }, async t => {

@@ -1,4 +1,5 @@
 import {createPrivateKey, createPublicKey, sign, verify} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 
 export const sidecar = 'catalog.ml-dsa-65.sig';
@@ -13,18 +14,44 @@ export function checkSecondSignature(bytes, signature, pem) {
     throw Error('Invalid ML-DSA-65 catalog signature');
 }
 
-export async function catalogSigner(pin, path) {
+function documentKey(reference, account) {
+  if (!/^op:\/\/[^/?#\r\n]+\/[^/?#\r\n]+\/[^/?#\r\n]+$/.test(reference))
+    throw Error('Expected an op://vault/item/filename signing key reference');
+  const args = ['read', ...(account ? ['--account', account] : []), reference];
+  const {status, stdout, error} = spawnSync('op', args, {
+    stdio: ['ignore','pipe','ignore'], maxBuffer: 64 * 1024, timeout: 60_000, killSignal: 'SIGKILL', windowsHide: true,
+  });
+  try {
+    if (error?.code === 'ETIMEDOUT') throw Error('Signing key lookup timed out. Unlock 1Password and retry.');
+    if (error || status !== 0 || !stdout?.length) throw Error('Cannot read the catalog signing key from 1Password');
+    return createPrivateKey(stdout);
+  } finally {
+    stdout?.fill(0);
+  }
+}
+
+export async function catalogSigner(pin, path, env = {}) {
+  const reference = env.CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF;
+  if (!pin && !path && !reference) return;
   if (!pin) throw Error('Missing reviewed ML-DSA-65 public root');
-  if (!path) throw Error('The reviewed ML-DSA-65 pin requires --ml-dsa-key PATH');
-  const key = createPrivateKey(await readFile(path));
-  if (key.asymmetricKeyType !== 'ml-dsa-65' || !createPublicKey(key).equals(createPublicKey(pin)))
+  if (path && reference) throw Error('Choose either a signing key file or a 1Password reference');
+  const key = reference
+    ? documentKey(reference, env.CANONIC_ML_DSA_OP_ACCOUNT)
+    : path && createPrivateKey(await readFile(path));
+  return checkedKey(pin, key);
+}
+
+function checkedKey(pin, key) {
+  if (!pin) throw Error('Missing reviewed ML-DSA-65 public root');
+  if (!key) throw Error('The reviewed ML-DSA-65 pin requires --ml-dsa-key PATH or CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF');
+  if (key.type !== 'private' || key.asymmetricKeyType !== 'ml-dsa-65' || !createPublicKey(key).equals(createPublicKey(pin)))
     throw Error('ML-DSA-65 signing key does not match the reviewed root');
   return key;
 }
 
-export async function signCatalog(bytes, pin, path) {
-  const key = await catalogSigner(pin, path);
-  const signature = Buffer.from(sign(null, bytes, key).toString('hex') + '\n');
+export function signCatalog(bytes, pin, key) {
+  // Recheck the preflight key against the publication root after pack tests.
+  const signature = Buffer.from(sign(null, bytes, checkedKey(pin, key)).toString('hex') + '\n');
   checkSecondSignature(bytes, signature, pin);
   return signature;
 }

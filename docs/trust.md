@@ -14,9 +14,20 @@ pack release. The ordinary release command excludes key changes. If enrollment
 is interrupted, restore the clean reviewed publication before retrying.
 The pin is singular. Replacing it requires a coordinated client rollout.
 
+For a 1Password Document, set `CANONIC_CATALOG_ML_DSA_PRIVATE_KEY_REF`
+to `op://Vault/item-id/catalog.pem` and optionally set
+`CANONIC_ML_DSA_OP_ACCOUNT`. Keep the operator file outside this repository.
+Use Node's `--env-file` to load references without expanding them into key
+material. For example, enroll with
+`node --env-file=/path/to/operator.env scripts/registry-release.mjs enroll-ml-dsa . PUBLIC_PEM`.
+For subsequent releases use
+`node --env-file=/path/to/operator.env scripts/release.mjs canonic/PACK@VERSION --key ED25519_KEY --shield SHIELD`.
+The signer uses `op read` in memory only when the reviewed pin is present.
+
 The new file contains a lowercase hexadecimal ML-DSA-65 signature of the
 same exact bytes as `catalog.sig`. The original Ed25519 signature stays in
-place. After enrollment, pass `--ml-dsa-key PATH` on each signing release.
+place. After enrollment, configure the reference or pass `--ml-dsa-key PATH`
+on each signing release. Supplying both is an error.
 Publication checks require both files and the live check compares both
 signatures with the reviewed publication. Keep the old signing keys available
 until replacement pins have been distributed and recovery tested.

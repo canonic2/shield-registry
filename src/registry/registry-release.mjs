@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir, lstat, mkdtemp, rm } from 'node:fs/promises
 import { spawnSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
 import {isMain} from '../main.mjs';
-import {checkSecondSignature, sidecar, signCatalog} from './catalog-signature.mjs';
+import {catalogSigner, checkSecondSignature, sidecar, signCatalog} from './catalog-signature.mjs';
 import { tmpdir } from 'node:os';
 import { schemaValidator } from '../validation/schema-validation.mjs';
 import { registryPage } from './registry-page.mjs';
@@ -208,11 +208,12 @@ export async function checkPending(root, shield, paths, manifest) {
     admitted.set(path, {bytes, companions, fixtureNames});
   }
   const release = manifest ?? await regular(root, 'release.json');
-  return (keyPath, pqPath) => buildRelease(root, keyPath, shield, {schema, release, admitted}, pqPath);
+  return (keyPath, pqKey) => buildRelease(root, keyPath, shield, {schema, release, admitted}, pqKey);
 }
 
-export function build(root, keyPath, shield, pqPath) {
-  return buildRelease(root, keyPath, shield, undefined, pqPath);
+export async function build(root, keyPath, shield, pqPath, env) {
+  const pqKey = await catalogSigner(await reviewedPin(root), pqPath, env);
+  return buildRelease(root, keyPath, shield, undefined, pqKey);
 }
 
 function unchanged(path, current, expected) {
@@ -220,7 +221,7 @@ function unchanged(path, current, expected) {
   return expected;
 }
 
-async function buildRelease(root, keyPath, shield, snapshot, pqPath) {
+async function buildRelease(root, keyPath, shield, snapshot, pqKey) {
   if (!keyPath || !shield) throw Error('Build requires a private key path and Shield binary');
   const manifest = await regular(root, 'release.json');
   const release = document(snapshot ? unchanged('release.json', manifest, snapshot.release) : manifest);
@@ -293,8 +294,7 @@ async function buildRelease(root, keyPath, shield, snapshot, pqPath) {
   const signature = sign(null, bytes, privateKey).toString('hex');
   checkCatalog(bytes, signature, key);
   const pin = await reviewedPin(root);
-  if (pqPath && !pin) throw Error('Missing reviewed ML-DSA-65 public root');
-  if (pin) artifacts.push([sidecar, await signCatalog(bytes, pin, pqPath)]);
+  if (pin || pqKey) artifacts.push([sidecar, signCatalog(bytes, pin, pqKey)]);
   if (previous) {
     checkPrevious(previous, {...catalog,releases:entries}, withdrawn);
   }
@@ -320,22 +320,23 @@ if (isMain(import.meta.url)) {
       const expected = (await regular(resolve(root, '..'), 'keys/main.pub')).toString().trim();
       console.log(JSON.stringify(await checkPublication(resolve(root), expected)));
     }
-    else if (command === 'build') console.log(JSON.stringify(await build(resolve(root), key, fourth, pqPath)));
+    else if (command === 'build') console.log(JSON.stringify(await build(resolve(root), key, fourth, pqPath, process.env)));
     else if (command === 'enroll-ml-dsa') {
       // Activate on the last reviewed publication without changing its sequence.
       const output = resolve(root, 'public');
       const expected = (await regular(root, 'keys/main.pub')).toString().trim();
       const bytes = await regular(output, 'catalog.json');
       await checkPublication(output, expected);
-      const pem = await readFile(fourth, 'utf8');
+      const [keyPath, pemPath] = fourth ? [key, fourth] : [undefined, key];
+      const pem = await readFile(pemPath, 'utf8');
       if (!pem.startsWith('-----BEGIN PUBLIC KEY-----')) throw Error('Expected reviewed SPKI public key');
       const pin = createPublicKey(pem).export({type:'spki', format:'pem'});
-      const signature = await signCatalog(bytes, pin, key);
+      const signature = signCatalog(bytes, pin, await catalogSigner(pin, keyPath, process.env));
       await writeFile(resolve(root, 'keys/main.ml-dsa-65.pub'), pin, {flag:'wx'});
       await writeFile(resolve(output, sidecar), signature, {flag:'wx'});
       await checkPublication(output, expected);
       console.log(createPublicKey(pin).export({type:'spki',format:'der'}).toString('hex'));
     }
-    else throw Error('Usage: registry-release.mjs check PUBLIC | build ROOT PRIVATE_KEY SHIELD [ML_DSA_KEY] | enroll-ml-dsa ROOT ML_DSA_KEY PUBLIC_PEM');
+    else throw Error('Usage: registry-release.mjs check PUBLIC | build ROOT PRIVATE_KEY SHIELD [ML_DSA_KEY] | enroll-ml-dsa ROOT [ML_DSA_KEY] PUBLIC_PEM');
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
