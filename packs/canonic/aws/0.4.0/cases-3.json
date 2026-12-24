@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "service-help-recommended",
+      "argv": [
+        "aws",
+        "ecs",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-first-recommended",
+      "argv": [
+        "aws",
+        "abuse-signal",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-renamed-recommended",
+      "argv": [
+        "aws",
+        "s3api",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-required-profile-recommended",
+      "argv": [
+        "aws",
+        "sts",
+        "help"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-last-recommended",
+      "argv": [
+        "aws",
+        "xray",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-opted-out-recommended",
+      "argv": [
+        "aws",
+        "ecs",
+        "help"
+      ],
+      "settings": {
+        "codex_host_aws_cli": "disabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "service-help-unlisted-recommended",
+      "argv": [
+        "aws",
+        "acme-widgets",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-recommended",
+      "argv": [
+        "aws",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "caller-identity-recommended",
+      "argv": [
+        "aws",
+        "sts",
+        "get-caller-identity",
+        "--profile",
+        "acme-read-only"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "caller-identity-opted-out-recommended",
+      "argv": [
+        "aws",
+        "sts",
+        "get-caller-identity",
+        "--profile",
+        "acme-read-only"
+      ],
+      "settings": {
+        "profile": "acme-read-only",
+        "codex_host_aws_cli": "disabled"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "describe-leading-profile-recommended",
+      "argv": [
+        "aws",
+        "--profile",
+        "acme-read-only",
+        "ecs",
+        "describe-services",
+        "--cluster",
+        "api",
+        "--services",
+        "web"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-trailing-profile-recommended",
+      "argv": [
+        "aws",
+        "elbv2",
+        "describe-target-health",
+        "--target-group-arn",
+        "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/web/0123456789abcdef",
+        "--profile",
+        "acme-read-only"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "s3-ls-recommended",
+      "argv": [
+        "aws",
+        "s3",
+        "ls",
+        "s3://acme-assets/",
+        "--profile",
+        "acme-read-only"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "caller-identity-other-profile-recommended",
+      "argv": [
+        "aws",
+        "sts",
+        "get-caller-identity",
+        "--profile",
+        "acme-prod"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "describe-without-profile-recommended",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-services",
+        "--cluster",
+        "api"
+      ],
+      "settings": {
+        "profile": "acme-read-only"
+      },
+      "expected": "deny"
+    }
+  ]
+}

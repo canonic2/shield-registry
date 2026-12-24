@@ -9,4 +9,7 @@ export const remoteSettings = {
       'Whether creating or changing resources in a remote environment asks first. A change can also replace or delete resources, interrupt a service or cost money. Commands whose purpose is to destroy resources ask or are refused with either value.'),
     default: 'ask',
   },
+  // Reading stays allowed by default.
+  data_reads: actionSetting('Let the agent read records and logs from remote systems without asking?',
+    'Whether reading stored records, query results and logs from a remote environment asks first. They can hold customer data. Commands that show secrets ask or are refused with either value.'),
 };

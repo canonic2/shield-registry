@@ -1,0 +1,1183 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "ro-logs-query-results-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-logs-query-results-leading-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "--profile=acme-readonly",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-logs-query-results-abbreviated-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--prof",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-logs-filter-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "filter-log-events",
+        "--log-group-name",
+        "/acme/web",
+        "--filter-pattern",
+        "ERROR",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-logs-start-query-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "start-query",
+        "--log-group-name",
+        "/acme/web",
+        "--start-time",
+        "1",
+        "--end-time",
+        "2",
+        "--query-string",
+        "fields @message",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-dynamodb-scan-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "dynamodb",
+        "scan",
+        "--table-name",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-ddb-select-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ddb",
+        "select",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-athena-results-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "athena",
+        "get-query-results",
+        "--query-execution-id",
+        "q1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-stepfunctions-history-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "stepfunctions",
+        "get-execution-history",
+        "--execution-arn",
+        "arn:aws:states:eu-central-1:1:execution:a:b",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-lambda-configuration-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "lambda",
+        "get-function-configuration",
+        "--function-name",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-ecs-task-definition-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-second-list-entry-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-other",
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-no-profile-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-other-profile-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-admin"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-mixed-profiles-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly",
+        "--profile",
+        "acme-admin"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-profile-after-separator-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-unset-recommended",
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-sqs-receive-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "sqs",
+        "receive-message",
+        "--queue-url",
+        "https://sqs.eu-central-1.amazonaws.com/1/acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-activity-task-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "stepfunctions",
+        "get-activity-task",
+        "--activity-arn",
+        "arn:aws:states:eu-central-1:1:activity:a",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-qconnect-next-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "qconnect",
+        "get-next-message",
+        "--assistant-id",
+        "a",
+        "--session-id",
+        "s",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-secret-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "secretsmanager",
+        "get-secret-value",
+        "--secret-id",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "ro-delete-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "cloudformation",
+        "delete-stack",
+        "--stack-name",
+        "acme",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-s3-copy-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "s3",
+        "cp",
+        "s3://acme/a.txt",
+        "./a.txt",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-athena-start-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "athena",
+        "start-query-execution",
+        "--query-string",
+        "SELECT 1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-endpoint-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly",
+        "--endpoint-url",
+        "https://logs.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-endpoint-leading-abbreviated-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "--endpoint=https://logs.example.com",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-no-verify-ssl-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly",
+        "--no-verify-ssl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-ca-bundle-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly",
+        "--ca-bundle",
+        "other.pem"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ro-blocked-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ],
+        "blocked_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "ro-required-other-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ],
+        "profile": "acme-dev"
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "ro-allowed-unlisted-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ],
+        "allowed_profiles": [
+          "acme-dev"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "ro-allowed-listed-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ],
+        "allowed_profiles": [
+          "acme-readonly"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ro-region-other-recommended",
+      "settings": {
+        "read_only_profiles": [
+          "acme-readonly"
+        ],
+        "regions": [
+          "us-east-1"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-readonly"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-listed-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-staging-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-second-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-prod-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-leading-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "--profile",
+        "acme-prod-ro",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-abbreviated-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--pro=acme-staging-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-caller-identity-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "sts",
+        "get-caller-identity",
+        "--profile",
+        "acme-staging-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-query-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "get-query-results",
+        "--query-id",
+        "d3130b06-048f-405b-bab1-dbf8c1a2f16d",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-staging-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-delete-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "cloudformation",
+        "delete-stack",
+        "--stack-name",
+        "acme",
+        "--profile",
+        "acme-prod-ro"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "allowed-missing-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-caller-identity-missing-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "sts",
+        "get-caller-identity"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-other-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-admin"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-mixed-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-staging-ro",
+        "--profile",
+        "acme-admin"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-after-separator-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--",
+        "--profile",
+        "acme-staging-ro"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-and-blocked-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "blocked_profiles": [
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-prod-ro"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "allowed-not-blocked-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "blocked_profiles": [
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances",
+        "--region",
+        "eu-central-1",
+        "--profile",
+        "acme-staging-ro"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-help-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "logs",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-version-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-list-profiles-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "argv": [
+        "aws",
+        "configure",
+        "list-profiles"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-emulator-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "local_endpoint": "http://localhost:4566"
+      },
+      "argv": [
+        "aws",
+        "--endpoint-url",
+        "http://localhost:4566",
+        "s3",
+        "mb",
+        "s3://acme-bucket"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "allowed-emulator-remote-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "local_endpoint": "http://localhost:4566"
+      },
+      "argv": [
+        "aws",
+        "s3",
+        "mb",
+        "s3://acme-bucket"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-allowed-bound-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "profile": "acme-staging-ro"
+      },
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "script": "print(1)"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-allowed-bound-other-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "profile": "acme-admin"
+      },
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "script": "print(1)"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-allowed-ambient-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "script": "print(1)"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-allowed-knowledge-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ]
+      },
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___search_documentation",
+        "arguments": {
+          "search_phrase": "S3"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-allowed-and-blocked-recommended",
+      "settings": {
+        "allowed_profiles": [
+          "acme-staging-ro",
+          "acme-prod-ro"
+        ],
+        "blocked_profiles": [
+          "acme-staging-ro"
+        ],
+        "profile": "acme-staging-ro"
+      },
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "script": "print(1)"
+        },
+        "original_input": {}
+      },
+      "expected": "deny"
+    }
+  ]
+}
