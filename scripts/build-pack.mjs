@@ -9,7 +9,7 @@ const format2 = 'shared/build-format-2.mjs';
 const recipes = {
   '1password': [format2, '1password'],
   android: ['android/build-action-settings.mjs'],
-  ansible: ['ansible/build-allow-by-default.mjs'],
+  ansible: ['ansible/build-action-settings.mjs'],
   apple: ['apple/build-action-settings.mjs'],
   aws: ['aws/build-action-settings.mjs'],
   'aws-cdk-sam': ['aws-cdk-sam/build-action-settings.mjs'],
