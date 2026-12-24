@@ -10,7 +10,7 @@ const recipes = {
   '1password': [format2, '1password'],
   android: [format2, 'android'],
   ansible: ['ansible/build-allow-by-default.mjs'],
-  apple: [format2, 'apple'],
+  apple: ['apple/build-action-settings.mjs'],
   aws: [format2, 'aws'],
   'aws-cdk-sam': [format2, 'aws-cdk-sam'],
   baseline: ['baseline/build-docker-reviews.mjs'],
