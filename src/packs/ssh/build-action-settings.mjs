@@ -72,8 +72,20 @@ function newRules() {
   const rsyncSingle = regex('-[avzhrtnPcCiuxSWpgoDHAX46lqm]+|--(?:archive|verbose|compress|progress|partial|stats|human-readable|dry-run|checksum|itemize-changes|update|ignore-existing|size-only|mkpath|recursive|times|links|perms|quiet)|--(?:exclude|include|info|bwlimit|max-size|min-size)=[^/~:][^:]*');
   const rsyncLeads = optionLeads(rsyncSingle, [[{one_of: ['--exclude', '--include']}, regex('[^:-][^:]*')]], 3);
 
+  // A local copy has no host to find, so one grammar takes any number of
+  // options and sources and checks every operand. It refuses other options.
+  const localCopy = {kind: 'options', prefix: [],
+    flags: [...[...'avzhrtnPcCiuxSWpgoDHAX46lqm'].map(letter => `-${letter}`), ...['archive', 'verbose', 'compress', 'progress', 'partial', 'stats',
+      'human-readable', 'dry-run', 'checksum', 'itemize-changes', 'update', 'ignore-existing', 'size-only', 'mkpath', 'recursive', 'times', 'links',
+      'perms', 'quiet'].map(name => `--${name}`)],
+    values: ['--exclude', '--include', '--info', '--bwlimit', '--max-size', '--min-size'],
+    operands: {match: regex('[^:-][^:]*'), min: 2, max: 64}};
+  const rsyncLocal = {...rule('rsync-local', program('rsync'), localCopy, {decision: 'allow', reason: 'Copy files inside the project.'}),
+    requirements: {argument_paths: {grammar: localCopy, operands: writable}},
+    on_unmet: {decision: 'ask', message: 'Name files inside the approved folders, away from protected settings.'}};
+
   const copies = (name, leads, values) => leads.flatMap((lead, index) => [
-    allow(`${name}-local-${index}`, name, [...lead, local, local], none, 'Copy files inside the project.', paths([0, 1], writable, values)),
+    ...(name === 'rsync' ? [] : [allow(`${name}-local-${index}`, name, [...lead, local, local], none, 'Copy files inside the project.', paths([0, 1], writable, values))]),
     {...allow(`${name}-upload-${index}`, name, [...lead, local, remote], none, 'Copy project files to a listed host.', paths([0], readable, values)), when},
     {...allow(`${name}-upload-two-${index}`, name, [...lead, local, local, remote], none, 'Copy project files to a listed host.', paths([0, 1], readable, values)), when},
     {...allow(`${name}-download-${index}`, name, [...lead, remote, local], none, 'Copy files from a listed host into the project.', paths([1], writable, values)), when},
@@ -81,6 +93,7 @@ function newRules() {
   return [
     ...copies('scp', scpLeads, ['-P']),
     ...copies('rsync', rsyncLeads, ['--exclude', '--include']),
+    rsyncLocal,
     allow('ssh-keygen-fingerprint', 'ssh-keygen', [{one_of: ['-lf', '-lvf']}, regex('[^-].*')], none, 'Show a key\'s fingerprint.', paths([0], readable)),
     allow('ssh-keygen-fingerprint-split', 'ssh-keygen', ['-l', '-f', regex('[^-].*')], none, 'Show a key\'s fingerprint.', paths([0], readable)),
     allow('ssh-keygen-find-host', 'ssh-keygen', ['-F', regex('[^-].*')], none, 'Look up a known host.'),
@@ -136,7 +149,8 @@ that would ask if named itself.
 
 ## Allowed without a setting
 
-Copies between project folders with \`scp\` and \`rsync\`, key fingerprints,
+Copies between project folders with \`scp\` and \`rsync\`, the latter from any
+number of sources and with any number of the options above, key fingerprints,
 known-host lookups, and listing the keys an agent holds.
 
 ## Always asks

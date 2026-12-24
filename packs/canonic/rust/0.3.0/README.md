@@ -17,6 +17,31 @@ build script. A published version can be yanked but not replaced.
 `cargo clean` no longer asks, since its target folder must already be inside
 the approved write folders. Outside them it is refused, as before.
 
+## Allowed by default
+
+Project aliases, Cargo plugins and options this pack does not name run without
+asking. 0.2.15 asked for all of them:
+
+```sh
+cargo xtask check-notices
+cargo machete
+cargo build --timings
+```
+
+They run project code, as `cargo run` and `cargo test` do. These still ask:
+
+- a working folder, file or path option outside the approved folders, or a
+  protected file such as `.env`. Arguments of the program that `cargo run`
+  or `cargo test` starts are not checked;
+- `cargo yank`, `owner`, `login`, `logout`, `config` and `uninstall`;
+- `--git` with `add` or `install`, and other registries;
+- `--config` and `-Z`;
+- `cargo nextest self`, `--debugger`, `--tracer`, `--user-config-file` and
+  `--tool-config-file`;
+- `cargo watch -s` or `--`, which run any command;
+- `cargo release --execute` and `cargo workspaces publish`, which publish
+  crates, tag and push.
+
 Everything else carries forward from [0.2.15](../0.2.15/README.md).
 
 Regenerate with `npm run build:pack -- rust`.

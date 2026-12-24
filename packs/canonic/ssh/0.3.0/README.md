@@ -21,7 +21,8 @@ that would ask if named itself.
 
 ## Allowed without a setting
 
-Copies between project folders with `scp` and `rsync`, key fingerprints,
+Copies between project folders with `scp` and `rsync`, the latter from any
+number of sources and with any number of the options above, key fingerprints,
 known-host lookups, and listing the keys an agent holds.
 
 ## Always asks
