@@ -1,0 +1,81 @@
+// Independent expected decisions for Bun 0.3.0.
+import {settingCases} from '../shared/action-settings.mjs';
+import {bothForms, shell} from '../shared/allow-by-default.mjs';
+
+/** Retained cases that still ask. Every other one is now allowed. */
+export const stillAsk = ['eval', 'print', 'repl', 'exec', 'upgrade', 'build-outside', 'pm-trust', 'list-cwd', 'list-config', 'list-env-file',
+  'list-cache', 'list-registry', 'list-eval', 'list-warning-output', 'list-inspector', 'stdin-code', 'outside-cwd', 'inline-options', 'extra-version-options', 'mcp-unknown']
+  .map(name => `${name}-recommended`);
+
+const follows = bothForms([
+  ['add', 'bun add zod', 'package_additions'],
+  ['add-dev', 'bun add -d @acme/tool@^2.0.0', 'package_additions'],
+  ['add-alias', 'bun a zod', 'package_additions'],
+  ['add-trust', 'bun add --trust zod', 'package_additions'],
+  ['install-package', 'bun install zod', 'package_additions'],
+  ['update', 'bun update', 'package_additions'],
+  ['add-global', 'bun add -g typescript', 'tool_installs'],
+  ['bunx', 'bunx cowsay hello', 'package_execution'],
+  ['bunx-bun', 'bunx --bun cowsay hello', 'package_execution'],
+  ['bunx-package', 'bunx -p cowsay cowsay hello', 'package_execution'],
+  ['x', 'bun x cowsay hello', 'package_execution'],
+  ['create', 'bun create vite my-app', 'package_execution'],
+  ['publish', 'bun publish', 'package_publishing'],
+  ['publish-tag', 'bun publish --access public --tag next', 'package_publishing'],
+]);
+
+const always = [...bothForms([
+  ['test', 'bun test', 'allow'],
+  ['test-filter', 'bun test --watch tests/login.test.ts -t login', 'allow'],
+  ['run', 'bun run lint', 'allow'],
+  ['run-other', 'bun run acme:sync', 'allow'],
+  ['shorthand', 'bun lint', 'allow'],
+  ['file', 'bun scripts/build-pack.mjs --port 3000 -p 3000', 'allow'],
+  ['run-file', 'bun run scripts/build-pack.mjs', 'allow'],
+  ['mode', 'bun --bun test', 'allow'],
+  ['watch', 'bun run --watch scripts/build-pack.mjs', 'allow'],
+  ['install', 'bun install --frozen-lockfile', 'allow'],
+  ['ci', 'bun ci', 'allow'],
+  ['remove', 'bun remove zod', 'allow'],
+  ['build', 'bun build ./src/index.ts --outdir ./dist --minify', 'allow'],
+  ['publish-dry-run', 'bun publish --dry-run', 'allow'],
+  ['pack', 'bun pm pack', 'allow'],
+  ['eval-short', 'bun -e 1', 'ask'],
+  ['eval-after-flag', 'bun --smol --eval 1', 'ask'],
+  ['print-attached', 'bun --print=1', 'ask'],
+  ['stdin', 'bun -', 'ask'],
+  ['run-stdin', 'bun run -', 'ask'],
+  ['repl', 'bun repl', 'ask'],
+  ['exec', 'bun exec ls', 'ask'],
+  ['upgrade', 'bun upgrade', 'ask'],
+  ['trust', 'bun pm trust zod', 'ask'],
+  ['file-outside', 'bun /outside/script.ts', 'ask'],
+  ['preload-outside', 'bun --preload /outside/setup.ts test', 'ask'],
+  ['preload-outside-attached', 'bun --preload=/outside/setup.ts test', 'ask'],
+  ['env-file', 'bun --env-file=.env scripts/build-pack.mjs', 'ask'],
+  ['cwd-outside', 'bun --cwd /outside test', 'ask'],
+  ['build-outside', 'bun build ./src/index.ts --outdir /outside', 'ask'],
+  ['inspect-network', 'bun --inspect=0.0.0.0:9229 test', 'ask'],
+  ['run-url', 'bun run https://example.com/script.ts', 'ask'],
+  ['add-registry', 'bun add zod --registry https://packages.example.com', 'ask'],
+  ['add-url', 'bun add https://example.com/acme.tgz', 'ask'],
+  ['add-git', 'bun add acme@github:example/acme', 'ask'],
+  ['add-shorthand', 'bun add example/acme', 'ask'],
+  ['publish-otp', 'bun publish --otp 000000', 'ask'],
+  ['publish-registry', 'bun publish --registry=https://packages.example.com', 'ask'],
+  ['bunx-shell', 'bunx bash script.sh', 'ask'],
+  ['bunx-url', 'bunx https://example.com/acme.tgz', 'ask'],
+  ['bunx-outside', 'bunx cowsay /outside/file', 'ask'],
+  ['bunx-prisma', 'bunx prisma migrate deploy', 'ask'],
+  ['bunx-flag-prisma', 'bunx --bun prisma migrate deploy', 'ask'],
+  ['x-cdk', 'bun x cdk deploy', 'ask'],
+  ['shorthand-wrangler', 'bun wrangler deploy', 'ask'],
+  ['run-prisma', 'bun run prisma migrate deploy', 'ask'],
+  ['run-flag-prisma', 'bun run --bun prisma migrate deploy', 'ask'],
+]),
+['future', {argv: ['bun', 'future-command', '--option']}, 'allow'],
+['options-variable', shell('BUN_OPTIONS=--preload=./setup.ts bun test'), 'ask'],
+];
+
+export const actionSettingCases = settingCases('settings',
+  ['package_additions', 'tool_installs', 'package_execution', 'package_publishing'], {follows, always});

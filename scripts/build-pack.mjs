@@ -15,7 +15,7 @@ const recipes = {
   'aws-cdk-sam': [format2, 'aws-cdk-sam'],
   baseline: ['baseline/build-docker-reviews.mjs'],
   box: [format2, 'box'],
-  bun: [format2, 'bun'],
+  bun: ['bun/build-action-settings.mjs'],
   cloudflare: [format2, 'cloudflare'],
   docker: ['docker/build-action-settings.mjs'],
   doppler: [format2, 'doppler'],

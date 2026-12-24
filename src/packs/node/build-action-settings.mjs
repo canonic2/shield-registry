@@ -10,6 +10,7 @@ import {actionSetting, allows, asks, findEntry, retainedCases, reviewWhen} from 
 import {contains, option, outsideValue, regex, rule, starts, wordCheck} from '../shared/allow-by-default.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
 import {writeRelease} from '../shared/build-format-2.mjs';
+import {otherPackage, remotePattern, shells} from '../shared/package-runners.mjs';
 import {pickSettings} from '../shared/package-settings.mjs';
 import {caseFileName} from '../shared/pack-format-2.mjs';
 import {actionSettingCases, nowAllowed} from './action-setting-cases.mjs';
@@ -39,9 +40,6 @@ const globals = ['npm-global', 'manager-global', ...['npm', 'manager'].flatMap(n
 export const changedRules = [...additions, ...publications, ...executions, ...browserRuns, ...browserInstalls, ...globals];
 
 const any = regex('(?s).*');
-const shells = ['bash', 'sh', 'zsh', 'fish', 'sudo', 'ssh', 'curl', 'wget'];
-// A package from somewhere other than the registry.
-const remotePattern = String.raw`(?:(?:[^-].*@)?(?:https?|git|git\+[a-z]+|ssh|file|link|github|gitlab|bitbucket|gist):.*|[^-].*@[\w.-]+/[\w.-]+(?:#.*)?)`;
 const remote = regex(`(?s)${remotePattern}`);
 const registry = option('--registry', '--userconfig', '--globalconfig');
 // More of the flags people add a package with. With `ask`, the review of
@@ -67,10 +65,8 @@ const runReason = 'Run Playwright and its browsers.';
 const installReason = 'Install Playwright browsers for this user account.';
 const globalInstall = {kind: 'options', prefix: [{one_of: ['install', 'i', 'add']}], flags: ['-g', '--global', '--ignore-scripts', '--no-audit', '--no-fund'],
   values: [], operands: {match: findEntry(old.rules, 'npm-install-add').conditions.arguments.operands.match, min: 1, max: 32}, require_any: ['-g', '--global']};
-// Prisma, Wrangler, AWS CDK and Supabase follow their own packs, or ask.
-const ownPack = {not: regex(String.raw`(?s)(?:-.*|(?:prisma7?|@prisma/prisma7|wrangler|cdk|aws-cdk|supabase)(?:@.*)?)`)};
-const programs = prefix => [['', [...prefix, ownPack]], ['-after-flag', [...prefix, regex('-.*'), ownPack]],
-  ['-after-package', [...prefix, {one_of: ['-p', '--package']}, any, ownPack]]];
+const programs = prefix => [['', [...prefix, otherPackage]], ['-after-flag', [...prefix, regex('-.*'), otherPackage]],
+  ['-after-package', [...prefix, {one_of: ['-p', '--package']}, any, otherPackage]]];
 const allow = (id, command, args, prefix, setting, reason, extra) => ({
   ...rule(id, command, args, {decision: 'allow', reason, ...wordCheck({prefix}), ...extra}), when: allows(setting)});
 
