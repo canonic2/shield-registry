@@ -31,7 +31,7 @@ const recipes = {
   codegraphcontext: [format2, 'codegraphcontext'],
   java: ['java/build-action-settings.mjs'],
   node: ['node/build-action-settings.mjs'],
-  'opensearch-elasticsearch': [format2, 'opensearch-elasticsearch'],
+  'opensearch-elasticsearch': ['opensearch-elasticsearch/build-action-settings.mjs'],
   opentofu: ['iac/build-action-settings.mjs', 'opentofu'],
   php: ['php/build-action-settings.mjs'],
   postgresql: ['postgresql/build-action-settings.mjs'],
