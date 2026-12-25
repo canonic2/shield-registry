@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "project-node-tests: defaults ask",
+      "settings": {},
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: trust first test",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts/node-host-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "project-node-tests: trust second test",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test --test-concurrency=2 scripts/node-project-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "project-node-tests: host access alone asks",
+      "settings": {
+        "codex_host_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts/node-host-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: both permissions",
+      "settings": {
+        "project_node_tests": "enabled",
+        "codex_host_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts/node-host-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "project-node-tests: legacy binding",
+      "settings": {
+        "host_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts/node-host-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "project-node-tests: missing file",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test missing.test.mjs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: directory",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: outside project",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test ../external.test.mjs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: unresolved test glob",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test 'scripts/*.test.mjs'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: startup preload",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test --import scripts/node-host-tests.test.mjs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: startup environment assignment",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "NODE_OPTIONS=--require=scripts/node-host-tests.test.mjs node --test",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "project-node-tests: shell chain",
+      "settings": {
+        "project_node_tests": "enabled"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "node --test scripts/node-host-tests.test.mjs && node --version",
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

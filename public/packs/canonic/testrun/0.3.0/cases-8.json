@@ -1,0 +1,262 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "program-device-connect-recommended",
+      "argv": [
+        "testrun",
+        "connect",
+        "--target",
+        "android:acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-browser-connect-recommended",
+      "argv": [
+        "testrun",
+        "browser",
+        "connect",
+        "--engine",
+        "chrome"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-terminal-connect-recommended",
+      "argv": [
+        "testrun",
+        "--json",
+        "connect",
+        "--kind=terminal",
+        "--program",
+        "/workspace/acme/tool"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-command-connect-home-recommended",
+      "argv": [
+        "/home/acme/.local/bin/testrun",
+        "connect",
+        "--program",
+        "/workspace/acme/tool",
+        "--kind",
+        "command"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-device-act-recommended",
+      "argv": [
+        "testrun",
+        "--target",
+        "android:acme",
+        "act",
+        "{\"action\":\"tap\",\"point\":{\"x\":0.5,\"y\":0.5}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-save-goal-recommended",
+      "argv": [
+        "testrun",
+        "disconnect",
+        "--target",
+        "terminal:one",
+        "--save-goal",
+        "acme.goal"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "program-suite-run-recommended",
+      "argv": [
+        "testrun",
+        "--json",
+        "suite",
+        "run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-snapshot-accept-recommended",
+      "argv": [
+        "testrun",
+        "snapshot",
+        "accept"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-mobile-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "targetId": "android:acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-http-target-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "connect",
+        "arguments": {
+          "kind": "mcp",
+          "url": "https://example.com/mcp"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-program-close-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "program-mcp-save-goal-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "disconnect",
+        "arguments": {
+          "targetId": "terminal:one",
+          "saveGoal": "acme.goal"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-suite-run-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "suite_run",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "program-mcp-snapshot-accept-recommended",
+      "mcp": {
+        "testrun": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/testrun",
+            "integration": "testrun"
+          },
+          "agents": {
+            "codex": "testrun"
+          },
+          "packs": {
+            "canonic/testrun": "testrun"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "testrun",
+        "tool": "snapshot_accept",
+        "arguments": {
+          "root": "/workspace/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

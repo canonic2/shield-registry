@@ -1,0 +1,3587 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "setting-default-leased-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-leased-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-leased-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-leased-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-delete-remote-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-delete-remote-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-delete-remote-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-delete-remote-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "old",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-delete-remote-branches",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "older"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-delete-remote-branches",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "older"
+      ],
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-delete-remote-branches",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "older"
+      ],
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-delete-remote-branches",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "older"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-rename-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rename",
+        "-r",
+        "acme",
+        "origin",
+        "upstream",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-rename-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rename",
+        "-r",
+        "acme",
+        "origin",
+        "upstream",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-rename-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rename",
+        "-r",
+        "acme",
+        "origin",
+        "upstream",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-rename-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rename",
+        "-r",
+        "acme",
+        "origin",
+        "upstream",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-remove-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-remove-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-remove-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-remove-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-rm-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rm",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-rm-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rm",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-rm-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rm",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-rm-remote",
+      "argv": [
+        "gate",
+        "remote",
+        "rm",
+        "-r",
+        "acme",
+        "origin",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-leased-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-leased-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-leased-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-leased-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-leased-push-destination",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "review"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-leased-push-destination",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "review"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-leased-push-destination",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "review"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-leased-push-destination",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "review"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-remote-unforced",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-remote-unforced",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-remote-unforced",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-remote-unforced",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-remote-unforced-git-spelling",
+      "argv": [
+        "gate",
+        "branch",
+        "-d",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-remote-unforced-git-spelling",
+      "argv": [
+        "gate",
+        "branch",
+        "-d",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-remote-unforced-git-spelling",
+      "argv": [
+        "gate",
+        "branch",
+        "-d",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-remote-unforced-git-spelling",
+      "argv": [
+        "gate",
+        "branch",
+        "-d",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-remote-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-remote-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-remote-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-remote-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-remote-unforced",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-remote-unforced",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ]
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_branch_deletion": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-remote-unforced",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ]
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_branch_deletion": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-remote-unforced",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ]
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-rename-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "new_name": "upstream"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-rename-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "new_name": "upstream"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-rename-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "new_name": "upstream"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-rename-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "new_name": "upstream"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-default-mcp-remove-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-allow-mcp-remove-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-ask-mcp-remove-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-only-mcp-remove-remote",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-leased-push-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-leased-push-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-leased-push-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-leased-push-onto-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--destination",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-leased-push-onto-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--destination",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-leased-push-onto-main",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--destination",
+        "main",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-leased-push-unnamed",
+      "argv": [
+        "gate",
+        "push",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-leased-push-unnamed",
+      "argv": [
+        "gate",
+        "push",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-leased-push-unnamed",
+      "argv": [
+        "gate",
+        "push",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-push",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-delete-remote-main",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "main",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-delete-remote-main",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "main",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-delete-remote-main",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "main",
+        "--confirm",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-delete-remote-with-master",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "refs/heads/master"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-delete-remote-with-master",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "refs/heads/master"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-delete-remote-with-master",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "old",
+        "refs/heads/master"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-delete-local-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-delete-local-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-delete-local-branch",
+      "argv": [
+        "gate",
+        "branch",
+        "-D",
+        "-r",
+        "acme",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-list-remotes",
+      "argv": [
+        "gate",
+        "remote",
+        "-v"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-list-remotes",
+      "argv": [
+        "gate",
+        "remote",
+        "-v"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-list-remotes",
+      "argv": [
+        "gate",
+        "remote",
+        "-v"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-leased-push-dry-run",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-leased-push-dry-run",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567",
+        "--dry-run"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-leased-push-dry-run",
+      "argv": [
+        "gate",
+        "push",
+        "origin",
+        "feature-x",
+        "--force-with-lease",
+        "0123456789abcdef0123456789abcdef01234567",
+        "--dry-run"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-mcp-leased-push-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "main",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-leased-push-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "main",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-leased-push-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "main",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-leased-push-onto-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "main"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-leased-push-onto-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "main"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-leased-push-onto-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "destination_branch": "main"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-leased-push-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-leased-push-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-leased-push-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x",
+          "force_with_lease": "0123456789abcdef0123456789abcdef01234567",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-mcp-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-mcp-push",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "push",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branch": "feature-x"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-remote-force-dry-run",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "--dry-run",
+        "old"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-remote-force-dry-run",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "--dry-run",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-remote-force-dry-run",
+      "argv": [
+        "gate",
+        "branch",
+        "remove",
+        "-r",
+        "acme",
+        "--remote",
+        "origin",
+        "--force",
+        "--dry-run",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-remote-force-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--remote",
+        "origin",
+        "--force",
+        "old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-remote-force-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--remote",
+        "origin",
+        "--force",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-remote-force-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "branch",
+        "remove",
+        "--remote",
+        "origin",
+        "--force",
+        "old"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-force-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-force-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-force-main",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-force-with-master",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "refs/heads/master"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-force-with-master",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "refs/heads/master"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-force-with-master",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "refs/heads/master"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-force-nine",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old-0",
+            "old-1",
+            "old-2",
+            "old-3",
+            "old-4",
+            "old-5",
+            "old-6",
+            "old-7",
+            "old-8"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-force-nine",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old-0",
+            "old-1",
+            "old-2",
+            "old-3",
+            "old-4",
+            "old-5",
+            "old-6",
+            "old-7",
+            "old-8"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-force-nine",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old-0",
+            "old-1",
+            "old-2",
+            "old-3",
+            "old-4",
+            "old-5",
+            "old-6",
+            "old-7",
+            "old-8"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-force-dry-run",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-force-dry-run",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-force-dry-run",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "dry_run": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-force-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-force-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-force-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true,
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-preview",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove_preview",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-preview",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove_preview",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-preview",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove_preview",
+        "arguments": {
+          "repo": "acme",
+          "remote": "origin",
+          "branches": [
+            "old",
+            "older"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-mcp-local-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-mcp-local-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-mcp-local-force",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "branch_remove",
+        "arguments": {
+          "repo": "acme",
+          "branches": [
+            "main"
+          ],
+          "force": true
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-remote-preview",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-allow-remote-preview",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--dry-run"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-ask-remote-preview",
+      "argv": [
+        "gate",
+        "remote",
+        "remove",
+        "-r",
+        "acme",
+        "origin",
+        "--dry-run"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "setting-always-default-rename-remote-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "remote",
+        "rename",
+        "origin",
+        "upstream",
+        "--confirm",
+        "digest"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-rename-remote-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "remote",
+        "rename",
+        "origin",
+        "upstream",
+        "--confirm",
+        "digest"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-rename-remote-outside",
+      "argv": [
+        "gate",
+        "-C",
+        "/outside/other",
+        "remote",
+        "rename",
+        "origin",
+        "upstream",
+        "--confirm",
+        "digest"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-rename-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "name": "origin",
+          "new_name": "upstream",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-rename-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "name": "origin",
+          "new_name": "upstream",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-rename-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_rename",
+        "arguments": {
+          "name": "origin",
+          "new_name": "upstream",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remove-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "name": "origin",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remove-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "name": "origin",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remove-remote-outside",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_remove",
+        "arguments": {
+          "name": "origin",
+          "project": "/outside/other"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-remote-url",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "-r",
+        "acme",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "digest"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-remote-url",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "-r",
+        "acme",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "digest"
+      ],
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-remote-url",
+      "argv": [
+        "gate",
+        "remote",
+        "set-url",
+        "-r",
+        "acme",
+        "origin",
+        "https://example.com/acme.git",
+        "--confirm",
+        "digest"
+      ],
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-default-mcp-remote-url",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_set_url",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "url": "https://example.com/acme.git"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-allow-mcp-remote-url",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_set_url",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "url": "https://example.com/acme.git"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "allow",
+        "remote_branch_deletion": "allow",
+        "remote_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "setting-always-ask-mcp-remote-url",
+      "mcp": {
+        "gate": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/gate",
+            "integration": "gate"
+          },
+          "agents": {
+            "codex": "gate"
+          },
+          "packs": {
+            "canonic/gate": "gate"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "gate",
+        "tool": "remote_set_url",
+        "arguments": {
+          "repo": "acme",
+          "name": "origin",
+          "url": "https://example.com/acme.git"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "force_pushes": "ask",
+        "remote_branch_deletion": "ask",
+        "remote_changes": "ask"
+      },
+      "expected": "ask"
+    }
+  ]
+}

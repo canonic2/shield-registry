@@ -1,0 +1,954 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-os-version-recommended",
+      "argv": [
+        "opensearch-cli",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-elastic-version-recommended",
+      "argv": [
+        "elastic",
+        "version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-help-recommended",
+      "argv": [
+        "opensearch-cli",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-elastic-help-recommended",
+      "argv": [
+        "elastic",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-health-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "get",
+        "--path",
+        "_cluster/health",
+        "--profile",
+        "example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-leading-profile-recommended",
+      "argv": [
+        "opensearch-cli",
+        "-p",
+        "example",
+        "curl",
+        "get",
+        "-P",
+        "_cat/indices"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-interleaved-profile-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "--profile=example",
+        "delete",
+        "--path=example-index"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-search-body-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "get",
+        "--path",
+        "example/_search",
+        "--data=@query.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-bulk-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "post",
+        "--path=_bulk",
+        "--data=@bulk.ndjson"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-security-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "put",
+        "--path=_plugins/_security/api/internalusers/example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-snapshot-recommended",
+      "argv": [
+        "opensearch-cli",
+        "curl",
+        "post",
+        "--path=_snapshot/example/backup/_restore"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-profile-create-recommended",
+      "argv": [
+        "opensearch-cli",
+        "profile",
+        "create",
+        "--name=example",
+        "--endpoint=https://search.example.org"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-ad-create-recommended",
+      "argv": [
+        "opensearch-cli",
+        "ad",
+        "create",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-ad-start-recommended",
+      "argv": [
+        "opensearch-cli",
+        "ad",
+        "start",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-ad-delete-recommended",
+      "argv": [
+        "opensearch-cli",
+        "ad",
+        "delete",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-knn-recommended",
+      "argv": [
+        "opensearch-cli",
+        "knn",
+        "warmup",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-search-recommended",
+      "argv": [
+        "elastic",
+        "stack",
+        "es",
+        "search",
+        "--index=example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-es-alias-search-recommended",
+      "argv": [
+        "elastic",
+        "es",
+        "search",
+        "--input-file=./query.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-es-long-alias-recommended",
+      "argv": [
+        "elastic",
+        "elasticsearch",
+        "bulk",
+        "--input-file=./bulk.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-leading-context-recommended",
+      "argv": [
+        "elastic",
+        "--use-context=example",
+        "es",
+        "search"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-es-interleaved-config-recommended",
+      "argv": [
+        "elastic",
+        "stack",
+        "--config-file",
+        "/outside/config.yml",
+        "es",
+        "delete",
+        "--index=example",
+        "--id=1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-script-recommended",
+      "argv": [
+        "elastic",
+        "es",
+        "scripts-painless-execute",
+        "--input-file=./script.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-index-delete-recommended",
+      "argv": [
+        "elastic",
+        "es",
+        "indices",
+        "delete",
+        "--index=example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-snapshot-recommended",
+      "argv": [
+        "elastic",
+        "es",
+        "snapshot",
+        "restore",
+        "--repository=example",
+        "--snapshot=example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-security-recommended",
+      "argv": [
+        "elastic",
+        "es",
+        "security",
+        "create-api-key",
+        "--name=example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-config-recommended",
+      "argv": [
+        "elastic",
+        "config",
+        "show"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-node-recommended",
+      "argv": [
+        "elasticsearch-node",
+        "unsafe-bootstrap"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-shard-recommended",
+      "argv": [
+        "elasticsearch-shard",
+        "remove-corrupted-data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-users-recommended",
+      "argv": [
+        "elasticsearch-users",
+        "useradd",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-keystore-recommended",
+      "argv": [
+        "elasticsearch-keystore",
+        "show",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-keystore-recommended",
+      "argv": [
+        "opensearch-keystore",
+        "add",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-plugin-recommended",
+      "argv": [
+        "opensearch-plugin",
+        "install",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-es-server-recommended",
+      "argv": [
+        "elasticsearch",
+        "-Epath.data=/outside/data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-os-server-recommended",
+      "argv": [
+        "opensearch",
+        "-Epath.data=/outside/data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-native-help-recommended",
+      "argv": [
+        "elasticsearch-keystore",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-os-future-recommended",
+      "argv": [
+        "opensearch-cli",
+        "future",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-elastic-future-recommended",
+      "argv": [
+        "elastic",
+        "future",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-npm-launch-recommended",
+      "argv": [
+        "npx",
+        "-y",
+        "@elastic/cli@0.7.0",
+        "es",
+        "search"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "http-health-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-cat-indices-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://127.0.0.1:9200/_cat/indices?v=true",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-https-health-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "https://localhost:9200/_cluster/health",
+        "method": "HEAD",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-search-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example/_search",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-document-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example/_doc/1",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-cluster-settings-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/settings",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-security-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_security/api_key",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-os-security-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_plugins/_security/api/internalusers",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-legacy-security-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_opendistro/_security/api/internalusers",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-snapshot-read-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_snapshot/example",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-search-post-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example/_search",
+        "method": "POST",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-index-document-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example/_doc/1",
+        "method": "PUT",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-bulk-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_bulk",
+        "method": "POST",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-delete-query-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example/_delete_by_query",
+        "method": "POST",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-delete-index-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/example",
+        "method": "DELETE",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-snapshot-restore-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_snapshot/example/backup/_restore",
+        "method": "POST",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-snapshot-delete-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_snapshot/example/backup",
+        "method": "DELETE",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-settings-write-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/settings",
+        "method": "PUT",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-remote-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "https://search.example.org:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-wrong-port-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9201/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-lookalike-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost.example.org:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-subdomain-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://search.localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-encoded-path-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster%2fhealth",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-traversal-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health/../../example/_search",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "http-unknown-method-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "OPTIONS",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-no-opt-in-0-recommended",
+      "settings": {},
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "http-no-opt-in-1-recommended",
+      "settings": {
+        "local_http": false
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "none"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "redirect-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {
+          "redirects": "follow"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "missing-redirect-evidence-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "web",
+        "action": "fetch",
+        "url": "http://localhost:9200/_cluster/health",
+        "method": "GET",
+        "query": null,
+        "conditions": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "shell-health-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "curl -fsS http://localhost:9200/_cluster/health",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shell-query-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "curl -s http://localhost:9200/example/_search",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shell-write-recommended",
+      "settings": {
+        "local_http": true
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "curl -X DELETE http://localhost:9200/example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unclassified-recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "search",
+        "tool": "search",
+        "arguments": {
+          "query": "example"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

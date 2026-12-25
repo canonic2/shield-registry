@@ -1,0 +1,268 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "download-all-explicit-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--dir",
+        "evidence"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "download-all-options-first-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence",
+        "123456789"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "download-all-project-root-default-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-project-root-explicit-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-outside-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-protected-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unconfigured-recommended",
+      "settings": {},
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-unlisted-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "outside/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-no-run-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-invalid-run-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "latest",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-repository-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--repo",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-repeated-directory-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--dir",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-all-wildcard-flag-recommended",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123456789",
+        "-R",
+        "acme/web",
+        "--pattern",
+        "*",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    }
+  ]
+}

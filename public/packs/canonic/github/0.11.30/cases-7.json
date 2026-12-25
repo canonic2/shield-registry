@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "scoped-compare-jq-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567",
+        "--jq",
+        "{status, ahead_by, behind_by}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-compare-get-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567",
+        "-X",
+        "GET"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-compare-dotted-refs-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/release.1...release.2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-compare-query-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567?page=2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "scoped-other-repo-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/outside/widgets/compare/main...release"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-other-host-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567",
+        "--hostname",
+        "outside.example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-dot-segment-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/./compare/main...release"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-parent-segment-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/../main...release"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-trailing-dot-query-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/.?page=2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-trailing-parent-query-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/..?page=2"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-trailing-parent-fragment-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/..#ref"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-encoded-dot-segment-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/%2e%2e/main...release"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-backslash-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...release\\branch"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-placeholder-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/{branch}...release"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "scoped-compare-post-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567",
+        "-X",
+        "POST"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "scoped-compare-jq-env-recommended",
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/widgets/compare/main...0123456789abcdef0123456789abcdef01234567",
+        "--jq",
+        "env.HOME"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

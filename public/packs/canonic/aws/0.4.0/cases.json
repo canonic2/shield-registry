@@ -1,0 +1,519 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "metadata-recommended",
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "logs-recommended",
+      "argv": [
+        "aws",
+        "logs",
+        "get-log-events",
+        "--log-group-name",
+        "acme",
+        "--log-stream-name",
+        "web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "data-recommended",
+      "argv": [
+        "aws",
+        "dynamodb",
+        "scan",
+        "--table-name",
+        "Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "deploy-recommended",
+      "argv": [
+        "aws",
+        "cloudformation",
+        "deploy",
+        "--stack-name",
+        "acme",
+        "--template-file",
+        "template.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "create-recommended",
+      "argv": [
+        "aws",
+        "ec2",
+        "create-vpc",
+        "--cidr-block",
+        "10.0.0.0/16"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "execute-recommended",
+      "argv": [
+        "aws",
+        "lambda",
+        "invoke",
+        "--function-name",
+        "acme",
+        "out.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "policy-recommended",
+      "argv": [
+        "aws",
+        "iam",
+        "attach-role-policy",
+        "--role-name",
+        "acme",
+        "--policy-arn",
+        "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "presign-recommended",
+      "argv": [
+        "aws",
+        "s3",
+        "presign",
+        "s3://acme/example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "key-grant-recommended",
+      "argv": [
+        "aws",
+        "kms",
+        "create-grant",
+        "--key-id",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "key-destruction-recommended",
+      "argv": [
+        "aws",
+        "kms",
+        "schedule-key-deletion",
+        "--key-id",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sso-recommended",
+      "argv": [
+        "aws",
+        "sso",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "delete-recommended",
+      "argv": [
+        "aws",
+        "ec2",
+        "terminate-instances",
+        "--instance-ids",
+        "i-0123"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "purge-recommended",
+      "argv": [
+        "aws",
+        "sqs",
+        "purge-queue",
+        "--queue-url",
+        "https://example.com/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "secret-recommended",
+      "argv": [
+        "aws",
+        "secretsmanager",
+        "get-secret-value",
+        "--secret-id",
+        "acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "secret-endpoint-recommended",
+      "argv": [
+        "aws",
+        "secretsmanager",
+        "get-secret-value",
+        "--secret-id",
+        "acme",
+        "--endpoint-url",
+        "https://example.com"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "export-credentials-recommended",
+      "argv": [
+        "aws",
+        "configure",
+        "export-credentials"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "download-recommended",
+      "argv": [
+        "aws",
+        "s3",
+        "cp",
+        "s3://acme/example",
+        "out.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unknown-recommended",
+      "argv": [
+        "aws",
+        "future",
+        "operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "required-profile-recommended",
+      "argv": [
+        "aws",
+        "ec2",
+        "describe-instances"
+      ],
+      "settings": {
+        "profile": "acme-ro"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "matching-profile-recommended",
+      "argv": [
+        "aws",
+        "--profile",
+        "acme-ro",
+        "ec2",
+        "describe-instances"
+      ],
+      "settings": {
+        "profile": "acme-ro"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "blocked-profile-recommended",
+      "argv": [
+        "aws",
+        "--profile",
+        "acme-prod",
+        "ec2",
+        "describe-instances"
+      ],
+      "settings": {
+        "blocked_profiles": [
+          "acme-prod"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "wrong-region-recommended",
+      "argv": [
+        "aws",
+        "--region",
+        "eu-west-1",
+        "ec2",
+        "describe-instances"
+      ],
+      "settings": {
+        "regions": [
+          "us-east-1"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-knowledge-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___search_documentation",
+        "arguments": {
+          "search_phrase": "S3"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-script-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "script": "print(1)"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-tasks-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___get_tasks",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-presign-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___get_presigned_url",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-unknown-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___future",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-profile-default-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {},
+        "original_input": {}
+      },
+      "settings": {
+        "profile": "acme-ro"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-profile-wrong-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "aws_profile": "acme-admin"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "profile": "acme-ro"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-profile-null-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted-profile"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted-profile"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "aws_profile": null
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "profile": "acme-ro"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mcp-region-unverified-recommended",
+      "mcp": {
+        "hosted": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/aws",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "aws"
+          },
+          "packs": {
+            "canonic/aws": "hosted"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hosted",
+        "tool": "aws___run_script",
+        "arguments": {
+          "region": "us-east-1"
+        },
+        "original_input": {}
+      },
+      "settings": {
+        "regions": [
+          "us-east-1"
+        ]
+      },
+      "expected": "deny"
+    }
+  ]
+}

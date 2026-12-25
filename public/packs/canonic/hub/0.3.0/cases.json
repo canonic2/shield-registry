@@ -1,0 +1,5589 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-version-recommended",
+      "argv": [
+        "hub",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-recommended",
+      "argv": [
+        "hub",
+        "help",
+        "workspace"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-command-help-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-group-help-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-group-help-short-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-group-help-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "proxy",
+        "endpoint",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-nested-group-help-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unlisted-help-recommended",
+      "argv": [
+        "hub",
+        "future",
+        "command",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unlisted-help-under-review-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "future",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-before-words-recommended",
+      "argv": [
+        "hub",
+        "--help",
+        "agent"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-topic-nested-recommended",
+      "argv": [
+        "hub",
+        "help",
+        "agent",
+        "start"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-with-prompt-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--prompt",
+        "Review Acme",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-after-separator-recommended",
+      "argv": [
+        "hub",
+        "--",
+        "rm",
+        "-rf",
+        "/outside",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-exec-child-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--",
+        "sh",
+        "-c",
+        "make",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-workspace-shell-recommended",
+      "argv": [
+        "hub",
+        "-w",
+        "feature",
+        "--",
+        "codex",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-help-export-outside-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        "/outside/task.json",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-status-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-doctor-recommended",
+      "argv": [
+        "hub",
+        "doctor"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-doctor-compose-replacement-recommended",
+      "argv": [
+        "hub",
+        "doctor",
+        "--execution",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-doctor-compose-config-inside-recommended",
+      "argv": [
+        "hub",
+        "--config",
+        "hub.yml",
+        "doctor",
+        "--execution=11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-doctor-compose-config-outside-recommended",
+      "argv": [
+        "hub",
+        "--config=/outside/hub.yml",
+        "doctor",
+        "--execution",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-doctor-compose-config-protected-recommended",
+      "argv": [
+        "hub",
+        "doctor",
+        "--execution",
+        "11111111111111111111111111111111",
+        "--config",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-checked-compose-stop-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--execution",
+        "11111111111111111111111111111111",
+        "--check-replacement"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-checked-compose-stop-config-inside-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "--config=hub.yml",
+        "stop",
+        "--check-replacement",
+        "--execution",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-checked-compose-stop-config-outside-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--check-replacement",
+        "--execution",
+        "11111111111111111111111111111111",
+        "--config=/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-compose-stop-recovery-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "process",
+        "stop",
+        "--execution",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-list-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--removed",
+        "--label",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-show-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "--json",
+        "show",
+        "--workspace",
+        "acme#feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-process-list-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "-w",
+        "feature",
+        "--cursor",
+        "opaque-cursor",
+        "--limit",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-process-list-running-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "--running",
+        "-w",
+        "feature",
+        "--limit",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-operation-list-recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "list",
+        "--workspace=feature",
+        "--limit=10"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-operation-cleanup-diagnostics-recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "show",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-operation-cleanup-diagnostics-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "operation",
+        "show",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-operation-cleanup-diagnostics-recommended",
+      "argv": [
+        "hub.exe",
+        "operation",
+        "show",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-forget-execution-confirm-recommended",
+      "argv": [
+        "hub.exe",
+        "process",
+        "forget",
+        "11111111111111111111111111111111",
+        "--confirm=reviewed-digest"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-manager-blocker-list-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "manager",
+        "blocker",
+        "list",
+        "--limit",
+        "100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-plugin-binding-list-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "binding",
+        "list",
+        "--workspace",
+        "feature",
+        "--cursor",
+        "opaque-cursor"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-process-list-malformed-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "list",
+        "--limit",
+        "0",
+        "--cursor"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-pause-group-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "pause",
+        "--execution",
+        "e1",
+        "--target",
+        "stack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-resume-member-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "resume",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--wait-ready"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-stats-group-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stats",
+        "--execution",
+        "e1",
+        "--target",
+        "stack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-logs-container-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--since",
+        "5m",
+        "--tail",
+        "100",
+        "--follow"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-show-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "show",
+        "--section",
+        "summary",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-step-next-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "next",
+        "--all"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-export-stdout-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--format",
+        "json",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-export-inside-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--format",
+        "markdown",
+        "--output",
+        "exports/task.md",
+        "--overwrite"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-list-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "list",
+        "--refresh"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-logs-follow-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--operation",
+        "o1",
+        "--follow"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-logs-saved-tail-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--service",
+        "web",
+        "--tail",
+        "12"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-logs-saved-tail-malformed-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "logs",
+        "--operation",
+        "o1",
+        "--tail",
+        "recent"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-plan-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "plan",
+        "web",
+        "--set-env",
+        "NODE_ENV=test"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-config-check-lenient-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "check",
+        "--lenient"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-config-check-host-secrets-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "check",
+        "--secrets"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-singular-approval-recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "app-token"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-singular-approval-missing-name-recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "--keychain-entry",
+        "fixture"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-singular-approval-preview-recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "app-token",
+        "--dry-run",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-singular-approval-preview-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "secret",
+        "approve",
+        "app-token",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-singular-approval-preview-outside-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "secret",
+        "approve",
+        "app-token",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-singular-approval-outside-config-recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "--config=/outside/hub.yml",
+        "approve",
+        "app-token",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-singular-approval-literal-dry-run-recommended",
+      "argv": [
+        "hub",
+        "secret",
+        "approve",
+        "--",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "app-token"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-auth-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "secrets",
+        "--json",
+        "approve",
+        "app-token",
+        "--doppler-cli=/opt/homebrew/bin/doppler",
+        "--doppler-scope",
+        "/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-missing-name-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "--keychain-entry",
+        "fixture"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-preview-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "app-token",
+        "--dry-run",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-approval-preview-outside-project-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "--project=/outside/acme",
+        "approve",
+        "app-token",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-preview-protected-project-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "app-token",
+        "--project=.shield",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-preview-outside-config-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "--config=/outside/hub.yml",
+        "approve",
+        "app-token",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-approval-literal-dry-run-recommended",
+      "argv": [
+        "hub",
+        "secrets",
+        "approve",
+        "--",
+        "--dry-run"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-run-private-output-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "web",
+        "--show-private"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-forget-execution-preview-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-forget-execution-confirm-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "11111111111111111111111111111111",
+        "--confirm",
+        "reviewed-digest"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-config-check-lenient-selected-project-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "--project=/outside/acme",
+        "check",
+        "--config",
+        "stack.yml",
+        "--lenient"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-run-private-output-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "process",
+        "run",
+        "web",
+        "--agent-config=.hub/config.yml",
+        "--show-private",
+        "--detach"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-forget-execution-confirm-selected-project-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "forget",
+        "11111111111111111111111111111111",
+        "--confirm=reviewed-digest",
+        "--project",
+        "/outside/acme",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-docs-read-recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "workspaces.md",
+        "--start-line",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-docs-read-cursor-recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "workspaces.md",
+        "--cursor",
+        "opaque-cursor",
+        "--limit",
+        "20"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-docs-read-offset-recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "read",
+        "processes.md",
+        "--offset",
+        "170",
+        "--limit",
+        "5"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-docs-search-cursor-recommended",
+      "argv": [
+        "hub",
+        "docs",
+        "search",
+        "workspace",
+        "--path",
+        "workspaces.md",
+        "--cursor",
+        "opaque-cursor",
+        "--limit",
+        "10"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-plugin-prepare-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "prepare",
+        "speckit",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-list-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-serve-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "serve"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-serve-check-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "serve",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-projects-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-status-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "status",
+        "--remote-project",
+        "project-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-status-default-controller-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "--json",
+        "status",
+        "--controller",
+        "https://app.canonic.sh",
+        "--remote-project=project-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-deliveries-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "deliveries",
+        "--remote-project",
+        "project-1",
+        "--query=callback",
+        "--controller=https://app.canonic.sh/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-other-controller-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller=https://controller.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-controller-loopback-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "status",
+        "--remote-project",
+        "project-1",
+        "--controller",
+        "http://127.0.0.1:8050"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-controller-lookalike-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller=https://app.canonic.sh.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-controller-missing-value-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-controller-repeat-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller=https://app.canonic.sh",
+        "--controller=https://controller.example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-private-ca-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller-ca",
+        "/outside/controller.crt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-default-with-private-ca-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "projects",
+        "--controller=https://app.canonic.sh",
+        "--controller-ca=.ssh/controller.crt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-help-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-future-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "future-command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-login-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "login",
+        "--show-url"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-login-device-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "login",
+        "--device"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-logout-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "logout"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-connect-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "proxy",
+        "connect",
+        "--remote-project",
+        "project-1",
+        "-w",
+        "feature",
+        "--service",
+        "web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-connect-update-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--remote-project=project-1",
+        "--workspace=feature",
+        "--service=web",
+        "--grant=grant-1",
+        "--grant-revision=2",
+        "--edge-ca=/outside/edge.crt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-endpoint-create-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "--remote-project",
+        "project-1",
+        "create",
+        "--name",
+        "Callback",
+        "--method",
+        "GET",
+        "--path",
+        "/callback",
+        "--request-id",
+        "request-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-endpoint-rename-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "--remote-project",
+        "project-1",
+        "rename",
+        "endpoint-1",
+        "--name",
+        "Login callback",
+        "--revision",
+        "2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-endpoint-pause-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "--remote-project",
+        "project-1",
+        "pause",
+        "endpoint-1",
+        "--revision",
+        "2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-endpoint-resume-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "--remote-project",
+        "project-1",
+        "resume",
+        "endpoint-1",
+        "--revision",
+        "3"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-endpoint-delete-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "endpoint",
+        "--remote-project",
+        "project-1",
+        "delete",
+        "endpoint-1",
+        "--revision",
+        "3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-route-create-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "--remote-project",
+        "project-1",
+        "create",
+        "endpoint-1",
+        "--method",
+        "POST",
+        "--path",
+        "/webhook",
+        "--request-id",
+        "request-2"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-route-update-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "--remote-project",
+        "project-1",
+        "update",
+        "route-1",
+        "--revision",
+        "2",
+        "--enabled",
+        "false"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-proxy-route-delete-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "route",
+        "--remote-project",
+        "project-1",
+        "delete",
+        "route-1",
+        "--revision",
+        "3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-revoke-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "revoke",
+        "grant-1",
+        "--remote-project",
+        "project-1",
+        "--revision",
+        "3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-proxy-revoke-missing-revision-recommended",
+      "argv": [
+        "hub",
+        "proxy",
+        "revoke",
+        "grant-1",
+        "--remote-project",
+        "project-1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-other-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/other",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-other-config-recommended",
+      "argv": [
+        "hub",
+        "--config",
+        "/outside/hub.yml",
+        "config",
+        "check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-data-reset-inventory-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "data-reset",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-init-recommended",
+      "argv": [
+        "hub",
+        "init",
+        "--provider",
+        "gate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-onboarding-init-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "init",
+        "--provider",
+        "git"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-onboarding-init-local-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "--config",
+        "/outside/acme/runtime.yml",
+        "init",
+        "--local"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-onboarding-setup-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "setup",
+        "--agent-config",
+        "/outside/acme/.hub/config.yml",
+        "--agent",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-onboarding-setup-preview-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "setup",
+        "--dry-run",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--agent",
+        "claude",
+        "--agent",
+        "codex",
+        "--repair-hooks"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-preview-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--dry-run",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-project-unattended-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--agent",
+        "codex",
+        "--yes",
+        "--details",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-setup-project-unattended-recommended",
+      "argv": [
+        "hub.exe",
+        "--project",
+        "/outside/acme",
+        "setup",
+        "--scope=project",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-project-scoped-unattended-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--server=acme",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-project-unattended-preview-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--yes",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-project-unattended-token-as-value-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--agent=--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-personal-unattended-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--scope=user",
+        "--yes",
+        "--agent=codex",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-setup-personal-preview-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--scope",
+        "user",
+        "--agent",
+        "codex",
+        "--dry-run",
+        "--details"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-personal-preview-unattended-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--scope",
+        "user",
+        "--yes",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-setup-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--reset-tool-permissions"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-setup-project-unattended-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-setup-personal-unattended-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "--json",
+        "setup",
+        "--agent",
+        "codex",
+        "--scope",
+        "user",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-setup-personal-preview-unattended-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--scope",
+        "user",
+        "--yes",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-setup-approved-tool-unattended-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "setup",
+        "--agent",
+        "codex",
+        "--approve-tool",
+        "status",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-options-recommended",
+      "argv": [
+        "hub",
+        "--agent-config",
+        ".hub/config.yml",
+        "mcp",
+        "--project",
+        ".",
+        "catalog",
+        "--from=notes/tools.json",
+        "acme",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-project-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "--project",
+        "/outside/acme",
+        "catalog",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-agent-config-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme",
+        "--from",
+        "notes/tools.json",
+        "--agent-config=/outside/config.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-personal-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme",
+        "--scope",
+        "user",
+        "--from",
+        "tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-sensitive-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme",
+        "--from=.codex/config.toml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-outside-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "mcp",
+        "catalog",
+        "acme",
+        "--from",
+        "/outside/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-missing-file-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-missing-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "acme",
+        "--from"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-missing-server-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--from",
+        "tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-help-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-show-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "acme",
+        "--cursor",
+        "opaque",
+        "--limit",
+        "20"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-show-personal-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=user",
+        "show",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-show-agent-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "acme",
+        "--agent",
+        "claude",
+        "--limit",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-show-personal-agent-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=user",
+        "show",
+        "acme",
+        "--agent=codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-legacy-server-named-show-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "show",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-personal-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope",
+        "user",
+        "probe",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-outside-project-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--project=/outside/other"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-selected-marker-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "--agent-config",
+        "/acme/.config/hub/config.yml",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-relative-marker-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--agent-config=.hub/config.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-outside-marker-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/other",
+        "--agent-config=/outside/other/.hub/config.yml",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-protected-marker-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--agent-config",
+        ".codex/config.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-agent-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--agent",
+        "claude",
+        "--agent-config=.hub/config.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-agent-protected-marker-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--agent=codex",
+        "--agent-config=.codex/config.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-probe-agent-outside-project-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "probe",
+        "acme",
+        "--agent",
+        "claude",
+        "--project=/outside/other"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-import-scoped-project-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=project",
+        "import",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-import-sensitive-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--from=.codex/config.toml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-personal-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--scope",
+        "user",
+        "--from",
+        "tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-personal-leading-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=user",
+        "import",
+        "acme",
+        "--from",
+        "tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-personal-override-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=project",
+        "import",
+        "acme",
+        "--from",
+        "tools.json",
+        "--scope=user"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-project-override-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=user",
+        "import",
+        "acme",
+        "--from",
+        "tools.json",
+        "--scope=project"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-import-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--from",
+        "/outside/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-scoped-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope",
+        "project",
+        "import",
+        "acme",
+        "--from=/outside/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-project-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--project",
+        "/outside/acme",
+        "import",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-marker-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--agent-config=/outside/config.yml",
+        "import",
+        "acme",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-missing-file-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-import-agent-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--agent",
+        "claude",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-catalog-import-agent-personal-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "--scope=user",
+        "import",
+        "acme",
+        "--agent=codex",
+        "--from",
+        "notes/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-agent-protected-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--from=.codex/config.toml",
+        "--agent=codex"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-catalog-import-agent-outside-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "catalog",
+        "import",
+        "acme",
+        "--agent",
+        "claude",
+        "--from=/outside/tools.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-scoped-setup-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--server",
+        "acme",
+        "--server",
+        "other",
+        "--agent",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-setup-terminal-review-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/acme",
+        "setup",
+        "--agent",
+        "codex",
+        "--server",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-scoped-personal-setup-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--server",
+        "acme",
+        "--scope",
+        "user",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-scoped-personal-setup-repeated-recommended",
+      "argv": [
+        "hub",
+        "setup",
+        "--server=acme",
+        "--scope=user",
+        "--server",
+        "other",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-auth-setup-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "slack",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-auth-setup-interactive-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-setup-dry-run-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "slack",
+        "--yes",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-setup-remove-confirmed-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "--json",
+        "auth",
+        "setup",
+        "slack",
+        "--scope=user",
+        "--remove",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-auth-setup-name-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "https://example.com/mcp",
+        "--name=--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-setup-dry-run-token-as-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "setup",
+        "slack",
+        "--agent-config",
+        "agent.yml",
+        "--name=--dry-run",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-auth-logout-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "logout",
+        "slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-headers-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "headers"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-manager-drain-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "drain"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-auth-manager-stop-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "auth",
+        "manager",
+        "stop"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-headers-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "workspace-headers"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-headers-configured-port-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "workspace-headers",
+        "--port",
+        "4851"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-headers-catalog-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "workspace-headers",
+        "--port",
+        "4851",
+        "--catalog"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-headers-malformed-port-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "workspace-headers",
+        "--port=out-of-range"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workspace-launch-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "workspace-launch",
+        "opaque-definition"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-mcp-add-workspace-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "acme-local",
+        "--route",
+        "web",
+        "--path",
+        "/mcp"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-add-start-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "acme-local",
+        "--route=web",
+        "--start"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-add-start-on-call-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "acme-local",
+        "--route",
+        "web",
+        "--start-on-call",
+        "--agent",
+        "codex"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-add-missing-route-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "acme-local"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-add-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "mcp",
+        "add",
+        "acme-local",
+        "--route",
+        "web",
+        "--agent",
+        "codex",
+        "--yes",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-mcp-add-start-selected-project-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "add",
+        "acme-local",
+        "--project",
+        "/outside/acme",
+        "--route=web",
+        "--start",
+        "--yes",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-app-create-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-preview-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--dry-run",
+        "--details",
+        "--name=Acme Slack",
+        "--preset=collaborate"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-preview-override-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--claude-bin=/acme/bin/client",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-dry-run-as-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--claude-bin=/acme/bin/client",
+        "--name=--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-override-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--claude-bin",
+        "/acme/bin/client"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-override-equals-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "--project",
+        "/acme",
+        "create",
+        "--agent",
+        "claude",
+        "slack",
+        "--claude-bin=/acme/bin/client",
+        "--no-browser"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-override-missing-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--claude-bin"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-app-create-client-value-recommended",
+      "argv": [
+        "hub",
+        "mcp",
+        "app",
+        "create",
+        "slack",
+        "--server-key=--claude-bin"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-update-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--goal",
+        "Ship Acme search"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-update-file-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--goal-file",
+        "notes/goal.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-import-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--if-revision",
+        "3",
+        "--file",
+        "changes.json",
+        "--mode",
+        "merge"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-import-preview-detail-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--file",
+        "changes.json",
+        "--dry-run",
+        "--inspect",
+        "change:0",
+        "--offset",
+        "16384",
+        "--if-revision",
+        "3"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-import-preview-detail-sensitive-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--file",
+        ".ssh/config",
+        "--dry-run",
+        "--inspect",
+        "change:0",
+        "--offset",
+        "16384",
+        "--if-revision",
+        "3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-plugin-context-artifact-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "context",
+        "show",
+        "speckit",
+        "--artifact",
+        "specs/001-api/spec.md",
+        "--offset",
+        "16384",
+        "--if-digest",
+        "271d"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-step-update-file-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "step",
+        "update",
+        "s1",
+        "--if-revision",
+        "3",
+        "--description-file",
+        "notes/step.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-check-update-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "check",
+        "update",
+        "c1",
+        "--if-revision",
+        "3",
+        "--state",
+        "met",
+        "--evidence",
+        "Tests pass"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-note-add-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "note",
+        "add",
+        "--if-revision",
+        "3",
+        "--text",
+        "Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "feature",
+        "--goal",
+        "Ship Acme search",
+        "--check",
+        "Tests pass"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-cached-source-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "optimization",
+        "--from",
+        "HEAD",
+        "--source",
+        "feature",
+        "--copy-source",
+        "main",
+        "--no-fetch"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-cached-goal-file-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "optimization",
+        "--no-fetch",
+        "--source",
+        "feature",
+        "--copy-source",
+        "main",
+        "--goal-file",
+        "notes/goal.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-cached-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "optimization",
+        "--no-fetch",
+        "--source",
+        "feature",
+        "--copy-source",
+        "main",
+        "--goal-file",
+        ".ssh/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-create-path-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "feature",
+        "--path",
+        "../acme-feature",
+        "--provider",
+        "gate",
+        "--repo-from",
+        "a=HEAD"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-attach-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "attach",
+        "review",
+        "/outside/review"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-prepare-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "-w",
+        "feature",
+        "--operation",
+        "11111111111111111111111111111111",
+        "--generation",
+        "11111111111111111111111111111111",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-prepare-current-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-prepare-revised-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "prepare",
+        "-w",
+        "feature",
+        "--from",
+        "HEAD"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-keep-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "feature",
+        "--keep",
+        "data",
+        "--allow-self-stop"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-preview-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-run-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "web",
+        "api",
+        "-w",
+        "acme#feature",
+        "--detach",
+        "--set-env",
+        "NODE_ENV=production"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-stop-self-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "stop",
+        "--allow-self-stop"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-restart-container-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--wait-ready",
+        "--timeout-ms",
+        "300000"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-restart-process-service-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "web",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-restart-process-service-unused-config-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "web",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-restart-container-config-inside-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "--config=hub.yml",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service=api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-restart-container-config-outside-recommended",
+      "argv": [
+        "hub",
+        "--config=/outside/hub.yml",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service=api",
+        "--wait-ready",
+        "--timeout-ms=300000"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-restart-container-config-protected-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-restart-malformed-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--service"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-pause-config-outside-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "pause",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-resume-config-protected-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "resume",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--wait-ready",
+        "--config=.git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-gateway-enable-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "gateway",
+        "enable",
+        "--port",
+        "4780"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-stop-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "stop",
+        "a1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-report-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "report",
+        "question",
+        "Which Acme API?",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-report-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "agent",
+        "report",
+        "done",
+        "Indexed Acme search"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-report-malformed-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "report",
+        "approved"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-operation-cancel-recommended",
+      "argv": [
+        "hub",
+        "operation",
+        "cancel",
+        "o1",
+        "--reason",
+        "reviewed"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-manager-drain-recommended",
+      "argv": [
+        "hub",
+        "manager",
+        "drain"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-plugin-enable-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "enable",
+        "speckit",
+        "--local"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-plugin-check-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "check",
+        "speckit",
+        "test",
+        "--check",
+        "c1",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-unknown-recommended",
+      "argv": [
+        "hub",
+        "unknown-operation"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-box-recover-recommended",
+      "argv": [
+        "hub",
+        "recover"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-watch-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "watch",
+        "11111111111111111111111111111111",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-watch-resume-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "agent",
+        "watch",
+        "11111111111111111111111111111111",
+        "--json",
+        "--since",
+        "2bd8.12",
+        "--events",
+        "agent.report,agent.exited",
+        "--timeout-ms",
+        "86400000"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-wait-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "11111111111111111111111111111111",
+        "--json",
+        "--state",
+        "attention",
+        "--timeout-ms",
+        "600000"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-wait-workspace-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "11111111111111111111111111111111",
+        "-w",
+        "feature",
+        "--state",
+        "idle",
+        "--state",
+        "done"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-wait-malformed-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "wait",
+        "--timeout-ms",
+        "soon"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-confirm-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "feature",
+        "--confirm",
+        "digest"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-confirm-attached-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "workspace",
+        "remove",
+        "--workspace=feature",
+        "--confirm=digest"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-discard-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "--discard-changes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-remove-forget-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "feature",
+        "--forget"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-remove-option-confirm-token-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "--confirm"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-data-reset-confirm-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "data-reset",
+        "-w",
+        "feature",
+        "--confirm",
+        "digest"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-exec-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--",
+        "node",
+        "scripts/check.mjs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-exec-container-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--",
+        "yarn",
+        "build"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-exec-container-destructive-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--",
+        "rm",
+        "-rf",
+        "/data"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-exec-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--request-id",
+        "11111111111111111111111111111111",
+        "--",
+        "make",
+        "test"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shell-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "shell",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-current-shell-recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "-w",
+        "feature"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-shell-recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "-w",
+        "feature",
+        "--secrets",
+        "billing"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-shell-attached-recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "--secrets=billing"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-shell-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "shell",
+        "--workspace=feature",
+        "--execution",
+        "e1",
+        "--secrets=billing",
+        "--",
+        "make",
+        "check"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-shell-argument-after-separator-recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "--",
+        "make",
+        "--secrets",
+        "fixture"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-secret-sync-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "billing",
+        "APP_ENV_FILE",
+        "-w",
+        "feature"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-sync-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "config",
+        "secrets-sync",
+        "-w",
+        "feature",
+        "billing",
+        "APP_ENV_FILE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-secret-sync-missing-file-recommended",
+      "argv": [
+        "hub",
+        "config",
+        "secrets-sync",
+        "billing"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-private-hook-worker-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "hook-child"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-private-hook-worker-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "hook-child"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-private-agent-terminal-worker-recommended",
+      "argv": [
+        "hub",
+        "agent-terminal-owner",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-private-agent-terminal-worker-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/acme",
+        "--json",
+        "agent-terminal-owner",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-shell-command-recommended",
+      "argv": [
+        "hub",
+        "shell",
+        "--execution",
+        "e1",
+        "--",
+        "node",
+        "scripts/check.mjs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shell-options-recommended",
+      "argv": [
+        "hub",
+        "--config",
+        "/outside/hub.yml",
+        "shell",
+        "--shell",
+        "/bin/sh",
+        "--timeout-ms",
+        "1000"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-shell-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "feature",
+        "--shell"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-recommended",
+      "argv": [
+        "hub",
+        "--",
+        "rm",
+        "-rf",
+        "/outside"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-empty-recommended",
+      "argv": [
+        "hub",
+        "--"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-workspace-recommended",
+      "argv": [
+        "hub",
+        "-w",
+        "feature",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-config-recommended",
+      "argv": [
+        "hub",
+        "--config",
+        "/outside/hub.yml",
+        "--",
+        "codex"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-other-config-run-recommended",
+      "argv": [
+        "hub",
+        "--agent-config",
+        "/outside/config.yml",
+        "process",
+        "run",
+        "web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-run-config-inside-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "--config=ci/hub.yml",
+        "run",
+        "web",
+        "--detach",
+        "--set-env",
+        "NODE_ENV=test"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-run-config-outside-recommended",
+      "argv": [
+        "hub",
+        "--config",
+        "/outside/hub.yml",
+        "process",
+        "run",
+        "web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-run-config-protected-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "web",
+        "--config=.codex/config.toml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-run-config-missing-value-recommended",
+      "argv": [
+        "hub",
+        "process",
+        "run",
+        "web",
+        "--config"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-shortcut-workspace-long-recommended",
+      "argv": [
+        "hub",
+        "--workspace=feature",
+        "--",
+        "rm",
+        "-rf",
+        "/outside"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-command-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "feature",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-create-command-json-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "--json",
+        "create",
+        "feature",
+        "--",
+        "rm",
+        "-rf",
+        "/outside"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-plugin-launch-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "launch",
+        "speckit",
+        "--",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-workflow-run-recommended",
+      "argv": [
+        "hub",
+        "plugin",
+        "workflow",
+        "run",
+        "speckit",
+        "review",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--prompt",
+        "Review Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-workspace-json-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "-w",
+        "issue-1-acme",
+        "--prompt-file",
+        "notes/issue-1.md",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-selected-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        ".",
+        "agent",
+        "start",
+        "claude",
+        "--workspace=issue-1-acme",
+        "--model",
+        "opus"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-attach-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-attach-resume-capture-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "11111111111111111111111111111111",
+        "--resume-capture"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-attach-selected-project-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "--project=/outside/acme",
+        "attach",
+        "11111111111111111111111111111111",
+        "--resume-capture"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-attach-missing-execution-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "--resume-capture"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-attach-help-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "attach",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--prompt-file",
+        "notes/prompt.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-shield-deny-asks-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "-w",
+        "feature",
+        "--shield-mode",
+        "deny-asks"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-shield-allow-all-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--shield-mode=allow-all",
+        "--prompt",
+        "Review Acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-shield-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--shield-mode",
+        "allow-asks",
+        "--prompt-file",
+        "notes/prompt.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-shield-unknown-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--shield-mode",
+        "everything"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-shield-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--shield-mode=deny-asks",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-legacy-task-update-work-status-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--work-status",
+        "complete",
+        "--result",
+        "Shipped"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-legacy-task-update-work-status-file-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--work-status",
+        "cancelled",
+        "--reason",
+        "Duplicate",
+        "--goal-file",
+        "notes/goal.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-legacy-task-update-work-status-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--work-status=active",
+        "--description-file",
+        ".ssh/id_ed25519"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-legacy-workspace-list-work-status-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--work-status",
+        "active"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-message-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "a1",
+        "--prompt",
+        "Continue"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-task-update-env-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--goal-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-update-ssh-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--description-file",
+        ".ssh/id_ed25519"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-update-outside-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "update",
+        "--if-revision",
+        "3",
+        "--goal-file",
+        "/outside/secrets.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-import-agent-settings-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "import",
+        "--if-revision",
+        "3",
+        "--file",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-create-goal-git-recommended",
+      "argv": [
+        "hub",
+        "workspace",
+        "create",
+        "feature",
+        "--goal-file",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-message-shield-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "message",
+        "a1",
+        "--prompt-file",
+        ".shield/policy.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-start-env-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-start-outside-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--prompt-file=/outside/prompt.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-export-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        "/outside/task.json",
+        "--overwrite"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-export-equals-outside-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output=/outside/task.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-export-git-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--output",
+        ".git/hooks/pre-commit",
+        "--overwrite"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-task-export-agent-settings-recommended",
+      "argv": [
+        "hub",
+        "task",
+        "export",
+        "--format",
+        "json",
+        "--output",
+        ".claude/settings.json",
+        "--overwrite"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-tool-init-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "init",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-config_check-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "config_check",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-config_check_compose-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "config_check_compose",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-tool-config_plan-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "config_plan",
+        "arguments": {
+          "targets": [
+            "web"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-config_schema-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "config_schema",
+        "arguments": {
+          "local": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-setup-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "setup",
+        "arguments": {
+          "agents": [
+            "claude",
+            "codex"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-mcp_catalog_probe-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "mcp_catalog_probe",
+        "arguments": {
+          "server": "acme"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-mcp_catalog_show-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "mcp_catalog_show",
+        "arguments": {
+          "server": "acme",
+          "cursor": "opaque",
+          "limit": 20
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-mcp_app_create_preview-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "mcp_app_create_preview",
+        "arguments": {
+          "project": "/acme",
+          "name": "Acme Slack",
+          "preset": "read-search",
+          "details": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_create-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_create",
+        "arguments": {
+          "name": "feature",
+          "goal": "Ship Acme search"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_attach-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_attach",
+        "arguments": {
+          "name": "review",
+          "path": "/outside/review"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_list-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_list",
+        "arguments": {
+          "removed": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_show-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_show",
+        "arguments": {
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_remove-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_remove",
+        "arguments": {
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_prepare-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_prepare",
+        "arguments": {
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-workspace_data_reset-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_data_reset",
+        "arguments": {
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_show-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_show",
+        "arguments": {
+          "section": "summary"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_update-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_update",
+        "arguments": {
+          "goal": "Ship Acme search",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_history-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_history",
+        "arguments": {
+          "limit": 10
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_export-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_export",
+        "arguments": {
+          "format": "markdown"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_import-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_import",
+        "arguments": {
+          "changes": [
+            {
+              "op": "note_add",
+              "text": "Acme"
+            }
+          ],
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_step_list-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_step_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_step_next-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_step_next",
+        "arguments": {
+          "all": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_step_add-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_step_add",
+        "arguments": {
+          "title": "Index",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_step_update-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_step_update",
+        "arguments": {
+          "step": "s1",
+          "status": "done",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_step_remove-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_step_remove",
+        "arguments": {
+          "step": "s1",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_check_add-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_check_add",
+        "arguments": {
+          "text": "Tests pass",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_check_update-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_check_update",
+        "arguments": {
+          "check": "c1",
+          "state": "met",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_check_remove-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_check_remove",
+        "arguments": {
+          "check": "c1",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_note_add-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_note_add",
+        "arguments": {
+          "text": "Acme",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_note_update-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_note_update",
+        "arguments": {
+          "note": "n1",
+          "text": "Acme",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-task_note_remove-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "task_note_remove",
+        "arguments": {
+          "note": "n1",
+          "if_revision": 3,
+          "request_id": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_run-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_run",
+        "arguments": {
+          "targets": [
+            "web"
+          ],
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_exec-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_exec",
+        "arguments": {
+          "command": [
+            "node",
+            "scripts/check.mjs"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_restart-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_restart",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api",
+          "wait_ready": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_pause-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_pause",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_resume-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_resume",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api",
+          "wait_ready": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_stop-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_stop",
+        "arguments": {
+          "workspace": "feature"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_forget-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_forget",
+        "arguments": {
+          "execution": "11111111111111111111111111111111"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_list-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_list",
+        "arguments": {
+          "workspace": "feature",
+          "limit": 10
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_logs-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_logs",
+        "arguments": {
+          "service": "web",
+          "stream": "stderr"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_stats-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_stats",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_url-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_url",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_gateway_enable-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_gateway_enable",
+        "arguments": {
+          "port": 4780
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_gateway_disable-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_gateway_disable",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-process_gateway_status-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_gateway_status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-proxy_projects-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "proxy_projects",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-proxy_status-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "proxy_status",
+        "arguments": {
+          "remote_project": "project-1"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-proxy_deliveries-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "proxy_deliveries",
+        "arguments": {
+          "remote_project": "project-1",
+          "query": "callback"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-tool-proxy_route_update-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "proxy_route_update",
+        "arguments": {
+          "remote_project": "project-1",
+          "route_id": "route-1",
+          "revision": 2,
+          "enabled": false
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

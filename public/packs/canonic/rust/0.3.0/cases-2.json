@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "rustc-verbose-version-recommended",
+      "expected": "allow",
+      "argv": [
+        "rustc",
+        "-vV"
+      ]
+    },
+    {
+      "name": "build-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--package",
+        "example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "metadata-recommended",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version=1",
+        "--no-deps",
+        "--quiet"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "xtask-help-recommended",
+      "argv": [
+        "cargo",
+        "xtask",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "plain-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "shell-assignment-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-assignment-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-system-path-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/usr/bin/env RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-unknown-value-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env RUST_BACKTRACE=other cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-extra-assignment-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env RUST_BACKTRACE=1 RUSTC_WRAPPER=other cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-code-loading-assignment-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env NODE_OPTIONS=--require=./other.js cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-unset-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -u PATH RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-clear-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -i RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-separator-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -- RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-split-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -S 'RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::'",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-change-directory-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -C .. RUST_BACKTRACE=1 cargo nextest run --locked --lib acme::",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-outside-manifest-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env RUST_BACKTRACE=1 cargo nextest run --locked --lib acme:: --manifest-path=../Cargo.toml",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-unlisted-command-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env RUST_BACKTRACE=1 cargo clean",
+        "original_input": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,871 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "metadata-recommended",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "build-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "add-recommended",
+      "argv": [
+        "cargo",
+        "add",
+        "serde"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "fetch-recommended",
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "vendor-recommended",
+      "argv": [
+        "cargo",
+        "vendor",
+        "vendor"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "toolchain-fetch-recommended",
+      "argv": [
+        "cargo",
+        "+stable",
+        "fetch"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rustup-fetch-recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "fetch"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "clean-recommended",
+      "argv": [
+        "cargo",
+        "clean"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "install-recommended",
+      "argv": [
+        "cargo",
+        "install",
+        "acme-tool"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "login-recommended",
+      "argv": [
+        "cargo",
+        "login"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "registry-recommended",
+      "argv": [
+        "cargo",
+        "fetch",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "topic-help-recommended",
+      "argv": [
+        "cargo",
+        "help",
+        "test"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-recommended",
+      "argv": [
+        "cargo",
+        "future"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "protected-output-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--target-dir",
+        ".shield"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "outside-output-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--target-dir",
+        "/outside/build"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "rustfmt-primary-path-recommended",
+      "argv": [
+        "/opt/rust/bin/rustfmt",
+        "--check",
+        "src/lib.rs"
+      ],
+      "expected": "allow",
+      "settings": {
+        "rustfmt_executable": [
+          "/opt/rust/bin/rustfmt",
+          "/opt/rust-dev/bin/rustfmt"
+        ]
+      }
+    },
+    {
+      "name": "rustfmt-secondary-path-recommended",
+      "argv": [
+        "/opt/rust-dev/bin/rustfmt",
+        "--check",
+        "src/lib.rs"
+      ],
+      "expected": "allow",
+      "settings": {
+        "rustfmt_executable": [
+          "/opt/rust/bin/rustfmt",
+          "/opt/rust-dev/bin/rustfmt"
+        ]
+      }
+    },
+    {
+      "name": "rustfmt-unbound-path-recommended",
+      "argv": [
+        "/opt/other/bin/rustfmt",
+        "--check",
+        "src/lib.rs"
+      ],
+      "expected": "ask",
+      "settings": {
+        "rustfmt_executable": [
+          "/opt/rust/bin/rustfmt",
+          "/opt/rust-dev/bin/rustfmt"
+        ]
+      }
+    },
+    {
+      "name": "rustfmt-inline-config-recommended",
+      "argv": [
+        "/opt/rust-dev/bin/rustfmt",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "src/lib.rs"
+      ],
+      "expected": "ask",
+      "settings": {
+        "rustfmt_executable": [
+          "/opt/rust/bin/rustfmt",
+          "/opt/rust-dev/bin/rustfmt"
+        ]
+      }
+    },
+    {
+      "name": "nextest-focused-ignored-recommended",
+      "argv": [
+        "/acme/.cargo/bin/cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "--test",
+        "integration",
+        "--run-ignored",
+        "ignored-only",
+        "combined_setup_uses_scoped_reviews"
+      ],
+      "expected": "allow",
+      "settings": {
+        "cargo_executable": "/acme/.cargo/bin/cargo"
+      }
+    },
+    {
+      "name": "nextest-ignored-equals-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--run-ignored=only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-leaves-selector-validation-to-tool-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--run-ignored=future-mode"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-libtest-filter-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--",
+        "--ignored",
+        "--exact",
+        "module::test[2]"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-run-options-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "-j2",
+        "--retries",
+        "1",
+        "--no-tests=pass",
+        "--failure-output=final",
+        "--no-output-indent"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-live-output-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--no-capture",
+        "--cargo-quiet"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-list-options-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--test",
+        "integration",
+        "--filterset",
+        "test(smoke)",
+        "--run-ignored=all",
+        "--list-type=binaries-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-toolchain-recommended",
+      "argv": [
+        "/acme/.cargo/bin/cargo",
+        "+stable",
+        "nextest",
+        "run",
+        "--run-ignored=only",
+        "--test-threads=-2"
+      ],
+      "expected": "allow",
+      "settings": {
+        "cargo_executable": "/acme/.cargo/bin/cargo"
+      }
+    },
+    {
+      "name": "nextest-rustup-run-recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "nextest",
+        "run",
+        "--run-ignored=only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-coverage-recommended",
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "nextest",
+        "--run-ignored=ignored-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cargo-build-job-offset-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--jobs=-1"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cargo-test-default-jobs-recommended",
+      "argv": [
+        "cargo",
+        "test",
+        "-j",
+        "default",
+        "--",
+        "--nocapture"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-config-override-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--run-ignored=only",
+        "--config=build.rustc-wrapper=\"custom-wrapper\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-external-config-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--user-config-file",
+        "/outside/nextest.toml",
+        "--run-ignored=only"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-debugger-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--debugger=custom-debugger",
+        "--run-ignored=only"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-tracer-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--tracer",
+        "custom-tracer",
+        "--run-ignored=only"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-reuse-archive-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--archive-file",
+        "/outside/tests.tar.zst",
+        "--run-ignored=only"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-reuse-build-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--binaries-metadata",
+        "/outside/binaries.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-unbound-proxy-recommended",
+      "argv": [
+        "/acme/bin/cargo",
+        "nextest",
+        "run",
+        "--run-ignored=only"
+      ],
+      "expected": "ask",
+      "settings": {
+        "cargo_executable": "/acme/.cargo/bin/cargo"
+      }
+    },
+    {
+      "name": "nextest-protected-target-directory-recommended",
+      "argv": [
+        "/acme/.cargo/bin/cargo",
+        "nextest",
+        "run",
+        "--run-ignored=only",
+        "--target-dir=.shield"
+      ],
+      "expected": "deny",
+      "settings": {
+        "cargo_executable": "/acme/.cargo/bin/cargo"
+      }
+    },
+    {
+      "name": "nextest-outside-manifest-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--run-ignored=only",
+        "--manifest-path=/outside/Cargo.toml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-outside-target-spec-recommended",
+      "argv": [
+        "cargo",
+        "+stable",
+        "nextest",
+        "run",
+        "--target=/outside/custom.json",
+        "--run-ignored=only"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-outside-coverage-output-recommended",
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "nextest",
+        "--run-ignored=only",
+        "--output-path=/outside/report.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-listener-backtrace-recommended",
+      "argv": [
+        "/acme/.cargo/bin/cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "--test",
+        "integration",
+        "--stress-count",
+        "12",
+        "--no-fail-fast",
+        "--config",
+        "env.RUST_BACKTRACE=\"1\"",
+        "listener_test"
+      ],
+      "expected": "allow",
+      "settings": {
+        "cargo_executable": [
+          "/acme/.cargo/bin/cargo"
+        ]
+      }
+    },
+    {
+      "name": "nextest-changed-filter-and-diagnostics-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"full\"",
+        "-E",
+        "test(runtime)",
+        "--stress-duration=10s",
+        "--no-input-handler",
+        "--failure-output=final",
+        "-P",
+        "default"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-leading-backtrace-recommended",
+      "argv": [
+        "cargo",
+        "--config",
+        "env.RUST_BACKTRACE=\"0\"",
+        "nextest",
+        "run",
+        "--no-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-toolchain-backtrace-recommended",
+      "argv": [
+        "cargo",
+        "+stable",
+        "nextest",
+        "run",
+        "--config",
+        "env.RUST_LIB_BACKTRACE=\"1\"",
+        "--locked"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-rustup-backtrace-recommended",
+      "argv": [
+        "rustup",
+        "run",
+        "stable",
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"full\""
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-reporting-options-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--max-progress-running=0",
+        "--flaky-result=pass",
+        "--no-pager"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "nextest-backtrace-does-not-cover-compiler-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "--config=build.rustc=\"other\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-compiler-before-operation-recommended",
+      "argv": [
+        "cargo",
+        "--config=build.rustc=\"other\"",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-backtrace-does-not-cover-runner-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config",
+        "target.aarch64-apple-darwin.runner=\"other\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-backtrace-does-not-cover-debugger-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "--debugger=other"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-backtrace-does-not-cover-other-command-recommended",
+      "argv": [
+        "cargo",
+        "build",
+        "--config=env.RUST_BACKTRACE=\"1\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-backtrace-does-not-cover-response-file-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "@other"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-unknown-config-after-delimiter-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "--",
+        "--config=build.rustc=\"other\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "nextest-backtrace-protected-target-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "--target-dir=.shield"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "nextest-backtrace-outside-target-spec-recommended",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--config=env.RUST_BACKTRACE=\"1\"",
+        "--target=/outside/custom.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "global-options-metadata-trailing-quiet-recommended",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version=1",
+        "--offline",
+        "--no-deps",
+        "--quiet"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "global-options-metadata-trailing-verbose-color-recommended",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "-v",
+        "--color",
+        "never"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "global-options-tree-trailing-quiet-recommended",
+      "argv": [
+        "cargo",
+        "tree",
+        "--depth",
+        "1",
+        "--quiet",
+        "--color=never"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "global-options-local-metadata-trailing-quiet-recommended",
+      "argv": [
+        "/opt/rust/bin/cargo",
+        "metadata",
+        "--format-version=1",
+        "--offline",
+        "--no-deps",
+        "--quiet"
+      ],
+      "expected": "allow",
+      "settings": {
+        "cargo_executable": "/opt/rust/bin/cargo"
+      }
+    },
+    {
+      "name": "global-options-metadata-trailing-config-recommended",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--quiet",
+        "--config",
+        "build.rustc=\"other\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "global-options-local-metadata-trailing-config-recommended",
+      "argv": [
+        "/opt/rust/bin/cargo",
+        "metadata",
+        "--quiet",
+        "--config=build.rustc=\"other\""
+      ],
+      "expected": "ask",
+      "settings": {
+        "cargo_executable": "/opt/rust/bin/cargo"
+      }
+    },
+    {
+      "name": "review-reasons-info-recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "zip@9.9.0"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-info-quiet-recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "serde",
+        "--quiet"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-search-recommended",
+      "argv": [
+        "cargo",
+        "search",
+        "json",
+        "parser",
+        "--limit",
+        "5"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-toolchain-info-recommended",
+      "argv": [
+        "cargo",
+        "+nightly",
+        "info",
+        "serde"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-info-other-registry-recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "serde",
+        "--registry",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "review-reasons-info-config-override-recommended",
+      "argv": [
+        "cargo",
+        "info",
+        "serde",
+        "--config",
+        "net.git-fetch-with-cli=true"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "review-reasons-info-missing-crate-recommended",
+      "argv": [
+        "cargo",
+        "info"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-test-config-override-recommended",
+      "argv": [
+        "cargo",
+        "+nightly-2026-11-09",
+        "--config",
+        "packages/acme/.cargo/config.toml",
+        "test",
+        "--manifest-path",
+        "packages/acme/Cargo.toml",
+        "--locked",
+        "--lib",
+        "browser::cdp::",
+        "--",
+        "--test-threads=4"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "review-reasons-test-toolchain-recommended",
+      "argv": [
+        "cargo",
+        "+nightly-2026-11-09",
+        "test",
+        "--manifest-path",
+        "packages/acme/Cargo.toml",
+        "--locked",
+        "--lib",
+        "browser::cdp::",
+        "--",
+        "--test-threads=4"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "review-reasons-test-plain-recommended",
+      "argv": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "packages/acme/Cargo.toml",
+        "--locked",
+        "--lib",
+        "browser::cdp::",
+        "--",
+        "--test-threads=4"
+      ],
+      "expected": "allow"
+    }
+  ]
+}
