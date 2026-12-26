@@ -19,10 +19,20 @@ import { runTests } from '../test-support/runner.mjs';
 import { changedPaths, scriptSources, selectTests } from '../test-support/selection.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-// Remembers file paths only, never key material; ignored by Git.
-const settingsPath = resolve(root, '.release.local.json');
+// The versions the last full test run used; ignored by Git. Paths come from `.env`.
+const settingsPath = resolve(root, '.release-tested.json');
 // Accept pasted paths with surrounding quotes and a leading ~.
 const expand = path => resolve(path.trim().replace(/^(['"])(.*)\1$/, '$2').replace(/^~(?=$|\/)/, homedir()));
+
+/** The key and executable paths: an option wins over its `.env` variable. */
+export function releasePaths(options, env) {
+  const path = (option, variable) => {
+    const given = options[option] || env[variable];
+    return given ? expand(given) : undefined;
+  };
+  return {key: path('key', 'CANONIC_CATALOG_ED25519_PRIVATE_KEY_PATH'),
+    shield: path('shield', 'CANONIC_RELEASE_SHIELD_PATH'), hub: path('hub', 'CANONIC_RELEASE_HUB_PATH')};
+}
 
 /** Add the pack to the manifest and move the sequence one past the signed catalog. */
 export function planRelease(release, publishedSequence, path) {
@@ -49,15 +59,11 @@ function reportedVersion(executable, name) {
   return result.stdout.trim();
 }
 
-async function ask(prompt, given, remembered) {
-  if (given) return expand(given);
-  if (!process.stdin.isTTY) return remembered ?? '';
+async function ask(prompt) {
+  if (!process.stdin.isTTY) return '';
   const readline = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    // Prefill the last answer as editable input; Enter accepts it.
-    const pending = readline.question(`${prompt}: `);
-    if (remembered) readline.write(remembered);
-    const answer = (await pending).trim();
+    const answer = (await readline.question(`${prompt}: `)).trim();
     return answer ? expand(answer) : '';
   } finally { readline.close(); }
 }
@@ -88,10 +94,11 @@ async function main(args) {
 
   let settings = {};
   try { settings = JSON.parse(await readFile(settingsPath, 'utf8')); } catch {}
-  const key = await ask('Private signing key path', values.key, settings.key);
-  const shield = await ask('Shield binary path', values.shield, settings.shield);
-  const hub = values.hub ? expand(values.hub) : settings.hub;
-  if (!key || !shield) throw Error('Pass --key PATH and --shield PATH once; later releases reuse them');
+  const paths = releasePaths(values, process.env);
+  const key = paths.key ?? await ask('Private signing key path');
+  const shield = paths.shield ?? await ask('Shield binary path');
+  const {hub} = paths;
+  if (!key || !shield) throw Error('Copy .env.example to .env and set the Ed25519 key and Shield paths, or pass --key PATH and --shield PATH');
   const privateKey = createPrivateKey(await readFile(key));
   const publicKey = Buffer.from(createPublicKey(privateKey).export({format:'jwk'}).x,'base64url').toString('hex');
   if (privateKey.asymmetricKeyType !== 'ed25519'
@@ -122,9 +129,6 @@ async function main(args) {
   const sign = await checkPending(root, shield, pending, manifest);
   console.log(`Admitted ${pending.length} pending pack${pending.length === 1 ? '' : 's'} and their companion files.`);
 
-  const save = full => writeFile(settingsPath, JSON.stringify({ key, shield, ...(hub ? {hub} : {}),
-    ...(full ? { tested } : settings.tested ? { tested: settings.tested } : {}) }, null, 2) + '\n');
-  await save(false);
   if (!(await readFile(manifestPath)).equals(originalManifest))
     throw Error('release.json changed during pack admission; restart the release');
   await writeFile(manifestPath, manifest);
@@ -137,12 +141,12 @@ async function main(args) {
     : selectTests(await scriptSources(root), changedPaths(root), settings.tested?.hub !== tested.hub ? ['HUB_BINARY'] : []);
   if (selection.full) console.log(`Running every test: ${selection.reason}.`);
   else console.log(`Running ${selection.tests.length} affected test file${selection.tests.length === 1 ? '' : 's'}: ${selection.tests.join(', ') || 'none'}.`);
-  const paths = selection.full ? undefined : selection.tests;
-  if (paths?.length !== 0) {
+  const tests = selection.full ? undefined : selection.tests;
+  if (tests?.length !== 0) {
     console.log(`Test worker limit: ${jobs}.`);
-    if (await runTests(shield, paths, undefined, hub, jobs) !== 0) throw Error('Tests failed; nothing was signed');
+    if (await runTests(shield, tests, undefined, hub, jobs) !== 0) throw Error('Tests failed; nothing was signed');
   }
-  if (selection.full) await save(true);
+  if (selection.full) await writeFile(settingsPath, JSON.stringify({ tested }, null, 2) + '\n');
 
   const { catalog } = await sign(key, pqKey);
   const verified = await checkPublication(resolve(root, 'public'), (await readFile(resolve(root, 'keys/main.pub'), 'utf8')).trim());

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fullRunReason, planRelease } from '../../scripts/release.mjs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { fullRunReason, planRelease, releasePaths } from '../../scripts/release.mjs';
 import { releaseCommit, stuckRunMessage } from '../../src/registry/publish.mjs';
 
 test('Only a new Shield version reruns every test', () => {
@@ -15,6 +17,15 @@ test('Only a new Shield version reruns every test', () => {
   assert.equal(fullRunReason(tested, tested, true), '--full');
 });
 
+test('Release paths come from the environment, and an option wins', () => {
+  const env = {CANONIC_CATALOG_ED25519_PRIVATE_KEY_PATH: '/keys/main.pem', CANONIC_RELEASE_SHIELD_PATH: '/bin/shield',
+    CANONIC_RELEASE_HUB_PATH: ''};
+  assert.deepEqual(releasePaths({}, env), {key: '/keys/main.pem', shield: '/bin/shield', hub: undefined});
+  assert.deepEqual(releasePaths({shield: '/build/shield', hub: '/build/hub'}, env),
+    {key: '/keys/main.pem', shield: '/build/shield', hub: '/build/hub'});
+  assert.equal(releasePaths({}, {CANONIC_RELEASE_SHIELD_PATH: '~/bin/shield'}).shield, join(homedir(), 'bin/shield'));
+});
+
 test('A release commit names its new pack versions and refuses files outside the release', () => {
   const changed = ['README.md', 'packs/canonic/hub/0.1.19/cases.json', 'packs/canonic/hub/0.1.19/pack.yml',
     'packs/canonic/gate/0.2.16/pack.yml', 'public/catalog.json', 'release.json', 'scripts/hub-policy.mjs', 'tests/hub-pack.test.mjs'];
@@ -23,7 +34,7 @@ test('A release commit names its new pack versions and refuses files outside the
   // Builders and the test runner live in src/ and test-support/ and ship with the packs they build.
   assert.deepEqual(releaseCommit(['src/packs/aws/build.mjs', 'test-support/runner.mjs']).paths,
     ['src/packs/aws/build.mjs', 'test-support/runner.mjs']);
-  assert.throws(() => releaseCommit([...changed, '.release.local.json', 'notes.txt']), /\.release\.local\.json, notes\.txt/);
+  assert.throws(() => releaseCommit([...changed, '.release-tested.json', 'notes.txt']), /\.release-tested\.json, notes\.txt/);
   assert.throws(() => releaseCommit(['.shield/rules.yml']), /\.shield\/rules\.yml/);
 });
 

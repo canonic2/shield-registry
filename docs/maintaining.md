@@ -650,21 +650,26 @@ compatibility in the versioned guide before signing it.
 Keep the README and [documentation index](README.md) focused on current tasks;
 release history belongs in Git, the signed catalog and versioned pack guides.
 
+Before the first release on a machine, copy `.env.example` to `.env` and fill it
+in. `npm run release` loads it, and Git ignores it. It names the signing keys and
+the Shield and Hub executables, never key material.
+
 Run one release command for the batch, using one pending reference:
 
 ```sh
-npm run release -- canonic/PACK@VERSION --key /path/to/private-ed25519.pem --shield /absolute/path/to/shield
+npm run release -- canonic/PACK@VERSION
 ```
 
 Replace `PACK` and `VERSION` with the prepared pack. The command processes every
-manifest entry, not just that reference. It remembers paths, never key material,
-in ignored `.release.local.json`; later invocations can omit those options.
-Without a terminal it uses the remembered paths.
+manifest entry, not just that reference. `--key`, `--shield` and `--hub` replace a
+path from `.env` for one run. In a terminal it asks for a missing key or Shield
+path. The ignored `.release-tested.json` only records the versions that passed the
+last full test run.
 
 When a Hub candidate targets a newer interface than the installed executable,
 select the matching build with `--hub /absolute/path/to/hub`. The release helper
 checks that executable during preflight, forwards it to the suite's catalog
-comparison and remembers the path in `.release.local.json`.
+comparison. Set `CANONIC_RELEASE_HUB_PATH` in `.env` to use it every time.
 
 Run the same command with `--preflight` to inspect pending paths and verify the
 signing key, Shield executable and live publication without changing files:
