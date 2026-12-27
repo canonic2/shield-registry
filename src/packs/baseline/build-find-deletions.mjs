@@ -1,6 +1,7 @@
 // Baseline 0.21.30: decide `find -delete` by its folders, as `rm -r` is, for
 // issue #128, and explain a reader whose files Shield could not determine, for
-// issue #127.
+// issue #127. Read `diff` options after the files, for issue #130. Perl
+// substitutions, for issue #139, are in perl-scripts.mjs.
 //
 // Every `find` with `-delete` asked, also in the agent's own temporary folder,
 // where `rm -r` is allowed. Shield does not model what `-delete` removes, so a
@@ -12,6 +13,10 @@
 // variable it could not resolve, so the fallback no longer has any. The agent
 // hook then returns the request to the agent to rewrite, without a prompt. The
 // two forms with a cause of their own have their own rules.
+//
+// Shield's model of `diff` takes every word after the first file as a file, so
+// `diff A B --brief` was denied for a missing file. `read-diff` now leaves that
+// order to `read-diff-checked-operands`, which knows options from files.
 import {readFile} from 'node:fs/promises';
 import {isMain} from '../../main.mjs';
 import {findEntry, retainedCases} from '../shared/action-settings.mjs';
@@ -19,17 +24,19 @@ import {bothForms, regex, shell} from '../shared/allow-by-default.mjs';
 import {packDirectory} from '../shared/build-selector-compaction.mjs';
 import {writeRelease} from '../shared/build-format-2.mjs';
 import {caseFileName} from '../shared/pack-format-2.mjs';
+import {addPerlRules, perlCapabilities, perlCases, perlGuide, perlRules} from './perl-scripts.mjs';
 
 export const version = '0.21.30';
 export const previous = packDirectory('baseline', '0.21.29');
 export const directory = packDirectory('baseline', version);
 
 const [read, actions, reader, unparsed] = ['read-find', 'review-find-actions', 'shared-unsupported-cat', 'review-unparsed-known'];
+const diff = 'read-diff';
 const [deletion, unknown, rotating, listed] = ['remove-find', 'review-find', 'review-tail-rotating', 'review-wc-file-list'];
-export const changedRules = [read, actions, reader, unparsed];
-export const addedRules = [deletion, unknown, rotating, listed];
+export const changedRules = [read, actions, reader, unparsed, diff];
+export const addedRules = [deletion, unknown, rotating, listed, ...perlRules];
 export const addedGates = ['find-delete-folders'];
-export const addedCapabilities = ['preconditions-v1'];
+export const addedCapabilities = ['preconditions-v1', ...perlCapabilities];
 
 // Tests and actions that only select entries or print to standard output. An
 // option before the folder can follow links or name a folder, so few are listed.
@@ -80,6 +87,8 @@ export async function findDeletionsPack() {
   pack.version = version;
   pack.capabilities = [...pack.capabilities, ...addedCapabilities].sort();
   checkDeletions(pack);
+  // A later option no longer matches, as a third word or as the second file.
+  Object.assign(findEntry(pack.rules, diff).conditions.arguments, {parse: 'stop_at_operand', operands: {match: regex('-|[^-].*'), min: 2, max: 2}});
   const review = findEntry(pack.rules, actions);
   review.conditions.arguments.any_of = review.conditions.arguments.any_of.filter(token => token !== '-delete');
   review.guidance.message = 'These find actions run commands or write files, so they need approval; listing and reading do not.';
@@ -91,6 +100,7 @@ export async function findDeletionsPack() {
       'A log followed by name can be replaced by another file. Read it once, for example with tail -n 100 FILE, or follow the open file with tail -f FILE.'),
     readerRule(listed, 'wc', [regex('--files0-from(?:=.*)?')], 'Count files named in another file.',
       'Shield can’t check files that a list names. Name them in the command: wc -l FILE...'));
+  addPerlRules(pack);
   return pack;
 }
 
@@ -172,6 +182,23 @@ export const findDeletionCases = {schema_version: 2, cases: [
     ['substitution', shell('wc -l $(find docs -type f)'), 'ask'],
     ['variable', shell('cat $ACME_FILE'), 'ask'],
   ]),
+  ...named('diff', bothForms([
+    ['option-first', 'diff --brief README.md LICENSE', 'allow'],
+    ['option-last', 'diff README.md LICENSE --brief', 'allow'],
+    ['option-last-short', 'diff README.md LICENSE -q', 'allow'],
+    ['option-last-value', 'diff README.md LICENSE -U 3', 'allow'],
+    ['option-between', 'diff README.md -u LICENSE', 'allow'],
+    ['separator', 'diff --brief -- README.md LICENSE', 'allow'],
+    ['outside', 'diff README.md /outside/acme.txt', 'deny'],
+    ['outside-option-last', 'diff README.md /outside/acme.txt --brief', 'ask'],
+    ['climbing-option-last', 'diff README.md ../../acme.txt --brief', 'ask'],
+    ['credentials-option-last', 'diff README.md .ssh/acme --brief', 'ask'],
+    ['other-file-last', 'diff README.md --to-file=/outside/acme.txt', 'ask'],
+    // After --, every word is a file. This one would be in the project.
+    ['file-after-separator', 'diff -- README.md --brief', 'allow'],
+    ['outside-after-separator', 'diff -- README.md /outside/acme.txt', 'deny'],
+  ])),
+  ...perlCases,
 ]};
 
 export const caseFiles = async () => [...await retainedCases(previous, []), findDeletionCases]
@@ -216,6 +243,14 @@ way. Policy previews show Ask for these requests.
 The advice about rotating logs is only shown for \`tail -F\`, \`--retry\` and
 \`--follow\`. \`wc --files0-from\` has its own.
 
+## Options after the files in diff
+
+\`diff FILE1 FILE2 --brief\` is decided like \`diff --brief FILE1 FILE2\`. It was
+denied, because Shield took the option for a third file that doesn't exist. Every
+file is still checked. With the option last, a file outside the approved folders
+asks instead of being denied. After \`--\`, every word is a file.
+
+${perlGuide}
 Everything else follows [0.21.29](../0.21.29/README.md).
 
 Regenerate with \`npm run build:pack -- baseline\`.

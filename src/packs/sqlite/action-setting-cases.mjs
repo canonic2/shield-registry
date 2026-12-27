@@ -15,9 +15,9 @@ export const stillAsk = [
 ].map(name => `${name}-recommended`);
 
 /** Each row runs directly and through a shell, with single-quoted arguments. */
-const forms = rows => rows.flatMap(([name, argv, expected]) => [[name, {argv}, expected],
+export const forms = rows => rows.flatMap(([name, argv, expected]) => [[name, {argv}, expected],
   [`${name}-shell`, shell(argv.map(word => /^[\w./:-]+$/.test(word) ? word : `'${word.replaceAll("'", `'\\''`)}'`).join(' ')), expected]]);
-const sql = (name, statement, expected) => [name, ['sqlite3', 'data/app.db', statement], expected];
+export const sql = (name, statement, expected) => [name, ['sqlite3', 'data/app.db', statement], expected];
 
 const follows = forms([
   sql('insert', "INSERT INTO users(name) VALUES ('Ada');", 'data_changes'),

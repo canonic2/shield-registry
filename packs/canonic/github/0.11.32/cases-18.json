@@ -1,0 +1,672 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "release-list-plain-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "release-list-repo-json-limit-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--limit",
+        "40",
+        "--json",
+        "tagName,isDraft,isPrerelease,publishedAt"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "release-list-repo-equals-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "list",
+        "--repo=acme/widgets",
+        "-L",
+        "5"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "release-list-leading-repo-recommended",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/widgets",
+        "release",
+        "list",
+        "--exclude-drafts"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "release-list-listed-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--limit",
+        "10"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "release-list-unlisted-repository-recommended",
+      "argv": [
+        "gh",
+        "release",
+        "list",
+        "-R",
+        "acme/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "run-list-plain-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-list-long-filters-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--workflow",
+        "ci.yml",
+        "--branch",
+        "main",
+        "--status",
+        "failure",
+        "--event",
+        "push",
+        "--user",
+        "octocat",
+        "--limit",
+        "8",
+        "--json",
+        "databaseId,headSha,status,conclusion,url"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-list-listed-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--workflow",
+        "ci.yml",
+        "-L",
+        "8"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "run-list-unlisted-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "-R",
+        "acme/other",
+        "--workflow",
+        "ci.yml"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "workflow-list-recommended",
+      "argv": [
+        "gh",
+        "workflow",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--all",
+        "--json",
+        "name,state"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-reported-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "47874107741",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "status,conclusion,jobs,url",
+        "--jq",
+        "{status,conclusion,url,jobs:[.jobs[]|{name,status,conclusion}]}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-log-failed-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--log-failed"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-job-attempt-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--job",
+        "678",
+        "--attempt",
+        "2",
+        "--exit-status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-template-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "url",
+        "-t",
+        "{{.url}}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-listed-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "status"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "run-view-unlisted-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "12345",
+        "-R",
+        "acme/other",
+        "--json",
+        "status"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "run-watch-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "watch",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--exit-status",
+        "--compact"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "repo-view-recommended",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "-R",
+        "acme/widgets",
+        "--json",
+        "name,defaultBranchRef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-checks-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "checks",
+        "12",
+        "-R",
+        "acme/widgets",
+        "--required"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-diff-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "diff",
+        "12",
+        "-R",
+        "acme/widgets",
+        "--name-only"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "project-view-recommended",
+      "argv": [
+        "gh",
+        "project",
+        "view",
+        "3",
+        "--owner",
+        "acme",
+        "--format",
+        "json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "project-list-recommended",
+      "argv": [
+        "gh",
+        "project",
+        "list",
+        "--owner",
+        "acme",
+        "--limit",
+        "20"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "project-item-list-recommended",
+      "argv": [
+        "gh",
+        "project",
+        "item-list",
+        "3",
+        "--owner",
+        "acme",
+        "--limit",
+        "50"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "project-field-list-recommended",
+      "argv": [
+        "gh",
+        "project",
+        "field-list",
+        "3",
+        "--owner",
+        "acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "auth-status-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "auth-status-hostname-recommended",
+      "argv": [
+        "gh",
+        "auth",
+        "status",
+        "--hostname",
+        "github.com",
+        "--active"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "issue-create-listed-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "acme/widgets",
+        "--title",
+        "Flaky test",
+        "--body",
+        "Seen twice."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-create-listed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "acme/widgets",
+        "--title",
+        "Fix",
+        "--body-file",
+        "body.md",
+        "--draft"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-comment-listed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "12",
+        "-R",
+        "acme/widgets",
+        "--body",
+        "Looks good."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-edit-listed-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "edit",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--add-label",
+        "bug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-close-listed-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "close",
+        "7",
+        "-R",
+        "acme/widgets",
+        "--comment",
+        "Done."
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-reopen-listed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "reopen",
+        "12",
+        "-R",
+        "acme/widgets"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pr-ready-listed-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "ready",
+        "12",
+        "-R",
+        "acme/widgets"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "run-rerun-listed-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "12345",
+        "-R",
+        "acme/widgets",
+        "--failed"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "issue-create-unlisted-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "acme/other",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pr-comment-unlisted-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "12",
+        "-R",
+        "acme/other",
+        "--body",
+        "x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "run-rerun-unlisted-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "rerun",
+        "12345",
+        "-R",
+        "acme/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "issue-create-unscoped-recommended",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "acme/widgets",
+        "--title",
+        "Flaky test",
+        "--body",
+        "Seen twice."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pr-comment-unscoped-recommended",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "12",
+        "-R",
+        "acme/widgets",
+        "--body",
+        "Looks good."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-list-commit-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--workflow",
+        "ci.yml",
+        "--commit",
+        "a131abfe9ed3e6412fd9c032f65577fd467e2734",
+        "--limit",
+        "8",
+        "--json",
+        "databaseId,headSha,status,conclusion,url"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "run-list-commit-listed-repository-recommended",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "-R",
+        "acme/widgets",
+        "--commit",
+        "a131abfe9ed3e6412fd9c032f65577fd467e2734"
+      ],
+      "settings": {
+        "repository": [
+          "acme/widgets"
+        ]
+      },
+      "expected": "allow"
+    }
+  ]
+}

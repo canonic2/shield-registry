@@ -37,6 +37,29 @@ way. Policy previews show Ask for these requests.
 The advice about rotating logs is only shown for `tail -F`, `--retry` and
 `--follow`. `wc --files0-from` has its own.
 
+## Options after the files in diff
+
+`diff FILE1 FILE2 --brief` is decided like `diff --brief FILE1 FILE2`. It was
+denied, because Shield took the option for a third file that doesn't exist. Every
+file is still checked. With the option last, a file outside the approved folders
+asks instead of being denied. After `--`, every word is a file.
+
+## Editing with Perl
+
+Perl substitutions in approved files are decided like `sed -i`:
+
+```sh
+perl -pi -e 's/one/two/g' src/app.ts
+perl -0pi -e 's/one\n/two\n/; tr/a-z/A-Z/' src/app.ts
+```
+
+The script may only have `s`, `tr` and `y` statements separated by `;`, with `/`,
+`|` or `#` as the delimiter, and the `g`, `i`, `m` and `s` flags. A replacement may
+use captures such as `$1`. Everything that can run code asks: the `e` flag, other
+variables, code blocks, modules, script files, and a set `PERL5OPT`. So do backup
+suffixes and file names that Perl would open as a command. The prompt names the
+accepted form and the matching `sed` command.
+
 Everything else follows [0.21.29](../0.21.29/README.md).
 
 Regenerate with `npm run build:pack -- baseline`.

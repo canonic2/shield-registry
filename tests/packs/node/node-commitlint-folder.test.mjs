@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {addedRules, caseFiles, commandIndex, commitlintFolderCases, commitlintFolderPack, directory, guide, pipedMessageCase, previous} from '../../../src/packs/node/build-commitlint-folder.mjs';
+import {addedRules, caseFiles, changedRules, commandIndex, commitlintFolderCases, commitlintFolderPack, directory, guide, pipedMessageCase, previous} from '../../../src/packs/node/build-commitlint-folder.mjs';
 import {runShieldFixtures} from '../../../src/validation/shield-fixtures.mjs';
 import {assertRelease, assertShieldFixtures, json} from '../../../test-support/pack-release.mjs';
 
@@ -20,12 +20,14 @@ function assertWithBaseline(folder, cwd, cases) {
   assert.equal(count, cases.length);
 }
 
-test('the candidate only adds the rule for a selected folder', async () => {
+test('the candidate only changes Commitlint in a folder and Oxfmt on standard input', async () => {
   const pack = await commitlintFolderPack();
   await assertRelease({directory, pack, guide: guide(), files: await caseFiles()});
   assert.equal(readFileSync(new URL('commands.json', directory), 'utf8'), await commandIndex());
   const old = json('pack.yml', previous);
-  assert.deepEqual(pack.rules.slice(0, old.rules.length), old.rules);
+  assert.deepEqual(old.rules.filter((rule, index) => JSON.stringify(rule) !== JSON.stringify(pack.rules[index])).map(({id}) => id).sort(),
+    [...changedRules].sort());
+  assert.deepEqual(pack.rules.slice(0, old.rules.length).map(({id}) => id), old.rules.map(({id}) => id));
   assert.deepEqual(pack.rules.slice(old.rules.length).map(({id}) => id), addedRules);
   assert.deepEqual({...pack, version: null, rules: null}, {...old, version: null, rules: null});
   // Shield refuses a larger pack.
@@ -34,7 +36,7 @@ test('the candidate only adds the rule for a selected folder', async () => {
 
 test('Shield decides every fixture', {skip}, () => assertShieldFixtures(directory));
 
-test('Commitlint is decided the same way with Baseline installed', {skip}, () => {
+test('the new forms are decided the same way with Baseline installed', {skip}, () => {
   const folder = mkdtempSync(join(tmpdir(), 'node-commitlint-'));
   try {
     assertWithBaseline(folder, fileURLToPath(root), [...commitlintFolderCases.cases, pipedMessageCase]);

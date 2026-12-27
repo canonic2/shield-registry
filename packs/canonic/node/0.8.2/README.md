@@ -18,6 +18,38 @@ The folder must be in the project or another approved write folder, as for
 - options that load a module or change what Git runs, such as `--extends`,
   `--format` and `--git-log-args`, and Commitlint's own `--cwd` as well.
 
+## Formatting standard input with Oxfmt
+
+`oxfmt --stdin-filepath FILE` no longer asks. It prints the formatted text and
+changes no file, so an agent can preview a change:
+
+```sh
+yarn oxfmt --stdin-filepath src/app.ts < src/app.ts | diff src/app.ts -
+```
+
+The path must be in the project and outside protected folders. With any other
+option, such as `--write` or `--config`, or with a file to format, it still
+asks. Writing the output to a file is decided as a file write.
+
+## Quoted patterns with ESLint
+
+A quoted pattern no longer asks when it starts with a folder in the project:
+
+```sh
+yarn eslint "src/modules/{alpha,beta}/**/*.ts"
+```
+
+These still ask: a pattern with no plain folder first, such as `**/*.ts` or
+`{src,tests}/**`, one that starts in a protected folder or outside the project,
+one with `..` anywhere, and a negated one.
+
+## Knip's reporters
+
+`knip --reporter NAME` no longer asks for the reporters Knip includes:
+`symbols`, `compact`, `codeowners`, `cycles`, `json`, `codeclimate`,
+`markdown`, `disclosure`, `github-actions` and `sarif`. Knip loads any other
+name from a file or package, so it still asks, as `--reporter-options` does.
+
 Everything else follows [0.8.1](../0.8.1/README.md).
 
 Regenerate with `npm run build:pack -- node`.
