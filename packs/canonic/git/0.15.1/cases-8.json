@@ -1,0 +1,602 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "archive-repository-output",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "-o",
+        "../build/acme.tar",
+        "HEAD",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-output-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive -o ../build/acme.tar HEAD docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-output-long",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "--work-tree=..",
+        "archive",
+        "--format=tar.gz",
+        "--output=../build/acme.tar.gz",
+        "HEAD",
+        "--",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-output-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git --work-tree=.. archive --format=tar.gz --output=../build/acme.tar.gz HEAD -- docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-prefix",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--prefix=acme/",
+        "-o",
+        "../build/acme.zip",
+        "HEAD"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-prefix-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --prefix=acme/ -o ../build/acme.zip HEAD",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-stdout",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "HEAD",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-stdout-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive HEAD docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-separate",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir",
+        "../.git",
+        "--no-pager",
+        "archive",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-separate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir ../.git --no-pager archive -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-in-place",
+      "argv": [
+        "git",
+        "--git-dir=.git",
+        "archive",
+        "-o",
+        "build/acme.tar",
+        "HEAD",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-in-place-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git --git-dir=.git archive -o build/acme.tar HEAD docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-output-outside",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "-o",
+        "../../acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive -o ../../acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-absolute",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--output=/outside/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-absolute-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --output=/outside/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-abbreviated",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--outp=/outside/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-abbreviated-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --outp=/outside/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-git",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "-o",
+        "../.git/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive -o ../.git/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-shield",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "-o",
+        "../.shield/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-output-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive -o ../.shield/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-outside",
+      "argv": [
+        "git",
+        "--git-dir=/outside/acme/.git",
+        "archive",
+        "-o",
+        "build/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git --git-dir=/outside/acme/.git archive -o build/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-climbing",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../../acme/.git",
+        "archive",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../../acme/.git archive -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-protected",
+      "argv": [
+        "git",
+        "--git-dir=.shield",
+        "archive",
+        "-o",
+        "build/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repository-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git --git-dir=.shield archive -o build/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-work-tree-outside",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "--work-tree=/outside/acme",
+        "archive",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-work-tree-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git --work-tree=/outside/acme archive -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repeated",
+      "argv": [
+        "git",
+        "--git-dir=/outside/acme/.git",
+        "--git-dir=.git",
+        "archive",
+        "-o",
+        "build/acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-repeated-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git --git-dir=/outside/acme/.git --git-dir=.git archive -o build/acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-extra-file",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--add-file=/outside/acme.txt",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-extra-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --add-file=/outside/acme.txt -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--remote=origin",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --remote=origin -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote-abbreviated",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--remo=origin",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote-abbreviated-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --remo=origin -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote-program",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "archive",
+        "--remote=origin",
+        "--exec=/outside/acme",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-remote-program-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git archive --remote=origin --exec=/outside/acme -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-configuration",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "-c",
+        "tar.acme.command=touch",
+        "archive",
+        "-o",
+        "acme.tar",
+        "HEAD"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-configuration-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git -c tar.acme.command=touch archive -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-log",
+      "argv": [
+        "git",
+        "-C",
+        "scripts",
+        "--git-dir=../.git",
+        "log",
+        "--oneline"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-log-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git -C scripts --git-dir=../.git log --oneline",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-log-outside",
+      "argv": [
+        "git",
+        "--git-dir=/outside/acme/.git",
+        "log",
+        "--oneline"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-log-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "git --git-dir=/outside/acme/.git log --oneline",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "archive-repository-after-cd",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cd docs && git --git-dir=../.git archive -o ../build/acme.tar HEAD docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "archive-repository-after-cd-outside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cd /outside/acme && git --git-dir=.git archive -o acme.tar HEAD",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

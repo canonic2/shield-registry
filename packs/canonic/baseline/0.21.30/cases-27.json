@@ -1,0 +1,959 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "find-delete-contents",
+      "argv": [
+        "find",
+        "build",
+        "-mindepth",
+        "1",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-contents-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -mindepth 1 -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-folder",
+      "argv": [
+        "find",
+        "build/acme",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-folder-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build/acme -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-several",
+      "argv": [
+        "find",
+        "build/acme",
+        "dist",
+        "-type",
+        "f",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-several-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build/acme dist -type f -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-name",
+      "argv": [
+        "find",
+        "docs",
+        "-name",
+        "acme.tmp",
+        "-type",
+        "f",
+        "-print",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-name-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find docs -name acme.tmp -type f -print -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-age",
+      "argv": [
+        "find",
+        "build",
+        "-type",
+        "f",
+        "-mtime",
+        "+7",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-age-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -type f -mtime +7 -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-depth",
+      "argv": [
+        "find",
+        "build",
+        "-depth",
+        "-maxdepth",
+        "2",
+        "-empty",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-depth-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -depth -maxdepth 2 -empty -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-either",
+      "argv": [
+        "find",
+        "build",
+        "-name",
+        "acme.log",
+        "-o",
+        "-name",
+        "acme.tmp",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-either-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -name acme.log -o -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-recent",
+      "argv": [
+        "find",
+        "build",
+        "-mmin",
+        "-60",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-recent-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -mmin -60 -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-absolute-tool",
+      "argv": [
+        "/usr/bin/find",
+        "build",
+        "-mindepth",
+        "1",
+        "-delete"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-absolute-tool-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/usr/bin/find build -mindepth 1 -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-before-folder",
+      "argv": [
+        "find",
+        "-delete",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-before-folder-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -delete build",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-links-cluster",
+      "argv": [
+        "find",
+        "-EL",
+        "build",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-links-cluster-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -EL build -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option-attached",
+      "argv": [
+        "find",
+        "-f/outside/acme",
+        "build",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -f/outside/acme build -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-root",
+      "argv": [
+        "find",
+        ".",
+        "-name",
+        "acme.tmp",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find . -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-git",
+      "argv": [
+        "find",
+        ".git",
+        "-name",
+        "acme.lock",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find .git -name acme.lock -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-shield-review",
+      "argv": [
+        "find",
+        ".shield/review",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-shield-review-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find .shield/review -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-shield",
+      "argv": [
+        "find",
+        ".shield",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find .shield -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-outside",
+      "argv": [
+        "find",
+        "/outside/acme",
+        "-mindepth",
+        "1",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find /outside/acme -mindepth 1 -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-second-outside",
+      "argv": [
+        "find",
+        "build",
+        "/outside/acme",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-second-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build /outside/acme -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-climbing",
+      "argv": [
+        "find",
+        "build/../../acme",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build/../../acme -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-no-folder",
+      "argv": [
+        "find",
+        "-name",
+        "acme.tmp",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-no-folder-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-no-folder-not",
+      "argv": [
+        "find",
+        "!",
+        "-name",
+        "acme.tmp",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-no-folder-not-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find ! -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option",
+      "argv": [
+        "find",
+        "-f",
+        "/outside/acme",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -f /outside/acme -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option-later",
+      "argv": [
+        "find",
+        "build",
+        "-f",
+        "/outside/acme",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-option-later-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -f /outside/acme -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-list",
+      "argv": [
+        "find",
+        "-files0-from",
+        "acme.txt",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-folder-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -files0-from acme.txt -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-links",
+      "argv": [
+        "find",
+        "-L",
+        "build",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -L build -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-named-links",
+      "argv": [
+        "find",
+        "-H",
+        "build",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-named-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -H build -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-test",
+      "argv": [
+        "find",
+        "build",
+        "-follow",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-follow-test-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -follow -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-file-output",
+      "argv": [
+        "find",
+        "build",
+        "-fprint",
+        "/outside/acme.txt",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-file-output-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -fprint /outside/acme.txt -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-file-list",
+      "argv": [
+        "find",
+        "build",
+        "-fls",
+        "acme.txt",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-file-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -fls acme.txt -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-unknown-test",
+      "argv": [
+        "find",
+        "build",
+        "-acme",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-unknown-test-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -acme -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-exec",
+      "argv": [
+        "find",
+        "build",
+        "-delete",
+        "-exec",
+        "touch",
+        "{}",
+        "+"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-exec-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -delete -exec touch {} +",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "find-delete-execdir",
+      "argv": [
+        "find",
+        "build",
+        "-execdir",
+        "touch",
+        "{}",
+        "+",
+        "-delete"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-not",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build ! -name '*.md' -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-group",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build \\( -name '*.log' -o -name '*.tmp' \\) -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-extended-pattern",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find -E build -regex '.*[.](log|tmp)' -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-from-folder",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cd docs && find . -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-delete-from-outside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cd /outside && find . -name acme.tmp -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-substitution",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find $(cat acme.txt) -delete",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-delete-list",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find build -type f",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-variable",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find $ACME -type f",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-name-variable",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find docs -name $ACME",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "find-no-words",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "find-outside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find /outside -name acme.txt",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "reader-rotating",
+      "argv": [
+        "tail",
+        "-F",
+        "build/acme.log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "reader-rotating-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tail -F build/acme.log",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "reader-rotating-long",
+      "argv": [
+        "tail",
+        "--follow=name",
+        "build/acme.log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "reader-rotating-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tail --follow=name build/acme.log",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "reader-retry",
+      "argv": [
+        "tail",
+        "-f",
+        "--retry",
+        "build/acme.log"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "reader-retry-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tail -f --retry build/acme.log",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "reader-file-list",
+      "argv": [
+        "wc",
+        "-l",
+        "--files0-from=acme.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "reader-file-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "wc -l --files0-from=acme.txt",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "reader-one-time",
+      "argv": [
+        "tail",
+        "-n",
+        "100",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "reader-one-time-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tail -n 100 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "reader-count",
+      "argv": [
+        "wc",
+        "-l",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "reader-count-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "wc -l README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "reader-substitution",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "wc -l $(find docs -type f)",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "reader-variable",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat $ACME_FILE",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "checksum-build-piped",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked 2>&1 | tail -2; sha256sum target/debug/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-sha256sum",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked; sha256sum target/debug/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-md5",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked && md5 -q target/debug/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-missing-shasum",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "shasum -a 256 target/debug/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-missing-sha256sum",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "sha256sum",
+        "arguments": [
+          "target/debug/acme"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-outside-shasum",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "shasum -a 256 /outside/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-protected-shasum",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "shasum -a 256 .ssh/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-outside",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked; sha256sum /outside/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-parent",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked; sha256sum ../acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-protected",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked; sha256sum .ssh/id_ed25519",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-one-outside",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "sha256sum",
+        "arguments": [
+          "README.md",
+          "/outside/acme"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-check-shasum",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "shasum -c sums.txt",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-build-check",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo build --locked; sha256sum -c sums.txt",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "checksum-perl-shasum",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "PERL5OPT=-Macme shasum -a 256 target/debug/acme",
+        "original_input": {}
+      }
+    }
+  ]
+}
