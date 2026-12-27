@@ -144,7 +144,8 @@ async function main(args) {
   const tests = selection.full ? undefined : selection.tests;
   if (tests?.length !== 0) {
     console.log(`Test worker limit: ${jobs}.`);
-    if (await runTests(shield, tests, undefined, hub, jobs) !== 0) throw Error('Tests failed; nothing was signed');
+    // --full also repeats the checks of published packs that passed before.
+    if (await runTests(shield, tests, undefined, hub, jobs, {past: !values.full}) !== 0) throw Error('Tests failed; nothing was signed');
   }
   if (selection.full) await writeFile(settingsPath, JSON.stringify({ tested }, null, 2) + '\n');
 

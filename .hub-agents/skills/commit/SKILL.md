@@ -37,7 +37,7 @@ repository root.
   file.
 - Skills are edited in `.hub-agents/skills/`; stage that source, never the generated
   `.claude/skills/` or `.agents/skills/` copies.
-- Never stage `.shield/` private state, `.release.local.json`, private keys or
+- Never stage `.shield/` private state, `.release-tested.json`, private keys or
   `.claude/settings.local.json`. Stage `.shield/config.yml` or
   `.shield/shield.lock` only when the user names them.
 - Leave `public/` and the catalog sequence to the release command

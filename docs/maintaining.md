@@ -595,7 +595,9 @@ Install locked tooling when needed:
 npm ci --ignore-scripts
 ```
 
-For focused feedback, select the relevant test file:
+While working, run only the tests of the packs or tools you changed, and leave
+the rest to the release. Name every file in one command: each command compiles the
+schemas again.
 
 ```sh
 npm test -- --shield /absolute/path/to/shield tests/packs/shared/current-tool-packs.test.mjs
@@ -610,13 +612,23 @@ The full suite runs every test file:
 npm test -- --shield /absolute/path/to/shield
 ```
 
-The release helper runs it before signing when the Shield version differs
-from the last full run, when a file outside `scripts/`, `tests/` and `packs/` changes
-(such as `schemas/` or `package-lock.json`), when no test covers a changed
-path, or with `--full`. Otherwise it runs only the test files a change affects:
-those that import a changed script, directly or through other scripts, those
-whose scripts name a changed pack and, after a Hub version change, those that
-use the Hub executable. Executables are compared by the version they report, so
+You rarely need it. The release helper runs it before signing when the Shield
+version differs from the last full run, when a file that any test can use changes
+(such as `schemas/`, `test-support/` or `package-lock.json`), when no test covers
+a changed path, or with `--full`. Otherwise it runs only the test files a change
+affects:
+
+- those that import a changed module, directly or through others;
+- those that import or name a changed command in `scripts/`, such as
+  `scripts/build-pack.mjs`, which every new version changes;
+- for a changed pack, those that name it and those that check every pack in
+  `release.json`;
+- after a Hub version change, those that use the Hub executable.
+
+Documentation, skills, `AGENTS.md`, and this checkout's own `.shield/` and `.hub/`
+settings select nothing: tests create their own projects, and fixtures get their
+configuration from the packs they name. `untested` in `test-support/selection.mjs`
+lists these paths. Before adding one, confirm that no test reads it. Executables are compared by the version they report, so
 release with an installed Shield release, such as `~/.local/bin/shield`, rather
 than a development build whose behavior can change without a new version.
 Changes are counted since
@@ -639,6 +651,40 @@ the Recommended `grep` of a verified-absent path and of a folder without `-r`,
 which take the read rule's decision. Adaptations match exact
 reviewed arguments; published fixture bytes remain unchanged. Outside and
 protected missing paths retain independent denial fixtures.
+
+### Keep tests fast
+
+Published versions never change, so checking all of them again costs more with
+every release. `test-support/past-passes.mjs` remembers their checks that passed, in
+`node_modules/.cache/`, for 30 days:
+
+- `shield-replay-cache.mjs` remembers a `test-pack` run when every pack and fixture
+  file in it is published and the fixture project is this checkout. The key covers
+  the Shield executable, the arguments and the contents of the files.
+- `tests/registry/policy-schema.test.mjs` remembers each pack by its contents, the
+  schemas and the code that validates it.
+
+A file counts as published when it matches its signed copy in `public/`. Pending
+versions are checked in full every time. Fixtures can also depend on whether a
+path exists in the checkout, which the key leaves out. To check everything again,
+use `npm test -- --no-cache` or the release's `--full`. CI starts with nothing
+remembered.
+
+When you add or change a test:
+
+- Give a loop over published versions the same treatment: use
+  `assertShieldFixtures` or `runShieldFixtures` with the published files, or
+  `pastPasses()` with a key that covers everything the check reads.
+- Get validators from `schemaValidator`, which compiles each schema once in a
+  process. Compiling the current one takes several seconds.
+- Compare processor time rather than elapsed time, for example with
+  `process.cpuUsage()`. Other work on the machine can make a test take ten times
+  longer. `.test-timings.json` has the last elapsed time of each file.
+- Run tests with `npm test`, not `node --test`. The runner turns off Node's
+  Maglev compiler, which in Node 24 can keep a process busy for minutes after its
+  last test passed.
+
+### Native acceptance
 
 Native hook acceptance is separate. Run it when native integration behavior
 changes, with host access for its isolated projects and Unix PTYs:
@@ -736,7 +782,8 @@ During a test run, `test-support/shield-replay-cache.mjs` reuses a passing
 contents, working directory and environment match. Batched replays also
 check the fixture paths because the report identifies files by path. Failures
 run again, and other Shield commands pass through. The runner deletes the cache
-after the run. Pass `--no-cache` to `npm test` to evaluate every replay.
+after the run; [Keep tests fast](#keep-tests-fast) describes what later runs reuse.
+Pass `--no-cache` to `npm test` to evaluate every replay.
 Native acceptance runs always evaluate every replay.
 
 After signing, it commits every uncommitted path with a message naming each

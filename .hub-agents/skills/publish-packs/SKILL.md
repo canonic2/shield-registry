@@ -44,8 +44,9 @@ npm run release -- canonic/NAME@VERSION --publish
 It admits every pending pack, runs the tests the change affects, signs
 `public/`, commits the tested release files, pushes `main` without force, waits
 for the **Validate and publish registry** run for that commit and verifies the
-live registry. It runs the full suite only when the Shield version changed
-since the last full run; do not add test runs of your own.
+live registry. It runs the full suite when the Shield version changed since the
+last full run, or when files that any test can use changed, such as
+`test-support/` or `schemas/`. Do not add test runs of your own, before or after.
 
 To finish a release that is already signed, committed or pushed, run
 `npm run release -- --publish`.
@@ -56,6 +57,9 @@ Read the error and fix the cause, then rerun the same command; it resumes.
 
 - A pending pack failing validation: correct its policy, generator, fixtures or
   guide to match the tool's behavior, regenerate it and rerun.
+- A test that timed out (`ETIMEDOUT`): check the load with `uptime`. When other
+  work keeps the machine busy, rerun the release with fewer workers, such as
+  `--jobs 4`. Published packs that already passed aren't checked again.
 - Files outside the release refused before the commit: they are someone else's
   work. Leave them alone and ask the user how to proceed.
 - A failed workflow run: read its logs. Rerun the failed jobs for a transient

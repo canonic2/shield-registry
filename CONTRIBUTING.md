@@ -97,7 +97,8 @@ Use `tests/packs/github/github-graphql-pack.test.mjs` for GitHub GraphQL work, o
 corresponding test file for another capability. Record the command, Shield
 version, result and any skipped or unverified behavior in your pull request.
 Documentation-only changes need link/example inspection and `git diff --check`.
-The full suite runs before signing; native host acceptance is a separate category.
+You don't need to run the full suite: the release runs every affected test before
+signing. Native host acceptance is a separate category.
 
 ## Submit for review
 
@@ -108,7 +109,7 @@ Keep real credentials, private paths and identifying project data out of example
 
 Maintainers handle signing and publication through the
 [release workflow](docs/maintaining.md#publish). Do not hand-edit generated
-`public/` artifacts or include signing keys and `.release.local.json` in a pull
+`public/` artifacts or include signing keys and `.env` in a pull
 request. A merged source change does not activate policy in consuming projects.
 
 Contributions are covered by the repository's [MIT license](LICENSE).

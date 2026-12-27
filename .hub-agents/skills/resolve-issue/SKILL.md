@@ -86,13 +86,20 @@ Follow `AGENTS.md` and `docs/maintaining.md`:
 - **Guide.** Update the version's README with the new behavior and the
   generate and validate commands.
 
-Run the focused tests and nothing broader, each as its own command:
+Run the focused tests and nothing broader, each line as its own command. For
+several candidates, pass all their test files to one `npm test` command:
 
 ```sh
 npm run build:pack -- <pack>
-npm test -- --shield /absolute/path/to/shield <pack-test-path>
+npm test -- --shield /absolute/path/to/shield <pack-test-path>...
 git diff --check
 ```
+
+Don't add `tests/registry`, `tests/packs/shared` as a whole or the full suite,
+even to close the issue: the release runs every affected test before signing.
+Check the reported request through the agent hook when it depends on a temporary
+folder, another worktree or the message shown; `test-support/scratchpad.mjs`
+sets that up.
 
 Fix a failing expectation only after confirming the tool's behavior; never
 weaken a check to pass.

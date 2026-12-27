@@ -99,10 +99,11 @@ Follow `CLAUDE.md` and `docs/maintaining.md`, as `/resolve-issue` does.
   real behavior, never from evaluator output. Cover three things: the reported
   form, its ordinary variants, and nearby forms that must keep asking or
   denying.
-- **Test.** Run the focused pack test, each command on its own:
+- **Test.** Run the focused pack tests and nothing broader, with every test file
+  in one `npm test` command. The release runs the other affected tests:
 
   ```sh
-  npm test -- --shield /absolute/path/to/shield <pack-test-path>
+  npm test -- --shield /absolute/path/to/shield <pack-test-path>...
   git diff --check
   ```
 

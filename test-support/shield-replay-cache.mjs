@@ -5,10 +5,14 @@
 // run. The key covers the Shield binary, every argument, the
 // working directory and the environment. Failures are never reused, and every
 // other command passes straight through. The cache is deleted after the run.
-import { createHash } from 'node:crypto';
+//
+// A replay of published packs and fixtures alone is also reused by later runs.
+// Fixtures see an empty environment and no project configuration, so its key
+// leaves the environment out; `past-passes.mjs` describes the limits.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { digest, isPublished, pastPasses, registry } from './past-passes.mjs';
 
 const target = process.env.SHIELD_REPLAY_TARGET;
 const directory = process.env.SHIELD_REPLAY_CACHE;
@@ -18,7 +22,6 @@ const args = process.argv.slice(2);
 const finish = (stdout, stderr, status) =>
   process.stdout.write(stdout, () => process.stderr.write(stderr, () => process.exit(status)));
 
-const digest = value => createHash('sha256').update(value).digest('hex');
 function fileDigest(arg) {
   try {
     const path = resolve(arg);
@@ -26,8 +29,15 @@ function fileDigest(arg) {
   } catch { return undefined; }
 }
 
-function replayKey() {
-  const environment = Object.entries(process.env)
+/** Whether every pack and fixture file is published, and the fixture project is this checkout. */
+function published() {
+  // Anything but these options must be a published file, so an unknown one isn't reused.
+  const files = args.slice(2).filter(arg => !['--pack', '--with-pack', '--cases', '--json'].includes(arg));
+  return files.length > 0 && resolve(process.cwd()) === registry && files.every(isPublished);
+}
+
+function replayKey(variables = process.env) {
+  const environment = Object.entries(variables)
     .filter(([name]) => !name.startsWith('SHIELD_REPLAY_'))
     .sort(([a], [b]) => a.localeCompare(b));
   const batched = args.filter(arg => arg === '--cases' || arg.startsWith('--cases=')).length > 1;
@@ -58,8 +68,11 @@ function main() {
     return process.exit(result.status ?? 1);
   }
   const entry = join(directory, `${replayKey()}.json`);
-  const cached = cachedReplay(entry);
+  const past = pastPasses();
+  const pastKey = published() ? replayKey({}) : undefined;
+  const cached = cachedReplay(entry) ?? (pastKey && past.recall(pastKey));
   if (cached) {
+    mkdirSync(directory, {recursive: true});
     appendFileSync(join(directory, 'hits.log'), `${args.join(' ')}\n`);
     return finish(cached.stdout, cached.stderr, 0);
   }
@@ -73,6 +86,7 @@ function main() {
     const partial = `${entry}.${process.pid}.tmp`;
     writeFileSync(partial, JSON.stringify({stdout, stderr}));
     renameSync(partial, entry);
+    if (pastKey) past.remember(pastKey, {stdout, stderr});
   }
   return finish(stdout, stderr, result.status ?? 1);
 }

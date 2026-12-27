@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {checkPending} from '../../src/registry/registry-release.mjs';
-import {selectTests} from '../../test-support/selection.mjs';
+import {scriptSources, selectTests} from '../../test-support/selection.mjs';
 
 const sources = new Map([
   ['src/packs/shared/value.mjs', 'export const value = 1;\n'],
@@ -32,6 +33,28 @@ test('a changed pack selects the tests whose scripts name it', () => {
   assert.deepEqual(selectTests(sources, ['packs/canonic/other/0.1.0/cases.json']), otherTests);
 });
 
+test('a pack release selects its own tests and those that check every pack', async () => {
+  const files = await scriptSources(fileURLToPath(new URL('../../', import.meta.url)));
+  const {full, reason, tests} = selectTests(files, ['packs/canonic/docker/99.0.0/pack.yml', 'release.json', 'README.md',
+    'docs/maintaining.md', 'scripts/build-pack.mjs', '.shield/config.yml', 'AGENTS.md']);
+  assert.equal(full, false, reason);
+  for (const name of ['tests/packs/docker/', 'tests/packs/shared/format-2.test.mjs', 'tests/packs/shared/setting-defaults.test.mjs',
+    'tests/packs/shared/cli-prefix-coverage.test.mjs', 'tests/registry/policy-schema.test.mjs'])
+    assert.ok(tests.some(test => test.startsWith(name)), name);
+  assert.ok(!tests.some(test => test.startsWith('tests/packs/rust/')), tests.join('\n'));
+});
+
+// Every pack release changes scripts/build-pack.mjs, which names the builders.
+test('a changed maintenance command selects the tests that import or name it', () => {
+  const withScripts = new Map([...sources,
+    ['scripts/release.mjs', "import '../src/packs/shared/value.mjs';\n"],
+    ['tests/registry/release.test.mjs', "import '../../scripts/release.mjs';\n"],
+    ['tests/packs/recipes.test.mjs', "read('scripts/build-pack.mjs');\n"]]);
+  assert.deepEqual(selectTests(withScripts, ['scripts/build-pack.mjs']), {full: false, tests: ['tests/packs/recipes.test.mjs']});
+  assert.deepEqual(selectTests(withScripts, ['scripts/release.mjs']), {full: false, tests: ['tests/registry/release.test.mjs']});
+  assert.deepEqual(selectTests(withScripts, ['scripts/unknown.mjs']), {full: true, reason: 'no test covers scripts/unknown.mjs'});
+});
+
 test('shared inputs and uncovered changes run every test', () => {
   assert.equal(selectTests(sources, ['schemas/policy.schema.json']).full, true);
   assert.equal(selectTests(sources, ['package-lock.json']).full, true);
@@ -42,9 +65,14 @@ test('shared inputs and uncovered changes run every test', () => {
     assert.deepEqual(selectTests(sources, [path]), {full: true, reason: `${path} changed`});
 });
 
-test('release-only changes select no tests', () => {
+test('changes to files no test reads select no tests', () => {
   assert.deepEqual(selectTests(sources, ['release.json', 'docs/maintaining.md', 'public/catalog.json']),
     {full: false, tests: []});
+  // Guidance, and this checkout's own Shield and Hub settings.
+  assert.deepEqual(selectTests(sources, ['.shield/config.yml', '.shield/rules.yml', '.shield/shield.lock', '.hub/config.yml', 'hub.yml',
+    '.hub-agents/skills/publish-packs/SKILL.md', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', '.env.example']), {full: false, tests: []});
+  for (const path of ['.github/workflows/publish.yml', 'keys/main.pub', '.gitattributes', 'nested/AGENTS.md'])
+    assert.deepEqual(selectTests(sources, [path]), {full: true, reason: `${path} changed`});
 });
 
 test('a changed executable selects the tests that read its variable', () => {

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import childProcess, { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { discoverTests, resolveTests } from '../../test-support/discovery.mjs';
+import { isPublished, pastPasses, registry } from '../../test-support/past-passes.mjs';
 import { balance, formatOne, testFiles } from '../../test-support/runner.mjs';
 import { runShieldFixtures } from '../../src/validation/shield-fixtures.mjs';
 
@@ -101,6 +102,71 @@ process.exit(failing ? 1 : 0);
   const copiedBatch = [...originalBatch.slice(0, -1), `--cases=${copy}`];
   assert.deepEqual(JSON.parse(run(...copiedBatch).stdout).args, copiedBatch);
   assert.equal(count(), 8, 'identical batches reuse reports only at the same fixture paths');
+});
+
+test('later runs reuse passing replays of published files only', t => {
+  const owner = mkdtempSync(join(tmpdir(), 'shield-past-passes-test-'));
+  t.after(() => rmSync(owner, {recursive: true, force: true}));
+  const calls = join(owner, 'calls.log');
+  const target = join(owner, 'fake-shield.mjs');
+  const fake = status => writeFileSync(target, `#!/usr/bin/env node
+import {appendFileSync} from 'node:fs';
+appendFileSync(${JSON.stringify(calls)}, 'call\\n');
+process.stdout.write('{}');
+process.exit(${status});
+`, {mode: 0o755});
+  let runs = 0;
+  // Every call has its own run folder, as a separate test run does.
+  const replay = (args, {cwd = registry, past = join(owner, 'past'), variables = {}} = {}) => {
+    const {REGISTRY_PAST_PASSES: _, ...inherited} = process.env;
+    const result = spawnSync(cache, ['__internal', 'test-pack', ...args], {cwd, encoding: 'utf8', env: {...inherited, ...variables,
+      SHIELD_REPLAY_TARGET: target, SHIELD_REPLAY_CACHE: join(owner, `run-${runs++}`), ...(past ? {REGISTRY_PAST_PASSES: past} : {})}});
+    assert.equal(result.stderr, '');
+    return result.status;
+  };
+  const count = () => existsSync(calls) ? readFileSync(calls, 'utf8').split('\n').filter(Boolean).length : 0;
+  const added = run => { const before = count(); run(); return count() - before; };
+  const file = name => join(registry, 'packs/canonic', name);
+  const published = ['--pack', file('git/0.15.0/pack.yml'), '--cases', file('git/0.15.0/cases.json')];
+
+  fake(1);
+  assert.equal(added(() => { replay(published); replay(published); }), 2, 'a failure is never remembered');
+  fake(0);
+  assert.equal(added(() => { replay(published); replay(published, {variables: {ACME: '1'}}); }), 1, 'a pass is reused in another environment');
+  assert.equal(added(() => replay(published, {past: null})), 1, 'without the folder, everything is checked');
+  assert.equal(added(() => replay([...published, '--with-pack', file('baseline/0.21.29/pack.yml')])), 1, 'other packs are another check');
+  assert.equal(added(() => { replay(published, {cwd: owner}); replay(published, {cwd: owner}); }), 2, 'another project is not remembered');
+
+  const copy = join(owner, 'cases.json');
+  writeFileSync(copy, readFileSync(file('git/0.15.0/cases.json')));
+  const unpublished = [...published.slice(0, 3), copy];
+  assert.equal(added(() => { replay(unpublished); replay(unpublished); }), 2, 'files outside a published version are not remembered');
+  const attached = [...published.slice(0, 2), `--cases=${copy}`];
+  assert.equal(added(() => { replay(attached); replay(attached); }), 2, 'nor is a form the check does not read');
+
+  writeFileSync(target, `${readFileSync(target, 'utf8')}// Another Shield.\n`);
+  assert.equal(added(() => replay(published)), 1, 'another Shield checks again');
+});
+
+test('published files are the signed ones, and passes expire', t => {
+  assert.equal(isPublished('packs/canonic/git/0.15.0/pack.yml'), true);
+  assert.equal(isPublished(join(registry, 'packs/canonic/git/0.15.0/cases.json')), true);
+  for (const path of ['packs/canonic/git/99.0.0/pack.yml', 'package.json', '../packs/canonic/git/0.15.0/pack.yml', 'packs/canonic/git/0.15.0'])
+    assert.equal(isPublished(path), false, path);
+
+  const owner = mkdtempSync(join(tmpdir(), 'past-passes-test-'));
+  t.after(() => rmSync(owner, {recursive: true, force: true}));
+  const passes = pastPasses(owner);
+  passes.remember('new', {stdout: 'acme'});
+  passes.remember('old');
+  const past = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
+  utimesSync(join(owner, 'old.json'), past, past);
+  assert.deepEqual([passes.recall('new'), passes.recall('old'), passes.recall('unknown')], [{stdout: 'acme'}, undefined, undefined]);
+  passes.prune();
+  assert.deepEqual(readdirSync(owner), ['new.json']);
+  const none = pastPasses('');
+  none.remember('new');
+  assert.equal(none.recall('new'), undefined);
 });
 
 test('the fixture runner bounds batches and uses single files with older Shield versions', t => {

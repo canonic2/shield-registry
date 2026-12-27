@@ -61,4 +61,20 @@ candidate. Never stack a new version on another unpublished one.
 - Published versions are immutable. A fix to one is a new version. Only an
   explicit withdrawal removes one, and a withdrawn version is never reused.
 
+## Test only what changed
+
+A full run takes a long time, and the release runs every test the change can
+affect before it signs anything. While working:
+
+- Run only the tests of the packs or tools you changed. Pass every file to one
+  `npm test` command: each command prepares the schemas again.
+- Don't run `tests/registry`, `tests/packs/shared` as a whole or the full suite
+  to be safe, to commit or to close an issue. Run them when you changed what they
+  test, such as `schemas/` or `src/registry/`.
+- When a test times out, check `uptime` first. On a busy machine, rerun that file
+  alone before you suspect the change.
+- A new test must not repeat work for every published version. Published versions
+  don't change, so remember what passed. See
+  [Keep tests fast](docs/maintaining.md#keep-tests-fast).
+
 Keep `AGENTS.md` and `CLAUDE.md` identical.

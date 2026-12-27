@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { schemaValidator } from '../../src/validation/schema-validation.mjs';
 import { schema } from '../../src/validation/policy-schema.mjs';
 import { validatorFor, singleEngine, formatTwo } from '../../src/packs/shared/pack-formats.mjs';
+import { digest, isPublished, pastPasses } from '../../test-support/past-passes.mjs';
 
 const validate = schemaValidator(schema);
 const read = path => JSON.parse(readFileSync(new URL(path, new URL('../', import.meta.url))));
@@ -117,12 +118,22 @@ test('Generated schema is reproducible and immutable historical formats stay sep
   // field; pack format 1 releases keep their frozen schema.
   const single = schemaValidator(read('../schemas/policy-shield-0.1.12.schema.json'));
   const formatOne = schemaValidator(read('../schemas/policy-format-1.schema.json'));
+  // A published pack that passed with these schemas and validators passes again.
+  const passes = pastPasses();
+  const file = path => readFileSync(new URL(`../../${path}`, import.meta.url));
+  const validators = ['schemas/policy.schema.json', 'schemas/policy-shield-0.1.12.schema.json', 'schemas/policy-format-1.schema.json',
+    'src/validation/schema-validation.mjs', 'src/validation/policy-schema.mjs', 'src/packs/shared/pack-formats.mjs',
+    'tests/registry/policy-schema.test.mjs', 'package-lock.json'].map(path => digest(file(path)));
   for (const path of read('../release.json').packs) {
-    const published = read(`../${path}`);
+    const key = isPublished(path) && digest(JSON.stringify(['policy-schema', validators, digest(file(path))]));
+    if (key && passes.recall(key)) continue;
+    const published = JSON.parse(file(path));
     if (published.kind !== 'pack') continue;
-    assert.equal(validatorFor(published)(published), true, path);
-    assert.equal(singleEngine(published) ? single(published) : formatTwo(published) ? validate(published) : formatOne(published), true, path);
+    const expected = singleEngine(published) ? single : formatTwo(published) ? validate : formatOne;
+    assert.equal(validatorFor(published), expected, path);
+    assert.equal(expected(published), true, path);
     if (!formatTwo(published)) assert.equal(validate(published), false, path);
+    if (key) passes.remember(key);
   }
 });
 test('Packs name Shield as the only program whose version they require', () => {
