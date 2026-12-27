@@ -1,0 +1,356 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "env-unknown-program",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_LOGS=/tmp/acme-logs acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-read",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 ls README.md",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-several",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 ACME_LOGS=logs ACME_EMPTY= PORT=3000 acme dev --port 3000",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-value-with-equals",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_FLAGS=--mode=fast acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-lowercase",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env acme_mode=1 acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-absolute-env",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/usr/bin/env ACME_MODE=1 acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-pipeline",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 acme test 2>&1 | tail -5",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-rm-root",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-read-outside-bare",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat /outside/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-read-outside",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 cat /outside/acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-timeout-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "timeout 5 env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-nohup-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "nohup env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-nice-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "nice env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-time-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "time env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-command-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "command env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-exec-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "exec env ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-find-exec-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "find . -exec env ACME_MODE=1 rm -rf / \\;",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-xargs-rm",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls | xargs env ACME_MODE=1 rm -rf",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-expansion-rm",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=\"$MODE\" rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-expansion-command",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 $COMMAND",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-chdir-rm",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -C / ACME_MODE=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-shell-code",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 bash -c 'acme'",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-sudo",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 sudo acme",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-nested-env",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 env OTHER=1 rm -rf /",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-path",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env PATH=/tmp/acme acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-loader",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env DYLD_INSERT_LIBRARIES=/tmp/acme.dylib acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-loader-second",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 LD_PRELOAD=/tmp/acme.so acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-home",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env HOME=/tmp/acme acme test",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-dump",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "env",
+        "arguments": [],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-dump-after-assignment",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-dump-after-assignments",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env ACME_MODE=1 OTHER=2",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "env-split-string",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env -S 'rm -rf /'",
+        "original_input": {}
+      }
+    }
+  ]
+}

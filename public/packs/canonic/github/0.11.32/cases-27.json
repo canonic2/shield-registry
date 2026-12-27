@@ -1,0 +1,730 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "grouped-search-two-spellings",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(sqlite OR sqlite3) in:title,body'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-filter-first",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'is:open (sqlite OR sqlite3)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-pull-requests",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr list -R acme/web --state all --search '(crash OR panic) review:approved'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-short",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all -S '(crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-attached",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search='(crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-and",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash AND windows)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-not",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash NOT windows)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-and-not",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash AND NOT windows)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-not-first",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(NOT crash OR label:bug)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-filters",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(label:bug OR label:regression) -label:wontfix created:>2026-01-01'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-two-groups",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic) (linux OR macos)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-words-like-operators",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(ORM OR ANDROID OR NOTE OR NO)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-plain",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'sqlite in:title,body'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-no-group",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'sqlite OR sqlite3 in:title,body'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-no-group-and",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'sqlite AND sqlite3'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-no-group-not",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'sqlite NOT sqlite3'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-beside-group",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(sqlite OR sqlite3) OR crash'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-between-groups",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(sqlite OR sqlite3) OR (crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR repo:other/project)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-beside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic) repo:other/project'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-listed",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR repo:acme/web)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-negated",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR -repo:acme/web)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-case",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR REPO:other/project)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-in-value",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR label:repo:other/project)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-repository-wide-colon",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR repo：other/project)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-organization",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR org:other)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-user",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR user:other)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-owner",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR owner:other)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-unknown-filter",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR acme:other)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-closing",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'crash) OR (panic'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-closing-group",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic) ) OR ( windows'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-unclosed",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-nested",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '((crash OR panic) AND windows)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-touching",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic)OR'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-no-right-side",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-no-left-side",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(OR crash)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-two-operators",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR AND panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-quoted",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(\"crash loop\" OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-escaped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic\\)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-unlisted",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R other/project --state all --search '(crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-second-search",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search '(crash OR panic)' --search 'crash OR panic'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-first-search",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'repo:other/project' --search '(crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grouped-search-two-spellings-direct",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "(sqlite OR sqlite3) in:title,body"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-no-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "acme/web",
+        "--search",
+        "sqlite"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-no-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --search sqlite",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grouped-search-no-list-operators",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list -R acme/web --state all --search 'sqlite OR sqlite3 in:title,body'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

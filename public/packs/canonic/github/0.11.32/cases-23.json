@@ -1,0 +1,6713 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "unlisted-read-off-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-off-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-off-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-off-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-off-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-off-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-off-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-list-reviewed-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org",
+          "Example/Tools"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-reviewed-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_all_repositories": true,
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/contents/README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-path-case",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Example-Org/API/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-path-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues?state=all&per_page=100"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-options",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "--paginate",
+        "-H",
+        "Accept: application/vnd.github+json",
+        "repos/example-org/api/issues",
+        "--jq",
+        ".[].title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-own-path",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-own-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-own-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-own-write",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-owner-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-orgs/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-longer-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-longer-root-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools-extra?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-longer-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-longer-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/example/tools-extra"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-repository-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-unusual-owner",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-unusual-owner-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme_org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-unlisted-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-unlisted-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-typed-fields",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "-F",
+        "title=@notes.txt"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-get-fields",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/example-org/api/issues",
+        "-f",
+        "state=all"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api/issues",
+        "--input",
+        "body.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-post",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-root",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-attached",
+      "argv": [
+        "gh",
+        "api",
+        "-XDELETE",
+        "repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-last",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/tools",
+        "--method=DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-query",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "repos/example/tools?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example-org/api/issues/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-delete-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "DELETE",
+        "/repos/example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-method-override",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "-H",
+        "X-HTTP-Method-Override: DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-jq-env",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "--jq",
+        "env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "--hostname",
+        "github.example.com",
+        "repos/example-org/api/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/../acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-climb-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/%2e%2e/other/x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-full-url",
+      "argv": [
+        "gh",
+        "api",
+        "https://api.github.com/repos/example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-placeholder",
+      "argv": [
+        "gh",
+        "api",
+        "repos/{owner}/{repo}/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-two-endpoints",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example-org/api",
+        "repos/example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-search",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-account",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-account-write",
+      "argv": [
+        "gh",
+        "api",
+        "user/repos",
+        "-f",
+        "name=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-own",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"acme\",name:\"web\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-owner",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Example-Org\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-repository",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example\",name:\"tools\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-owner-longer",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"example-orgs\",name:\"api\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-mixed",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={a:repository(owner:\"example-org\",name:\"api\"){id} b:repository(owner:\"example\",name:\"other\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-other-root",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={viewer{login}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "unlisted-read-all-and-list-graphql-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation{addStar(input:{starrableId:\"R_1\"}){clientMutationId}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unlisted-read-all-and-list-command-issue-list",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/api"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-command-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "example/tools"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unlisted-read-all-and-list-command-issue-create",
+      "argv": [
+        "gh",
+        "issue",
+        "create",
+        "-R",
+        "example-org/api",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "read_repositories": [
+          "example-org"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "deny"
+    }
+  ]
+}
