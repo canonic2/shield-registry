@@ -13,7 +13,7 @@ import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {shieldVersion} from '../../../src/packs/baseline/preview.mjs';
 import {schema} from '../../../src/validation/policy-schema.mjs';
 import {schemaValidator} from '../../../src/validation/schema-validation.mjs';
-import {baselineFixtures} from '../../../test-support/shield-091.mjs';
+import {baselineFixtures} from '../../../test-support/published-baseline-fixtures.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8');
 const json = (name, root = directory) => JSON.parse(read(name, root));

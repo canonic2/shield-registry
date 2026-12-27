@@ -6,7 +6,7 @@ import test from 'node:test';
 import {caseFiles, confirmationRule, directory, guide, previous, retiredProtectionPack, retiredTool, version}
   from '../../../src/packs/baseline/build-retired-protection.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
-import {baselineFixtures} from '../../../test-support/shield-091.mjs';
+import {baselineFixtures} from '../../../test-support/published-baseline-fixtures.mjs';
 
 const read = (name, root = directory) => readFileSync(new URL(name, root), 'utf8');
 const json = (name, root = directory) => JSON.parse(read(name, root));

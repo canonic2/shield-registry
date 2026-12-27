@@ -1,0 +1,447 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "awk-program-print-field",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print $1}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-match-next",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "/acme/{print \"x\"; next} {print}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-variable",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-v",
+          "f=acme",
+          "{print f}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-separator-variable",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-F:",
+          "-v",
+          "n=2",
+          "-v",
+          "f=acme",
+          "$1 == f {print $n}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-substitute",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "NR >= 3 {sub(/acme/, \"corp\"); print}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-range",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "NR==1, NR==5",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-printf",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{printf \"%s\\n\", $2}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-multiline",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN {n = 0}\n/acme/ {n++}\nEND {print n}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-begin-only",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{print 1+2}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-system-path",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "/usr/bin/awk",
+        "arguments": [
+          "{print}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-pipeline",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sort README.md | awk '/acme/{print $1}'",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-pipeline-variable",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | awk -v f=acme 'index($0, f) {print}'",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-write",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print > \"out.txt\"}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-append",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print >> \"out.txt\"}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-write-field",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print $1>$2}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-system",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{system(\"id\")}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-pipe-to",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print | \"sh\"}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-pipe-from",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{\"date\" | getline d; print d}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-getline-file",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{while ((getline line < \"/etc/hosts\") > 0) print line}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-argv",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{ARGV[1]=\"/etc/hosts\"; ARGC=2} {print}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-environ",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "BEGIN{print ENVIRON[\"HOME\"]}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-indirect",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "function f(c){print c} BEGIN{g=\"f\"; @g(\"id\")}"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-include",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "@include \"acme.awk\"",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-program-file",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-f",
+          "acme.awk",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-profile",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-p",
+          "{print}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-dash-program",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "--",
+          "{print > \"out.txt\"}",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-pipeline-write",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | awk '{print > \"out.txt\"}'",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-compare",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "$3 > 100",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-alternation",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "/acme|corp/",
+          "README.md"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-outside",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "/acme/{print}",
+          "/outside/acme.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-parent",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "/acme/{print}",
+          "../acme.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-protected",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "-v",
+          "f=acme",
+          "{print f}",
+          ".ssh/config"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-one-outside",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "/acme/{print}",
+          "README.md",
+          "/outside/acme.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "awk-program-print-outside",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "awk",
+        "arguments": [
+          "{print $1}",
+          "/outside/acme.txt"
+        ],
+        "original_input": {}
+      }
+    }
+  ]
+}

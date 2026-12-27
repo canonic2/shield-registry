@@ -6,6 +6,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {addedRules, cargoReview, caseFiles, combinedCases, commandIndex, directory, dockerReviewsPack, extractRule, guide, previous, ruleIds} from '../../../src/packs/baseline/build-docker-reviews.mjs';
 import {directory as docker} from '../../../src/packs/docker/build-action-settings.mjs';
+import {baselineFixtures} from '../../../test-support/published-baseline-fixtures.mjs';
 import {assertRelease, assertShieldFixtures, json} from '../../../test-support/pack-release.mjs';
 import {runShieldFixtures} from '../../../src/validation/shield-fixtures.mjs';
 
@@ -25,7 +26,7 @@ test('the candidate only makes the Docker removal reviews fallbacks, checks tar 
   assert.deepEqual({...pack, version: null, rules: null}, {...old, version: null, rules: null});
 });
 
-test('Shield decides every fixture', {skip}, () => assertShieldFixtures(directory));
+test('Shield decides every fixture', {skip}, t => assertShieldFixtures(directory, file => baselineFixtures(t, file)));
 
 test('the Docker pack decides removals when it is installed', {skip}, () => {
   const folder = mkdtempSync(join(tmpdir(), 'docker-reviews-'));

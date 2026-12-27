@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "corepack-pnpm-pinned-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "check:example"
+      ],
+      "expected": "allow",
+      "settings": {
+        "package_manager": "pnpm"
+      }
+    },
+    {
+      "name": "corepack-pnpm-unconfigured-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "verify"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-arguments-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "check:example",
+        "--",
+        "--fix"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-absolute-executable-recommended",
+      "argv": [
+        "/opt/homebrew/bin/corepack",
+        "pnpm",
+        "check:example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-direct-recommended",
+      "argv": [
+        "pnpm",
+        "check:example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-explicit-run-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "run",
+        "check:example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-filtered-script-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "web",
+        "build"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-wrong-manager-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "check:example"
+      ],
+      "expected": "deny",
+      "settings": {
+        "package_manager": "npm"
+      }
+    },
+    {
+      "name": "corepack-pnpm-exec-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "exec",
+        "tsc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-dlx-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "dlx",
+        "acme-tool"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "corepack-pnpm-registry-recommended",
+      "argv": [
+        "corepack",
+        "pnpm",
+        "check:example",
+        "--registry=https://example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "corepack-pnpm-shell-recommended",
+      "expected": "allow",
+      "settings": {
+        "package_manager": "pnpm"
+      },
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "original_input": {},
+        "source": "corepack pnpm check:example -- --fix"
+      }
+    }
+  ]
+}

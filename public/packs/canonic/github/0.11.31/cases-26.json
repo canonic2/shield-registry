@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "artifact-all",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-all-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-named",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--name",
+        "report"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-named-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence --name report",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-leading",
+      "argv": [
+        "gh",
+        "--repo",
+        "acme/web",
+        "run",
+        "download",
+        "123",
+        "--dir",
+        "evidence"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-leading-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh --repo acme/web run download 123 --dir evidence",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "artifact-listed",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "Acme/Web"
+        ]
+      }
+    },
+    {
+      "name": "artifact-listed-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "allow",
+      "settings": {
+        "repository": [
+          "Acme/Web"
+        ]
+      }
+    },
+    {
+      "name": "artifact-other",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "other/project"
+        ]
+      }
+    },
+    {
+      "name": "artifact-other-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "other/project"
+        ]
+      }
+    },
+    {
+      "name": "artifact-read-list",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "other/project"
+        ],
+        "read_all_repositories": true
+      }
+    },
+    {
+      "name": "artifact-read-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny",
+      "settings": {
+        "repository": [
+          "other/project"
+        ],
+        "read_all_repositories": true
+      }
+    },
+    {
+      "name": "artifact-host",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "other.example/acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R other.example/acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-leading-host",
+      "argv": [
+        "gh",
+        "-R",
+        "other.example/acme/web",
+        "run",
+        "download",
+        "123",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-leading-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R other.example/acme/web run download 123 -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-implicit",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-implicit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-repeat",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--repo",
+        "extra/project"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-repeat-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence --repo extra/project",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-pattern",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence",
+        "--pattern",
+        "report"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-pattern-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web -D evidence --pattern report",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-no-id",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "-R",
+        "acme/web",
+        "-D",
+        "evidence"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-no-id-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download -R acme/web -D evidence",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-outside",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "--dir",
+        "../other"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web --dir ../other",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-root",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "--dir",
+        "."
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web --dir .",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-default-root",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-default-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-protected",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "--dir",
+        ".git"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web --dir .git",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-agent",
+      "argv": [
+        "gh",
+        "run",
+        "download",
+        "123",
+        "-R",
+        "acme/web",
+        "--name",
+        "report",
+        "--dir",
+        ".codex"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "artifact-agent-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh run download 123 -R acme/web --name report --dir .codex",
+        "original_input": {}
+      },
+      "expected": "deny"
+    }
+  ]
+}

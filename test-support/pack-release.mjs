@@ -26,8 +26,11 @@ export async function assertRelease({directory, pack, guide, files}) {
   assert.equal(json('../release.json', import.meta.url).packs.filter(path => path === entry).length, 1);
 }
 
-/** Validate the pack and decide each of its fixture files with `SHIELD_BINARY`. */
-export async function assertShieldFixtures(directory) {
+/**
+ * Validate the pack and decide each of its fixture files with `SHIELD_BINARY`.
+ * `fixtures` can replace a file's path, such as for a published version.
+ */
+export async function assertShieldFixtures(directory, fixtures = file => file) {
   const path = name => fileURLToPath(new URL(name, directory));
   const shield = async args => {
     const {stdout} = await promisify(execFile)(process.env.SHIELD_BINARY, ['__internal', ...args],
@@ -41,7 +44,7 @@ export async function assertShieldFixtures(directory) {
   const reports = [];
   await Promise.all([0, 1, 2].map(async worker => {
     for (const file of files.filter((_, index) => index % 3 === worker))
-      reports.push([file, await shield(['test-pack', '--pack', path('pack.yml'), '--cases', path(file)])]);
+      reports.push([file, await shield(['test-pack', '--pack', path('pack.yml'), '--cases', fixtures(path(file))])]);
   }));
   // Report the failures of every file at once.
   const failures = reports.flatMap(([file, report]) => report.cases?.filter(row => !row.passed)

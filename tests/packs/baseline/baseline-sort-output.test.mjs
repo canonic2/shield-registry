@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {caseFiles, directory, guide, previous, ruleId, sortOutputPack} from '../../../src/packs/baseline/build-sort-output.mjs';
+import {baselineFixtures} from '../../../test-support/published-baseline-fixtures.mjs';
 import {assertRelease, assertShieldFixtures, json} from '../../../test-support/pack-release.mjs';
 
 test('the candidate only allows the checked sort output of 0.21.26', async () => {
@@ -13,4 +14,4 @@ test('the candidate only allows the checked sort output of 0.21.26', async () =>
   assert.deepEqual(json('commands.json', directory), json('commands.json', previous));
 });
 
-test('Shield decides every fixture', {skip: !process.env.SHIELD_BINARY}, () => assertShieldFixtures(directory));
+test('Shield decides every fixture', {skip: !process.env.SHIELD_BINARY}, t => assertShieldFixtures(directory, file => baselineFixtures(t, file)));
