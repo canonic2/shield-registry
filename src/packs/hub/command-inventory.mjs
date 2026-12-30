@@ -34,7 +34,7 @@ export const groupHelpCommands = [...new Set(namedCommands.flatMap(words =>
   .map(group => [...group.split(' '), 'help']);
 
 // Added by Hub 0.95.0 (`process recreate`, `hook approve`) and 0.97.0 (`update`).
-// No rule names them yet, so Hub 0.3.0 asks about them as unlisted.
+// The pack names them since 0.3.1.
 export const laterCommands = [['process', 'recreate'], ['hook', 'approve'], ['hook', 'help'], ['update']];
 export const laterTools = ['process_recreate'];
 

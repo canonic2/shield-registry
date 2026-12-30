@@ -24,7 +24,7 @@ const recipes = {
   github: ['github/build-text-options.mjs'],
   go: ['go/build-action-settings.mjs'],
   hcloud: ['hcloud/build-action-settings.mjs'],
-  hub: ['hub/build-action-settings.mjs'],
+  hub: ['hub/build-recreate-and-update.mjs'],
   serena: [format2, 'serena'],
   graphify: [format2, 'graphify'],
   repomix: [format2, 'repomix'],

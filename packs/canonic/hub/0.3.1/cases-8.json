@@ -1,0 +1,765 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-lint-project-recommended",
+      "argv": [
+        "hub",
+        "lint"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "lint"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-selected-project-recommended",
+      "argv": [
+        "hub",
+        "lint",
+        "--project",
+        ".",
+        "--strict"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-filtered-recommended",
+      "argv": [
+        "hub",
+        "lint",
+        "--path",
+        ".claude/skills",
+        "--path",
+        "AGENTS.md",
+        "--agent",
+        "codex",
+        "--severity",
+        "error"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-malformed-recommended",
+      "argv": [
+        "hub",
+        "lint",
+        "--severity"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-help-recommended",
+      "argv": [
+        "hub",
+        "lint",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-lint-neighbor-recommended",
+      "argv": [
+        "hub",
+        "lint-everything"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-lint-project-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "lint",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-lint-filtered-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "lint",
+        "arguments": {
+          "paths": [
+            ".claude/skills",
+            "AGENTS.md"
+          ],
+          "agents": [
+            "codex"
+          ],
+          "severity": "error",
+          "strict": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-lint-malformed-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "lint",
+        "arguments": {
+          "severity": "loud"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-lint_fix-neighbor-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "lint_fix",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-start-foreground-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-background-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-background-json-recommended",
+      "argv": [
+        "hub",
+        "--json",
+        "agent",
+        "start",
+        "codex",
+        "--background"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-background-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background",
+        "--prompt-file",
+        "notes/prompt.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-background-file-after-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--prompt-file=notes/prompt.md",
+        "--background"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-background-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-start-background-outside-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--background",
+        "--prompt-file=/outside/prompt.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-agent-start-malformed-background-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--background=unexpected"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-future-flag-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--future-flag",
+        "--prompt-file",
+        "notes/prompt.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-agent-start-future-flag-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--future-flag",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-list-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-filter-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list",
+        "--tag",
+        "library=graphify",
+        "--limit",
+        "5",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-show-span-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--span"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-project-interleaved-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "--project",
+        ".",
+        "list"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-outside-project-recommended",
+      "argv": [
+        "hub",
+        "--project",
+        "/outside/trace-project",
+        "trace",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-protected-config-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list",
+        "--config",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-protected-agent-config-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "prune",
+        "--yes",
+        "--agent-config",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-list-all-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list",
+        "--all-projects"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-show-all-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "show",
+        "0123456789abcdef0123456789abcdef",
+        "--span",
+        "--all-projects",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-preview-pruning-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "prune"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-apply-pruning-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "prune",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-apply-pruning-future-option-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "prune",
+        "--future-option",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-help-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-help-short-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-help-command-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "help",
+        "prune"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-future-option-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list",
+        "--future-output"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-malformed-tag-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "list",
+        "--tag"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-unlisted-delete-recommended",
+      "argv": [
+        "hub",
+        "trace",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-neighbor-recommended",
+      "argv": [
+        "hub",
+        "trace-everything",
+        "list"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-tagged-start-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--tag",
+        "library=serena"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-tagged-background-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--background",
+        "--tag",
+        "library=graphify"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-tagged-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--tag",
+        "library=serena",
+        "--prompt-file",
+        "notes/prompt.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-trace-tagged-sensitive-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "claude",
+        "--tag",
+        "library=serena",
+        "--prompt-file",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-trace-tagged-outside-file-recommended",
+      "argv": [
+        "hub",
+        "agent",
+        "start",
+        "codex",
+        "--background",
+        "--tag",
+        "library=graphify",
+        "--prompt-file=/outside/prompt.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-trace_list-filter-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "trace_list",
+        "arguments": {
+          "tags": {
+            "library": "serena"
+          },
+          "limit": 10
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-trace_show-span-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "trace_show",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef",
+          "span": true
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-trace_list-malformed-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "trace_list",
+        "arguments": {
+          "tags": "not-an-object"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-trace_delete-unlisted-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "trace_delete",
+        "arguments": {
+          "id": "0123456789abcdef0123456789abcdef"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-agent_start-tagged-recommended",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "agent_start",
+        "arguments": {
+          "kind": "claude",
+          "tags": {
+            "library": "serena"
+          }
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-trace-alias-recommended",
+      "mcp": {
+        "workspaces": {
+          "transport": {
+            "type": "stdio",
+            "command": "/usr/local/bin/hub",
+            "args": [
+              "mcp",
+              "serve"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "claude": "workspaces",
+            "codex": "workspaces"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "workspaces",
+        "tool": "trace_list",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}
