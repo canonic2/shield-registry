@@ -305,9 +305,12 @@ for (const name of ['textSelector', 'identitySelector', 'pathReference']) {
 // setting-prefixes-v1 and setting-exact-parts-v1: literal text and setting parts
 // joined into one literal prefix or exact value. Without a setting part, Rust
 // keeps an exact array as a typed literal.
-const joinedParts = ['prefix', 'exact'].map(key => object({[key]: {
-  ...array(one([text(0), ref('settingReference')]), 1, false, 16), contains: ref('settingReference')}}));
-defs[packName('textSelector')].oneOf.push(...joinedParts, object({ignore_case: one([ref('settingReference'), ...joinedParts])}));
+const joined = key => object({[key]: {
+  ...array(one([text(0), ref('settingReference')]), 1, false, 16), contains: ref('settingReference')}});
+const joinedParts = ['prefix', 'exact'].map(joined);
+// A regex can embed escaped settings but cannot be wrapped in ignore_case.
+defs[packName('textSelector')].oneOf.push(...joinedParts, joined('regex'),
+  object({ignore_case: one([ref('settingReference'), ...joinedParts])}));
 defs[packName('identitySelector')].oneOf.push(object({ignore_case: ref('settingReference')}));
 // Optional setting matches and conditional presence items are limited to options.
 const packOptions = defs.packArguments.oneOf.find(branch => branch.properties.kind.const === 'options');
@@ -487,7 +490,7 @@ defs.documentCapabilities.allOf.push({if: at(['capabilities'], {contains: {const
     ? [at([key, '*', field], {type: 'string', pattern: '\\{\\{'})]
     : [at([key, '*', field, 'message'], {type: 'string', pattern: '\\{\\{'}), at([key, '*', field, 'alternatives', '*'], {type: 'string', pattern: '\\{\\{'})])))});
 const document = pack => {
-  const allowedCaps = pack ? [...caps, 'settings-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'setting-parts-v1', 'setting-prefixes-v1', 'setting-exact-parts-v1', 'setting-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1', 'codex-home-executable-prefixes-v1'] : caps;
+  const allowedCaps = pack ? [...caps, 'settings-v1', 'executable-discovery-v1', 'executable-path-lists-v1', 'setting-parts-v1', 'setting-prefixes-v1', 'setting-exact-parts-v1', 'setting-regex-parts-v1', 'setting-list-branches-v1', 'preconditions-v1', 'templates-v1', 'code-variables-v1', 'codex-executable-prefixes-v1', 'codex-home-executable-prefixes-v1'] : caps;
   // Packs are in format 2; custom rule documents keep schema version 1.
   const base = { schema_version: { const: pack ? 2 : 1 }, kind: { const: pack ? 'pack' : 'custom' },
     capabilities: { ...array(enumeration(allowedCaps), 1, true, allowedCaps.length), contains: { const: 'structured-rules-v1' } },

@@ -1,0 +1,215 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "backup-path-relative",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup 'target/qa/copy/one.db'"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "backup-path-relative-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''target/qa/copy/one.db'\\'''",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "backup-path-absolute",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup '/project/target/qa/copy/one.db'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-absolute-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''/project/target/qa/copy/one.db'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-schema",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup main \"/project/one.db\""
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-schema-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup main \"/project/one.db\"'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-outside",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup /outside/one.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup /outside/one.db'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-parent",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup '../outside.db'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-parent-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''../outside.db'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-protected",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup '.git/config'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''.git/config'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-source",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "/outside/one.db",
+        ".backup target/one.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly /outside/one.db '.backup target/one.db'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-extra",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup '/project/one.db'\n.shell echo hello"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-extra-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''/project/one.db'\\''\n.shell echo hello'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-additional",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "data/one.db",
+        ".backup 'target/one.db'\n.shell echo hello"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-additional-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly data/one.db '.backup '\\''target/one.db'\\''\n.shell echo hello'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-later",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".backup /project/one.db",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "backup-path-later-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.backup /project/one.db' 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

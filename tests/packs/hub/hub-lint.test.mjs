@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {directory, guide, hubLintPack, lintCaseFile, lintCases, previous, version} from '../../../src/packs/hub/build-lint.mjs';
-import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
+import {groupHelpCommands, laterCommands, laterTools, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
 import {relayCommand} from '../../../src/packs/hub/build-auth-relay.mjs';
 import {commands as reportCommands, tools as reportTools} from '../../../src/packs/hub/build-report-analysis.mjs';
 import {traceCommands, tracePreconditionId, traceRuleIds, traceTools} from '../../../src/packs/hub/build-agent-traces.mjs';
@@ -68,7 +68,7 @@ function inventory(words = []) {
 }
 
 test('installed Hub CLI agrees with the reviewed command inventory when available', {skip: !process.env.HUB_BINARY}, () => {
-  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
+  const commands = [...namedCommands, ...groupHelpCommands, ...laterCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help', ...reportCommands].map(leaf => ['report', leaf]),
     ...traceCommands.map(leaf => ['trace', leaf]), ...turnCommands.map(leaf => ['agent', leaf])].map(words => words.join(' '));
   const actual = inventory();
@@ -83,10 +83,11 @@ test('installed Hub catalog agrees with the pack when available', t => {
   }
   assert.equal(result.status, 0, result.stderr);
   const {tools} = JSON.parse(result.stdout);
-  const named = [...Object.keys(json('pack.yml').mcp_integrations.hub.permissions), ...reportTools, ...turnTools];
+  const named = [...Object.keys(json('pack.yml').mcp_integrations.hub.permissions), ...reportTools, ...turnTools, ...laterTools];
   // agent_run_relay is the earlier name of agent_run, lint arrived in 0.83.0,
-  // the report analysis tools in 0.90.0 and the agent turn tools in 0.92.0.
-  const optional = new Set(['agent_run', 'agent_run_relay', ...(!process.env.HUB_BINARY ? ['lint', ...traceTools, ...reportTools, ...turnTools] : [])]);
+  // the report analysis tools in 0.90.0, the agent turn tools in 0.92.0 and
+  // process_recreate in 0.95.0.
+  const optional = new Set(['agent_run', 'agent_run_relay', ...(!process.env.HUB_BINARY ? ['lint', ...traceTools, ...reportTools, ...turnTools, ...laterTools] : [])]);
   assert.deepEqual([...tools].sort(), named.filter(name => !optional.has(name) || tools.includes(name)).sort());
 });
 

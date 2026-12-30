@@ -1,0 +1,41 @@
+import {settingCases} from '../shared/action-settings.mjs';
+import {bothForms} from '../shared/allow-by-default.mjs';
+
+export const cases = settingCases('composer-folder', ['package_additions'], {
+  follows: bothForms([
+    ['require', 'composer --working-dir=. require vendor/package', 'package_additions'],
+    ['quiet-require', 'composer -q --working-dir=. require vendor/package', 'package_additions'],
+    ['create', 'composer -d . create-project vendor/package app', 'package_additions'],
+  ]),
+  always: bothForms([
+    ['update', 'composer --working-dir=. update vendor/package --no-install --no-scripts --dry-run', 'allow'],
+    ['separate', 'composer --working-dir . install', 'allow'],
+    ['after-command', 'composer show --working-dir .', 'allow'],
+    ['short', 'composer -d . install', 'allow'],
+    ['short-attached', 'composer -d. install', 'allow'],
+    ['outside', 'composer --working-dir=/outside update', 'ask'],
+    ['parent', 'composer -d .. update', 'ask'],
+    ['short-outside', 'composer -d=/outside update', 'ask'],
+    ['unresolved', 'composer --working-dir=$APP update', 'ask'],
+    ['empty', 'composer --working-dir= update', 'ask'],
+    ['absent', 'composer install -d', 'ask'],
+    ['duplicate', 'composer --working-dir=. -d . install', 'ask'],
+    ['cluster', 'composer -nd. install', 'ask'],
+    ['outside-operand', 'composer -d . show ../outside', 'ask'],
+    ['outside-option', 'composer --working-dir=. archive --dir=/outside', 'ask'],
+    ['protected', 'composer --working-dir=. show .shield/config.yml', 'ask'],
+    ['global', 'composer --working-dir=. global update', 'ask'],
+    ['self-update', 'composer -d . self-update', 'ask'],
+    ['exec', 'composer --working-dir . exec -- cat file', 'ask'],
+    ['credentials', 'composer --working-dir=. config --auth github-oauth.github.com', 'ask'],
+    ['token', 'composer -d . config gitlab-token.gitlab.com', 'ask'],
+    ['quiet-install', 'composer -q -d . install', 'allow'],
+    ['quiet-global', 'composer -n --working-dir=. global update', 'ask'],
+    ['quiet-exec', 'composer -d . --no-interaction exec -- cat file', 'ask'],
+    ['quiet-config', 'composer -d . -q config --auth github-oauth.github.com', 'ask'],
+    ['quiet-key', 'composer --no-plugins -d . config gitlab-token.gitlab.com', 'ask'],
+    ['quiet-read', 'composer -q -d . config vendor-dir', 'allow'],
+    ['config-after-verb', 'composer config -d . vendor-dir', 'allow'],
+    ['classmap', 'composer -q -d . dump-autoload -a', 'allow'],
+  ]),
+});

@@ -33,6 +33,11 @@ export const groupHelpCommands = [...new Set(namedCommands.flatMap(words =>
   words.slice(1).map((_, index) => words.slice(0, index + 1).join(' '))))]
   .map(group => [...group.split(' '), 'help']);
 
+// Added by Hub 0.95.0 (`process recreate`, `hook approve`) and 0.97.0 (`update`).
+// No rule names them yet, so Hub 0.3.0 asks about them as unlisted.
+export const laterCommands = [['process', 'recreate'], ['hook', 'approve'], ['hook', 'help'], ['update']];
+export const laterTools = ['process_recreate'];
+
 export const compatibleCommands = [['secrets', 'approve'], ['process', 'shell']];
 
 export const privateCommands = [

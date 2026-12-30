@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {caseDocuments} from '../src/packs/shared/build-format-2.mjs';
 import {runShieldFixtures} from '../src/validation/shield-fixtures.mjs';
 import {assertRelease, assertShieldFixtures, json} from './pack-release.mjs';
+import {publishedFixtures} from './published-baseline-fixtures.mjs';
 
 const root = new URL('../', import.meta.url);
 const baseline = new URL('packs/canonic/baseline/0.21.28/pack.yml', root);
@@ -59,7 +60,7 @@ export function testActionSettings(builder) {
   });
 
   // Local releases supply Shield. CI runs the checks above.
-  test('Shield decides every fixture', {skip}, () => assertShieldFixtures(directory));
+  test('Shield decides every fixture', {skip}, t => assertShieldFixtures(directory, file => publishedFixtures(t, file)));
 
   test('the settings hold with Baseline installed', {skip}, () => {
     const folder = mkdtempSync(join(tmpdir(), 'action-settings-'));

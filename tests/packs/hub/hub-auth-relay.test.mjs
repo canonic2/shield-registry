@@ -11,7 +11,7 @@ import {authRelayCaseFile, directory, guide, hubAuthRelayPack, previous, relayCo
 import {authRelayCases} from '../../../src/packs/hub/auth-relay-cases.mjs';
 import {traceCommands} from '../../../src/packs/hub/build-agent-traces.mjs';
 import {commands as reportCommands} from '../../../src/packs/hub/build-report-analysis.mjs';
-import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
+import {groupHelpCommands, laterCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
 import {helpCommands as turnCommands} from '../../../src/packs/hub/build-agent-turns.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {formatOneSchema as schema} from '../../../src/validation/policy-schema.mjs';
@@ -88,7 +88,7 @@ function inventory(words = []) {
 }
 
 test('installed Hub CLI agrees with the reviewed command inventory when available', {skip: !process.env.HUB_BINARY}, () => {
-  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
+  const commands = [...namedCommands, ...groupHelpCommands, ...laterCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help', ...reportCommands].map(leaf => ['report', leaf]),
     ...traceCommands.map(leaf => ['trace', leaf]), ...turnCommands.map(leaf => ['agent', leaf])].map(words => words.join(' '));
   assert.deepEqual(inventory().sort(), commands.sort());

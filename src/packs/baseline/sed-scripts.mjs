@@ -19,7 +19,8 @@ const each = form => ['/', '|', '#'].map(d => form(d === '|' ? String.raw`\|` : 
 
 const item = `(?:[0-9]+|\\$|/${pattern('/')}/[IM]*)`;
 const address = String.raw`(?:${item}[ \t]*(?:,[ \t]*${item}[ \t]*)?!?[ \t]*)?`;
-const substitute = `(?:${each((d, raw) => `s${d}${pattern(raw)}${d}${text(raw)}${d}`)})[0-9gpiImM]*`;
+const substitution = replacement => `(?:${each((d, raw) => `s${d}${pattern(raw)}${d}${replacement(raw)}${d}`)})[0-9gpiImM]*`;
+const substitute = substitution(text);
 const translate = `(?:${each((d, raw) => `y${d}${text(raw)}${d}${text(raw)}${d}`)})`;
 const gap = String.raw`[ \t\n;]*`;
 const end = String.raw`(?:[;\n]${gap}|$)`;
@@ -27,8 +28,12 @@ const blank = String.raw`[ \t]*`;
 const file = String.raw`[ \t]*[^ \t\n][^\n]*`;
 
 /** Scripts that name no file. Blocks may open in one `-e` and close in another; sed rejects unbalanced ones. */
-export const plainScript = String.raw`${gap}(?:${address}\{${gap}|\}${gap}|${
-  address}(?:[=dDgGhHlnNpPqQx]|${substitute}|${translate})${blank}(?:[;\n}]${gap}|$))+`;
+const plain = replace => String.raw`${gap}(?:${address}\{${gap}|\}${gap}|${
+  address}(?:[=dDgGhHlnNpPqQx]|${replace}|${translate})${blank}(?:[;\n}]${gap}|$))+`;
+export const plainScript = plain(substitute);
+// #167. Only the replacement can consume an escaped line break. Each
+// backslash takes exactly one character, so a pair cannot hide a newline.
+export const multilineScript = plain(substitution(d => String.raw`(?:[^${d}\\\n]|\\(?s:.))*`));
 // Scripts whose named files Shield models. These have no blocks.
 const readUnit = `${address}(?:(?:[pd]|${substitute}|${translate})${blank}|[rR]${file})${end}`;
 const editUnit = `${address}(?:(?:[pd]|${translate})${blank}|${substitute}(?:w${file}|${blank})|[rRwW]${file})${end}`;

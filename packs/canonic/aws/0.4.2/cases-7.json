@@ -1,0 +1,1465 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "ecs-deployment",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "second",
+        "--profile",
+        "dev",
+        "--region",
+        "us-east-1",
+        "--query",
+        "{Tasks:tasks[].{Arn:taskArn,Definition:taskDefinitionArn,Started:startedAt,Stopped:stoppedAt,Status:lastStatus,Containers:containers[].{Name:name,Image:image,Digest:imageDigest}},Failures:failures}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-deployment",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example second --profile dev --region us-east-1 --query '{Tasks:tasks[].{Arn:taskArn,Definition:taskDefinitionArn,Started:startedAt,Stopped:stoppedAt,Status:lastStatus,Containers:containers[].{Name:name,Image:image,Digest:imageDigest}},Failures:failures}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-status",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--profile",
+        "dev",
+        "--region",
+        "us-east-1",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-status",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --profile dev --region us-east-1 --query 'tasks[].{Arn:taskArn,Status:lastStatus}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-image",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--profile",
+        "dev",
+        "--region",
+        "us-east-1",
+        "--query",
+        "taskDefinition.containerDefinitions[].image"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-image",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --profile dev --region us-east-1 --query 'taskDefinition.containerDefinitions[].image'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-indexed",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query=tasks[0].containers[1].imageDigest",
+        "--output",
+        "text"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-indexed",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example '--query=tasks[0].containers[1].imageDigest' --output text",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-timings",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Start: createdAt, Desired: desiredStatus, Health: healthStatus, Stop: stopCode, Reason: stoppedReason}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-timings",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Start: createdAt, Desired: desiredStatus, Health: healthStatus, Stop: stopCode, Reason: stoppedReason}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-container",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].containers[].{Code:exitCode,Status:lastStatus,Reason:reason}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-container",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].containers[].{Code:exitCode,Status:lastStatus,Reason:reason}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-failures",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "failures"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-failures",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query failures",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-leading",
+      "argv": [
+        "aws",
+        "--profile",
+        "dev",
+        "--region",
+        "us-east-1",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.family",
+        "--no-cli-pager"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-leading",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws --profile dev --region us-east-1 ecs describe-task-definition --task-definition app:42 --query taskDefinition.family --no-cli-pager",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-revision",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.{Arn:taskDefinitionArn,Rev:revision,Status:status,CPU:cpu,Memory:memory}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-revision",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.{Arn:taskDefinitionArn,Rev:revision,Status:status,CPU:cpu,Memory:memory}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-resources",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].{Name:name,CPU:cpu,Memory:memory}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-shell-resources",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].{Name:name,CPU:cpu,Memory:memory}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "ecs-full-tasks",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-full-tasks",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-full-definition",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-full-definition",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-debug",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--debug"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-debug",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --debug",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-debug-leading",
+      "argv": [
+        "aws",
+        "--debug",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-debug-leading",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws --debug ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-debug-definition",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--debug",
+        "--query",
+        "taskDefinition.containerDefinitions[].image"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-debug-definition",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --debug --query 'taskDefinition.containerDefinitions[].image'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-duplicate",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--query",
+        "tasks[]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-duplicate",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --query 'tasks[]'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-duplicate-safe",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--query=tasks[].taskArn"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-duplicate-safe",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' '--query=tasks[].taskArn'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-override",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--endpoint-url",
+        "https://example.com"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-override",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --endpoint-url https://example.com",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-tls",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--no-verify-ssl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-tls",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --no-verify-ssl",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-input",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--cli-input-json",
+        "file://input.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-input",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --cli-input-json file://input.json",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-file",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "file://query.txt"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-file",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query file://query.txt",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-target-file",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "file://data"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-target-file",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' file://data",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-unknown",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--future"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-unknown",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --future",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-ask",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}"
+      ],
+      "expected": "ask",
+      "settings": {
+        "data_reads": "ask"
+      }
+    },
+    {
+      "name": "ecs-shell-ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}'",
+        "original_input": {}
+      },
+      "expected": "ask",
+      "settings": {
+        "data_reads": "ask"
+      }
+    },
+    {
+      "name": "ecs-listed",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--profile",
+        "dev"
+      ],
+      "expected": "allow",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-shell-listed",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --profile dev",
+        "original_input": {}
+      },
+      "expected": "allow",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-unlisted",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--profile",
+        "other"
+      ],
+      "expected": "ask",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-shell-unlisted",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --profile other",
+        "original_input": {}
+      },
+      "expected": "ask",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-missing",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}"
+      ],
+      "expected": "ask",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-shell-missing",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}'",
+        "original_input": {}
+      },
+      "expected": "ask",
+      "settings": {
+        "read_only_profiles": [
+          "dev"
+        ]
+      }
+    },
+    {
+      "name": "ecs-region",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--region",
+        "us-east-1"
+      ],
+      "expected": "deny",
+      "settings": {
+        "regions": [
+          "us-west-2"
+        ]
+      }
+    },
+    {
+      "name": "ecs-shell-region",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --region us-east-1",
+        "original_input": {}
+      },
+      "expected": "deny",
+      "settings": {
+        "regions": [
+          "us-west-2"
+        ]
+      }
+    },
+    {
+      "name": "ecs-blocked",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Status:lastStatus}",
+        "--profile",
+        "prod"
+      ],
+      "expected": "deny",
+      "settings": {
+        "blocked_profiles": [
+          "prod"
+        ]
+      }
+    },
+    {
+      "name": "ecs-shell-blocked",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Status:lastStatus}' --profile prod",
+        "original_input": {}
+      },
+      "expected": "deny",
+      "settings": {
+        "blocked_profiles": [
+          "prod"
+        ]
+      }
+    },
+    {
+      "name": "ecs-task-review-0",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-0",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[]'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-1",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[0]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-1",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[0]'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-2",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].containers[]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-2",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].containers[]'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-3",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].overrides"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-3",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].overrides'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-4",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Arn:taskArn,Data:overrides}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-4",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Arn:taskArn,Data:overrides}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-5",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Image:containers[].{Name:name,Env:environment}}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-5",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Image:containers[].{Name:name,Env:environment}}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-6",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].*"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-6",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].*'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-7",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[*].taskArn"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-7",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[*].taskArn'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-8",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].{Task:@}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-8",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].{Task:@}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-9",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].taskArn || tasks"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-9",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].taskArn || tasks'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-10",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "tasks[].taskArn | @"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-10",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query 'tasks[].taskArn | @'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-11",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "{Tasks:tasks[].taskArn,Failures:tasks}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-11",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query '{Tasks:tasks[].taskArn,Failures:tasks}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-task-review-12",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-tasks",
+        "--cluster",
+        "app",
+        "--tasks",
+        "example",
+        "--query",
+        "taskDefinition.family"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-task-review-12",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-tasks --cluster app --tasks example --query taskDefinition.family",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-0",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-0",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query taskDefinition",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-1",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.*"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-1",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.*'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-2",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[0]"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-2",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[0]'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-3",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "@"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-3",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query '@'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-4",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "tasks[].taskArn"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-4",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'tasks[].taskArn'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-5",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].environment"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-5",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].environment'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-6",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].environmentFiles"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-6",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].environmentFiles'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-7",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].secrets"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-7",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].secrets'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-8",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].command"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-8",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].command'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-9",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].entryPoint"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-9",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].entryPoint'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-10",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].logConfiguration"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-10",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].logConfiguration'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-definition-review-11",
+      "argv": [
+        "aws",
+        "ecs",
+        "describe-task-definition",
+        "--task-definition",
+        "app:42",
+        "--query",
+        "taskDefinition.containerDefinitions[].unknown"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "ecs-shell-definition-review-11",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "aws ecs describe-task-definition --task-definition app:42 --query 'taskDefinition.containerDefinitions[].unknown'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

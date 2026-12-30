@@ -12,6 +12,7 @@ import {packDirectory} from '../../../src/packs/shared/build-selector-compaction
 import {serializeCases, serializePack} from '../../../src/packs/shared/pack-format-2.mjs';
 import {caseFileNames} from '../../../src/validation/fixture-files.mjs';
 import {runShieldFixtures} from '../../../src/validation/shield-fixtures.mjs';
+import {publishedFixtures} from '../../../test-support/published-baseline-fixtures.mjs';
 import {supports088} from '../../../test-support/shield-088.mjs';
 
 // Docker 0.3.1 and Supabase 0.2.1 are published and their sources withdrawn,
@@ -61,7 +62,7 @@ for (const [name, [directory, cases]] of Object.entries(releases)) {
   });
   test(`${name} release passes all its fixtures`, {skip: !process.env.SHIELD_BINARY}, async t => {
     if (!supports088(process.env.SHIELD_BINARY)) return t.skip('Requires Shield 0.88.0');
-    const files = (await caseFileNames(directory)).map(file => fileURLToPath(new URL(file, directory)));
+    const files = (await caseFileNames(directory)).map(file => publishedFixtures(t, fileURLToPath(new URL(file, directory))));
     runShieldFixtures(process.env.SHIELD_BINARY, fileURLToPath(new URL('pack.yml', directory)), files, {cwd: root});
   });
 }

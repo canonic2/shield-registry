@@ -1,0 +1,480 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "leading-comment-after-space",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-after-space-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-after-line",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "\n-- report\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-after-line-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '\n-- report\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-several",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "\n-- report\n--details\n\n  -- more\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-several-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '\n-- report\n--details\n\n  -- more\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-windows-line",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\r\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-windows-line-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\r\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-block",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "/* report */ SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-block-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '/* report */ SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-inside",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "SELECT 1 -- one\n, 2;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-inside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db 'SELECT 1 -- one\n, 2;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-first",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "-- report\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-first-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '-- report\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-first-empty",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "--\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-first-empty-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '--\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-reported",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "-header",
+        "-csv",
+        "data/app.db",
+        "-- report\nSELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-reported-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly -header -csv data/app.db '-- report\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-plain",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "-header",
+        "-csv",
+        "data/app.db",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-plain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly -header -csv data/app.db 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-read",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "-header",
+        "-csv",
+        "data/app.db",
+        ".read report.sql"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-read-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly -header -csv data/app.db '.read report.sql'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-shell",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\n.shell ls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-shell-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\n.shell ls'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-shell-later",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\nSELECT 1;\n.shell ls"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-shell-later-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\nSELECT 1;\n.shell ls'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-attach",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\nATTACH '/outside/app.db' AS other"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-attach-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\nATTACH '\\''/outside/app.db'\\'' AS other'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-write-file",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report\nSELECT writefile('/outside/a', 'b')"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-write-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report\nSELECT writefile('\\''/outside/a'\\'', '\\''b'\\'')'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-only",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- report"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db ' -- report'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-outside",
+      "argv": [
+        "sqlite3",
+        "/outside/app.db",
+        " -- report\nSELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 /outside/app.db ' -- report\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-archive",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "--Ax\nSELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-archive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '--Ax\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-archive-short",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "-Ax\nSELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-archive-short-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '-Ax\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-option",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "--init\nSELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-option-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db '--init\nSELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-option-dash",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        "-init"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-option-dash-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/app.db -init",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "standard-input-redirect",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 -readonly -header -csv data/app.db < README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "standard-input-pipe",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo '.shell ls' | sqlite3 -readonly data/app.db",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "leading-comment-delete-allow",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- clean up\nDELETE FROM sessions;"
+      ],
+      "settings": {
+        "data_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "leading-comment-delete-ask",
+      "argv": [
+        "sqlite3",
+        "data/app.db",
+        " -- clean up\nDELETE FROM sessions;"
+      ],
+      "settings": {
+        "data_changes": "ask"
+      },
+      "expected": "ask"
+    }
+  ]
+}

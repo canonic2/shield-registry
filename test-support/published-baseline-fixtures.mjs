@@ -13,20 +13,24 @@ const changes = [
   {since: 91, name: 'loopback-ipv6-loopback-recommended', before: 'ask', after: 'allow'},
   // Shield 0.94.0 checks the file that `find -newer` compares with.
   ...newerSearches.map(name => ({since: 94, name, before: 'deny', after: 'allow'})),
+  // Shield 0.95.0 reads braces the same way in POSIX source as in Bash. A pair
+  // that is neither a list nor a sequence stays literal, so Docker's unquoted
+  // `{{.Server.Os}}` is the same argument as the quoted form the pack allows.
+  {since: 95, name: 'version-host-unquoted-posix-recommended', before: 'ask', after: 'allow'},
 ];
 
 /**
- * The path of published Baseline fixtures to run with the selected Shield.
+ * The path of published fixtures to run with the selected Shield.
  * Published files keep their bytes, so a temporary copy carries the decisions
  * that this Shield changed. Every row still runs.
  */
-export function baselineFixtures(t, file) {
+export function publishedFixtures(t, file) {
   const [major, minor] = shieldVersion().split('.').map(Number);
   const document = JSON.parse(readFileSync(file, 'utf8'));
   let changed = false;
   for (const {since, name, before, after} of changes) {
     if (major === 0 && minor < since) continue;
-    // Later Baseline versions already expect the new decision.
+    // Later pack versions already expect the new decision.
     const row = document.cases.find(row => row.name === name && row.expected !== after);
     if (!row) continue;
     if (row.expected !== before) throw Error(`${name} expected ${row.expected}, not ${before}`);
@@ -40,3 +44,5 @@ export function baselineFixtures(t, file) {
   writeFileSync(copy, JSON.stringify(document));
   return copy;
 }
+
+export const baselineFixtures = publishedFixtures;

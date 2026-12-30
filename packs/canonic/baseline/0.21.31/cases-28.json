@@ -1,0 +1,3152 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "pgrep-exact-names",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -lx \"cargo|rustc|cargo-nextest\"",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-exact-quiet",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -xq \"cargo|cargo-nextest|rustc\"",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-exact-split",
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "-l",
+        "cargo|rustc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-exact-reverse",
+      "argv": [
+        "pgrep",
+        "-qx",
+        "rustc"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-exact-full-list",
+      "argv": [
+        "pgrep",
+        "-flx",
+        "cargo"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-exact-full-split",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -lx -f cargo",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-exact-long-full",
+      "argv": [
+        "pgrep",
+        "--full",
+        "-lx",
+        "cargo"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-exact-arguments",
+      "argv": [
+        "pgrep",
+        "-ax",
+        "cargo"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-exact-pidfile",
+      "argv": [
+        "pgrep",
+        "-lx",
+        "-F",
+        "server.pid",
+        "cargo"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-exact-extra",
+      "argv": [
+        "pgrep",
+        "-lx",
+        "cargo",
+        "rustc"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-length",
+      "argv": [
+        "awk",
+        "length > 82",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-length",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'length > 82'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-line",
+      "argv": [
+        "awk",
+        "NR>125",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-line",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR>125'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-fields",
+      "argv": [
+        "awk",
+        "$2 > $1 {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-fields",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '$2 > $1 {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-if",
+      "argv": [
+        "awk",
+        "{if (length($0) > 82) print NR}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-if",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{if (length($0) > 82) print NR}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-while",
+      "argv": [
+        "awk",
+        "{while (n > 0) n--}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-while",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{while (n > 0) n--}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-for",
+      "argv": [
+        "awk",
+        "{for (i = NF; i > 0; i--) print $i}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-for",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{for (i = NF; i > 0; i--) print $i}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-parentheses",
+      "argv": [
+        "awk",
+        "{print ($1 > 2)}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-parentheses",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print ($1 > 2)}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-or",
+      "argv": [
+        "awk",
+        "NR == 1 || NF > 2",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-or",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR == 1 || NF > 2'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-alternatives",
+      "argv": [
+        "awk",
+        "/(red|green)/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-alternatives",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/(red|green)/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-totals",
+      "argv": [
+        "awk",
+        "/^(pass|fail) /{t[$1]+=$2} END{for(k in t) print k, t[k]}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-totals",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/^(pass|fail) /{t[$1]+=$2} END{for(k in t) print k, t[k]}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-match",
+      "argv": [
+        "awk",
+        "$1 ~ /^(red|green)$/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-match",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '$1 ~ /^(red|green)$/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-regex-at",
+      "argv": [
+        "awk",
+        "/name@example.com/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-regex-at-match",
+      "argv": [
+        "awk",
+        "$1 ~ /name@example.com/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-match",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '$1 ~ /name@example.com/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-regex-at-negated",
+      "argv": [
+        "awk",
+        "!/name@example.com/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-negated",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '!/name@example.com/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-regex-at-class",
+      "argv": [
+        "awk",
+        "/[a-z@]+/ {print $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-class",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/[a-z@]+/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-string",
+      "argv": [
+        "awk",
+        "{print $1 \"|\" $2}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-stdin-string",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print $1 \"|\" $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-comparison-and-write",
+      "argv": [
+        "awk",
+        "NR>10 {print > file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-comparison-and-write",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR>10 {print > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-write",
+      "argv": [
+        "awk",
+        "{printf \"%s\", $1 > file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-write",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{printf \"%s\", $1 > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-append",
+      "argv": [
+        "awk",
+        "/red|green/ {print >> file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-append",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/red|green/ {print >> file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-after-comparison",
+      "argv": [
+        "awk",
+        "{if (n > 1) print (n) > file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-after-comparison",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{if (n > 1) print (n) > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-after-group",
+      "argv": [
+        "awk",
+        "{print ($1 > 2) > file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-after-group",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print ($1 > 2) > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-pipe",
+      "argv": [
+        "awk",
+        "/a|b/ {print | \"command\"}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-pipe",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/a|b/ {print | \"command\"}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-pipe-after-string",
+      "argv": [
+        "awk",
+        "{print \"|\" | \"command\"}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-pipe-after-string",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print \"|\" | \"command\"}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-pipe-in",
+      "argv": [
+        "awk",
+        "{\"command\" | getline x}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-pipe-in",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{\"command\" | getline x}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-pipe-beside-or",
+      "argv": [
+        "awk",
+        "NR > 1 || NF {print $1 | cmd}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-pipe-beside-or",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR > 1 || NF {print $1 | cmd}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-division",
+      "argv": [
+        "awk",
+        "{print n / 2 | \"command\" / x}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-division",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print n / 2 | \"command\" / x}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-comment",
+      "argv": [
+        "awk",
+        "{print x # \"|\"\n print > file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-comment",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print x # \"|\"\n print > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-unterminated",
+      "argv": [
+        "awk",
+        "{print \"x | y}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-unterminated",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '{print \"x | y}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-system",
+      "argv": [
+        "awk",
+        "NR>1 {system($1)}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-system",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR>1 {system($1)}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-getline",
+      "argv": [
+        "awk",
+        "NR>1 {getline x < file}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-getline",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR>1 {getline x < file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-environment",
+      "argv": [
+        "awk",
+        "/a|b/ {print ENVIRON[\"HOME\"]}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-environment",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/a|b/ {print ENVIRON[\"HOME\"]}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-inputs",
+      "argv": [
+        "awk",
+        "NR > 1 {ARGV[2] = $1}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-inputs",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR > 1 {ARGV[2] = $1}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-indirect",
+      "argv": [
+        "awk",
+        "NR > 1 {@f($1)}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-indirect",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR > 1 {@f($1)}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-directive-include",
+      "argv": [
+        "awk",
+        "@include \"helper.awk\"",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-directive-include",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '@include \"helper.awk\"'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-directive-load",
+      "argv": [
+        "awk",
+        "@load \"filefuncs\"",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-directive-load",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '@load \"filefuncs\"'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-directive-after-regex",
+      "argv": [
+        "awk",
+        "/name@example.com/\n@include \"helper.awk\"",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-directive-after-regex",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/\n@include \"helper.awk\"'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-indirect-after-regex",
+      "argv": [
+        "awk",
+        "/name@example.com/ {@f($1)}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-indirect-after-regex",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/ {@f($1)}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-regex-at-write",
+      "argv": [
+        "awk",
+        "/name@example.com/ {print $2 > \"out\"}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-write",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/ {print $2 > \"out\"}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-regex-at-pipe",
+      "argv": [
+        "awk",
+        "/name@example.com/ {print $2 | \"sh\"}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-pipe",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/ {print $2 | \"sh\"}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-regex-at-system",
+      "argv": [
+        "awk",
+        "/name@example.com/ {system($1)}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-system",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/name@example.com/ {system($1)}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-regex-at-escaped-end",
+      "argv": [
+        "awk",
+        "/a\\\\/; @f($1)",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-regex-at-escaped-end",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '/a\\\\/; @f($1)'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-option",
+      "argv": [
+        "awk",
+        "-fscript.awk",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-stdin-option",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk '-fscript.awk'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-field",
+      "argv": [
+        "jq",
+        "-c",
+        ".cases[] | .env",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-stdin-field",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '.cases[] | .env'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-test",
+      "argv": [
+        "jq",
+        "-c",
+        ".cases[] | select(.name | test(\"^env-\"))",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-stdin-test",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '.cases[] | select(.name | test(\"^env-\"))'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-quoted",
+      "argv": [
+        "jq",
+        "-c",
+        ".\"env\"",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-stdin-quoted",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '.\"env\"'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-string",
+      "argv": [
+        "jq",
+        "-c",
+        "\"env\"",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-stdin-string",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '\"env\"'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-environment",
+      "argv": [
+        "jq",
+        "-c",
+        "env",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-environment",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c 'env'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-environment-value",
+      "argv": [
+        "jq",
+        "-c",
+        "$ENV.HOME",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-environment-value",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '$ENV.HOME'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-after-field",
+      "argv": [
+        "jq",
+        "-c",
+        ".env | env",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-after-field",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '.env | env'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-after-string",
+      "argv": [
+        "jq",
+        "-c",
+        "\"env\" | $ENV",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-after-string",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '\"env\" | $ENV'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-recursive",
+      "argv": [
+        "jq",
+        "-c",
+        "..env",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-recursive",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '..env'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-interpolation",
+      "argv": [
+        "jq",
+        "-c",
+        "\"value: \\(env.HOME)\"",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-interpolation",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c '\"value: \\(env.HOME)\"'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-nested",
+      "argv": [
+        "jq",
+        "-c",
+        "select(.name == env.HOME)",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-nested",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c 'select(.name == env.HOME)'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-import",
+      "argv": [
+        "jq",
+        "-c",
+        "import \"helper\" as h; h::read",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-import",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c 'import \"helper\" as h; h::read'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-include",
+      "argv": [
+        "jq",
+        "-c",
+        "include \"helper\"; .",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-stdin-include",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "jq -c 'include \"helper\"; .'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-pipeline",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | awk 'NR>125'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-at-pipeline",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "security find-identity -v -p codesigning | awk '/name@example.com/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-at-upstream-denied",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "security dump-keychain | awk '/name@example.com/ {print $2}'",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "awk-filter-at-outside",
+      "argv": [
+        "awk",
+        "/name@example.com/ {print $2}",
+        "../outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-variable",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk -F: -v n=1 '$2 > n {print $1}' README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "awk-filter-outside",
+      "argv": [
+        "awk",
+        "NR>1",
+        "README.md",
+        "../outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "awk-filter-protected",
+      "argv": [
+        "awk",
+        "/a|b/",
+        ".ssh/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-pipe",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat package.json | jq -c '.cases[] | select(.name | test(\"^env-\"))'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-binding",
+      "argv": [
+        "jq",
+        "--arg",
+        "name",
+        "env",
+        ".name == $name",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "jq-filter-module-path",
+      "argv": [
+        "jq",
+        "-L",
+        "docs",
+        ".",
+        "package.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-module-short",
+      "argv": [
+        "jq",
+        "-Ldocs",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "jq-filter-outside",
+      "argv": [
+        "jq",
+        ".env",
+        "../outside.json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "jq-filter-protected",
+      "argv": [
+        "jq",
+        ".env",
+        ".aws/credentials"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-time",
+      "argv": [
+        "ls",
+        "-la",
+        "--time-style=long-iso",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-time-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls -la --time-style=long-iso docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-zero",
+      "argv": [
+        "ls",
+        "--zero",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-zero-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --zero docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-sort",
+      "argv": [
+        "ls",
+        "--sort",
+        "size",
+        "--group-directories-first",
+        "--color=auto",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-sort-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --sort size --group-directories-first --color=auto docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-cwd",
+      "argv": [
+        "ls",
+        "--color",
+        "--full-time"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-cwd-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --color --full-time",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-short",
+      "argv": [
+        "ls",
+        "-lhFGX",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-short-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls -lhFGX docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-outside",
+      "argv": [
+        "ls",
+        "--color",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --color ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-second",
+      "argv": [
+        "ls",
+        "--zero",
+        "docs",
+        ".ssh"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-second-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --zero docs .ssh",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-separator",
+      "argv": [
+        "ls",
+        "--time-style=iso",
+        "--",
+        ".aws"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-separator-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --time-style=iso -- .aws",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-links",
+      "argv": [
+        "ls",
+        "--recursive",
+        "--dereference",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --recursive --dereference docs",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-unknown",
+      "argv": [
+        "ls",
+        "--acme-output",
+        "docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-unknown-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls --acme-output docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-backup",
+      "argv": [
+        "sed",
+        "-i.bak",
+        "s/one/two/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-backup-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i.bak s/one/two/ README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-expression",
+      "argv": [
+        "sed",
+        "-i.bak",
+        "-e",
+        "s/one/two/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-expression-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i.bak -e s/one/two/ README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-long",
+      "argv": [
+        "sed",
+        "--in-place=.orig",
+        "s/one/two/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed --in-place=.orig s/one/two/ README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-expressions",
+      "argv": [
+        "sed",
+        "-E",
+        "--in-place=~",
+        "-e",
+        "1d",
+        "-e",
+        "2p",
+        "README.md",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "files-expressions-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -E '--in-place=~' -e 1d -e 2p README.md package.json",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "files-write",
+      "argv": [
+        "sed",
+        "-i.old",
+        "w .git/config",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i.old 'w .git/config' README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-input",
+      "argv": [
+        "sed",
+        "-i.bak",
+        "1p",
+        ".aws/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-input-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i.bak 1p .aws/config",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-additional",
+      "argv": [
+        "sed",
+        "--in-place=.orig",
+        "1p",
+        "README.md",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-additional-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed --in-place=.orig 1p README.md ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-protected-backup",
+      "argv": [
+        "sed",
+        "-iit",
+        "1p",
+        ".g"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-protected-backup-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -iit 1p .g",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-protected-long",
+      "argv": [
+        "sed",
+        "--in-place=iew",
+        "-e",
+        "1p",
+        ".shield/rev"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "files-protected-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed --in-place=iew -e 1p .shield/rev",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "files-slash",
+      "argv": [
+        "sed",
+        "-i/elsewhere",
+        "1p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-slash-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i/elsewhere 1p README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-separate",
+      "argv": [
+        "sed",
+        "-i",
+        ".bak",
+        "1p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-separate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i .bak 1p README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-separate-expression",
+      "argv": [
+        "sed",
+        "-i",
+        ".bak",
+        "-e",
+        "1p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-separate-expression-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i .bak -e 1p README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-star",
+      "argv": [
+        "sed",
+        "--in-place=*.old",
+        "1p",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-star-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed '--in-place=*.old' 1p README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-execute",
+      "argv": [
+        "sed",
+        "-i.bak",
+        "s/a/b/e",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-execute-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i.bak s/a/b/e README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "files-block",
+      "argv": [
+        "sed",
+        "--in-place=.old",
+        "/a/{n;p;}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "files-block-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed --in-place=.old '/a/{n;p;}' README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-next",
+      "argv": [
+        "awk",
+        "NR==1{getline;print}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-file",
+      "argv": [
+        "awk",
+        "NR==1{getline;print}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-field",
+      "argv": [
+        "awk",
+        "-F:",
+        "FNR == 1 { getline ; print $2; }",
+        "README.md",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-regex",
+      "argv": [
+        "awk",
+        "/<key>(Name|UUID)<\\/key>/{getline;print}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-lines",
+      "argv": [
+        "awk",
+        "{getline\nprint}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-bare",
+      "argv": [
+        "awk",
+        "{getline}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-awk-outside",
+      "argv": [
+        "awk",
+        "NR==1{getline;print}",
+        "README.md",
+        "../outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-protected",
+      "argv": [
+        "awk",
+        "NR==1{getline;print}",
+        ".aws/credentials"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-reassign",
+      "argv": [
+        "awk",
+        "NR==1{ARGV[1]=file;getline;print}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-redirect",
+      "argv": [
+        "awk",
+        "NR==1{getline < file;print}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-continuation",
+      "argv": [
+        "awk",
+        "{getline\\\n< file;print}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-command",
+      "argv": [
+        "awk",
+        "{\"date\" | getline;print}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-variable",
+      "argv": [
+        "awk",
+        "NR==1{getline x;print x}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-execute",
+      "argv": [
+        "awk",
+        "{getline;system($0)}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-output",
+      "argv": [
+        "awk",
+        "NR==1{getline;print > file}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-pipe",
+      "argv": [
+        "awk",
+        "{getline;print | \"date\"}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-extra",
+      "argv": [
+        "awk",
+        "{getline;print}{print > file}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-awk-no-separator",
+      "argv": [
+        "awk",
+        "{getline print}"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-class",
+      "argv": [
+        "sed",
+        "-E",
+        "s/[,/]/_/g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-negative",
+      "argv": [
+        "sed",
+        "-E",
+        "s/[^,/]+/_/g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-subject",
+      "argv": [
+        "/usr/bin/sed",
+        "-E",
+        "s/.*[,/]OU=([^,/]+).*/\\1/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-expression",
+      "argv": [
+        "sed",
+        "-E",
+        "-e",
+        "s/[,/]/_/g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-alt",
+      "argv": [
+        "sed",
+        "-E",
+        "s|[,/]|_|g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-named",
+      "argv": [
+        "sed",
+        "-E",
+        "s/[,/]/_/g",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-in-place",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/[,/]/_/g",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-open",
+      "argv": [
+        "sed",
+        "s/[,/_/g"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-ambiguous",
+      "argv": [
+        "sed",
+        "s/[,/]/w target/g"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-flag",
+      "argv": [
+        "sed",
+        "s/[,/]/_/ge"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-write",
+      "argv": [
+        "sed",
+        "s/[,/]/_/w target"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-extra",
+      "argv": [
+        "sed",
+        "s/[,/]/_/g;r file"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-more",
+      "argv": [
+        "sed",
+        "-e",
+        "s/[,/]/_/g",
+        "-e",
+        "w target"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-script",
+      "argv": [
+        "sed",
+        "-f",
+        "extra.sed",
+        "-e",
+        "s/[,/]/_/g"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-stdin",
+      "argv": [
+        "sed",
+        "s/^\\(return\\)$/\\1\\\n/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-file",
+      "argv": [
+        "sed",
+        "-e",
+        "s/^\\(return\\)$/\\1\\\n/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-expression",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "s/^\\(return\\)$/\\1\\\n/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-pipe",
+      "argv": [
+        "sed",
+        "s|one|one\\\ntwo|g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-twice",
+      "argv": [
+        "sed",
+        "s#one#one\\\ntwo\\\nthree#g"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stream-sed-break-outside",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/",
+        "README.md",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "stream-sed-break-protected",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/",
+        ".git/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "stream-sed-break-input",
+      "argv": [
+        "sed",
+        "s/^\\(return\\)$/\\1\\\n/",
+        ".ssh/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "stream-sed-break-literal",
+      "argv": [
+        "sed",
+        "s/a/b\nw file/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-even",
+      "argv": [
+        "sed",
+        "s/a/b\\\\\nw file/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-pattern",
+      "argv": [
+        "sed",
+        "s/a\\\n/b/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-translate",
+      "argv": [
+        "sed",
+        "y/a/b\\\n/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-0",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/e",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-1",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/gw other",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-2",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/\ne date",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-3",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/\nr other",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-4",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/\nw other",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-sed-break-extra-5",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/^\\(return\\)$/\\1\\\n/;w other",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "stream-shell-awk",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR==1{getline;print}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stream-shell-awk-input",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | awk 'NR==1{getline;print}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stream-shell-awk-other",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR==1{getline;print}' README.md ../outside",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stream-shell-awk-upstream",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "security dump-keychain | awk 'NR==1{getline;print}'",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "stream-shell-awk-downstream",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "awk 'NR==1{getline;print}' | awk '{print > file}'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stream-shell-sed",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -E 's/[,/]/_/g'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stream-shell-sed-pipeline",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | sed -E 's/[,/]/_/g'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stream-shell-sed-pipe-write",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -E 's/[,/]/_/g' | sed 'w file'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "stream-shell-sed-break",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' 's/^\\(return\\)$/\\1\\\n/' README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "stream-shell-sed-break-exec",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' 's/^\\(return\\)$/\\1\\\n/e' README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-nine-vars",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 ls README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "env-seventeen-vars",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 V17=1 ls README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "env-seventeen-vars-flags",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 V17=1 ls -la README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "env-seventeen-vars-unknown",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 V17=1 acme test",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "env-seventeen-vars-rm",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 V17=1 rm -rf /",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "env-seventeen-vars-path",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 PATH=/tmp/acme acme test",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-nine-vars-dump",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-seventeen-vars-dump",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env V1=1 V2=1 V3=1 V4=1 V5=1 V6=1 V7=1 V8=1 V9=1 V10=1 V11=1 V12=1 V13=1 V14=1 V15=1 V16=1 V17=1",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-invalid-var-dump",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env A=1 123=456",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-empty-name-dump",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env A=1 =val",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "env-after-assign-split",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "env A=1 -S \"echo hi\"",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "grep-separate-c-file",
+      "argv": [
+        "grep",
+        "-C",
+        "3",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 3 Acme README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-context-file",
+      "argv": [
+        "grep",
+        "--context",
+        "3",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-context-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep --context 3 Acme README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-two-files",
+      "argv": [
+        "grep",
+        "-n",
+        "-C",
+        "7",
+        "Acme",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-two-files-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -n -C 7 Acme README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-cluster",
+      "argv": [
+        "grep",
+        "-nC",
+        "7",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-cluster-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -nC 7 Acme README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-after-pattern",
+      "argv": [
+        "grep",
+        "Acme",
+        "-C",
+        "7",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-after-pattern-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep Acme -C 7 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-explicit-e",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "-e",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-explicit-e-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 -e Acme README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-explicit-f",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "-f",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-explicit-f-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 -f README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-recursive-docs",
+      "argv": [
+        "grep",
+        "-r",
+        "-C",
+        "7",
+        "Acme",
+        "docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-recursive-docs-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -r -C 7 Acme docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-outside",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "Acme",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 Acme ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-protected",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "Acme",
+        ".ssh/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 Acme .ssh/config",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-second-outside",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "Acme",
+        "README.md",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-second-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 Acme README.md ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-f-outside",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "-f",
+        "../outside",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-f-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 -f ../outside README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-f-protected",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "-f",
+        ".ssh/config",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-f-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 -f .ssh/config README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-recursive-outside",
+      "argv": [
+        "grep",
+        "-r",
+        "-C",
+        "7",
+        "Acme",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-recursive-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -r -C 7 Acme ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-recursive-no-file",
+      "argv": [
+        "grep",
+        "-r",
+        "-C",
+        "7",
+        "Acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-recursive-no-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -r -C 7 Acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-dereference",
+      "argv": [
+        "grep",
+        "-R",
+        "-C",
+        "7",
+        "Acme",
+        "docs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-dereference-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -R -C 7 Acme docs",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-unknown-option",
+      "argv": [
+        "grep",
+        "--bogus",
+        "-C",
+        "7",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-unknown-option-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep --bogus -C 7 Acme README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-exclude-from",
+      "argv": [
+        "grep",
+        "-C",
+        "7",
+        "--exclude-from=/etc/passwd",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-exclude-from-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C 7 --exclude-from=/etc/passwd Acme README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-c-non-digit",
+      "argv": [
+        "grep",
+        "-C",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-c-non-digit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -C Acme README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-context-non-digit",
+      "argv": [
+        "grep",
+        "--context",
+        "Acme",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-bare-context-non-digit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep --context Acme README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separated-literal-c",
+      "argv": [
+        "grep",
+        "--",
+        "-C",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separated-literal-c-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -- -C README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separated-literal-c-outside",
+      "argv": [
+        "grep",
+        "--",
+        "-C",
+        "../outside"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separated-literal-c-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -- -C ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-piped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep -C 7 error",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-context-piped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep --context 7 error",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-cluster-piped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep -nC 7 error",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-e-piped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep -C 7 -e error",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-f-piped",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep -C 7 -f README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-separate-c-f-piped-outside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo error | grep -C 7 -f ../outside",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "grep-separate-c-e-dash-pattern",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "echo -error | grep -C 7 -e -error",
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

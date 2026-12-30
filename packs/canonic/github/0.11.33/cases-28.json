@@ -1,0 +1,3562 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "text-short-repo",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "acme/app",
+        "--base",
+        "develop",
+        "--head",
+        "feat-branch",
+        "--title",
+        "feat: Example",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -R acme/app --base develop --head feat-branch --title 'feat: Example' --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-long-repo",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--repo",
+        "acme/app",
+        "--title",
+        "x",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-long-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --repo acme/app --title x --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-after",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--body",
+        "- Read this\n- Second bullet",
+        "-R",
+        "Acme/App"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-after-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --body '- Read this\n- Second bullet' -R Acme/App",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-before",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/app",
+        "pr",
+        "create",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-before-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R acme/app pr create --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-text",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-t",
+        "- Review",
+        "-b",
+        "- Read",
+        "--repo=acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-text-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -t '- Review' -b '- Read' --repo=acme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-title",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-Racme/app",
+        "--title",
+        "- Review",
+        "--body",
+        "- read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-title-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -Racme/app --title '- Review' --body '- read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "acme/app",
+        "--body=- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -R acme/app '--body=- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-comment",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "1",
+        "-R",
+        "acme/app",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-comment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue comment 1 -R acme/app --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-looks-like-repo",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "1",
+        "--body",
+        "--repo=other/app",
+        "-R",
+        "acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-looks-like-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue comment 1 --body --repo=other/app -R acme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-missing",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-missing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-body-only",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--body",
+        "-Racme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-body-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --body -Racme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-title-only",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--title",
+        "--repo=acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-title-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --title --repo=acme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "--repo",
+        "other/app",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create --repo other/app --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-first",
+      "argv": [
+        "gh",
+        "-R",
+        "other/app",
+        "pr",
+        "create",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-first-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R other/app pr create --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-after",
+      "argv": [
+        "gh",
+        "issue",
+        "comment",
+        "1",
+        "--body",
+        "- Read this\n- Second bullet",
+        "-R",
+        "other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-after-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue comment 1 --body '- Read this\n- Second bullet' -R other/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-second-repo",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "acme/app",
+        "--body",
+        "- Read this\n- Second bullet",
+        "--repo=other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-second-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -R acme/app --body '- Read this\n- Second bullet' --repo=other/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-first-repo",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-Rother/app",
+        "--body",
+        "- Read this\n- Second bullet",
+        "--repo=acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-first-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -Rother/app --body '- Read this\n- Second bullet' --repo=acme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-url",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "https://github.com/other/app/pull/1",
+        "-R",
+        "acme/app",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-unlisted-url-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr comment https://github.com/other/app/pull/1 -R acme/app --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-unlisted",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-b",
+        "- Read",
+        "-R",
+        "other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -b '- Read' -R other/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-only",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-b",
+        "-Racme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -b -Racme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-only-title",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-t",
+        "--repo=acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-only-title-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -t --repo=acme/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-leading-unlisted",
+      "argv": [
+        "gh",
+        "-R",
+        "other/app",
+        "pr",
+        "create",
+        "-b",
+        "- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-leading-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R other/app pr create -b '- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-attached-unlisted",
+      "argv": [
+        "gh",
+        "-R",
+        "other/app",
+        "pr",
+        "create",
+        "-b- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-attached-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R other/app pr create '-b- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/app",
+        "pr",
+        "create",
+        "-b",
+        "- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-leading-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh -R acme/app pr create -b '- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-interleaved",
+      "argv": [
+        "gh",
+        "pr",
+        "-R",
+        "acme/app",
+        "create",
+        "-b",
+        "- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-interleaved-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr -R acme/app create -b '- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-literal",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "acme/app",
+        "-b",
+        "-Rother/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-literal-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr create -R acme/app -b -Rother/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-url",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "https://github.com/acme/app/pull/1",
+        "-b",
+        "- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-url-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr comment https://github.com/acme/app/pull/1 -b '- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-short-url-unlisted",
+      "argv": [
+        "gh",
+        "pr",
+        "comment",
+        "https://github.com/other/app/pull/1",
+        "-b",
+        "- Read"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-short-url-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr comment https://github.com/other/app/pull/1 -b '- Read'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "text-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1",
+        "-R",
+        "acme/app",
+        "--notes",
+        "- Release"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-notes-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh release create v1 -R acme/app --notes '- Release'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-subject",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "1",
+        "-R",
+        "acme/app",
+        "--subject",
+        "- Review"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-subject-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr merge 1 -R acme/app --subject '- Review'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "text-review",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "1",
+        "-R",
+        "acme/app",
+        "--approve",
+        "--body",
+        "- Read this\n- Second bullet"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "text-review-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr review 1 -R acme/app --approve --body '- Read this\n- Second bullet'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-code",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web",
+        "--jq",
+        ".items[].path"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-code-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web' '--jq' '.items[].path'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-issues",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "/search/issues?q=repo:Acme/Web+is:open+bug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-issues-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api '-X' 'GET' '/search/issues?q=repo:Acme/Web+is:open+bug'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-commits",
+      "argv": [
+        "gh",
+        "api",
+        "search/commits?q=fix%20repo:acme/lib.js+author:acme",
+        "--method=GET"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-commits-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/commits?q=fix%20repo:acme/lib.js+author:acme' '--method=GET'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-several",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=repo:acme/web+crash+repo:acme/lib.js&per_page=50",
+        "--paginate"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-several-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=repo:acme/web+crash+repo:acme/lib.js&per_page=50' '--paginate'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-params",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?per_page=10&q=foo+language:rust+repo:acme/web+path:src"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-params-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?per_page=10&q=foo+language:rust+repo:acme/web+path:src'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-accept",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web",
+        "-H",
+        "Accept: application/vnd.github.text-match+json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-accept-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web' '-H' 'Accept: application/vnd.github.text-match+json'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-repository-only",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-repository-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-dot",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=repo:acme/libxjs"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-dot-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=repo:acme/libxjs'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-longer",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web-other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-longer-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web-other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-unlisted",
+      "argv": [
+        "gh",
+        "api",
+        "search/commits?q=foo+repo:other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-unlisted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/commits?q=foo+repo:other/app'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-second",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web+repo:other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-second-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web+repo:other/app'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-first",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=repo:other/app+repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-first-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=repo:other/app+repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-no-repo",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=foo"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-no-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=foo'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-negative",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=-repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-negative-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=-repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-organisation",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web+org:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-organisation-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web+org:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-user",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web+user:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-user-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web+user:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-or",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web+OR+word"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-or-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web+OR+word'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-not",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=NOT+repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-not-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=NOT+repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-encoded",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web%20%4fR%20other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-encoded-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web%20%4fR%20other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-duplicate",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web&q=other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-duplicate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web&q=other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-quoted",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=\"repo:acme/web\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-quoted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=\"repo:acme/web\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-nested",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=(repo:acme/web)+OR+test"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-nested-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=(repo:acme/web)+OR+test'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-other-endpoint",
+      "argv": [
+        "gh",
+        "api",
+        "search/repositories?q=repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-other-endpoint-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/repositories?q=repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "search/code",
+        "-f",
+        "q=discard repo:acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-field-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api '-X' 'GET' 'search/code' '-f' 'q=discard repo:acme/web'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-additional-field",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "search/code?q=discard+repo:acme/web",
+        "-f",
+        "q=other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-additional-field-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api '-X' 'GET' 'search/code?q=discard+repo:acme/web' '-f' 'q=other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-file",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "search/code",
+        "-F",
+        "q=@README.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api '-X' 'GET' 'search/code' '-F' 'q=@README.md'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-post",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard+repo:acme/web",
+        "-X",
+        "POST"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-post-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard+repo:acme/web' '-X' 'POST'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "search-api-unscoped",
+      "argv": [
+        "gh",
+        "api",
+        "search/code?q=discard"
+      ],
+      "settings": {},
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-unscoped-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/code?q=discard'",
+        "original_input": {}
+      },
+      "settings": {},
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-all-reads",
+      "argv": [
+        "gh",
+        "api",
+        "search/issues?q=bug"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-all-reads-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api 'search/issues?q=bug'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "search-api-variable",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api \"search/code?q=$QUERY\"",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/web",
+          "acme/lib.js"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "list-phrase-single-title",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-title-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-only",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-word",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-word-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-two-phrases",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" \"second phrase\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-two-phrases-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" \"second phrase\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-three-phrases",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" \"second phrase\" \"third phrase\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-three-phrases-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" \"second phrase\" \"third phrase\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-leading-filter",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "in:title,body \"Example Project\" \"second phrase\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-leading-filter-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search 'in:title,body \"Example Project\" \"second phrase\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-mixed-terms",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "is:open \"Example Project\" crash -label:wontfix"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-mixed-terms-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search 'is:open \"Example Project\" crash -label:wontfix'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-short-option",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "-S",
+        "\"Example Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-short-option-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all -S '\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-attached-option",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search=\"Example Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-attached-option-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all '--search=\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-pull-requests",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" \"second phrase\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-pull-requests-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh pr list --repo acme/app --state all --search '\"Example Project\" \"second phrase\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-letters",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"A Project\" \"O Auth\" \"N Grams\" \"Order and Note\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-single-letters-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"A Project\" \"O Auth\" \"N Grams\" \"Order and Note\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-unlisted-repo",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "other/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unlisted-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo other/app --state all --search '\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-missing-repo",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-missing-repo-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --state all --search '\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-repo-outside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" repo:other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-repo-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" repo:other/app'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-repo-inside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"repo:other/app\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-repo-inside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"repo:other/app\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-org-outside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" org:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-org-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" org:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-org-inside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"org:other\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-org-inside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"org:other\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-user-outside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" user:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-user-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" user:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-owner-outside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" owner:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-owner-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" owner:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unknown-filter",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" acme:other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unknown-filter-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" acme:other'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unmatched",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unmatched-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unmatched-second",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" \"second phrase in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unmatched-second-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" \"second phrase in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-escaped-quote",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example \\\"Project\\\"\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-escaped-quote-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example \\\"Project\\\"\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-backslash",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example \\Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-backslash-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example \\Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-empty-quotes",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-empty-quotes-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-or-between",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" OR \"Other Project\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-or-between-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" OR \"Other Project\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-and-between",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" AND crash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-and-between-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" AND crash'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-not-before",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "NOT \"Example Project\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-not-before-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search 'NOT \"Example Project\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-or-inside",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example OR Project\" in:title"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-or-inside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example OR Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-grouped-quote",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "(\"Example Project\" OR panic)"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-grouped-quote-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '(\"Example Project\" OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-beside-group",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" (crash OR panic)"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-beside-group-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" (crash OR panic)'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-closing-in-quote",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example) OR (Project\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-closing-in-quote-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example) OR (Project\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-no-space-between",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\"\"Second Phrase\""
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-no-space-between-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\"\"Second Phrase\"'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-second-search-bad",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" in:title",
+        "--search",
+        "repo:other/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-second-search-bad-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" in:title' --search repo:other/app",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "list-phrase-unscoped",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "acme/app",
+        "--state",
+        "all",
+        "--search",
+        "\"Example Project\" in:title"
+      ],
+      "settings": {},
+      "expected": "allow"
+    },
+    {
+      "name": "list-phrase-unscoped-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh issue list --repo acme/app --state all --search '\"Example Project\" in:title'",
+        "original_input": {}
+      },
+      "settings": {},
+      "expected": "allow"
+    },
+    {
+      "name": "graphql-file-input",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--input",
+        "resolve.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql --input resolve.json",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-equals",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--input=resolve.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-equals-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql '--input=resolve.json'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/graphql",
+        "--input",
+        "resolve.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-slash-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api /graphql --input resolve.json",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-leading-method",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "POST",
+        "graphql",
+        "--input",
+        "resolve.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-input-leading-method-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api -X POST graphql --input resolve.json",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-F",
+        "query=@resolve.graphql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql -F 'query=@resolve.graphql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file-long",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--field",
+        "query=@resolve.graphql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql --field 'query=@resolve.graphql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file-attached",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-Fquery=@resolve.graphql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-query-file-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql '-Fquery=@resolve.graphql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-field-file-attached",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "--field=variables=@vars.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-field-file-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql '--field=variables=@vars.json'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "graphql-file-inline-mutation",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation { resolveReviewThread(input: {threadId: \"PRRT_1\"}) { thread { isResolved } } }"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "graphql-file-inline-mutation-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql -f 'query=mutation { resolveReviewThread(input: {threadId: \"PRRT_1\"}) { thread { isResolved } } }'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "graphql-file-inline-raw-at-value",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=mutation($body: String!) { addComment(input: {subjectId: \"IC_1\", body: $body}) { commentEdge { node { id } } } }",
+        "-f",
+        "body=@alice please review"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "graphql-file-inline-raw-at-value-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api graphql -f 'query=mutation($body: String!) { addComment(input: {subjectId: \"IC_1\", body: $body}) { commentEdge { node { id } } } }' -f 'body=@alice please review'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "named-stdin-workflow",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        ".github/workflows/ci.yml",
+        "-"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "named-stdin-outside",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        "/outside/workflow.yml",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "named-stdin-protected",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        ".git/config",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "named-stdin-checker",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        ".github/workflows/ci.yml",
+        "-shellcheck=./checker",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "named-stdin-python",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        ".github/workflows/ci.yml",
+        "-pyflakes",
+        "./checker",
+        "-"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "named-stdin-config",
+      "argv": [
+        "actionlint",
+        "-stdin-filename",
+        ".github/workflows/ci.yml",
+        "-config-file",
+        "/outside/config",
+        "-"
+      ],
+      "expected": "ask"
+    }
+  ]
+}

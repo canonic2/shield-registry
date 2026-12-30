@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "yarn-node-version-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-short-version-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "-v"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-yarnpkg-recommended",
+      "argv": [
+        "yarnpkg",
+        "node",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-absolute-yarn-recommended",
+      "argv": [
+        "/opt/homebrew/bin/yarn",
+        "node",
+        "-v"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-cwd-form-recommended",
+      "argv": [
+        "yarn",
+        "--cwd",
+        ".",
+        "node",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-yarn-version-recommended",
+      "argv": [
+        "yarn",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "yarn-node-missing-version-recommended",
+      "argv": [
+        "yarn",
+        "node"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-extra-argument-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--version",
+        "extra"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-repeated-version-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--version",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-preload-after-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--version",
+        "--require=./hook.cjs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-preload-before-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--require",
+        "./hook.cjs",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-inline-code-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "-e",
+        "console.log(process.version)"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-print-code-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "-p",
+        "process.version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-script-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "scripts/version.mjs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-delimiter-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--",
+        "--version"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "yarn-node-different-manager-recommended",
+      "argv": [
+        "yarn",
+        "node",
+        "--version"
+      ],
+      "expected": "deny",
+      "settings": {
+        "package_manager": "pnpm"
+      }
+    }
+  ]
+}

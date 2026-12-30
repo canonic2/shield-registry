@@ -1,0 +1,586 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "local-list-reported",
+      "argv": [
+        "rsync",
+        "-anc",
+        "--itemize-changes",
+        "--files-from=files.txt",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-reported-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -anc --itemize-changes --files-from=files.txt source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-copy",
+      "argv": [
+        "rsync",
+        "-ac",
+        "--files-from=files.txt",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-copy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -ac --files-from=files.txt source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-separate",
+      "argv": [
+        "rsync",
+        "--archive",
+        "--files-from",
+        "files.txt",
+        "--dry-run",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-separate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync --archive --files-from files.txt --dry-run source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-absolute-tool",
+      "argv": [
+        "/usr/bin/rsync",
+        "-n",
+        "--files-from=files.txt",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-absolute-tool-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "/usr/bin/rsync -n --files-from=files.txt source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-ordinary",
+      "argv": [
+        "rsync",
+        "-a",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-ordinary-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-preview",
+      "argv": [
+        "rsync",
+        "-an",
+        "source/",
+        "destination/"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-preview-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an source/ destination/",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "local-list-source",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=files.txt",
+        "/outside/src/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=files.txt /outside/src/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-destination",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=files.txt",
+        "source/",
+        "/outside/dest/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-destination-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=files.txt source/ /outside/dest/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-climbing",
+      "argv": [
+        "rsync",
+        "-a",
+        "--files-from=files.txt",
+        "../source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --files-from=files.txt ../source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-outside",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=/outside/list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=/outside/list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected",
+      "argv": [
+        "rsync",
+        "-a",
+        "--files-from",
+        ".ssh/list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --files-from .ssh/list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected-tree",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=files.txt",
+        ".",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected-tree-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=files.txt . destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected-destination",
+      "argv": [
+        "rsync",
+        "-a",
+        "--files-from=files.txt",
+        "source/",
+        ".git/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-protected-destination-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --files-from=files.txt source/ .git/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-repeated",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=/outside/list",
+        "--files-from=files.txt",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-repeated-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=/outside/list --files-from=files.txt source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-stdin",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=-",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-stdin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=- source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-remote-list",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=host:list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-remote-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=host:list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-remote-list-short",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from",
+        ":list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-remote-list-short-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from :list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-upload",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=list",
+        "source/",
+        "host:path"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-upload-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=list source/ host:path",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-download",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=list",
+        "user@host:path",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-download-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=list user@host:path destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-module",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=list",
+        "host::module",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-module-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=list host::module destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-url",
+      "argv": [
+        "rsync",
+        "-an",
+        "--files-from=list",
+        "rsync://host/module",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-url-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --files-from=list rsync://host/module destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-shell",
+      "argv": [
+        "rsync",
+        "-an",
+        "-e",
+        "ssh",
+        "--files-from=list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-shell-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an -e ssh --files-from=list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-helper",
+      "argv": [
+        "rsync",
+        "-an",
+        "--rsh=ssh",
+        "--files-from=list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-helper-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --rsh=ssh --files-from=list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-delete",
+      "argv": [
+        "rsync",
+        "-a",
+        "--delete",
+        "--files-from=list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -a --delete --files-from=list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-follow",
+      "argv": [
+        "rsync",
+        "-aL",
+        "--files-from=list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-follow-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -aL --files-from=list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-log",
+      "argv": [
+        "rsync",
+        "-an",
+        "--log-file=/outside/log",
+        "--files-from=list",
+        "source/",
+        "destination/"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "local-list-log-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "rsync -an --log-file=/outside/log --files-from=list source/ destination/",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

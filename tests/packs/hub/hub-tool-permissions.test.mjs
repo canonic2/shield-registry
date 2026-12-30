@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {directory, guide, hubToolPermissionsPack, previous, reportCaseFile, version} from '../../../src/packs/hub/build-tool-permissions.mjs';
-import {groupHelpCommands, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
+import {groupHelpCommands, laterCommands, laterTools, namedCommands} from '../../../src/packs/hub/command-inventory.mjs';
 import {traceCommands, traceTools} from '../../../src/packs/hub/build-agent-traces.mjs';
 import {relayCommand} from '../../../src/packs/hub/build-auth-relay.mjs';
 import {commands as reportCommands, tools as reportTools} from '../../../src/packs/hub/build-report-analysis.mjs';
@@ -139,7 +139,7 @@ function inventory(words = []) {
 test('installed Hub CLI agrees with the reviewed command inventory when available', {skip: !process.env.HUB_BINARY}, () => {
   // Historical policy remains frozen; compare the executable with the current
   // reviewed inventory, including the additions covered by the next candidate.
-  const commands = [...namedCommands, ...groupHelpCommands, ['help'], ['lint'], relayCommand,
+  const commands = [...namedCommands, ...groupHelpCommands, ...laterCommands, ['help'], ['lint'], relayCommand,
     ...['list', 'show', 'delete', 'prune', 'help', ...reportCommands].map(leaf => ['report', leaf]),
     ...traceCommands.map(leaf => ['trace', leaf]), ...turnCommands.map(leaf => ['agent', leaf])];
   assert.deepEqual(inventory().sort(), commands.map(words => words.join(' ')).sort());
@@ -156,7 +156,7 @@ test('installed Hub catalog agrees with the reviewed inventory when available', 
   // agent_run_relay, so a released Hub with either name agrees with it.
   const {tools} = JSON.parse(result.stdout);
   const agentRun = tools.includes('agent_run_relay') ? 'agent_run_relay' : 'agent_run';
-  const catalog = current.filter(tool => tool !== 'agent_run').concat(agentRun, 'lint', ...traceTools, ...reportTools, ...turnTools).sort();
+  const catalog = current.filter(tool => tool !== 'agent_run').concat(agentRun, 'lint', ...traceTools, ...reportTools, ...turnTools, ...laterTools).sort();
   assert.deepEqual([...tools].sort(), catalog);
 });
 

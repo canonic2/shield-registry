@@ -337,6 +337,21 @@ test('Selector directory options take one directory value', () => {
   rejected({...value, directory_options: [{...value.directory_options[0], value: 'file', files: ['acme.json']}]});
 });
 
+test('Regex parts require a setting and only belong in packs', () => {
+  const value = pack();
+  value.capabilities.push('settings-v1', 'setting-regex-parts-v1', 'regex-v1');
+  value.settings = {projects: {type: 'list', description: 'Project names', items: {type: 'string'}}};
+  const selector = {regex: ['project=', {setting: 'projects'}]};
+  value.rules[0].conditions.arguments = {kind: 'prefix', values: [selector]};
+  accepted(value);
+  rejected({schema_version: 1, kind: 'custom', capabilities: value.capabilities.filter(cap => !cap.startsWith('setting')),
+    rules: value.rules});
+  for (const parts of [['project=', 'acme'], [{setting: 'projects'}, 3], Array(17).fill({setting: 'projects'})]) {
+    selector.regex = parts;
+    rejected(value);
+  }
+});
+
 test('Joined exact parts need a setting and their capability', () => {
   const value = pack();
   value.capabilities.push('settings-v1', 'setting-exact-parts-v1');
