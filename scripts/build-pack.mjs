@@ -19,7 +19,7 @@ const recipes = {
   cloudflare: ['cloudflare/build-action-settings.mjs'],
   docker: ['docker/build-action-settings.mjs'],
   doppler: [format2, 'doppler'],
-  gate: ['gate/build-interface-hardening.mjs'],
+  gate: ['gate/build-leased-destination.mjs'],
   git: ['git/build-no-index-summaries.mjs'],
   github: ['github/build-api-escape-sequences.mjs'],
   go: ['go/build-action-settings.mjs'],
