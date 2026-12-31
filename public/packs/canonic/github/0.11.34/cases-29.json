@@ -1,0 +1,489 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "escape-sequences-flag-before",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/actions/runs/123",
+        "--allow-escape-sequences"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-flag-before-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api repos/acme/app/actions/runs/123 --allow-escape-sequences",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-flag-first",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/actions/runs/123"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-flag-first-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/actions/runs/123",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "--paginate"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-paginate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues --paginate",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-query-short-get",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/acme/app/issues",
+        "-f",
+        "state=open",
+        "--allow-escape-sequences"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-query-short-get-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api -X GET repos/acme/app/issues -f state=open --allow-escape-sequences",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-query-long-get",
+      "argv": [
+        "gh",
+        "api",
+        "--method",
+        "GET",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "-f",
+        "state=open"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-query-long-get-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --method GET --allow-escape-sequences repos/acme/app/issues -f state=open",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-search-code",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "search/code?q=discard+repo:acme/app"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-search-code-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences 'search/code?q=discard+repo:acme/app'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-unscoped-get",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-unscoped-get-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-read-list-allowed",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/other/app/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "read_repositories": [
+          "other/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-read-list-allowed-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/other/app/issues",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "read_repositories": [
+          "other/app"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-read-all-allowed",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/other/app/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-read-all-allowed-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/other/app/issues",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ],
+        "read_all_repositories": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "escape-sequences-unlisted-repo-denied",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/other/app/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "escape-sequences-unlisted-repo-denied-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/other/app/issues",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "escape-sequences-post-write",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "-X",
+        "POST",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-post-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues -X POST -f title=x",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-implicit-post-field",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "-f",
+        "title=x"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-implicit-post-field-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues -f title=x",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-other-host",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/app/issues",
+        "--allow-escape-sequences",
+        "--hostname",
+        "ghe.example.com"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-other-host-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api repos/acme/app/issues --allow-escape-sequences --hostname ghe.example.com",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-other-host-flag-first",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "--hostname",
+        "ghe.example.com"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "escape-sequences-other-host-flag-first-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues --hostname ghe.example.com",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "escape-sequences-custom-header",
+      "argv": [
+        "gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/acme/app/issues",
+        "-H",
+        "X-Custom: 1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "escape-sequences-custom-header-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "gh api --allow-escape-sequences repos/acme/app/issues -H 'X-Custom: 1'",
+        "original_input": {}
+      },
+      "settings": {
+        "repository": [
+          "acme/app"
+        ]
+      },
+      "expected": "ask"
+    }
+  ]
+}

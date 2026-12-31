@@ -33,7 +33,14 @@ const plain = replace => String.raw`${gap}(?:${address}\{${gap}|\}${gap}|${
 export const plainScript = plain(substitute);
 // #167. Only the replacement can consume an escaped line break. Each
 // backslash takes exactly one character, so a pair cannot hide a newline.
-export const multilineScript = plain(substitution(d => String.raw`(?:[^${d}\\\n]|\\(?s:.))*`));
+const multilineReplace = substitution(d => String.raw`(?:[^${d}\\\n]|\\(?s:.))*`);
+export const multilineScript = plain(multilineReplace);
+// #186. Allow a\, i\ and c\ followed by literal lines up to the first
+// unescaped newline; anything after that newline is checked as a new command.
+const textCommand = String.raw`[aic]\\[ \t]*\n(?:[^\\\n]|\\(?s:.))*`;
+export const sedTextScript = String.raw`${gap}(?:${address}\{${gap}|\}${gap}|${
+  address}(?:[=dDgGhHlnNpPqQx]|${multilineReplace}|${translate})${blank}(?:[;\n}]${gap}|$)|${
+  address}${textCommand}(?:\n${gap}|$))+`;
 // Scripts whose named files Shield models. These have no blocks.
 const readUnit = `${address}(?:(?:[pd]|${substitute}|${translate})${blank}|[rR]${file})${end}`;
 const editUnit = `${address}(?:(?:[pd]|${translate})${blank}|${substitute}(?:w${file}|${blank})|[rRwW]${file})${end}`;

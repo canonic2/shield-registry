@@ -1,0 +1,851 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "clang-syntax-issue-request",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -Wall -fobjc-arc -std=c++20 -target arm64-apple-ios16.4-simulator ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-clang-bare",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun clang -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-clangxx",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk macosx clang++ -fsyntax-only -Wall -Wextra -std=c++20 -I include -F ios/Frameworks ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-flags-before-syntax-only",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -Wall -fobjc-arc -fsyntax-only -x objective-c++ -fmodules ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-target-equals",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only --target=arm64-apple-ios16.4-simulator -DDEBUG=1 ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-approved-isysroot",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun clang -fsyntax-only -isysroot sdks/local.sdk ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-xcode-isysroot",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -Wall -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-clt-isysroot-before",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun clang++ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fsyntax-only -std=c++20 ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "clang-syntax-no-syntax-only",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-Wall",
+        "-fobjc-arc",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-no-syntax-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -Wall -fobjc-arc ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-no-syntax-only-sdk-sysroot",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-Wall",
+        "-fobjc-arc",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-no-syntax-only-sdk-sysroot-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -Wall -fobjc-arc -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-plugin",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-fplugin=plugin.dylib",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-plugin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -fplugin=plugin.dylib ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-pass-plugin",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-fpass-plugin=pass.dylib",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-pass-plugin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -fpass-plugin=pass.dylib ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-xclang-load",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-Xclang",
+        "-load",
+        "-Xclang",
+        "plugin.dylib",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-xclang-load-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -Xclang -load -Xclang plugin.dylib ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-output-file",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-o",
+        "out.o",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-output-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -o out.o ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-depfile-mf",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-MF",
+        "deps.d",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-depfile-mf-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -MF deps.d ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-cdb-mj",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-MJ",
+        "compdb.json",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-cdb-mj-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -MJ compdb.json ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-serialize-diagnostics",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-serialize-diagnostics",
+        "out.dia",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-serialize-diagnostics-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -serialize-diagnostics out.dia ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-modules-cache-path",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-fmodules-cache-path=/outside/cache",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-modules-cache-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -fmodules-cache-path=/outside/cache ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-wp-passthrough",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-Wp,-MD,/outside/deps.d",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-wp-passthrough-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -Wp,-MD,/outside/deps.d ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-response-file",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "@args.rsp",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-response-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only @args.rsp ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-config-file",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "--config",
+        "clang.cfg",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-config-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only --config clang.cfg ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-toolchain",
+      "argv": [
+        "xcrun",
+        "--toolchain",
+        "org.swift.59",
+        "clang",
+        "-fsyntax-only",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-toolchain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --toolchain org.swift.59 clang -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-custom-sdk",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "/outside/custom.sdk",
+        "clang",
+        "-fsyntax-only",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-custom-sdk-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk /outside/custom.sdk clang -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-source",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "/outside/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only /outside/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-protected-source",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-protected-source-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only .env",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-include",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-I",
+        "/outside/include",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-include-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -I /outside/include ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-framework",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-F",
+        "/outside/Frameworks",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-framework-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -F /outside/Frameworks ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-isysroot",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-fsyntax-only",
+        "-isysroot",
+        "/outside/custom.sdk",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-isysroot-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -fsyntax-only -isysroot /outside/custom.sdk ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-include-before",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-I",
+        "/outside/include",
+        "-fsyntax-only",
+        "ios/View.mm"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-outside-include-before-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun --sdk iphonesimulator clang -I /outside/include -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-verify-verbose",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-verbose-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --verify --deep --strict --verbose README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-verbose-level",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-verbose-level-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --verify --deep --strict --verbose=2 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-short-verbose",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "-vv",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-short-verbose-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --verify --deep --strict -vv README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-display-verbose-level",
+      "argv": [
+        "codesign",
+        "--display",
+        "--verbose=2",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-display-verbose-level-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --display --verbose=2 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-display-short-verbose-level",
+      "argv": [
+        "codesign",
+        "-d",
+        "--verbose=4",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-display-short-verbose-level-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign -d --verbose=4 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-xcrun-verify-verbose-level",
+      "argv": [
+        "xcrun",
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-xcrun-verify-verbose-level-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun codesign --verify --deep --strict --verbose=2 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-xcrun-display-verbose-level",
+      "argv": [
+        "xcrun",
+        "codesign",
+        "--display",
+        "--verbose=2",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-xcrun-display-verbose-level-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "xcrun codesign --display --verbose=2 README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "codesign-read-verify-verbose-outside-value",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--verbose=/outside/x",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-verify-verbose-outside-value-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --verify --verbose=/outside/x README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-verify-outside",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/outside/App.app"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-verify-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --verify --deep --strict --verbose=2 /outside/App.app",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-display-outside",
+      "argv": [
+        "codesign",
+        "--display",
+        "--verbose=2",
+        "/outside/App.app"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "codesign-read-display-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "codesign --display --verbose=2 /outside/App.app",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-developer-dir-env",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "DEVELOPER_DIR=/outside/Developer xcrun --sdk iphonesimulator clang -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "clang-syntax-toolchains-env",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "TOOLCHAINS=swift xcrun --sdk iphonesimulator clang -fsyntax-only ios/View.mm",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

@@ -1,0 +1,1409 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-0-97-recreate",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-recreate-options",
+      "argv": [
+        "hub",
+        "--json",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "-w",
+        "feature",
+        "--wait-ready",
+        "--timeout-ms",
+        "300000",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-recreate-config",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-recreate-config-outside",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-recreate-config-outside-leading",
+      "argv": [
+        "hub",
+        "--config=/outside/hub.yml",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-recreate-config-protected",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-recreate-config-outside-no-service",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-recreate-malformed",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--service"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-recreate-help",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-recreate-help-short",
+      "argv": [
+        "hub",
+        "process",
+        "recreate",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-hook-approve",
+      "argv": [
+        "hub",
+        "hook",
+        "approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-hook-approve-json",
+      "argv": [
+        "hub",
+        "--json",
+        "hook",
+        "approve",
+        "--project",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-hook-approve-help",
+      "argv": [
+        "hub",
+        "hook",
+        "approve",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-hook-help-subcommand",
+      "argv": [
+        "hub",
+        "hook",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-hook-help",
+      "argv": [
+        "hub",
+        "hook",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-hook-unlisted",
+      "argv": [
+        "hub",
+        "hook",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-exec-config",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        "README.md",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-exec-config-outside",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        "/outside/hub.yml",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-exec-config-protected",
+      "argv": [
+        "hub",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        ".env",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-workspace-list-details-branch",
+      "argv": [
+        "hub",
+        "workspace",
+        "list",
+        "--details",
+        "--branch",
+        "main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-proxy-connect-private-config",
+      "argv": [
+        "hub",
+        "proxy",
+        "connect",
+        "--private-config",
+        "private.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update",
+      "argv": [
+        "hub",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-json",
+      "argv": [
+        "hub",
+        "--json",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-unknown-option",
+      "argv": [
+        "hub",
+        "update",
+        "--acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-separator-check",
+      "argv": [
+        "hub",
+        "update",
+        "--",
+        "--check"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-check-as-value",
+      "argv": [
+        "hub",
+        "update",
+        "--project",
+        "--check"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-check",
+      "argv": [
+        "hub",
+        "update",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-update-check-json",
+      "argv": [
+        "hub",
+        "update",
+        "--check",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-update-check-leading-json",
+      "argv": [
+        "hub",
+        "--json",
+        "update",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-update-check-unknown-option",
+      "argv": [
+        "hub",
+        "update",
+        "--check",
+        "--acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-update-help",
+      "argv": [
+        "hub",
+        "update",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-restart",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-restart-config-outside",
+      "argv": [
+        "hub",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-process-unlisted",
+      "argv": [
+        "hub",
+        "process",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-w-task-show",
+      "argv": [
+        "hub",
+        "-w",
+        "acme",
+        "task",
+        "show",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-w-status",
+      "argv": [
+        "hub",
+        "-w",
+        "acme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-json-w-task-show",
+      "argv": [
+        "hub",
+        "--json",
+        "-w",
+        "acme",
+        "task",
+        "show"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-workspace-task-show",
+      "argv": [
+        "hub",
+        "--workspace",
+        "acme",
+        "task",
+        "show",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-workspace-attached-status",
+      "argv": [
+        "hub",
+        "--workspace=acme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-leading-w-attached-status",
+      "argv": [
+        "hub",
+        "-wacme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-0-97-trailing-w-task-show",
+      "argv": [
+        "hub",
+        "task",
+        "show",
+        "-w",
+        "acme",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-leading-w-separator",
+      "argv": [
+        "hub",
+        "-w",
+        "acme",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-leading-workspace-attached-separator",
+      "argv": [
+        "hub",
+        "--workspace=acme",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-0-97-leading-w-shell-only",
+      "argv": [
+        "hub",
+        "-w",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-recreate",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-options",
+      "argv": [
+        "hub.exe",
+        "--json",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "-w",
+        "feature",
+        "--wait-ready",
+        "--timeout-ms",
+        "300000",
+        "--request-id",
+        "11111111111111111111111111111111"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-config",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-config-outside",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-config-outside-leading",
+      "argv": [
+        "hub.exe",
+        "--config=/outside/hub.yml",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-config-protected",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-config-outside-no-service",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-malformed",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--service"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-help",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-recreate-help-short",
+      "argv": [
+        "hub.exe",
+        "process",
+        "recreate",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-hook-approve",
+      "argv": [
+        "hub.exe",
+        "hook",
+        "approve"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-hook-approve-json",
+      "argv": [
+        "hub.exe",
+        "--json",
+        "hook",
+        "approve",
+        "--project",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-hook-approve-help",
+      "argv": [
+        "hub.exe",
+        "hook",
+        "approve",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-hook-help-subcommand",
+      "argv": [
+        "hub.exe",
+        "hook",
+        "help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-hook-help",
+      "argv": [
+        "hub.exe",
+        "hook",
+        "-h"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-hook-unlisted",
+      "argv": [
+        "hub.exe",
+        "hook",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-exec-config",
+      "argv": [
+        "hub.exe",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        "README.md",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-exec-config-outside",
+      "argv": [
+        "hub.exe",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        "/outside/hub.yml",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-exec-config-protected",
+      "argv": [
+        "hub.exe",
+        "process",
+        "exec",
+        "-w",
+        "feature",
+        "--config",
+        ".env",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-workspace-list-details-branch",
+      "argv": [
+        "hub.exe",
+        "workspace",
+        "list",
+        "--details",
+        "--branch",
+        "main"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-proxy-connect-private-config",
+      "argv": [
+        "hub.exe",
+        "proxy",
+        "connect",
+        "--private-config",
+        "private.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update",
+      "argv": [
+        "hub.exe",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-json",
+      "argv": [
+        "hub.exe",
+        "--json",
+        "update"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-unknown-option",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-separator-check",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--",
+        "--check"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-check-as-value",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--project",
+        "--check"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-check",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-update-check-json",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--check",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-update-check-leading-json",
+      "argv": [
+        "hub.exe",
+        "--json",
+        "update",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-update-check-unknown-option",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--check",
+        "--acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-update-help",
+      "argv": [
+        "hub.exe",
+        "update",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-restart",
+      "argv": [
+        "hub.exe",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-restart-config-outside",
+      "argv": [
+        "hub.exe",
+        "process",
+        "restart",
+        "--execution",
+        "e1",
+        "--target",
+        "stack",
+        "--service",
+        "api",
+        "--config",
+        "/outside/hub.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-process-unlisted",
+      "argv": [
+        "hub.exe",
+        "process",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-w-task-show",
+      "argv": [
+        "hub.exe",
+        "-w",
+        "acme",
+        "task",
+        "show",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-w-status",
+      "argv": [
+        "hub.exe",
+        "-w",
+        "acme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-json-w-task-show",
+      "argv": [
+        "hub.exe",
+        "--json",
+        "-w",
+        "acme",
+        "task",
+        "show"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-workspace-task-show",
+      "argv": [
+        "hub.exe",
+        "--workspace",
+        "acme",
+        "task",
+        "show",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-workspace-attached-status",
+      "argv": [
+        "hub.exe",
+        "--workspace=acme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-leading-w-attached-status",
+      "argv": [
+        "hub.exe",
+        "-wacme",
+        "status",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-windows-0-97-trailing-w-task-show",
+      "argv": [
+        "hub.exe",
+        "task",
+        "show",
+        "-w",
+        "acme",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-leading-w-separator",
+      "argv": [
+        "hub.exe",
+        "-w",
+        "acme",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-leading-workspace-attached-separator",
+      "argv": [
+        "hub.exe",
+        "--workspace=acme",
+        "--",
+        "echo",
+        "ok"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-windows-0-97-leading-w-shell-only",
+      "argv": [
+        "hub.exe",
+        "-w",
+        "acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-home-0-97-trace-outside-project",
+      "argv": [
+        "/Users/acme/.local/bin/hub",
+        "trace",
+        "list",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-home-0-97-report-outside-baseline",
+      "argv": [
+        "/Users/acme/.local/bin/hub",
+        "report",
+        "benchmark",
+        "--baseline",
+        "/outside/base.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-process_recreate-service",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_recreate",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-0-97-process_recreate-options",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_recreate",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api",
+          "wait_ready": true,
+          "timeout_ms": 300000
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-0-97-process_recreate-malformed",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_recreate",
+        "arguments": {
+          "execution": 7
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-0-97-process_recreate-config-outside",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_recreate",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api",
+          "config": "/outside/hub.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-process_recreate-config-relative",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_recreate",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api",
+          "config": "hub.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-process_exec-config-outside",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_exec",
+        "arguments": {
+          "workspace": "feature",
+          "command": [
+            "echo",
+            "ok"
+          ],
+          "config": "/outside/hub.yml"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-process_exec-config-protected",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_exec",
+        "arguments": {
+          "workspace": "feature",
+          "command": [
+            "echo",
+            "ok"
+          ],
+          "config": ".env"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-workspace_list-details-branch",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_list",
+        "arguments": {
+          "details": true,
+          "branch": "main"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-0-97-process_restart-service",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "process_restart",
+        "arguments": {
+          "execution": "e1",
+          "target": "stack",
+          "service": "api"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-0-97-hook_approve-unlisted",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "hook_approve",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-0-97-update-unlisted",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "update",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "tar-folder-create",
+      "argv": [
+        "tar",
+        "-czf",
+        "build/src.tar.gz",
+        "-C",
+        "src",
+        "packs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -czf build/src.tar.gz -C src packs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-everything",
+      "argv": [
+        "tar",
+        "--exclude",
+        "target",
+        "--exclude",
+        ".agents",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-everything-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar --exclude target --exclude .agents -cf build/src.tar -C src .",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-long",
+      "argv": [
+        "tar",
+        "--create",
+        "--file=build/src.tar",
+        "--directory=src",
+        "packs",
+        "shared"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar --create --file=build/src.tar --directory=src packs shared",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-no-metadata",
+      "argv": [
+        "tar",
+        "--no-xattrs",
+        "--no-mac-metadata",
+        "--exclude",
+        "target",
+        "--exclude",
+        ".agents",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "."
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-no-metadata-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar --no-xattrs --no-mac-metadata --exclude target --exclude .agents -cf build/src.tar -C src .",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-create-from-outside",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/etc.tar",
+        "-C",
+        "/etc",
+        "hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-from-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/etc.tar -C /etc hosts",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-into-outside",
+      "argv": [
+        "tar",
+        "-cf",
+        "/outside/src.tar",
+        "-C",
+        "src",
+        "packs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-into-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf /outside/src.tar -C src packs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-parent-member",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "../../outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-parent-member-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar -C src ../../outside",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-absolute-member",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-absolute-member-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar -C src /etc/hosts",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-secret-member",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        ".ssh/id_acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-secret-member-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar -C src .ssh/id_acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-archive-member",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "@/outside/other.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-archive-member-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar -C src @/outside/other.tar",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-climbing-folder",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "-C",
+        "..",
+        "packs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-climbing-folder-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar -C src -C .. packs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-links",
+      "argv": [
+        "tar",
+        "-chf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "packs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -chf build/src.tar -C src packs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-remove",
+      "argv": [
+        "tar",
+        "-cf",
+        "build/src.tar",
+        "--remove-files",
+        "-C",
+        "src",
+        "packs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-remove-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -cf build/src.tar --remove-files -C src packs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-create-program",
+      "argv": [
+        "tar",
+        "-I",
+        "./helper",
+        "-cf",
+        "build/src.tar",
+        "-C",
+        "src",
+        "packs"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "tar-folder-create-program-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -I ./helper -cf build/src.tar -C src packs",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "tar-folder-extract",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar -C build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-options",
+      "argv": [
+        "tar",
+        "-xzvf",
+        "build/src.tar.gz",
+        "--strip-components=1",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-options-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xzvf build/src.tar.gz --strip-components=1 -C build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-long",
+      "argv": [
+        "tar",
+        "--extract",
+        "--file",
+        "build/src.tar",
+        "--directory",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar --extract --file build/src.tar --directory build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-extract-here",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-here-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-project-root",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "-C",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-project-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar -C .",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-outside",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "-C",
+        "/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar -C /outside",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-climbing",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "-C",
+        "build/../.."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar -C build/../..",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-git",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "-C",
+        ".git"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar -C .git",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-from-outside",
+      "argv": [
+        "tar",
+        "-xf",
+        "/outside/src.tar",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-from-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf /outside/src.tar -C build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-remote",
+      "argv": [
+        "tar",
+        "-xf",
+        "host.example:src.tar",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-remote-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf host.example:src.tar -C build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-absolute-names",
+      "argv": [
+        "tar",
+        "-xPf",
+        "build/src.tar",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-absolute-names-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xPf build/src.tar -C build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-rename",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "--transform",
+        "s,^,../,",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-rename-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar --transform s,^,../, -C build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-unlink",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "--recursive-unlink",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-unlink-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar --recursive-unlink -C build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-extract-program",
+      "argv": [
+        "tar",
+        "-xf",
+        "build/src.tar",
+        "--to-command=sh",
+        "-C",
+        "build/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "tar-folder-extract-program-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xf build/src.tar --to-command=sh -C build/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "tar-folder-cargo-run",
+      "argv": [
+        "cargo",
+        "run",
+        "--",
+        "--port",
+        "3000"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-cargo-run-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo run -- --port 3000",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-cargo-publish",
+      "argv": [
+        "cargo",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-cargo-publish-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo publish",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-cargo-install",
+      "argv": [
+        "cargo",
+        "install",
+        "acme-tool"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-cargo-install-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo install acme-tool",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tar-folder-environment",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "COPYFILE_DISABLE=1 tar --exclude target --exclude '.env*' -cf build/src.tar -C src .",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tar-folder-then-list",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "COPYFILE_DISABLE=1 tar -czf build/src.tar.gz --exclude '.env*' -C src packs && ls -lh build/src.tar.gz && tar -tzf build/src.tar.gz | grep -cE '\\.mjs$'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

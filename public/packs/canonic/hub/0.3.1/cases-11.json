@@ -1,0 +1,729 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "cli-report-analysis-summary",
+      "argv": [
+        "hub",
+        "report",
+        "summary"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-summary-options",
+      "argv": [
+        "hub",
+        "report",
+        "summary",
+        "--last",
+        "30d",
+        "--group-by",
+        "agent,skill",
+        "--sort",
+        "non_cache_read",
+        "--top",
+        "3",
+        "--limit",
+        "8",
+        "--agent",
+        "codex",
+        "--json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-summary-outside",
+      "argv": [
+        "hub",
+        "report",
+        "summary",
+        "--project",
+        "/outside/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-compare-by",
+      "argv": [
+        "hub",
+        "report",
+        "compare",
+        "--by",
+        "agent",
+        "claude",
+        "codex",
+        "--breakdown",
+        "skill"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-compare-windows",
+      "argv": [
+        "hub",
+        "report",
+        "compare",
+        "--baseline-before",
+        "2026-12-01",
+        "--candidate-since",
+        "2026-12-01"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-compare-outside",
+      "argv": [
+        "hub",
+        "--project=/outside/acme",
+        "report",
+        "compare",
+        "--window",
+        "7d"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--last",
+        "7d",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-window",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--since",
+        "2026-12-01",
+        "--baseline-before",
+        "2026-12-01"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-baseline",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--baseline",
+        "bench/baseline.json",
+        "--max-token-regression-pct",
+        "15",
+        "--check"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-baseline-outside",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--baseline",
+        "/outside/baseline.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-baseline-protected",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--baseline=.env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-save",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--last",
+        "30d",
+        "--save-baseline",
+        "bench/baseline.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-save-outside",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--save-baseline",
+        "/outside/baseline.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-save-outside-equals",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--save-baseline=../baseline.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-save-protected",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--save-baseline",
+        ".claude/settings.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-benchmark-both-one-outside",
+      "argv": [
+        "hub",
+        "report",
+        "benchmark",
+        "--baseline",
+        "bench/a.json",
+        "--save-baseline",
+        "/outside/b.json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-stdout",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--last",
+        "30d",
+        "--format",
+        "markdown"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-export-output",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--agent",
+        "claude",
+        "--format",
+        "jsonl",
+        "--output",
+        "runs.jsonl"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-export-output-short",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "-o",
+        "runs.csv"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-export-output-outside",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--output",
+        "/outside/runs.csv"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-output-outside-equals",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--output=/outside/runs.csv",
+        "--json"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-output-outside-short",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "-o",
+        "/outside/runs.csv"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-output-outside-attached",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "-o/outside/runs.csv"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-output-git",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--output",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-output-shield",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "-o",
+        ".shield/config.yml"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-outside-project",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "--project",
+        "/outside/acme",
+        "--output",
+        "runs.csv"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-export-operand",
+      "argv": [
+        "hub",
+        "report",
+        "export",
+        "0123456789abcdef0123456789abcdef"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-summary-malformed",
+      "argv": [
+        "hub",
+        "report",
+        "summary",
+        "--limit"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-list",
+      "argv": [
+        "hub",
+        "report",
+        "list",
+        "--agent",
+        "codex"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-delete-confirmed",
+      "argv": [
+        "hub",
+        "report",
+        "delete",
+        "0123456789abcdef0123456789abcdef",
+        "--yes"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-unlisted-command",
+      "argv": [
+        "hub",
+        "report",
+        "publish"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cli-report-analysis-workspace-keep-record",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "acme",
+        "--keep",
+        "record"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "cli-report-analysis-workspace-keep-record-confirmed",
+      "argv": [
+        "hub",
+        "workspace",
+        "remove",
+        "-w",
+        "acme",
+        "--keep",
+        "record",
+        "--confirm",
+        "digest"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_summary-analysis-all",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_summary",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_summary-analysis-options",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_summary",
+        "arguments": {
+          "since": 1760000000,
+          "group_by": [
+            "agent",
+            "skill"
+          ],
+          "sort": "total_tokens",
+          "top": 3
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_compare-analysis-by",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_compare",
+        "arguments": {
+          "by": [
+            "agent",
+            "claude",
+            "codex"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_benchmark-analysis-limits",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_benchmark",
+        "arguments": {
+          "max_token_regression_pct": 15
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_benchmark-analysis-server-project",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_benchmark",
+        "arguments": {
+          "project": "."
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mcp-report_summary-analysis-outside",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_summary",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_compare-analysis-outside",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_compare",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_benchmark-analysis-outside",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_benchmark",
+        "arguments": {
+          "project": "/outside/acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_summary-analysis-relative",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_summary",
+        "arguments": {
+          "project": "../acme"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-report_export-analysis-unlisted",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "report_export",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "mcp-workspace_remove-analysis-keep-record",
+      "mcp": {
+        "hub": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/hub",
+            "integration": "hub"
+          },
+          "agents": {
+            "claude": "hub",
+            "codex": "hub"
+          },
+          "packs": {
+            "canonic/hub": "hub"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "hub",
+        "tool": "workspace_remove",
+        "arguments": {
+          "workspace": "acme",
+          "keep": [
+            "record"
+          ]
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    }
+  ]
+}

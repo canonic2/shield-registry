@@ -1,0 +1,917 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "repository-names-short",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-long",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "ACME/WEB"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-attached",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo=acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-listed-mixed",
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "-R",
+        "example-org/web-fork"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "Acme/Web",
+        "issue",
+        "view",
+        "12"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-create",
+      "argv": [
+        "gh",
+        "pr",
+        "create",
+        "-R",
+        "Acme/Web",
+        "--title",
+        "x",
+        "--body",
+        "y"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-search",
+      "argv": [
+        "gh",
+        "search",
+        "issues",
+        "crash",
+        "-R",
+        "Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-pull-url",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/Acme/Web/pull/1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-issue-url",
+      "argv": [
+        "gh",
+        "issue",
+        "view",
+        "https://github.com/Acme/Web/issues/1",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-url-host",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "HTTPS://GitHub.com/acme/web/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-repo-view",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-new-option",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web/issues",
+        "--acme-future"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/Acme/Web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-root-slash",
+      "argv": [
+        "gh",
+        "api",
+        "/repos/Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-query",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web?x=1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-graphql",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Acme\",name:\"WEB\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-rest-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web",
+        "-X",
+        "DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "repository-names-label-clone",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "Acme/Web",
+        "-R",
+        "Example-org/web-fork"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-transfer",
+      "argv": [
+        "gh",
+        "issue",
+        "transfer",
+        "12",
+        "Example-Org/web-fork",
+        "-R",
+        "Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "repository-names-longer",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Acme/Website"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-shorter",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Acme/We"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-other-owner",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Example/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-mixed-pair",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "Acme/Web-Fork"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-host-form",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "github.com/acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-unicode",
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "-R",
+        "example-org/web-forK"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-url-longer",
+      "argv": [
+        "gh",
+        "pr",
+        "view",
+        "https://github.com/Acme/Website/pull/1",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-repo-view-other",
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "Acme/Website"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-rest-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Website/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-rest-root-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Website"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-rest-mixed-pair",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web-Fork/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-rest-climb",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web/../../example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-rest-prefix-case",
+      "argv": [
+        "gh",
+        "api",
+        "Repos/acme/web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-graphql-other",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Acme\",name:\"Website\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-graphql-mixed-pair",
+      "argv": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query={repository(owner:\"Acme\",name:\"Web-Fork\"){id}}"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-label-clone-other",
+      "argv": [
+        "gh",
+        "label",
+        "clone",
+        "Acme/Website",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-transfer-other",
+      "argv": [
+        "gh",
+        "issue",
+        "transfer",
+        "12",
+        "Acme/Website",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-root",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/Acme/Web/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-root-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/Acme/Web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Website/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-root-longer",
+      "argv": [
+        "gh",
+        "api",
+        "repos/Acme/Website"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-longer-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/Acme/Website/issues"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-unlisted-reads-rest-root-longer-paginate",
+      "argv": [
+        "gh",
+        "api",
+        "--paginate",
+        "repos/Acme/Website"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ],
+        "unlisted_reads": true
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "repository-names-mcp-read",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "Acme",
+          "repo": "Web",
+          "path": "README.md"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "repository-names-mcp-read-listed-mixed",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "example-org",
+          "repo": "web-fork",
+          "path": "README.md"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "repository-names-mcp-read-longer",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "Acme",
+          "repo": "Website",
+          "path": "README.md"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "repository-names-mcp-read-mixed-pair",
+      "settings": {
+        "repository": [
+          "acme/web",
+          "Example-Org/Web-Fork"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "get_file_contents",
+        "arguments": {
+          "owner": "Acme",
+          "repo": "Web-Fork",
+          "path": "README.md"
+        },
+        "original_input": {}
+      }
+    }
+  ]
+}

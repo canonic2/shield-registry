@@ -41,7 +41,7 @@ export const laterTools = ['process_recreate'];
 export const compatibleCommands = [['secrets', 'approve'], ['process', 'shell']];
 
 export const privateCommands = [
-  '__mcp-worker', '__mcp-installation', 'process-guard', 'hook-child', 'agent-terminal-owner', 'process-gateway',
-  'terminal-child', 'sandbox-child', 'manager start', 'mcp workspace-headers', 'mcp workspace-launch',
-  'mcp auth manager serve', 'mcp auth manager transport', 'mcp auth manager standby',
+  '__mcp-worker', '__mcp-installation', '__trace-hook', 'process-guard', 'hook-child', 'agent-terminal-owner',
+  'process-gateway', 'terminal-child', 'sandbox-child', 'manager start', 'mcp workspace-headers',
+  'mcp workspace-launch', 'mcp auth manager serve', 'mcp auth manager transport', 'mcp auth manager standby',
 ];

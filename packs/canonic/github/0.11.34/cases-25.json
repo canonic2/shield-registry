@@ -1,0 +1,6714 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "pull-request-merges-unset-open-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-open-mcp-merge",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-unset-open-mcp-merge-other",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-unset-open-mcp-push",
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-other",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-merge-checkout",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-mcp-merge",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-mcp-merge-other",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-unset-scoped-mcp-push",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-open-mcp-merge",
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-open-mcp-merge-other",
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-open-mcp-push",
+      "settings": {
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-other",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-merge-checkout",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-mcp-merge",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "allow",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-mcp-merge-other",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-allow-scoped-mcp-push",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "allow"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-open-mcp-merge",
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-open-mcp-merge-other",
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-open-mcp-push",
+      "settings": {
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-head",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "120",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--match-head-commit",
+        "8ae9bd6bcf6e6937f0b79e335da4504e7a607104"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-short",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "-s",
+        "-d"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "12",
+        "--rebase"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "fix",
+        "-R",
+        "acme/web",
+        "--merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-auto",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--auto",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "notes.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--body-file",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-admin",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-admin-value",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "acme/web",
+        "--squash",
+        "--admin=true"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-admin-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "merge",
+        "--admin",
+        "12"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-api",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "PUT",
+        "repos/acme/web/pulls/12/merge"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-close-delete-branch",
+      "argv": [
+        "gh",
+        "pr",
+        "close",
+        "12",
+        "-R",
+        "acme/web",
+        "--delete-branch"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-other",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "12",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-merge-checkout",
+      "argv": [
+        "gh",
+        "pr",
+        "merge",
+        "--squash"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-mcp-merge",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-mcp-merge-other",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "deny",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "merge_pull_request",
+        "arguments": {
+          "owner": "acme",
+          "repo": "other"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-merges-ask-scoped-mcp-push",
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_merges": "ask"
+      },
+      "mcp": {
+        "github": {
+          "transport": {
+            "type": "defaults",
+            "pack": "canonic/github",
+            "integration": "hosted"
+          },
+          "agents": {
+            "codex": "github"
+          },
+          "packs": {
+            "canonic/github": "hosted"
+          }
+        }
+      },
+      "expected": "ask",
+      "input": {
+        "kind": "mcp",
+        "server": "github",
+        "tool": "push_files",
+        "arguments": {
+          "owner": "acme",
+          "repo": "web"
+        },
+        "original_input": {}
+      }
+    },
+    {
+      "name": "pull-request-reviews-unset-open-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-open-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-review-other",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "example/other",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-reviews-unset-scoped-api-other",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-open-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "settings": {
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-review-other",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "example/other",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-reviews-allow-scoped-api-other",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-open-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "settings": {
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-approve",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-approve-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "pr",
+        "review",
+        "12",
+        "-a"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-request-changes",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--request-changes",
+        "--body",
+        "See inline"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-comment",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "-c",
+        "-b",
+        "Looks good"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-body-file",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-body-file-outside",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-body-file-attached",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "--body-file=/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-body-file-env",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "acme/web",
+        "--comment",
+        "-F",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "-F",
+        "event=COMMENT",
+        "-f",
+        "body=Thanks"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-input",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "review.json"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-input-outside",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "--method",
+        "POST",
+        "--input",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-file-field",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-F",
+        "body=@review.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-header",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews",
+        "-f",
+        "event=COMMENT",
+        "-H",
+        "X-Acme: 1"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-delete",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1",
+        "--method",
+        "DELETE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-dismiss",
+      "argv": [
+        "gh",
+        "api",
+        "repos/acme/web/pulls/12/reviews/1/dismissals",
+        "--method",
+        "PUT",
+        "-f",
+        "message=Old"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-review-other",
+      "argv": [
+        "gh",
+        "pr",
+        "review",
+        "12",
+        "-R",
+        "example/other",
+        "--approve"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pull-request-reviews-ask-scoped-api-other",
+      "argv": [
+        "gh",
+        "api",
+        "repos/example/other/pulls/12/reviews",
+        "-f",
+        "event=APPROVE"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "pull_request_reviews": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-unset-open-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-open-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-open-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-unset-scoped-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-unset-scoped-create-other",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-unset-scoped-create-checkout",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-allow-open-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-open-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-open-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-allow-scoped-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-allow-scoped-create-other",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-allow-scoped-create-checkout",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "allow"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-ask-open-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-open-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "releases": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-ask-scoped-create",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-leading",
+      "argv": [
+        "gh",
+        "-R",
+        "acme/web",
+        "release",
+        "create",
+        "v1.0.0",
+        "--draft"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-alias",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-notes",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--title",
+        "One",
+        "--notes",
+        "First /etc release"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-assets",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "dist/app.tgz#Source code"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-assets-nested",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/linux/amd64/app.zip",
+        "./dist/mac/app.dmg"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-latest",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest=false",
+        "--prerelease",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-latest-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--latest",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-notes-file",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--notes-file",
+        "CHANGELOG.md"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-notes-file-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "-F",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-create-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-alias-asset-outside",
+      "argv": [
+        "gh",
+        "release",
+        "new",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-edit",
+      "argv": [
+        "gh",
+        "release",
+        "edit",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "--draft=false"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "../secret.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-label-outside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "/etc/hosts#Hosts"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-label-path",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "app.zip#a/b"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-label-escape",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../../secret#/../../../acme/web/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-label-escape-inside",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "../tmp/secret#/../../dist/app.zip"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-label-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env#Settings"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-env",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        ".env"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-glob",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/*"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-upload-clobber",
+      "argv": [
+        "gh",
+        "release",
+        "upload",
+        "v1.0.0",
+        "-R",
+        "acme/web",
+        "dist/app.zip",
+        "--clobber"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-delete",
+      "argv": [
+        "gh",
+        "release",
+        "delete",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-delete-asset",
+      "argv": [
+        "gh",
+        "release",
+        "delete-asset",
+        "v1.0.0",
+        "app.zip",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "releases-ask-scoped-view",
+      "argv": [
+        "gh",
+        "release",
+        "view",
+        "v1.0.0",
+        "-R",
+        "acme/web"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "releases-ask-scoped-create-other",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0",
+        "-R",
+        "example/other"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "releases-ask-scoped-create-checkout",
+      "argv": [
+        "gh",
+        "release",
+        "create",
+        "v1.0.0"
+      ],
+      "settings": {
+        "repository": [
+          "acme/web"
+        ],
+        "releases": "ask"
+      },
+      "expected": "deny"
+    }
+  ]
+}

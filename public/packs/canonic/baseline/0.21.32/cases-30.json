@@ -1,0 +1,1251 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "shield097-cli-update-install",
+      "argv": [
+        "shield",
+        "update"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-update-install-json",
+      "argv": [
+        "shield",
+        "update",
+        "--json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-update-check",
+      "argv": [
+        "shield",
+        "update",
+        "--check"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-update-check-json",
+      "argv": [
+        "shield",
+        "update",
+        "--check",
+        "--json"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-update-usr-local",
+      "argv": [
+        "/usr/local/bin/shield",
+        "update"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-update-windows",
+      "argv": [
+        "shield.exe",
+        "update",
+        "--check"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-policy-evaluate-details",
+      "argv": [
+        "shield",
+        "policy",
+        "evaluate",
+        "request.json",
+        "--details"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-cli-policy-compare-details",
+      "argv": [
+        "shield",
+        "policy",
+        "compare",
+        "--after",
+        "proposal:acme",
+        "--details"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-cli-rule-list-scope-query",
+      "argv": [
+        "shield",
+        "rule",
+        "list",
+        "--scope",
+        "custom",
+        "--query",
+        "git"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-cli-history-list-session-id",
+      "argv": [
+        "shield",
+        "history",
+        "list",
+        "--session-id",
+        "session-acme",
+        "--details"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-cli-mcp-setup-pending-dry-run",
+      "argv": [
+        "shield",
+        "mcp",
+        "setup",
+        "--pending",
+        "review",
+        "--dry-run"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-cli-pack-add-defaults",
+      "argv": [
+        "shield",
+        "pack",
+        "add",
+        "main/git",
+        "--defaults"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-cli-mcp-setup-pending-cancel",
+      "argv": [
+        "shield",
+        "mcp",
+        "setup",
+        "--pending",
+        "cancel"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "shield097-mcp-copilot-cli-status",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot-cli"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-copilot-cli-policy-propose",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot-cli"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_propose",
+        "arguments": {
+          "summary": "test"
+        },
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-copilot-cli-policy-apply",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot-cli"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_apply",
+        "arguments": {
+          "proposal_id": "p1"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "shield097-mcp-cursor-status",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "cursor"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-cursor-policy-apply",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "cursor"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "policy_apply",
+        "arguments": {
+          "proposal_id": "p1"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "shield097-mcp-copilot-vscode-status",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot-vscode"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-windsurf-status",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "windsurf"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-goose-status",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "goose"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "status",
+        "arguments": {},
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "shield097-mcp-retired-protection-set-unlisted",
+      "mcp": {
+        "shield-tools": {
+          "transport": {
+            "type": "stdio",
+            "command": "shield",
+            "args": [
+              "mcp",
+              "serve",
+              "--project",
+              ".",
+              "--agent",
+              "copilot-cli"
+            ],
+            "env": {}
+          },
+          "agents": {
+            "codex": "shield-tools"
+          }
+        }
+      },
+      "input": {
+        "kind": "mcp",
+        "server": "shield-tools",
+        "tool": "protection_set",
+        "arguments": {
+          "enabled": false
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-parent-only",
+      "argv": [
+        "pgrep",
+        "-P",
+        "3080"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -P 3080",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list",
+      "argv": [
+        "pgrep",
+        "-P",
+        "3080",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -P 3080 -l",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list-cluster",
+      "argv": [
+        "pgrep",
+        "-lP",
+        "3080"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list-cluster-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -lP 3080",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-long",
+      "argv": [
+        "pgrep",
+        "--parent",
+        "3080"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep --parent 3080",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-user-only",
+      "argv": [
+        "pgrep",
+        "-u",
+        "gabriel"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-user-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -u gabriel",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-user-list",
+      "argv": [
+        "pgrep",
+        "-u",
+        "gabriel",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-user-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -u gabriel -l",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-group-list",
+      "argv": [
+        "pgrep",
+        "-g",
+        "100",
+        "-l"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-group-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -g 100 -l",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-terminal-only",
+      "argv": [
+        "pgrep",
+        "-t",
+        "ttys001"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-terminal-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -t ttys001",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-session-only",
+      "argv": [
+        "pgrep",
+        "-s",
+        "100"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-session-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -s 100",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-name-list",
+      "argv": [
+        "pgrep",
+        "-l",
+        "cargo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-name-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -l cargo",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-name-list-ignore-case",
+      "argv": [
+        "pgrep",
+        "-il",
+        "cargo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-name-list-ignore-case-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -il cargo",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list-pattern",
+      "argv": [
+        "pgrep",
+        "-P",
+        "3080",
+        "-l",
+        "cargo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-parent-list-pattern-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -P 3080 -l cargo",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "pgrep-selector-full-list-denied",
+      "argv": [
+        "pgrep",
+        "-fl",
+        "cargo"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-selector-full-list-denied-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -fl cargo",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "pgrep-selector-parent-full-list",
+      "argv": [
+        "pgrep",
+        "-P",
+        "3080",
+        "-fl"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-parent-full-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -P 3080 -fl",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-arguments-list",
+      "argv": [
+        "pgrep",
+        "-a",
+        "cargo"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-arguments-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -a cargo",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-bare-list",
+      "argv": [
+        "pgrep",
+        "-l"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "pgrep-selector-bare-list-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pgrep -l",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-expr",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-expr-trailing-nl",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\n",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-script",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^one$/a\\\ntwo",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-multiline",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\\\nthree",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-then-sub",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\ns/old/new/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-multi-e",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo",
+        "-e",
+        "s/old/new/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-insert-expr",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "1i\\\nheader",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-change-expr",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^old$/c\\\nnew",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-stdin",
+      "argv": [
+        "sed",
+        "/^one$/a\\\ntwo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-stdin-expr",
+      "argv": [
+        "sed",
+        "-e",
+        "/^one$/a\\\ntwo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-read-file",
+      "argv": [
+        "sed",
+        "/^one$/a\\\ntwo",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-outside-file",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo",
+        "/outside/file.txt"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-text-append-protected-file",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo",
+        ".git/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-text-append-then-write",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\nw /outside/out",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-escaped-bs-then-write",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\\\\\nw /outside/out",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-then-read",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\nr .aws/credentials",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-then-exec",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\ne id",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-then-sub-write",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\ns/a/b/w /outside/out",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-then-sub-exec",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^one$/a\\\ntwo\ns/a/b/e",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-text-append-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' -e '/^one$/a\\\ntwo' README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "sed-text-append-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' -e '/^one$/a\\\ntwo\nw /outside/out' README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "printenv-cargo-target-dir",
+      "argv": [
+        "printenv",
+        "CARGO_TARGET_DIR"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-cargo-target-dir-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv CARGO_TARGET_DIR",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-path",
+      "argv": [
+        "printenv",
+        "PATH"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv PATH",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-multiple-safe",
+      "argv": [
+        "printenv",
+        "HOME",
+        "PWD",
+        "TMPDIR",
+        "CI",
+        "NODE_ENV",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "GOPATH",
+        "JAVA_HOME",
+        "VIRTUAL_ENV"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-multiple-safe-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv HOME PWD TMPDIR CI NODE_ENV CARGO_HOME RUSTUP_HOME GOPATH JAVA_HOME VIRTUAL_ENV",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-null-flag",
+      "argv": [
+        "printenv",
+        "-0",
+        "CARGO_TARGET_DIR"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-null-flag-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv -0 CARGO_TARGET_DIR",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "printenv-bare",
+      "argv": [
+        "printenv"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-bare-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-bare-null",
+      "argv": [
+        "printenv",
+        "-0"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-bare-null-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv -0",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-aws-secret",
+      "argv": [
+        "printenv",
+        "AWS_SECRET_ACCESS_KEY"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-aws-secret-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv AWS_SECRET_ACCESS_KEY",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-github-token",
+      "argv": [
+        "printenv",
+        "GITHUB_TOKEN"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-github-token-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv GITHUB_TOKEN",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-db-password",
+      "argv": [
+        "printenv",
+        "DB_PASSWORD"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-db-password-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv DB_PASSWORD",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-api-key",
+      "argv": [
+        "printenv",
+        "OPENAI_API_KEY"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-api-key-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv OPENAI_API_KEY",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-mixed-safe-and-secret",
+      "argv": [
+        "printenv",
+        "PATH",
+        "GITHUB_TOKEN"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-mixed-safe-and-secret-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv PATH GITHUB_TOKEN",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "printenv-unclassified",
+      "argv": [
+        "printenv",
+        "ACME_CUSTOM_FLAG"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "printenv-unclassified-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv ACME_CUSTOM_FLAG",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "printenv-mixed-safe-and-unclassified",
+      "argv": [
+        "printenv",
+        "PATH",
+        "ACME_CUSTOM_FLAG"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "printenv-mixed-safe-and-unclassified-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "printenv PATH ACME_CUSTOM_FLAG",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

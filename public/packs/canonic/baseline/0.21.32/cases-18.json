@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "tar-listing-bundled-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tvzf",
+          "acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-long-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "--list",
+          "--verbose",
+          "--gzip",
+          "--file",
+          "acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-bsdtar-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "/usr/bin/bsdtar",
+        "arguments": [
+          "-tzf",
+          "acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-head-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -tvzf acme.tar.gz | head -40",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-long-count-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar --list --file=acme.tar.gz | wc -l",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-after-listing-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls -l acme.tar.gz && tar -tvzf acme.tar.gz",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-outside-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tvzf",
+          "/outside/acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-outside-long-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "--list",
+          "--file=/outside/acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-outside-head-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -tvzf /outside/acme.tar.gz | head -40",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-parent-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tzf",
+          "../acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-protected-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tzf",
+          ".ssh/acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-protected-head-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -tzf .ssh/acme.tar.gz | head -40",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-remote-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tzf",
+          "backup.example.com:acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-program-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tzf",
+          "acme.tar.gz",
+          "--to-command=sh"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-program-head-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -I acme-expand -tf acme.tar.gz | head -40",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-files-from-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tzf",
+          "acme.tar.gz",
+          "-T",
+          "/outside/names.txt"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-both-archives-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-tf",
+          "acme.tar.gz",
+          "--file=/outside/acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "--version"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-bsdtar-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "/usr/bin/bsdtar",
+        "arguments": [
+          "--version"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-gtar-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "argv",
+        "executable": "gtar",
+        "arguments": [
+          "--version"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-chained-recommended",
+      "expected": "allow",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "ls -l acme.tar.gz; tar --version | head -1",
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-extract-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "--version",
+          "-xf",
+          "acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-version-program-recommended",
+      "expected": "deny",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "--version",
+          "--to-command=sh"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-extract-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "argv",
+        "executable": "tar",
+        "arguments": [
+          "-xvzf",
+          "acme.tar.gz"
+        ],
+        "original_input": {}
+      }
+    },
+    {
+      "name": "tar-listing-extract-head-recommended",
+      "expected": "ask",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "tar -xvzf acme.tar.gz | head -40",
+        "original_input": {}
+      }
+    }
+  ]
+}
