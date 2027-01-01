@@ -33,7 +33,16 @@ test('Every pack in the manifest has a latest release in pack format 2', () => {
     if (!known || version.localeCompare(known, undefined, {numeric: true}) > 0) latest.set(name, version);
   }
   // Packs that use a capability from a later Shield release.
-  const laterRanges = {docker: '>=0.88.0, <1.0.0', github: '>=0.92.0, <1.0.0', node: '>=0.92.0, <1.0.0', supabase: '>=0.88.0, <1.0.0'};
+  const laterRanges = {
+    baseline: '>=0.98.0, <1.0.0',
+    bun: '>=0.98.0, <1.0.0',
+    docker: '>=0.88.0, <1.0.0',
+    git: '>=0.98.0, <1.0.0',
+    github: '>=0.92.0, <1.0.0',
+    node: '>=0.98.0, <1.0.0',
+    python: '>=0.98.0, <1.0.0',
+    supabase: '>=0.88.0, <1.0.0',
+  };
   for (const [name, version] of latest) {
     const pack = json(`packs/canonic/${name}/${version}/pack.yml`, root);
     assert.equal(pack.schema_version, 2, `${name} ${version}`);

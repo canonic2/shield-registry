@@ -106,6 +106,14 @@ function rule(pack, domain) {
         additionalProperties: one([object({ exact: text() }),
           object({ within: object({ root: { const: 'read' } }) })]),
       },
+      git_fast_import_pipeline: object({
+        producer: { const: 'local_git_fast_export' },
+        destination: object({
+          within: ref('pathReference'),
+          exclude: array(ref('pathReference')),
+          match: ref('textSelector'),
+        }, ['within']),
+      }),
     } : {};
     props.requirements = { ...object({ ...common, ...rulePredicates, ...argvRequirements }, []), minProperties: 1 };
     props.on_unmet = object({ decision: unmet, ...guidance }, ['decision']);
@@ -115,7 +123,9 @@ function rule(pack, domain) {
   if (domain === 'argv') {
     props.agents = agentOutputs;
     props.trust_execution = { const: true };
+    props.trust_inline_code = { const: true };
     checks.push({ if: has('trust_execution'), then: { allOf: [allows, { not: has('fallback') }] } });
+    checks.push({ if: has('trust_inline_code'), then: { allOf: [allows, { not: has('fallback') }, { not: has('trust_execution') }] } });
     checks.push({ if: eitherPredicate(['executable_location']), then: { not: allows } });
   }
   if (domain === 'web') for (const [action, field] of [['fetch', 'url'], ['search', 'query']])
@@ -152,7 +162,7 @@ const defs = {
   invocation: object({ id_prefix:{...text(1,64),pattern:'^[A-Za-z0-9][A-Za-z0-9._:]*$'},segments:array(array(array(text()),1,true),1,false,16) }),
   commandSet: { type:'object',minProperties:1,maxProperties:500000,propertyNames:text(1),additionalProperties:{...text(1,128),pattern:'^[A-Za-z0-9][A-Za-z0-9._:-]*$'} },
   textSelector: selector(false), identitySelector: selector(true),
-  pathReference: one([object({ root: { enum: ['project','read','write'] }, path: { ...text(1), pattern: '^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).*$' } }, ['root']),
+  pathReference: one([object({ root: { enum: ['project','read','write','session_temp'] }, path: { ...text(1), pattern: '^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).*$' } }, ['root']),
     object({ root: { const: 'absolute' }, path: { ...text(1), pattern: '^(?:/|[A-Za-z]:[\\\\/]|\\\\\\\\)' } })]),
   pathPredicate: one([object({ exact: ref('pathReference') }), object({ outside: ref('pathReference') }),
     object({ reaches: ref('pathReference') }),
@@ -188,10 +198,14 @@ const defs = {
 };
 const input = (kind, properties) => object({ kind: { const: kind }, ...properties, original_input: jsonObject });
 const argumentPath = object({path: ref('pathPredicate'), recursive: {type: 'boolean'}, kind: {const: 'file'},
-  accept: {const: 'verified_main_checkout'}}, ['path']);
+  accept: enumeration(['verified_main_checkout', 'verified_session_temp'])}, ['path']);
 // A Git directory selection names one repository: never a walk or a plain file.
-argumentPath.allOf = [{if: has('kind'), then: {not: at(['recursive'], {const: true})}},
-  {if: has('accept'), then: {not: {anyOf: [has('kind'), at(['recursive'], {const: true})]}}}];
+// A session-temp selection extends a bare project containment check.
+argumentPath.allOf = [
+  {if: has('kind'), then: {not: at(['recursive'], {const: true})}},
+  {if: at(['accept'], {const: 'verified_main_checkout'}), then: {not: {anyOf: [has('kind'), at(['recursive'], {const: true})]}}},
+  {if: at(['accept'], {const: 'verified_session_temp'}), then: at(['path', 'within'], {allOf: [at(['root'], {const: 'project'}), {not: has('path')}]})},
+];
 defs.argumentPaths = object({
   grammar: {allOf: [ref('arguments'), at(['kind'], {const: 'options'})]},
   options: {type: 'object', maxProperties: 256, propertyNames: optionName,
@@ -240,6 +254,7 @@ caps.push('url-subdomains-v1');
 caps.push('executable-location-v1', 'path-reaches-v1');
 caps.push('claude-mcp-permissions-v1', 'mcp-tool-permissions-v1');
 caps.push('ignore-case-selectors-v1');
+caps.push('trust-inline-code-v1', 'git-fast-import-pipeline-v1', 'session-temp-root-v1');
 // An option that only chooses the folder a tool works in, such as `npm --prefix`.
 // A file value names the files the tool finds in that folder by default.
 // A selector, such as `git --git-dir`, is dropped while each value names an
@@ -340,7 +355,8 @@ const argumentText = [['values', '*'], ['prefix', '*'], ['any_of', '*'], ['rest'
   ...['values', 'optional_values'].flatMap(key => [[key, '*', 'match'], ['leading', key, '*', 'match']])];
 const pathSelections = [['cwd'], ['destination'], ...['all', 'any'].flatMap(key => [
   ['sources', key], ['targets', key], ['targets', '*', key],
-]), ['argument_paths', 'options', '@', 'path'], ['argument_paths', 'operands', 'path'], ['field_paths', '@', 'path']];
+]), ['argument_paths', 'options', '@', 'path'], ['argument_paths', 'operands', 'path'], ['field_paths', '@', 'path'],
+['git_fast_import_pipeline', 'destination']];
 const textPaths = [
   ['graphql','selection','states','@','fields','@','arguments','@','match','text'],
   ...directText.map(key => [key]), ['url', 'path'], ['environment', 'fields', '@'],
@@ -361,8 +377,17 @@ const feature = {
     eitherPredicate(['argument_paths', 'options', '@', 'kind']),
   ]),
   'argument-path-git-file-v1': any([
-    eitherPredicate(['argument_paths', 'operands', 'accept']),
-    eitherPredicate(['argument_paths', 'options', '@', 'accept']),
+    eitherPredicate(['argument_paths', 'operands', 'accept'], {const: 'verified_main_checkout'}),
+    eitherPredicate(['argument_paths', 'options', '@', 'accept'], {const: 'verified_main_checkout'}),
+  ]),
+  'session-temp-root-v1': any([
+    at(['conditions', 'executable', 'root'], {const: 'session_temp'}),
+    ...pathSelections.flatMap(path => [
+      ...['exact', 'within', 'outside', 'reaches'].map(operator => eitherPredicate([...path, operator, 'root'], {const: 'session_temp'})),
+      eitherPredicate([...path, 'exclude', '*', 'root'], {const: 'session_temp'}),
+    ]),
+    eitherPredicate(['argument_paths', 'operands', 'accept'], {const: 'verified_session_temp'}),
+    eitherPredicate(['argument_paths', 'options', '@', 'accept'], {const: 'verified_session_temp'}),
   ]),
   'environment-unset-or-empty-v1': eitherPredicate(['environment', 'unset_or_empty']),
   'field-paths-v1': eitherPredicate(['field_paths']),
@@ -381,15 +406,17 @@ const feature = {
     ...['cwd', 'destination', 'sources', 'targets'].map(key => eitherPredicate([key]))]),
   'requirements-v1': has('requirements'),
   'command-environment-v1': at(['requirements', 'command_environment']),
+  'git-fast-import-pipeline-v1': at(['requirements', 'git_fast_import_pipeline']),
   'agent-outputs-v1': has('agents'),
   'project-node-tests-v1': at(['agents', 'codex', 'trust_project_node_tests'], { const: true }),
   'trust-execution-v1': at(['trust_execution'], { const: true }),
+  'trust-inline-code-v1': at(['trust_inline_code'], { const: true }),
   'possible-effects-v1': eitherPredicate(['possible_effects']),
   'fallback-rules-v1': has('fallback'),
   'url-subdomains-v1': eitherPredicate(['url', 'subdomains']),
 };
 feature['location-v1'] = any([feature['location-v1'], eitherPredicate(['argument_paths']), eitherPredicate(['field_paths']),
-  feature['executable-location-v1']]);
+  feature['executable-location-v1'], at(['requirements', 'git_fast_import_pipeline'])]);
 feature['access-paths-v1'].anyOf.push(
   eitherPredicate(['executable_location', 'path', 'within', 'root'], {enum: ['read', 'write']}),
   eitherPredicate(['executable_location', 'path', 'exclude', '*', 'root'], {enum: ['read', 'write']}),
@@ -428,6 +455,20 @@ const capabilityChecks = Object.entries(feature).map(([name, shape]) => ({
       at(['preconditions', '*', 'conditions', ...path, 'reaches']),
       at(['preconditions', '*', 'requires_any', '*', ...path, 'reaches']),
     ]) : []),
+    ...(name === 'session-temp-root-v1' ? [
+      ...pathSelections.flatMap(path => [
+        ...['exact', 'within', 'outside', 'reaches'].flatMap(operator => [
+          at(['preconditions', '*', 'conditions', ...path, operator, 'root'], {const: 'session_temp'}),
+          at(['preconditions', '*', 'requires_any', '*', ...path, operator, 'root'], {const: 'session_temp'}),
+        ]),
+        at(['preconditions', '*', 'conditions', ...path, 'exclude', '*', 'root'], {const: 'session_temp'}),
+        at(['preconditions', '*', 'requires_any', '*', ...path, 'exclude', '*', 'root'], {const: 'session_temp'}),
+      ]),
+      at(['preconditions', '*', 'conditions', 'argument_paths', 'operands', 'accept'], {const: 'verified_session_temp'}),
+      at(['preconditions', '*', 'conditions', 'argument_paths', 'options', '@', 'accept'], {const: 'verified_session_temp'}),
+      at(['preconditions', '*', 'requires_any', '*', 'argument_paths', 'operands', 'accept'], {const: 'verified_session_temp'}),
+      at(['preconditions', '*', 'requires_any', '*', 'argument_paths', 'options', '@', 'accept'], {const: 'verified_session_temp'}),
+    ] : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? ['match', 'items'].map(key => at(['settings', '@', ...(key === 'items' ? ['items'] : []), 'match'], negated(object({[name.split('-')[0]]: text()})))) : []),
     ...(['regex-v1', 'glob-v1'].includes(name) ? [at(['mcp_integrations', '@', 'fields', '@', 'text'], negated(object({[name.split('-')[0]]: text()})))] : []),
     ...(name === 'negated-selectors-v1' ? [at(['settings', '@', 'match'], object({not: {}})), at(['settings', '@', 'items', 'match'], object({not: {}}))] : []),

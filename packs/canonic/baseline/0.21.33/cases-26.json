@@ -1,0 +1,1677 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "mkdir-plain",
+      "argv": [
+        "mkdir",
+        "-p",
+        "build/acme/data"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-plain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -p build/acme/data",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode",
+      "argv": [
+        "mkdir",
+        "-p",
+        "-m",
+        "700",
+        "build/acme/data"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -p -m 700 build/acme/data",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-attached",
+      "argv": [
+        "mkdir",
+        "-m700",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-attached-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m700 build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-cluster",
+      "argv": [
+        "mkdir",
+        "-pm",
+        "700",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-cluster-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -pm 700 build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-long",
+      "argv": [
+        "mkdir",
+        "--mode=700",
+        "--parents",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir --mode=700 --parents build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-verbose",
+      "argv": [
+        "mkdir",
+        "-pv",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-verbose-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -pv build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "mkdir-mode-outside",
+      "argv": [
+        "mkdir",
+        "-m",
+        "700",
+        "/outside/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m 700 /outside/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-second-outside",
+      "argv": [
+        "mkdir",
+        "-m",
+        "700",
+        "build/acme",
+        "/outside/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-second-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m 700 build/acme /outside/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-climbing",
+      "argv": [
+        "mkdir",
+        "-m",
+        "700",
+        "build/../../acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m 700 build/../../acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-git",
+      "argv": [
+        "mkdir",
+        "-m",
+        "700",
+        ".git/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m 700 .git/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-shield",
+      "argv": [
+        "mkdir",
+        "-m",
+        "700",
+        ".shield/review/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-mode-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -m 700 .shield/review/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-outside",
+      "argv": [
+        "mkdir",
+        "-p",
+        "/outside/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "mkdir-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "mkdir -p /outside/acme",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "copy-file",
+      "argv": [
+        "cp",
+        "README.md",
+        "build/README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp README.md build/README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-force",
+      "argv": [
+        "cp",
+        "-f",
+        "README.md",
+        "build/README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-force-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -f README.md build/README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive-lower",
+      "argv": [
+        "cp",
+        "-r",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive-lower-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -r docs build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive-long",
+      "argv": [
+        "cp",
+        "--recursive",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-recursive-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp --recursive docs build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-clone-recursive",
+      "argv": [
+        "cp",
+        "-cR",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-clone-recursive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -cR docs build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-archive",
+      "argv": [
+        "cp",
+        "-a",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-archive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -a docs build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-preserve",
+      "argv": [
+        "cp",
+        "-p",
+        "README.md",
+        "build/README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-preserve-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -p README.md build/README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-clone",
+      "argv": [
+        "cp",
+        "-c",
+        "README.md",
+        "build/README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-clone-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -c README.md build/README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-reflink",
+      "argv": [
+        "cp",
+        "--reflink=auto",
+        "README.md",
+        "build/README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-reflink-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp --reflink=auto README.md build/README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-several",
+      "argv": [
+        "cp",
+        "-Rp",
+        "docs",
+        "src",
+        "build/acme"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "copy-several-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -Rp docs src build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-outside",
+      "argv": [
+        "cp",
+        "README.md",
+        "/outside/README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "copy-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp README.md /outside/README.md",
+        "original_input": {}
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "copy-recursive-outside",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "/outside/docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs /outside/docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-climbing",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "build/../../docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-climbing-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs build/../../docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-from-outside",
+      "argv": [
+        "cp",
+        "-R",
+        "/outside/docs",
+        "build/docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-from-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R /outside/docs build/docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-several-outside",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "src",
+        "/outside"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-several-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs src /outside",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-several-from-outside",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "/outside/src",
+        "build"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-several-from-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs /outside/src build",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-into-root",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        "."
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-into-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs .",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-from-root",
+      "argv": [
+        "cp",
+        "-R",
+        ".",
+        "build/copy"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-from-root-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R . build/copy",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-git",
+      "argv": [
+        "cp",
+        "-R",
+        "docs",
+        ".git/hooks"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs .git/hooks",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-preserve-git",
+      "argv": [
+        "cp",
+        "-p",
+        "README.md",
+        ".git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-preserve-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -p README.md .git/config",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-agent-settings",
+      "argv": [
+        "cp",
+        "-R",
+        "docs/.",
+        ".claude"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-agent-settings-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs/. .claude",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-preserve-environment",
+      "argv": [
+        "cp",
+        "-p",
+        "README.md",
+        ".env"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-preserve-environment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -p README.md .env",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-secrets",
+      "argv": [
+        "cp",
+        "-R",
+        ".ssh",
+        "build/keys"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-recursive-secrets-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R .ssh build/keys",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-follow-links",
+      "argv": [
+        "cp",
+        "-RL",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-follow-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -RL docs build/docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-follow-named-links",
+      "argv": [
+        "cp",
+        "-RH",
+        "docs",
+        "build/docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-follow-named-links-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -RH docs build/docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder",
+      "argv": [
+        "cp",
+        "-t",
+        "/outside",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -t /outside README.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-cluster",
+      "argv": [
+        "cp",
+        "-vt",
+        "/outside",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-cluster-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -vt /outside README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-long",
+      "argv": [
+        "cp",
+        "--target-directory=/outside",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-long-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp --target-directory=/outside README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-abbreviated",
+      "argv": [
+        "cp",
+        "--targ=/outside",
+        "README.md",
+        "LICENSE"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-target-folder-abbreviated-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp --targ=/outside README.md LICENSE",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-source-path",
+      "argv": [
+        "cp",
+        "--parents",
+        "../docs/README.md",
+        "build/acme"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-source-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp --parents ../docs/README.md build/acme",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-one-path",
+      "argv": [
+        "cp",
+        "-R",
+        "docs"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "copy-one-path-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cp -R docs",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "copy-after-build",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo test; mkdir -m 700 build/acme && cp -R docs build/acme",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "copy-from-folder",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cd docs && cp -R . ../build/docs",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-file-wildcard",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -rn \"Acme\" README.md docs/*.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-include-filter",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -rnE \"Acme\" src --include=*.mjs --exclude-dir=target",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-quoted-filter-after-build",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cargo test; grep -rnE 'Acme' src --include='*.mjs' --exclude-dir=target",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "grep-wildcard-outside",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "grep -n Acme ../*.md",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-read",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-stdin",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[|]|;s|w /outside/acme|g|"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-first",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[]|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-negated",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[^]|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-class",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[[:alpha:]|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-lone",
+      "argv": [
+        "sed",
+        "-n",
+        "s|[[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-address",
+      "argv": [
+        "sed",
+        "-n",
+        "/[/p;s/]/w .git\\/hooks/",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-edit",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-edit-gnu",
+      "argv": [
+        "sed",
+        "-i",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-edit-long",
+      "argv": [
+        "sed",
+        "--in-place",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-write",
+      "argv": [
+        "sed",
+        "s|[|]|;s|w /outside/acme|g|;w build/out",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-expression",
+      "argv": [
+        "sed",
+        "-n",
+        "-e",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-stdin-expression",
+      "argv": [
+        "sed",
+        "-n",
+        "-e",
+        "s|[|]|;s|w /outside/acme|g|"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-hidden-edit-expression",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "s|[|]|;s|w /outside/acme|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-brackets-digits",
+      "argv": [
+        "sed",
+        "-E",
+        "s/[0-9]+[a-z]?/x/g",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-class",
+      "argv": [
+        "sed",
+        "-n",
+        "/^[[:space:]]*#/p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-other-delimiter",
+      "argv": [
+        "sed",
+        "s|[^/]*$||",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-escaped-delimiter",
+      "argv": [
+        "sed",
+        "s/[^\\/]*$//",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-both-brackets",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "s/[][]//g",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-not-bracket",
+      "argv": [
+        "sed",
+        "s/\\[[^[]*\\]//; s/[^]]*$//",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-escaped-brackets",
+      "argv": [
+        "sed",
+        "-i",
+        "s/\\[acme\\]/x/",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-named-write",
+      "argv": [
+        "sed",
+        "-n",
+        "s/[a-z]*/x/w build/out",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-brackets-named-write-outside",
+      "argv": [
+        "sed",
+        "-n",
+        "s/[a-z]*/x/w /outside/out",
+        "README.md"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-edit-long",
+      "argv": [
+        "sed",
+        "--in-place",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-edit-expression",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-edit-extended",
+      "argv": [
+        "sed",
+        "-E",
+        "-i",
+        "",
+        "/^(name|id)/{n;s/[0-9]+/2/g;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-edit-several",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "README.md",
+        "package.json"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read",
+      "argv": [
+        "sed",
+        "-n",
+        "/acme/{n;p;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-close",
+      "argv": [
+        "sed",
+        "-n",
+        "/acme/{n;p}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-quit",
+      "argv": [
+        "sed",
+        "-n",
+        "10{p;q;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-nested",
+      "argv": [
+        "sed",
+        "-n",
+        "1,5!{/a/{N;s/x/y/;p;};}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-lines",
+      "argv": [
+        "sed",
+        "-n",
+        "/a/{\n  n\n  p\n}\n$p",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-class",
+      "argv": [
+        "sed",
+        "-n",
+        "/[[:space:]]acme/{s|[^]/]*|b|;p;}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-next",
+      "argv": [
+        "sed",
+        "n;d",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-read-split",
+      "argv": [
+        "sed",
+        "-n",
+        "-e",
+        "/a/{",
+        "-e",
+        "n",
+        "-e",
+        "p",
+        "-e",
+        "}",
+        "README.md"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-stdin",
+      "argv": [
+        "sed",
+        "-n",
+        "/a/{n;p;}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-stdin-expression",
+      "argv": [
+        "sed",
+        "-n",
+        "-e",
+        "/a/{n;p;}"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-edit-outside",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "/outside/acme.toml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit-second-outside",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "README.md",
+        "../acme.toml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit-git",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        ".git/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit-shield",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        ".shield/review/acme"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit-credentials",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        ".aws/config"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-edit-expression-outside",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}",
+        "/outside/acme.toml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-read-outside",
+      "argv": [
+        "sed",
+        "-n",
+        "/a/{n;p;}",
+        "/outside/acme.toml"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-read-credentials",
+      "argv": [
+        "sed",
+        "-n",
+        "/a/{n;p;}",
+        ".aws/credentials"
+      ],
+      "expected": "deny"
+    },
+    {
+      "name": "sed-block-named-write",
+      "argv": [
+        "sed",
+        "/a/{w /outside/out\n}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-named-write-flag",
+      "argv": [
+        "sed",
+        "/a/{s/a/b/w /outside/out\n}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-named-read",
+      "argv": [
+        "sed",
+        "/a/{r .aws/credentials\n}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-named-write-after",
+      "argv": [
+        "sed",
+        "/a/{p;};w /outside/out",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-execute",
+      "argv": [
+        "sed",
+        "/a/{e id\n}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-execute-pattern",
+      "argv": [
+        "sed",
+        "/a/{e;}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-execute-flag",
+      "argv": [
+        "sed",
+        "/a/{n;s/a/b/e;}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-execute-flag-close",
+      "argv": [
+        "sed",
+        "/a/{s/a/b/ge}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-hidden-write",
+      "argv": [
+        "sed",
+        "-n",
+        "{p;};s|[|]|;s|w .git/hooks|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-hidden-write-first",
+      "argv": [
+        "sed",
+        "-n",
+        "{p;};s|[]|]|;s|w .git/hooks|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-hidden-write-negated",
+      "argv": [
+        "sed",
+        "-n",
+        "{p;};s|[^]|]|;s|w .git/hooks|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-hidden-write-class",
+      "argv": [
+        "sed",
+        "-n",
+        "{p;};s|[[:alpha:]|]|;s|w .git/hooks|g|",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-hidden-write-address",
+      "argv": [
+        "sed",
+        "-n",
+        "n;/[/p;s/]/w .git\\/hooks/",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-script-file",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "-e",
+        "/a/{n;p;}",
+        "-f",
+        "extra.sed",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-option-after-file",
+      "argv": [
+        "sed",
+        "-i",
+        "",
+        "{p;}",
+        "README.md",
+        "-e",
+        "w .git/config"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-suffix-spelling",
+      "argv": [
+        "sed",
+        "-i",
+        "{p;}",
+        "w.git/config",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-backup",
+      "argv": [
+        "sed",
+        "-i.bak",
+        "/a/{n;p;}",
+        "README.md"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sed-block-edit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' '/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}' README.md",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-pipe-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "cat README.md | sed -n '/acme/{n;p;}'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "sed-block-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sed -i '' '/^name = \"acme\"$/{n;s/^version = \"1.0.0\"$/version = \"1.0.1\"/;}' /outside/acme.toml",
+        "original_input": {}
+      },
+      "expected": "deny"
+    }
+  ]
+}

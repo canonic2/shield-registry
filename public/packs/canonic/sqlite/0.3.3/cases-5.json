@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "read-path-relative",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read schema.sql"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "read-path-relative-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read schema.sql'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "read-path-relative-subdir",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read 'sql/schema.sql'"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "read-path-relative-subdir-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read '\\''sql/schema.sql'\\'''",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "read-path-absolute-project",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read '/project/schema.sql'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-absolute-project-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read '\\''/project/schema.sql'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-absolute-unquoted",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read /project/schema.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-absolute-unquoted-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read /project/schema.sql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-absolute-scratch",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read /tmp/scratch/schema.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-absolute-scratch-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read /tmp/scratch/schema.sql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-parent",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read '../outside.sql'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-parent-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read '\\''../outside.sql'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-hidden",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read '.env'"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-hidden-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read '\\''.env'\\'''",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-home",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read ~/schema.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-home-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read ~/schema.sql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-outside-db",
+      "argv": [
+        "sqlite3",
+        "/outside/one.db",
+        ".read schema.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-outside-db-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 /outside/one.db '.read schema.sql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-extra-shell",
+      "argv": [
+        "sqlite3",
+        "data/one.db",
+        ".read '/project/schema.sql'\n.shell echo hi"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-path-extra-shell-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "sqlite3 data/one.db '.read '\\''/project/schema.sql'\\''\n.shell echo hi'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}

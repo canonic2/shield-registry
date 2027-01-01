@@ -17,6 +17,12 @@ export const versionControlSettings = {
     'Whether renaming or removing a configured remote asks first. This changes the local repository only.'),
 };
 
+/** Shared inline-code setting for Python, Node and PHP packs (#140, #159). */
+export const inlineCodeSetting = {
+  inline_code: actionSetting('Let the agent run literal inline code without asking?',
+    'Whether directly supplied literal inline code (such as python3 -c, node -e/-p or php -r) asks first when run from an approved write folder. Opaque input, piped code, standard input and startup overrides ask with either value.'),
+};
+
 /** Matches the names of main and master. */
 export const protectedBranch = '(?:(?:refs/)?heads/)?(?:main|master)';
 

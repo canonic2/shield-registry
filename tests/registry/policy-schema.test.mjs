@@ -392,3 +392,49 @@ test('Rust resolves declaration-dependent feature inventories rather than treati
   assert.equal(validate(extra), true);
   assert.equal(core(extra), 2);
 });
+
+test('Shield 0.98.0 trust_inline_code, git_fast_import_pipeline and session_temp capabilities agree with Rust admission', () => {
+  const inline = pack({
+    domain: 'argv',
+    executable: 'python3',
+    cwd: {within: {root: 'write'}},
+    arguments: {kind: 'options', prefix: [], flags: [], values: ['-c'], require_all: ['-c'], operands: false},
+  }, ['structured-rules-v1', 'argument-rules-v1', 'location-v1', 'access-paths-v1', 'trust-inline-code-v1'], 'allow');
+  inline.rules[0].trust_inline_code = true;
+  accepted(inline);
+  rejected({...inline, capabilities: inline.capabilities.filter(c => c !== 'trust-inline-code-v1')});
+  rejected({...inline, rules: [{...inline.rules[0], decision: 'ask'}]});
+  rejected({...inline, rules: [{...inline.rules[0], fallback: true}], capabilities: [...inline.capabilities, 'fallback-rules-v1']});
+  rejected({...inline, rules: [{...inline.rules[0], trust_execution: true}], capabilities: [...inline.capabilities, 'trust-execution-v1']});
+
+  const pipeline = pack({
+    domain: 'argv',
+    executable: 'git',
+    arguments: {kind: 'options', prefix: ['fast-import'], flags: ['--done'], values: [], operands: false},
+  }, ['structured-rules-v1', 'argument-rules-v1', 'requirements-v1', 'location-v1', 'access-paths-v1', 'git-fast-import-pipeline-v1'], 'allow');
+  pipeline.rules[0].requirements = {
+    git_fast_import_pipeline: {
+      producer: 'local_git_fast_export',
+      destination: {within: {root: 'write'}, exclude: [{root: 'project', path: '.git'}]},
+    },
+  };
+  pipeline.rules[0].on_unmet = {decision: 'ask'};
+  accepted(pipeline);
+  rejected({...pipeline, capabilities: pipeline.capabilities.filter(c => c !== 'git-fast-import-pipeline-v1')});
+  rejected({...pipeline, rules: [{...pipeline.rules[0], requirements: {git_fast_import_pipeline: {producer: 'other', destination: {within: {root: 'write'}}}}}]});
+
+  const sessionTemp = pack({
+    domain: 'argv',
+    executable: 'yarn',
+    arguments: {kind: 'any'},
+    argument_paths: {
+      grammar: {kind: 'options', prefix: ['test'], flags: [], values: ['--config'], operands: true},
+      options: {'--config': {path: {within: {root: 'project'}}, accept: 'verified_session_temp'}},
+    },
+  }, ['structured-rules-v1', 'argument-rules-v1', 'argument-paths-v1', 'location-v1', 'session-temp-root-v1']);
+  accepted(sessionTemp);
+  rejected({...sessionTemp, capabilities: sessionTemp.capabilities.filter(c => c !== 'session-temp-root-v1')});
+  const subPath = structuredClone(sessionTemp);
+  subPath.rules[0].conditions.argument_paths.options['--config'].path = {within: {root: 'project', path: 'sub'}};
+  rejected(subPath);
+});

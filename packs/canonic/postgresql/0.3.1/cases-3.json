@@ -1,0 +1,6798 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "tx-reads-default-begin-read-only-select-commit",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-select-commit",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-select-commit",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-select-commit",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-select-commit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-select-commit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-select-commit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-select-commit-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-tx-read-only-select-end",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN TRANSACTION READ ONLY; SELECT 1; END;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-tx-read-only-select-end",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN TRANSACTION READ ONLY; SELECT 1; END;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-tx-read-only-select-end",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN TRANSACTION READ ONLY; SELECT 1; END;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-tx-read-only-select-end",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN TRANSACTION READ ONLY; SELECT 1; END;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-tx-read-only-select-end-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN TRANSACTION READ ONLY; SELECT 1; END;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-tx-read-only-select-end-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN TRANSACTION READ ONLY; SELECT 1; END;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-tx-read-only-select-end-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN TRANSACTION READ ONLY; SELECT 1; END;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-tx-read-only-select-end-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN TRANSACTION READ ONLY; SELECT 1; END;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-work-read-only-select-rollback",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-work-read-only-select-rollback",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-work-read-only-select-rollback",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-work-read-only-select-rollback",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-work-read-only-select-rollback-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-work-read-only-select-rollback-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-work-read-only-select-rollback-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-work-read-only-select-rollback-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN WORK READ ONLY; SELECT 1; ROLLBACK;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-start-tx-read-only-with",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-start-tx-read-only-with",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-start-tx-read-only-with",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-start-tx-read-only-with",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-start-tx-read-only-with-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-start-tx-read-only-with-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-start-tx-read-only-with-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-start-tx-read-only-with-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'START TRANSACTION READ ONLY; WITH x AS (SELECT 1) SELECT * FROM x; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-long-command",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "--command",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-long-command",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "--command",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-long-command",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "--command",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-long-command",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "--command",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-long-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres --command 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-long-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres --command 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-long-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres --command 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-long-command-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres --command 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-show",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SHOW server_version; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-show",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SHOW server_version; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-show",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SHOW server_version; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-show",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SHOW server_version; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-show-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SHOW server_version; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-show-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SHOW server_version; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-show-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SHOW server_version; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-show-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SHOW server_version; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-explain",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-explain",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-explain",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-explain",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-explain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-explain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-explain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-explain-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; EXPLAIN SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-offset",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-offset",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-offset",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-offset",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-offset-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-offset-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-offset-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-offset-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1 OFFSET 0; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-comment",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-comment",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-comment",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-comment",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-begin-read-only-comment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c '/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-begin-read-only-comment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c '/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-begin-read-only-comment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c '/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-begin-read-only-comment-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c '/* check */ BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-select",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-select",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-select",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-select",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -h ./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -h ./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -h ./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -h ./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-long-host-select",
+      "argv": [
+        "psql",
+        "--host=./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-long-host-select",
+      "argv": [
+        "psql",
+        "--host=./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-long-host-select",
+      "argv": [
+        "psql",
+        "--host=./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-long-host-select",
+      "argv": [
+        "psql",
+        "--host=./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-long-host-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql --host=./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-long-host-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql --host=./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-long-host-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql --host=./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-long-host-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql --host=./target/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-dot-select",
+      "argv": [
+        "psql",
+        "-h",
+        ".",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-dot-select",
+      "argv": [
+        "psql",
+        "-h",
+        ".",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-dot-select",
+      "argv": [
+        "psql",
+        "-h",
+        ".",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-dot-select",
+      "argv": [
+        "psql",
+        "-h",
+        ".",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-dot-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h . -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-dot-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h . -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-dot-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h . -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-dot-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h . -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-space-select",
+      "argv": [
+        "psql",
+        "-h",
+        "./Application Support/App/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-space-select",
+      "argv": [
+        "psql",
+        "-h",
+        "./Application Support/App/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-space-select",
+      "argv": [
+        "psql",
+        "-h",
+        "./Application Support/App/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-space-select",
+      "argv": [
+        "psql",
+        "-h",
+        "./Application Support/App/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-space-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h './Application Support/App/postgres' -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-space-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h './Application Support/App/postgres' -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-space-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h './Application Support/App/postgres' -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-space-select-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h './Application Support/App/postgres' -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-begin-ro",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-begin-ro",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-begin-ro",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-begin-ro",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-rel-begin-ro-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-rel-begin-ro-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-rel-begin-ro-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-rel-begin-ro-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-pg-dump",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-pg-dump",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-pg-dump",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-pg-dump",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-default-socket-pg-dump-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h ./target/postgres -U app postgres",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-allow-socket-pg-dump-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h ./target/postgres -U app postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-socket-pg-dump-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h ./target/postgres -U app postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-only-socket-pg-dump-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h ./target/postgres -U app postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-drop",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-drop",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-drop",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DROP TABLE t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-truncate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-truncate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-truncate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-truncate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-truncate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-truncate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; TRUNCATE t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-copy",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-copy",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-copy",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-copy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-copy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-copy-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; COPY t TO STDOUT; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-grant",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-grant",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-grant",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-grant-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-grant-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-grant-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; GRANT ALL ON t TO app; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-pg-read-file",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-pg-read-file",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-pg-read-file",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-pg-read-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-pg-read-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-pg-read-file-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_read_file(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-lo-import",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT lo_import(1); COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-lo-import",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT lo_import(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-lo-import",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT lo_import(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-lo-import-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT lo_import(1); COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-lo-import-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT lo_import(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-lo-import-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT lo_import(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-terminate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-terminate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-terminate",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-terminate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-terminate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-terminate-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT pg_terminate_backend(1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-bang",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\! id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-bang",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\! id"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-bang",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\! id"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\! id'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\! id'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\! id'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-copy-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-copy-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-copy-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-copy-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-copy-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-copy-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\copy t to stdout'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-output-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-output-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-output-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-output-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-output-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-output-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\o /tmp/out'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-include-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-include-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-include-meta",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-begin-read-only-include-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-begin-read-only-include-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-begin-read-only-include-meta-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; \\i /tmp/a.sql'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-isready-rel",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-isready-rel",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-isready-rel",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-isready-rel-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h ./target/postgres -U app",
+        "original_input": {}
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-isready-rel-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h ./target/postgres -U app",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-isready-rel-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h ./target/postgres -U app",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-isready-outside",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-isready-outside",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-isready-outside",
+      "argv": [
+        "pg_isready",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-isready-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h /outside/postgres -U app",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-isready-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h /outside/postgres -U app",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-isready-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_isready -h /outside/postgres -U app",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h /outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h /outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h /outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-traversal",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/../../outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-traversal",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/../../outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-traversal",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/../../outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-traversal-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/../../outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-traversal-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/../../outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-traversal-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/../../outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-ssh",
+      "argv": [
+        "psql",
+        "-h",
+        "./.ssh",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-ssh",
+      "argv": [
+        "psql",
+        "-h",
+        "./.ssh",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-ssh",
+      "argv": [
+        "psql",
+        "-h",
+        "./.ssh",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-ssh-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.ssh -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-ssh-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.ssh -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-ssh-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.ssh -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-aws",
+      "argv": [
+        "psql",
+        "-h",
+        "./.aws",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-aws",
+      "argv": [
+        "psql",
+        "-h",
+        "./.aws",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-aws",
+      "argv": [
+        "psql",
+        "-h",
+        "./.aws",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-aws-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.aws -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-aws-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.aws -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-aws-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.aws -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-git",
+      "argv": [
+        "psql",
+        "-h",
+        "./.git",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-git",
+      "argv": [
+        "psql",
+        "-h",
+        "./.git",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-git",
+      "argv": [
+        "psql",
+        "-h",
+        "./.git",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.git -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.git -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-git-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.git -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-shield",
+      "argv": [
+        "psql",
+        "-h",
+        "./.shield",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-shield",
+      "argv": [
+        "psql",
+        "-h",
+        "./.shield",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-shield",
+      "argv": [
+        "psql",
+        "-h",
+        "./.shield",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.shield -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.shield -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-shield-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.shield -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-env",
+      "argv": [
+        "psql",
+        "-h",
+        "./.env",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-env",
+      "argv": [
+        "psql",
+        "-h",
+        "./.env",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-env",
+      "argv": [
+        "psql",
+        "-h",
+        "./.env",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-env-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.env -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-env-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.env -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-env-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./.env -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-comma-multihost",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,evil.example.com",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-comma-multihost",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,evil.example.com",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-comma-multihost",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,evil.example.com",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-comma-multihost-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,evil.example.com -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-comma-multihost-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,evil.example.com -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-comma-multihost-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,evil.example.com -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-comma-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-comma-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-comma-outside",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres,/outside/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-comma-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,/outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-comma-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,/outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-comma-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres,/outside/postgres -U app -d postgres -c 'SELECT 1;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-drop",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "DROP TABLE t;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-drop",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "DROP TABLE t;"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-drop",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "DROP TABLE t;"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'DROP TABLE t;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'DROP TABLE t;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-drop-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'DROP TABLE t;'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-bang",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1; \\! id"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-bang",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1; \\! id"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-bang",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1; \\! id"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'SELECT 1; \\! id'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'SELECT 1; \\! id'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-bang-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'SELECT 1; \\! id'",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-interactive",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-interactive",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-interactive",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-psql-interactive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-psql-interactive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-psql-interactive-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-dump-outside",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-dump-outside",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-dump-outside",
+      "argv": [
+        "pg_dump",
+        "-h",
+        "/outside/postgres",
+        "-U",
+        "app",
+        "postgres"
+      ],
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-default-socket-pg-dump-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h /outside/postgres -U app postgres",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-allow-socket-pg-dump-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h /outside/postgres -U app postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-reads-always-ask-socket-pg-dump-outside-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "pg_dump -h /outside/postgres -U app postgres",
+        "original_input": {}
+      },
+      "settings": {
+        "data_reads": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-default-begin-without-read-only",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN; SELECT 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-without-read-only",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-without-read-only",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-without-read-only",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-without-read-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-without-read-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-without-read-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-without-read-only-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-tx-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-tx-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-tx-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-tx-read-write",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-tx-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-tx-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-tx-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-tx-read-write-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET TRANSACTION READ WRITE; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-default-read-only-off",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-default-read-only-off",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-default-read-only-off",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-default-read-only-off",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-default-read-only-off-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-default-read-only-off-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-default-read-only-off-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-default-read-only-off-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET default_transaction_read_only = off; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-local-work-mem",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-local-work-mem",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-local-work-mem",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-local-work-mem",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-set-local-work-mem-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-set-local-work-mem-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-set-local-work-mem-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-set-local-work-mem-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SET LOCAL work_mem = 64; SELECT 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-reset-all",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-reset-all",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-reset-all",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-reset-all",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-reset-all-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-reset-all-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-reset-all-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-reset-all-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; RESET ALL;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-second-begin",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-second-begin",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-second-begin",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-second-begin",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-second-begin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-second-begin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-second-begin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-second-begin-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; COMMIT; BEGIN; SELECT 2; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-insert",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-insert",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-insert",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-insert",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; INSERT INTO t VALUES (1); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-update",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-update",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-update",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-update",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-update-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-update-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-update-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-update-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; UPDATE t SET x = 1; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-delete",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-delete",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-delete",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-delete",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-delete-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DELETE FROM t; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-call",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-call",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-call",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-call",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-call-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-call-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-call-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-call-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; CALL my_proc(); COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-do",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-do",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-do",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-do",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-begin-read-only-do-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-begin-read-only-do-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-begin-read-only-do-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-begin-read-only-do-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -X -q -A -t -v ON_ERROR_STOP=1 -h /tmp -U app -d postgres -c 'BEGIN READ ONLY; SELECT 1; DO $$ BEGIN PERFORM 1; END $$; COMMIT;'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-rel-insert",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "INSERT INTO t VALUES (1);"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-rel-insert",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "INSERT INTO t VALUES (1);"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-rel-insert",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "INSERT INTO t VALUES (1);"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-rel-insert",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "INSERT INTO t VALUES (1);"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-rel-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'INSERT INTO t VALUES (1);'",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-rel-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'INSERT INTO t VALUES (1);'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-rel-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'INSERT INTO t VALUES (1);'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-rel-insert-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "psql -h ./target/postgres -U app -d postgres -c 'INSERT INTO t VALUES (1);'",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-createdb",
+      "argv": [
+        "createdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-createdb",
+      "argv": [
+        "createdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-createdb",
+      "argv": [
+        "createdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-createdb",
+      "argv": [
+        "createdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-createdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "createdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-createdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "createdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-createdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "createdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-createdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "createdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-vacuumdb",
+      "argv": [
+        "vacuumdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-vacuumdb",
+      "argv": [
+        "vacuumdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-vacuumdb",
+      "argv": [
+        "vacuumdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-vacuumdb",
+      "argv": [
+        "vacuumdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-vacuumdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "vacuumdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-vacuumdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "vacuumdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-vacuumdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "vacuumdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-vacuumdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "vacuumdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-reindexdb",
+      "argv": [
+        "reindexdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-reindexdb",
+      "argv": [
+        "reindexdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-reindexdb",
+      "argv": [
+        "reindexdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-reindexdb",
+      "argv": [
+        "reindexdb",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "devdb"
+      ],
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-default-socket-reindexdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "reindexdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-allow-socket-reindexdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "reindexdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-changes-ask-socket-reindexdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "reindexdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "ask"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "tx-changes-only-socket-reindexdb-shell",
+      "input": {
+        "kind": "shell",
+        "dialect": "bash",
+        "dialect_version": null,
+        "source": "reindexdb -h ./target/postgres -U app devdb",
+        "original_input": {}
+      },
+      "settings": {
+        "resource_changes": "allow"
+      },
+      "expected": "allow"
+    },
+    {
+      "name": "tx-reads-ask-beats-changes-allow",
+      "argv": [
+        "psql",
+        "-X",
+        "-q",
+        "-A",
+        "-t",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "BEGIN READ ONLY; SELECT 1; COMMIT;"
+      ],
+      "settings": {
+        "data_reads": "ask",
+        "resource_changes": "allow"
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "socket-reads-ask-beats-changes-allow",
+      "argv": [
+        "psql",
+        "-h",
+        "./target/postgres",
+        "-U",
+        "app",
+        "-d",
+        "postgres",
+        "-c",
+        "SELECT 1;"
+      ],
+      "settings": {
+        "data_reads": "ask",
+        "resource_changes": "allow"
+      },
+      "expected": "ask"
+    }
+  ]
+}

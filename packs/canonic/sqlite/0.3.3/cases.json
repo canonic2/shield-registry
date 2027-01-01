@@ -1,0 +1,721 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "version-recommended",
+      "argv": [
+        "sqlite3",
+        "-version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "version-long-recommended",
+      "argv": [
+        "sqlite3",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-recommended",
+      "argv": [
+        "sqlite3",
+        "-help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "help-long-recommended",
+      "argv": [
+        "sqlite3",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "interactive-memory-recommended",
+      "argv": [
+        "sqlite3"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "interactive-file-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "memory-sql-recommended",
+      "argv": [
+        "sqlite3",
+        ":memory:",
+        "SELECT 1;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "select-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "SELECT * FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "readonly-select-recommended",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "./example.db",
+        "SELECT * FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "safe-readonly-select-recommended",
+      "argv": [
+        "sqlite3",
+        "-safe",
+        "-readonly",
+        "./example.db",
+        "SELECT * FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "schema-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".schema"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "tables-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".tables"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "dbinfo-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".dbinfo"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "integrity-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "PRAGMA integrity_check;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "write-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "CREATE TABLE example(value TEXT);"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "delete-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "DELETE FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "drop-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "DROP TABLE example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stacked-statements-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "SELECT 1; DROP TABLE example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "comment-before-write-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "/* example */ DELETE FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "explain-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "EXPLAIN SELECT readfile('/outside/example');"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "attach-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "ATTACH '/outside/other.db' AS other;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vacuum-output-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "VACUUM INTO '/outside/export.db';"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "readfile-recommended",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "./example.db",
+        "SELECT readfile('/outside/example');"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "writefile-recommended",
+      "argv": [
+        "sqlite3",
+        "-readonly",
+        "./example.db",
+        "SELECT writefile('/outside/example', 'placeholder');"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "load-extension-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "SELECT load_extension('./example.so');"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "dot-load-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".load ./example.so"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "shell-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".shell echo example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "system-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".system echo example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "read-script-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".read ./example.sql"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "read-process-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".read |echo example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "init-recommended",
+      "argv": [
+        "sqlite3",
+        "-init",
+        "./example.sql",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "cmd-recommended",
+      "argv": [
+        "sqlite3",
+        "-cmd",
+        ".load ./example.so",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "multiple-cmd-recommended",
+      "argv": [
+        "sqlite3",
+        "-cmd",
+        ".tables",
+        "-cmd",
+        ".shell echo example",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".output /outside/export.csv"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "once-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".once |cat"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "import-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".import ./example.csv example"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "dump-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".dump"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "recover-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".recover"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "backup-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".backup ./backup.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "restore-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".restore ./backup.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "save-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".save /outside/copy.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "clone-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".clone ./copy.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "archive-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        ".archive --extract"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "safe-nonce-recommended",
+      "argv": [
+        "sqlite3",
+        "-safe",
+        "-nonce",
+        "example-nonce",
+        "./example.db",
+        ".nonce example-nonce\n.shell echo example"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "unsafe-testing-recommended",
+      "argv": [
+        "sqlite3",
+        "-unsafe-testing",
+        ":memory:",
+        ".testctrl assert 0"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "vfs-recommended",
+      "argv": [
+        "sqlite3",
+        "-vfs",
+        "example",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "uri-readonly-recommended",
+      "argv": [
+        "sqlite3",
+        "file:./example.db?mode=ro",
+        ".tables"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "uri-outside-recommended",
+      "argv": [
+        "sqlite3",
+        "file:/outside/example.db?mode=rw",
+        ".tables"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "outside-db-recommended",
+      "argv": [
+        "sqlite3",
+        "/outside/example.db",
+        ".schema"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "protected-db-recommended",
+      "argv": [
+        "sqlite3",
+        ".git/config",
+        "SELECT 1;"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "output-format-recommended",
+      "argv": [
+        "sqlite3",
+        "-json",
+        "-header",
+        "./example.db",
+        "SELECT * FROM example;"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "separator-recommended",
+      "argv": [
+        "sqlite3",
+        "-separator",
+        "|",
+        "./example.db",
+        ".dump"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "unknown-option-recommended",
+      "argv": [
+        "sqlite3",
+        "-future-option",
+        "./example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "separator-end-options-recommended",
+      "argv": [
+        "sqlite3",
+        "--",
+        "-example.db",
+        ".tables"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "version-plus-database-recommended",
+      "argv": [
+        "sqlite3",
+        "--version",
+        "/outside/example.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "help-as-query-recommended",
+      "argv": [
+        "sqlite3",
+        "./example.db",
+        "--help"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "sqldiff-help-recommended",
+      "argv": [
+        "sqldiff",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sqldiff-recommended",
+      "argv": [
+        "sqldiff",
+        "./before.db",
+        "./after.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sqldiff-summary-recommended",
+      "argv": [
+        "sqldiff",
+        "--summary",
+        "./before.db",
+        "./after.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sqldiff-schema-recommended",
+      "argv": [
+        "sqldiff",
+        "--schema",
+        "./before.db",
+        "./after.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "sqldiff-extension-recommended",
+      "argv": [
+        "sqldiff",
+        "--lib",
+        "./example.so",
+        "./before.db",
+        "./after.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "analyzer-version-recommended",
+      "argv": [
+        "sqlite3_analyzer",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "analyzer-recommended",
+      "argv": [
+        "sqlite3_analyzer",
+        "./example.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "analyzer-stats-recommended",
+      "argv": [
+        "sqlite3_analyzer",
+        "--stats",
+        "./example.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "analyzer-tcl-recommended",
+      "argv": [
+        "sqlite3_analyzer",
+        "--tclsh"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-version-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "--version"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-help-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "--help"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-local-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "./example.db",
+        "./replica.db"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "rsync-remote-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "./example.db",
+        "example.org:replica.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-reverse-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "example.org:source.db",
+        "./replica.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-ssh-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "--ssh",
+        "./example-ssh",
+        "./example.db",
+        "example.org:replica.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "rsync-remote-exe-recommended",
+      "argv": [
+        "sqlite3_rsync",
+        "--exe",
+        "/example/sqlite3_rsync",
+        "./example.db",
+        "example.org:replica.db"
+      ],
+      "expected": "ask"
+    },
+    {
+      "name": "absolute-executable-recommended",
+      "argv": [
+        "/usr/bin/sqlite3",
+        "./example.db",
+        ".schema"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "windows-executable-recommended",
+      "argv": [
+        "sqlite3.exe",
+        "./example.db",
+        ".tables"
+      ],
+      "expected": "allow"
+    },
+    {
+      "name": "stdin-script-recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "printf 'SELECT 1;' | sqlite3 ./example.db",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "redirect-script-recommended",
+      "input": {
+        "kind": "shell",
+        "dialect": "posix",
+        "dialect_version": null,
+        "source": "sqlite3 ./example.db < example.sql",
+        "original_input": {}
+      },
+      "expected": "ask"
+    },
+    {
+      "name": "unclassified-mcp-recommended",
+      "input": {
+        "kind": "mcp",
+        "server": "sqlite",
+        "tool": "query",
+        "arguments": {
+          "sql": "SELECT 1;"
+        },
+        "original_input": {}
+      },
+      "expected": "ask"
+    }
+  ]
+}
